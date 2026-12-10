@@ -48,6 +48,11 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
 .dot{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;color:var(--mut)}.dot.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;max-width:90%}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+.snd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
+.snd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;text-align:center}
+.snd b{font-size:22px;line-height:1.15}
+.snd small{color:var(--mut);font-size:13px}
+.snd.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2748a6">
@@ -1044,9 +1049,10 @@ function mic(cb){
 /* views */
 function home(){
   if(S.pt)return ptV();
+  if(S.sn)return sndV();
   const tot=ALL.length,kn=ALL.filter(c=>K.has(c.id)).length;
   return `<h1>Bonjour.</h1><p class="mut">Start from zero. Hear each phrase, say it out loud, and get corrected. ${kn} of ${tot} phrases learned.</p><button class="pri" data-a="pt">Start here: 14-question placement check</button><p class="mut" style="margin-top:8px">Not sure where to begin? This check recommends your first lesson. Each lesson also ends with its own quiz.</p>`+
-  U.map((u,i)=>{const k=u.c.filter(c=>K.has(c.id)).length;return (i&&U[i-1].lv===u.lv?"":`<h2 style="margin-top:22px">${LVN[u.lv]}</h2>`)+`<button class="unit" data-a="open:${i}"><h2>Lesson ${i+1}: ${u.n}</h2><span class="mut">${u.d}</span><div class="bar"><i style="width:${k/u.c.length*100}%"></i></div></button>`}).join("");
+  U.map((u,i)=>{const k=u.c.filter(c=>K.has(c.id)).length;return (i&&U[i-1].lv===u.lv?"":`<h2 style="margin-top:22px">${LVN[u.lv]}</h2>`)+`<button class="unit" data-a="open:${i}"><h2>Lesson ${i+1}: ${u.n}</h2><span class="mut">${u.d}</span><div class="bar"><i style="width:${k/u.c.length*100}%"></i></div></button>`}).join("").replace("A0 · Absolute beginner</h2>","A0 · Absolute beginner</h2>"+sndEntry());
 }
 function unitV(){
   const u=U[S.u],tabs=["cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
@@ -1343,6 +1349,142 @@ document.addEventListener("click",e=>{
   if(a==="new")fsNew();else if(a==="open")fsOpen();else if(a==="re")fsRe();else if(a==="off")fsOff();else if(a==="dl")fsDownload();else if(a==="up")fsImport();
 });
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&FS.pend){clearTimeout(FS.t);fsWrite()}});
+/* ---- Sound chart: letter sounds, accents, vowel pairs, nasals, consonant groups, silent letters ---- */
+const SND=[
+["letters","Letters",`a|a|ami|friend|“ah” as in “father”
+b||bon|good|“b” as in “boy”
+c||café|coffee|“k” before a, o, u. Before e, i, y it is “s” (see Consonants)
+d||date|date|“d” as in “dog”
+e||le|the|“uh”, short and soft. Often silent at the end of a word
+f||film|film|“f” as in “fun”
+g||gare|station|“g” as in “go” before a, o, u. Before e, i, y it is “zh” (see Consonants)
+h||homme|man|silent. Never pronounce it
+i||ici|here|“ee” as in “see”
+j||jour|day|“zh”, like the s in “measure”
+k||kilo|kilo|“k”. Rare in French
+l||lune|moon|“l” as in “look”
+m||mari|husband|“m” as in “man”
+n||nez|nose|“n” as in “no”
+o||mot|word|“oh”, without the “w” glide English adds
+p||papa|dad|“p”, with less puff of air than English
+q||qui|who|“k”. q is almost always followed by u
+r||radio|radio|made at the back of the throat, like a soft gargle
+s||sac|bag|“s” as in “sun”. Between two vowels it is “z”
+t||table|table|“t”, with the tongue touching the teeth
+u||tu|you|say “ee” with your lips rounded as for “oo”
+v||vélo|bike|“v” as in “very”
+w||wagon|train car|usually “v”, as in wagon. In borrowed words like week-end it is “w”
+x||taxi|taxi|“ks”
+y||stylo|pen|“ee” inside words, like stylo. At the start of a word it can be “y”, as in yaourt
+z||zéro|zero|“z” as in “zoo”`],
+["accents","Accents",`é|et|été|summer|“ay” as in “say”, without the glide
+è||mère|mother|“eh” as in “bed”
+ê||fête|party|“eh”, the same as è
+à||là|there|“ah”. It only separates words like a and à, la and là
+â||âge|age|“ah”, slightly longer
+î||île|island|“ee”
+ô||hôtel|hotel|“oh”
+û||sûr|sure|“ü”, as in the letter u
+ç||ça|that|“s”. The cedilla makes c soft before a, o, u`],
+["vowels","Vowels",`ou|ou|vous|you|“oo” as in “food”
+oi|oie|moi|me|“wah”
+oy||voyage|trip|“wah-y”
+au|au|jaune|yellow|“oh”
+eau|eau|beau|handsome|“oh”, the same as au
+eu|eux|peu|little|say “ay” with your lips rounded
+œu / eur||sœur|sister|“uh” with rounded lips, more open than eu
+ai||lait|milk|“eh” as in “bed”
+ei||neige|snow|“eh” as in “bed”
+ui||nuit|night|“wee”, said quickly as one sound
+-er / -ez||parler|to speak|“ay”. The final r or z is silent`],
+["nasals","Nasals",`an|an|grand|big|nasal “ahn”. Let the air through your nose and don’t pronounce the n
+en|en|enfant|child|the same sound as an
+am / em||chambre|room|the same sound as an, before b or p
+on|on|bon|good|nasal “ohn”, with rounded lips. Don’t pronounce the n
+om||nom|name|the same sound as on
+in||vin|wine|nasal “an” as in “sang”, without the g
+ain / aim||pain|bread|the same sound as in
+ein||plein|full|the same sound as in
+im||timbre|stamp|the same sound as in, before b or p
+ien||bien|well|“byan”
+oin||loin|far|“lwan”
+un||brun|brown|close to in. Many speakers say them the same`],
+["cons","Consonants",`ch||chat|cat|“sh” as in “shoe”
+gn||montagne|mountain|“ny” as in “canyon”
+ph||photo|photo|“f”
+th||thé|tea|“t”. The h is silent
+qu||quatre|four|“k”. The u is silent
+ill||fille|girl|“ee-y”. Exceptions: ville and mille use an “l” sound
+c before e, i, y||cinéma|cinema|“s”
+g before e, i, y||girafe|giraffe|“zh”
+gu||guitare|guitar|hard “g”. The u keeps the g hard
+s between vowels||rose|pink|“z”
+ss||classe|class|“s”
+tion||nation|nation|“syon”`],
+["silent","Silent letters",`final t||petit|small|usually silent
+final s||vous|you|usually silent
+final d||grand|big|usually silent
+final x||deux|two|usually silent
+final p||beaucoup|a lot|usually silent
+-ent on verbs||ils parlent|they speak|silent. Sounds like “eel parl”
+h||homme|man|never pronounced`]
+];
+const SNDINTRO={letters:"The sound each letter usually makes inside words. Letter names (bay, say, day) are in the Alphabet and spelling lesson.",accents:"Accents on e change its sound. On other letters they mostly keep the sound and just tell words apart.",vowels:"Letter pairs that make one new sound.",nasals:"The air goes through your nose and the n is not pronounced.",cons:"Consonant groups and letters whose sound depends on their neighbours.",silent:"Many final letters are not pronounced. Exception: final c, r, f and l usually are (think CaReFuL), as in avec, bonjour, neuf, mal."};
+const TL=[];SND.forEach(([k,,t])=>t.split("\n").filter(Boolean).forEach(l=>{const[g,a,w,e,s]=l.split("|");TL.push({k,g,a:a||"",w,e,s})}));
+const SQG=[{k:"ou",a:["ou"],w:"vous"},{k:"oi",a:["oie"],w:"moi"},{k:"au / eau",a:["au","eau"],w:"jaune, beau"},{k:"eu",a:["eux"],w:"peu"},{k:"an / en",a:["an","en"],w:"grand, enfant"},{k:"on",a:["on"],w:"bon"},{k:"é",a:["et"],w:"été"}];
+function sndSay(t,slow){
+  if(!("speechSynthesis" in window))return toast("Audio isn’t available in this browser.");
+  speechSynthesis.cancel();
+  const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("fr")),r=slow?Math.min(.55,S.rate):S.rate;
+  [t.a,t.w].filter(Boolean).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="fr-FR";if(v)u.voice=v;u.rate=r;speechSynthesis.speak(u)});
+}
+function sndEntry(){return `<button class="unit" data-sn="open"><h2>Sound chart: A to Z and letter combinations</h2><span class="mut">Tap to hear letters, accents, ou, oi, au, eu, an, en, on, ch and more</span></button>`}
+function sqPick(q){
+  let g;do{g=SQG[Math.floor(Math.random()*SQG.length)]}while(q.cur&&g.k===q.cur.k);
+  q.cur={k:g.k,w:g.w,a:g.a[Math.floor(Math.random()*g.a.length)],opts:shuf([g.k,...shuf(SQG.filter(x=>x!==g)).slice(0,3).map(x=>x.k)])};
+  q.p=null;sndSay({w:q.cur.a},false);
+}
+function sndQV(){
+  const q=S.sn.q;
+  if(!q)return `<div class="card"><p>Hear a sound, then pick its spelling. Ten rounds on the sounds learners mix up most: ou, oi, au, eu, an, on and é.</p><button class="pri" data-sn="qstart">Start</button></div>`;
+  if(q.i>=q.n)return `<div class="card"><div class="fr">${q.s} / ${q.n}</div><p>${q.s>=8?"Excellent ear.":"Good effort. Go back to the chart and listen again."}</p></div><div class="row"><button class="pri" data-sn="qstart">Play again</button></div>`;
+  const c=q.cur;
+  return `<p class="mut">Round ${q.i+1} of ${q.n} · ${q.s} correct</p><div class="card"><p>Which spelling do you hear?</p><div class="row"><button class="pri" data-sn="qplay">Listen</button><button data-sn="qslow">Slow</button></div></div>`+
+    c.opts.map((o,k)=>`<button class="opt ${q.p===null?"":o===c.k?"good":q.p===k?"bad":""}" data-sn="qans:${k}">${esc(o)}</button>`).join("")+
+    (q.p===null?"":`<div class="fb"><b>${c.opts[q.p]===c.k?"Correct!":"Not quite. It was “"+esc(c.k)+"”."}</b> Example: ${esc(c.w)}.</div><div class="row" style="margin-top:12px"><button class="pri" data-sn="qnext">Next</button></div>`);
+}
+function sndV(){
+  const n=S.sn,tabs=[...SND.map(([k,l])=>[k,l]),["practice","Practice"]].map(([k,l])=>`<button class="${n.sec===k?"on":""}" data-sn="sec:${k}">${l}</button>`).join("");
+  let body;
+  if(n.sec==="practice")body=sndQV();
+  else{
+    const t=n.sel!==null&&TL[n.sel]&&TL[n.sel].k===n.sec?TL[n.sel]:null;
+    body=`<p class="mut">${SNDINTRO[n.sec]}</p>`+
+      (t?`<div class="card"><div class="fr" style="font-size:44px">${esc(t.g)}</div><p><b>${esc(t.w)}</b> <span class="mut">(${esc(t.e)})</span></p><p>${esc(t.s)}</p>${t.a?`<p class="mut">Plays the sound on its own, then the word.</p>`:""}<div class="row"><button class="pri" data-sn="play">Listen</button><button data-sn="slow">Slow</button></div></div>`:`<p class="mut">Tap any tile to hear it.</p>`)+
+      `<div class="snd-grid">`+TL.map((x,i)=>x.k===n.sec?`<button class="snd ${n.sel===i?"on":""}" data-sn="t:${i}" aria-label="${esc(x.g)}, as in ${esc(x.w)}"><b>${esc(x.g)}</b><small>${esc(x.w)}</small></button>`:"").join("")+`</div>`;
+  }
+  return `<button data-sn="back">Back to lessons</button><h2 style="margin-top:14px">Sounds of French</h2><div class="tabs">${tabs}</div>${body}`;
+}
+document.addEventListener("click",e=>{
+  const n=S.sn;
+  if(n&&e.target.closest('[data-a^="tab:"]')){S.sn=null;return}
+  const b=e.target.closest("[data-sn]");if(!b)return;
+  const[a,v]=b.dataset.sn.split(":");
+  if(a==="open"){S.sn={sec:"letters",sel:null,q:null};render();scrollTo(0,0);return}
+  if(!n)return;
+  if(a==="back"){S.sn=null;speechSynthesis&&speechSynthesis.cancel()}
+  else if(a==="sec"){n.sec=v;n.sel=null}
+  else if(a==="t"){n.sel=+v;sndSay(TL[+v],false)}
+  else if(a==="play"){if(n.sel!==null)sndSay(TL[n.sel],false);return}
+  else if(a==="slow"){if(n.sel!==null)sndSay(TL[n.sel],true);return}
+  else if(a==="qstart"){n.q={i:0,s:0,n:10,p:null,cur:null};sqPick(n.q)}
+  else if(a==="qplay"){sndSay({w:n.q.cur.a},false);return}
+  else if(a==="qslow"){sndSay({w:n.q.cur.a},true);return}
+  else if(a==="qans"){const q=n.q;if(q.p!==null)return;q.p=+v;if(q.cur.opts[q.p]===q.cur.k)q.s++;if(typeof act==="function")act("lis")}
+  else if(a==="qnext"){const q=n.q;q.i++;if(q.i<q.n)sqPick(q);else q.cur=null}
+  render();
+  if(a==="t"){const el=document.querySelector(`[data-sn="t:${v}"]`);if(el)el.focus()}
+},true);
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 render();
