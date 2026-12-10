@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parlons: French from zero</title>
+<meta name="claude:search" content="A French learning app from complete beginner (A0) to B1 with 57 lessons, a searchable A0 to B1 vocabulary section, a daily spaced-repetition review, listening dialogues, dictation, daily goals and weekly progress checks: flashcards with audio, listening practice, short quizzes, sentence-building and grammar drills, speaking practice with AI correction, and a conversation tutor that role-plays everyday situations like ordering at a café. Similar to Duolingo or a phrasebook with a personal tutor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--mut:#5b6784;--blue:#2748a6;--red:#d9363e;--ok:#1f8a5b;--line:#d8dfec;--onb:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#182238;--ink:#eef2fb;--mut:#9aa7c4;--blue:#7f9cf5;--red:#ff7a80;--ok:#4cc38a;--line:#2a3855;--onb:#0f1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#182238;--ink:#eef2fb;--mut:#9aa7c4;--blue:#7f9cf5;--red:#ff7a80;--ok:#4cc38a;--line:#2a3855;--onb:#0f1626;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;padding:20px 16px}
+h1{font-size:44px;line-height:1.05;margin:8px 0 6px;font-weight:800}
+h2{font-size:22px;margin:0 0 4px}
+p{margin:0 0 8px}
+.mut{color:var(--mut)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--blue);color:var(--onb);border-color:var(--blue);font-weight:600}
+button.rec{background:var(--red);color:#fff;border-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.unit{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;margin:14px 0}
+.fr{font-size:30px;font-weight:800;line-height:1.2;margin:6px 0}
+.pron{color:var(--blue);font-weight:600}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 22%;padding:8px}
+.tabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;font-weight:600;color:var(--mut)}
+nav .on{color:var(--blue)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
+.msg{max-width:88%;margin:10px 0;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.msg.u{margin-left:auto;background:var(--blue);color:var(--onb);border-color:var(--blue)}
+.msg p{margin:0 0 4px}.tr{color:var(--mut)}.cor{color:var(--red);font-weight:600}
+textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
+.fb{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px;margin-top:12px}
+.spd{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}.spd input{flex:1;min-height:32px}.srch,select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 0}.w{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;color:var(--mut)}.dot.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;max-width:90%}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2748a6">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<nav><button data-a="tab:learn" id="t-learn">Learn</button><button data-a="tab:vocab" id="t-vocab">Vocabulary</button><button data-a="tab:prog" id="t-prog">Progress</button><button data-a="tab:chat" id="t-chat">Tutor</button></nav>
+<script>
+const RAW=[
+["A0"],
+["Sounds and spelling","how French letters really sound, silent letters",`eau|water|OH|eau sounds like “oh”
+tout|all|TOO|ou sounds like “oo” in food
+moi|me|MWAH|oi sounds like “wah”
+tu|you|TUU|French u: say “ee” with rounded lips
+bon|good|BOHN|on is nasal: don't pronounce the n
+enfant|child|ahn-FAHN|an and en are nasal “ahn”
+vin|wine|VAN|in and ain are nasal “an”
+chat|cat|SHA|ch sounds like “sh”
+montagne|mountain|mon-TAHN-yuh|gn sounds like “ny”
+petit|small|puh-TEE|a final t is silent
+beaucoup|a lot|boh-KOO|a final p is silent
+ils parlent|they speak|eel PARL|-ent is silent on verbs
+les amis|the friends|lay-za-MEE|liaison: s links to a vowel
+rouge|red|ROOZH|r comes from the back of the throat`],
+["Greetings","Say hello, be polite, ask for help",`Bonjour|Hello|bon-ZHOOR
+Salut|Hi (casual)|sa-LOO
+Bonsoir|Good evening|bon-SWAHR
+Au revoir|Goodbye|oh ruh-VWAHR
+Merci|Thank you|mehr-SEE
+S'il vous plaît|Please|seel voo PLEH
+Excusez-moi|Excuse me|ex-kuu-zay MWAH
+Comment allez-vous ?|How are you? (formal)|ko-mahn tal-ay VOO
+Très bien, merci|Very well, thank you|treh BYAN mehr-SEE
+Je m'appelle Marie|My name is Marie|zhuh ma-PEL ma-REE
+Enchanté|Nice to meet you|ahn-shahn-TAY
+Parlez-vous anglais ?|Do you speak English?|par-lay voo ahn-GLAY
+Je ne comprends pas|I don't understand|zhuh nuh kom-prahn PAH
+Pouvez-vous répéter ?|Can you repeat?|poo-vay voo ray-pay-TAY
+Parlez plus lentement|Speak more slowly|par-lay ploo lahnt-MAHN`],
+["Numbers","count from 1 to 100",`Un|One (1)|UH(N)
+Deux|Two (2)|DUH
+Trois|Three (3)|TRWAH
+Quatre|Four (4)|KA-truh
+Cinq|Five (5)|SANK
+Six|Six (6)|SEES
+Sept|Seven (7)|SET|the p is silent
+Huit|Eight (8)|WEET
+Neuf|Nine (9)|NUF
+Dix|Ten (10)|DEES
+Vingt|Twenty (20)|VAN
+Cent|One hundred (100)|SAHN
+J'ai deux enfants|I have two children|zhay duh zahn-FAHN
+Ça coûte cinq euros|It costs five euros|sa KOOT sank uh-ROH`],
+["Days and months","the week, the months, dates",`lundi|Monday|lun-DEE|days are not capitalized
+mardi|Tuesday|mar-DEE
+mercredi|Wednesday|mehr-kruh-DEE
+jeudi|Thursday|zhuh-DEE
+vendredi|Friday|vahn-druh-DEE
+samedi|Saturday|sam-DEE
+dimanche|Sunday|dee-MAHNSH
+janvier|January|zhahn-VYAY|months are not capitalized
+février|February|fay-vree-AY
+mars|March|MARS
+juin|June|ZHWAN
+décembre|December|day-SAHM-bruh
+Quel jour sommes-nous ?|What day is it?|kel ZHOOR som NOO
+Mon anniversaire est en mai|My birthday is in May|mon a-nee-vehr-SEHR eh tahn MAY`],
+["Colors","describe things around you",`rouge|red|ROOZH
+bleu|blue|BLUH
+vert|green|VEHR
+jaune|yellow|ZHOHN
+noir|black|NWAHR
+blanc|white|BLAHN
+rose|pink|ROHZ
+gris|grey|GREE
+marron|brown|ma-RON
+Le ciel est bleu|The sky is blue|luh SYEL eh BLUH
+Ma voiture est rouge|My car is red|ma vwa-TUUR eh ROOZH`],
+["Alphabet and spelling","letter names, accents, spelling your name",`a|letter A|AH
+b|letter B|BAY
+c|letter C|SAY
+d|letter D|DAY
+e|letter E|UH
+f|letter F|EFF
+g|letter G|ZHAY|g before e or i sounds like “zh”
+h|letter H|ASH|h is always silent in a word
+i|letter I|EE
+j|letter J|ZHEE
+k|letter K|KAH
+l|letter L|EL
+m|letter M|EM
+n|letter N|EN
+o|letter O|OH
+p|letter P|PAY
+q|letter Q|KUU
+r|letter R|AIR
+s|letter S|ESS
+t|letter T|TAY
+u|letter U|UU
+v|letter V|VAY
+w|letter W|doo-bluh-VAY
+x|letter X|EEKS
+y|letter Y|ee-GREK
+z|letter Z|ZED
+Comment ça s'écrit ?|How do you spell that?|ko-mahn sa say-KREE
+Ça s'écrit avec un Z|It's spelled with a Z|sa say-KREE a-vek uhn ZED
+é|e with an acute accent|AY|accent aigu
+è|e with a grave accent|EH|accent grave
+ê|e with a circumflex|EH|accent circonflexe
+ç|c with a cedilla|SAY|cédille: sounds like “s”`],
+["Family","my mother, my brother, my friends",`la famille|the family|la fa-MEE
+mon père|my father|mon PEHR
+ma mère|my mother|ma MEHR
+mon frère|my brother|mon FREHR
+ma sœur|my sister|ma SUR
+mon fils|my son|mon FEES
+ma fille|my daughter|ma FEE
+mes parents|my parents|may pa-RAHN
+mon grand-père|my grandfather|mon grahn-PEHR
+ma grand-mère|my grandmother|ma grahn-MEHR
+mon mari|my husband|mon ma-REE
+ma femme|my wife|ma FAM
+mon ami|my friend (male)|mon na-MEE
+mon amie|my friend (female)|mon na-MEE|mon before a vowel, even for feminine nouns
+J'ai deux frères|I have two brothers|zhay duh FREHR
+Elle a une sœur|She has a sister|el a uun SUR
+Il a trois enfants|He has three children|eel a trwah zahn-FAHN`],
+["Food and drink","ordering and talking about meals",`le pain|bread|luh PAN
+le fromage|cheese|luh fro-MAHZH
+le lait|milk|luh LEH
+l'eau|water|LOH
+le café|coffee|luh ka-FAY
+le thé|tea|luh TAY
+la pomme|apple|la POM
+le poulet|chicken|luh poo-LEH
+le riz|rice|luh REE
+le poisson|fish|luh pwa-SON
+la soupe|soup|la SOOP
+le gâteau|cake|luh ga-TOH
+Je mange du pain|I eat bread|zhuh mahnzh duu PAN|du = some (masculine)
+Je bois de l'eau|I drink water|zhuh bwah duh LOH
+C'est délicieux|It's delicious|say day-lee-SYUH
+Bon appétit !|Enjoy your meal|bon a-pay-TEE`],
+["Classroom survival","phrases that keep a conversation alive",`Je ne sais pas|I don't know|zhuh nuh say PAH
+Je comprends|I understand|zhuh kom-PRAHN
+Plus lentement, s'il vous plaît|More slowly, please|ploo lahnt-MAHN seel voo PLEH
+Encore une fois|One more time|ahn-KOR uun FWAH
+Qu'est-ce que ça veut dire ?|What does that mean?|kess-kuh sa vuh DEER
+Comment dit-on « cat » en français ?|How do you say “cat” in French?|ko-mahn dee-ton ahn frahn-SAY
+C'est correct ?|Is that correct?|say ko-REKT
+Merci beaucoup|Thank you very much|mehr-SEE boh-KOO
+De rien|You're welcome|duh RYAN
+Pardon|Sorry / pardon|par-DON
+Je suis débutant|I'm a beginner|zhuh swee day-buu-TAHN
+Je parle un peu français|I speak a little French|zhuh parl uhn puh frahn-SAY`],
+["A1"],
+["Pronouns","I, you, he, she, we, they",`je|I|zhuh|j' before a vowel: j'ai
+tu|you (informal)|TUU|use with friends and family
+il|he / it|EEL
+elle|she / it|EL
+nous|we|NOO
+vous|you (formal or plural)|VOO|use with strangers, elders, groups
+ils|they (masculine or mixed)|EEL
+elles|they (feminine)|EL
+Je suis étudiant|I am a student|zhuh swee-zay-too-DYAHN
+Tu es mon ami|You are my friend|too eh mon a-MEE
+Nous sommes ici|We are here|noo som zee-SEE
+Ils sont contents|They are happy|eel son kon-TAHN`],
+["Articles","the, a, some: le, la, les, un, une",`le|the (masculine)|luh|le livre, le café
+la|the (feminine)|la|la maison, la table
+l'|the (before a vowel)|l|l'école, l'hôtel
+les|the (plural)|lay|les amis, les pommes
+un|a (masculine)|UH(N)|un café
+une|a (feminine)|uun|une pomme
+des|some (plural)|day|des enfants
+du pain|some bread|duu PAN|du = some, masculine
+de la soupe|some soup|duh la SOOP|de la = some, feminine
+Le livre est sur la table|The book is on the table|luh LEEV-ruh eh suur la TA-bluh`],
+["Core verbs","être, avoir, aller, faire and the -ER pattern",`Je suis|I am|zhuh SWEE
+J'ai|I have|ZHAY
+Je vais|I go / I'm going|zhuh VAY
+Je fais|I do / I make|zhuh FAY
+Je veux|I want|zhuh VUH
+Je peux|I can|zhuh PUH
+Je dois|I must|zhuh DWAH
+Je parle français|I speak French|zhuh parl frahn-SAY
+J'aime le café|I like coffee|zhem luh ka-FAY
+Je mange une pomme|I eat an apple|zhuh mahnzh oon POM
+Je bois de l'eau|I drink water|zhuh BWAH duh LOH
+Nous parlons|We speak (-ER verb: -ons)|noo par-LON`],
+["Être: to be","all forms, positive and negative",`je suis|I am|zhuh SWEE
+tu es|you are (informal)|too EH
+il est|he is|eel EH
+elle est|she is|el EH
+on est|we are (casual)|on EH
+nous sommes|we are|noo SOM
+vous êtes|you are (formal or plural)|voo ZET
+ils sont|they are (m.)|eel SON
+elles sont|they are (f.)|el SON
+je ne suis pas|I am not|zhuh nuh swee PAH
+tu n'es pas|you are not (informal)|too neh PAH
+il n'est pas|he is not|eel neh PAH
+elle n'est pas|she is not|el neh PAH
+on n'est pas|we are not (casual)|on neh PAH
+nous ne sommes pas|we are not|noo nuh som PAH
+vous n'êtes pas|you are not (formal or plural)|voo net PAH
+ils ne sont pas|they are not (m.)|eel nuh son PAH
+elles ne sont pas|they are not (f.)|el nuh son PAH
+Elle est française|She is French|el eh frahn-SEHZ
+Nous ne sommes pas prêts|We are not ready|noo nuh som pah PREH`],
+["Avoir: to have","all forms, positive and negative",`j'ai|I have|ZHAY
+tu as|you have (informal)|too AH
+il a|he has|eel AH
+elle a|she has|el AH
+on a|we have (casual)|on AH
+nous avons|we have|noo za-VON
+vous avez|you have (formal or plural)|voo za-VAY
+ils ont|they have (m.)|eel ZON
+elles ont|they have (f.)|el ZON
+je n'ai pas|I don't have|zhuh nay PAH
+tu n'as pas|you don't have (informal)|too na PAH
+il n'a pas|he doesn't have|eel na PAH
+elle n'a pas|she doesn't have|el na PAH
+on n'a pas|we don't have (casual)|on na PAH
+nous n'avons pas|we don't have|noo na-von PAH
+vous n'avez pas|you don't have (formal or plural)|voo na-vay PAH
+ils n'ont pas|they don't have (m.)|eel non PAH
+elles n'ont pas|they don't have (f.)|el non PAH
+J'ai vingt ans|I am twenty years old|zhay van TAHN
+Nous avons un chat|We have a cat|noo za-von uhn SHA`],
+["Aller: to go","all forms, positive and negative",`je vais|I go|zhuh VEH
+tu vas|you go (informal)|too VA
+il va|he goes|eel VA
+elle va|she goes|el VA
+on va|we go (casual)|on VA
+nous allons|we go|noo za-LON
+vous allez|you go (formal or plural)|voo za-LAY
+ils vont|they go (m.)|eel VON
+elles vont|they go (f.)|el VON
+je ne vais pas|I don't go|zhuh nuh veh PAH
+tu ne vas pas|you don't go (informal)|too nuh va PAH
+il ne va pas|he doesn't go|eel nuh va PAH
+elle ne va pas|she doesn't go|el nuh va PAH
+on ne va pas|we don't go (casual)|on nuh va PAH
+nous n'allons pas|we don't go|noo na-lon PAH
+vous n'allez pas|you don't go (formal or plural)|voo na-lay PAH
+ils ne vont pas|they don't go (m.)|eel nuh von PAH
+elles ne vont pas|they don't go (f.)|el nuh von PAH
+Je vais au marché|I go to the market|zhuh veh zoh mar-SHAY|au = à + le
+Nous allons à la gare|We are going to the station|noo za-lon za la GAR`],
+["Vouloir: to want","all forms and examples",`je veux|I want|zhuh VUH
+tu veux|you want (informal)|too VUH
+il veut|he wants|eel VUH
+elle veut|she wants|el VUH
+on veut|we want (casual)|on VUH
+nous voulons|we want|noo voo-LON
+vous voulez|you want (formal or plural)|voo voo-LAY
+ils veulent|they want (m.)|eel VUL
+elles veulent|they want (f.)|el VUL
+Je veux un café|I want a coffee|zhuh vuh zuhn ka-FAY
+Vous voulez de l'eau ?|Do you want some water?|voo voo-lay duh LOH
+Ils veulent partir|They want to leave|eel vul par-TEER
+Elle ne veut pas manger|She doesn't want to eat|el nuh vuh pah mahn-ZHAY`],
+["Faire: to do, make","all forms and examples",`je fais|I do|zhuh FAY
+tu fais|you do (informal)|too FAY
+il fait|he does|eel FAY
+elle fait|she does|el FAY
+on fait|we do (casual)|on FAY
+nous faisons|we do|noo fuh-ZON
+vous faites|you do (formal or plural)|voo FET
+ils font|they do (m.)|eel FON
+elles font|they do (f.)|el FON
+Je fais la cuisine|I cook|zhuh fay la kwee-ZEEN
+Il fait ses devoirs|He does his homework|eel fay say duh-VWAHR
+Nous faisons du sport|We do sport|noo fuh-zon duu SPOR
+Qu'est-ce que tu fais ?|What are you doing?|kess-kuh too FAY`],
+["Position and place words","before, after, above, next to, left, right",`avant|before|a-VAHN
+après|after|a-PREH
+au-dessus de|above|oh-duh-SUU duh
+au-dessous de|below, under|oh-duh-SOO duh
+à côté de|next to|a ko-TAY duh
+le côté|the side|luh ko-TAY
+à gauche|on the left|a GOHSH
+à droite|on the right|a DRWAT
+devant|in front of|duh-VAHN
+derrière|behind|dehr-YEHR
+entre|between|AHN-truh
+tous les deux|both|too lay DUH
+au|to the, at the (à + le)|OH|au cinéma, au marché
+en|in, by (en France)|AHN|en France, en voiture
+Le chat est derrière la porte|The cat is behind the door
+La banque est à côté de la poste|The bank is next to the post office
+Je vais en France|I'm going to France
+Je vais au cinéma|I go to the cinema
+Avant le dîner, je travaille|Before dinner I work
+Après le travail, je rentre|After work I go home`],
+["Time words","today, tomorrow, always, never",`aujourd'hui|today|oh-zhoor-DWEE
+demain|tomorrow|duh-MAN
+hier|yesterday|ee-YEHR
+toujours|always|too-ZHOOR
+maintenant|now|mant-nahn
+parfois|sometimes|par-FWAH
+jamais|never|zha-MEH
+souvent|often|soo-VAHN
+Aujourd'hui, il fait beau|Today the weather is nice
+Demain, je travaille|Tomorrow I work
+Hier, j'ai mangé au restaurant|Yesterday I ate at a restaurant
+Je suis toujours en retard|I am always late
+Maintenant, je dois partir|Now I must leave
+Parfois, nous mangeons dehors|Sometimes we eat outside
+Je ne vais jamais là-bas|I never go there
+Il appelle souvent sa mère|He often calls his mother`],
+["More question words","quel, à qui, quoi",`Quel âge as-tu ?|How old are you?
+Quel est ton nom ?|What is your name?
+Quelle est ta couleur préférée ?|What is your favourite colour?
+Quels sont tes loisirs ?|What are your hobbies?||quel agrees: quel, quelle, quels, quelles
+À qui est ce livre ?|Whose book is this?||à qui = to whom, whose
+À qui parles-tu ?|Who are you talking to?
+Que fais-tu ?|What are you doing?||que = what (formal)
+Tu fais quoi ?|What are you doing? (casual)||quoi = what (casual, or after a preposition)
+De quoi parles-tu ?|What are you talking about?
+Avec qui tu parles ?|Who are you talking with?
+Combien de frères as-tu ?|How many brothers do you have?
+Comment ça se dit ?|How do you say it?
+Pourquoi pas ?|Why not?`],
+["More pronouns: on, me, te, lui","object pronouns and casual we",`On parle français|We speak French (casual)||on = we in everyday speech
+Il me parle|He speaks to me
+Je te vois|I see you
+Je t'aime|I love you
+Je lui parle|I speak to him or her
+Je leur parle|I speak to them
+Il nous aide|He helps us
+Elle vous écoute|She listens to you
+avec moi|with me
+avec toi|with you (informal)
+chez moi|at my place
+C'est pour toi|It's for you
+C'est lui|It's him
+C'est elle|It's her
+Tu aimes celui-ci ?|Do you like this one (m.)?
+Tu aimes celle-ci ?|Do you like this one (f.)?`],
+["Conjugation: -ER verbs","the pattern for most French verbs",`je parle|I speak|zhuh PARL|drop -er, add -e
+tu parles|you speak|too PARL|add -es
+il parle|he speaks|eel PARL|add -e
+nous parlons|we speak|noo par-LON|add -ons
+vous parlez|you speak (formal)|voo par-LAY|add -ez
+ils parlent|they speak|eel PARL|add -ent (silent)
+je mange|I eat|zhuh MAHNZH
+nous mangeons|we eat|noo mahn-ZHON
+tu aimes|you like|too EM
+nous sommes|we are (être)|noo SOM
+vous êtes|you are (être)|voo ZET
+tu as|you have (avoir)|too AH`],
+["Asking questions","who, what, where, when, why, how",`Qui est-ce ?|Who is it?|kee ess-SUH
+Qu'est-ce que c'est ?|What is it?|kess-kuh SAY
+Où habitez-vous ?|Where do you live?|oo a-bee-tay VOO
+Quand ?|When?|KAHN
+Pourquoi ?|Why?|poor-KWAH
+Comment ça va ?|How is it going?|ko-mahn sa VA
+Combien ça coûte ?|How much does it cost?|kom-BYAN sa KOOT
+Quelle heure est-il ?|What time is it?|kel UR eh-TEEL
+Où sont les toilettes ?|Where is the bathroom?|oo son lay twa-LET
+Comment tu t'appelles ?|What's your name?|ko-mahn too ta-PEL
+D'où viens-tu ?|Where are you from?|doo vyan TOO`],
+["This and that","ce, cette, ces, ça",`ce livre|this book|suh LEEV-ruh|ce + masculine
+cette maison|this house|set meh-ZON|cette + feminine
+cet homme|this man|set OM|cet before a vowel sound
+ces enfants|these children|say zahn-FAHN|ces + plural
+Ça|that / it|SA
+C'est ça|That's it|say SA
+Ce n'est pas ça|That's not it|suh neh pa SA
+Je prends celui-ci|I'll take this one|zhuh prahn suh-lwee-SEE
+Je prends celui-là|I'll take that one|zhuh prahn suh-lwee-LA`],
+["Prepositions","in, on, with, for, from, to",`à|to / at|a
+de|of / from|duh
+dans|in|DAHN
+sur|on|SUUR
+sous|under|SOO
+avec|with|a-VEK
+sans|without|SAHN
+pour|for|POOR
+chez|at someone's home|SHAY
+entre|between|AHN-truh
+devant|in front of|duh-VAHN
+Je vais à Paris|I go to Paris|zhuh vay za pa-REE
+Je viens de Toronto|I come from Toronto|zhuh vyan duh to-RON-to
+Café avec du lait|Coffee with milk|ka-FAY a-vek duu LEH`],
+["Places","where things are in town",`la maison|the house|la meh-ZON
+l'école|the school|lay-KOL
+le bureau|the office|luh buu-ROH
+la gare|the station|la GAR
+l'aéroport|the airport|la-ay-ro-POR
+le restaurant|the restaurant|luh res-to-RAHN
+la boulangerie|the bakery|la boo-lahn-zhuh-REE
+la banque|the bank|la BAHNK
+l'hôpital|the hospital|lo-pee-TAL
+la pharmacie|the pharmacy|la far-ma-SEE
+le supermarché|the supermarket|luh suu-pehr-mar-SHAY
+Je suis à la maison|I am at home|zhuh swee za la meh-ZON`],
+["Everyday needs","feelings, needs and simple descriptions",`J'ai faim|I'm hungry|zhay FAN
+J'ai soif|I'm thirsty|zhay SWAHF
+J'ai froid|I'm cold|zhay FRWAH
+J'ai chaud|I'm hot|zhay SHOH
+Je suis fatigué|I'm tired|zhuh swee fa-tee-GAY
+Je suis perdu|I'm lost|zhuh swee pehr-DUU
+C'est facile|It's easy|say fa-SEEL
+C'est difficile|It's hard|say dee-fee-SEEL
+C'est bien|It's good|say BYAN
+Pas de problème|No problem|pah duh pro-BLEM
+Je suis désolé|I'm sorry|zhuh swee day-zo-LAY
+Ça va ?|Are you okay?|sa VA`],
+["Comparing things","more, less, very, too, a little",`très|very|TREH
+trop|too much|TROH
+assez|enough|a-SAY
+un peu|a little|uhn PUH
+beaucoup|a lot|boh-KOO
+plus grand|bigger|pluu GRAHN
+moins cher|cheaper|mwan SHEHR
+aussi bon|as good|oh-see BON
+meilleur|better|meh-YUR
+Il est plus grand que moi|He is taller than me|eel eh pluu grahn kuh MWAH
+C'est le plus beau|It's the most beautiful|say luh pluu BOH`],
+["Café and travel","order food, find places, get help",`Une table pour deux, s'il vous plaît|A table for two, please|oon TA-bluh poor DUH seel voo PLEH
+Je voudrais un café|I would like a coffee|zhuh voo-DREH zuhn ka-FAY
+L'addition, s'il vous plaît|The bill, please|la-dee-SYON seel voo PLEH
+Avez-vous le Wi-Fi ?|Do you have Wi-Fi?|a-vay voo luh wee-FEE
+Où est la gare ?|Where is the station?|oo eh la GAR
+Je cherche la banque|I'm looking for the bank|zhuh shersh la BAHNK
+À gauche|To the left|a GOHSH
+À droite|To the right|a DRWAT
+Tout droit|Straight ahead|too DRWAH
+J'ai besoin d'un médecin|I need a doctor|zhay buh-ZWAN duhn mayd-SAN`],
+["Time and routine","today, yesterday, tomorrow, daily habits",`Aujourd'hui, je travaille|Today, I work|oh-zhoor-DWEE zhuh tra-VAI
+Hier, j'ai travaillé|Yesterday, I worked|ee-YEHR zhay tra-va-YAY
+Demain, je travaillerai|Tomorrow, I will work|duh-MAN zhuh tra-va-yuh-RAY
+Je me réveille à sept heures|I wake up at seven|zhuh muh ray-VAY a set UR
+Je prends le bus|I take the bus|zhuh prahn luh BUUS
+Je prends le petit-déjeuner|I have breakfast|zhuh prahn luh puh-tee day-zhuh-NAY
+Je me brosse les dents|I brush my teeth|zhuh muh BROSS lay DAHN
+Toujours|Always|too-ZHOOR
+Souvent|Often|soo-VAHN
+Jamais|Never|zha-MEH`],
+["Linking words","join ideas into longer sentences",`et|and|ay
+mais|but|MEH
+ou|or|OO
+parce que|because|pars-kuh
+donc|so / therefore|DONK
+alors|so / then|a-LOR
+aussi|also|oh-SEE
+ensuite|then / next|ahn-SWEET
+enfin|finally|ahn-FAN
+Je veux partir mais je suis fatigué|I want to leave but I'm tired|zhuh vuh par-TEER meh zhuh swee fa-tee-GAY
+Je reste parce que j'aime Paris|I stay because I like Paris|zhuh rest pars-kuh zhem pa-REE
+Je ne mange ni viande ni poisson|I eat neither meat nor fish||ni … ni = neither … nor
+Ni lui ni elle ne parlent anglais|Neither he nor she speaks English`],
+["Tell me (commands)","dis-moi, appelle-moi, allons-y",`Dis-moi|Tell me|dee MWAH|command + -moi = “…me”
+Appelle-moi|Call me|a-pel-MWAH
+Rappelle-moi|Call me back|ra-pel-MWAH
+Donne-moi|Give me|don-MWAH
+Attends-moi|Wait for me|a-tahn-MWAH
+Regarde-moi|Look at me|ruh-gard-MWAH
+Écoute-moi|Listen to me|ay-koot-MWAH
+Aide-moi|Help me|ed-MWAH
+Montre-moi|Show me|montr-MWAH
+Dis-moi la vérité|Tell me the truth|dee mwah la vay-ree-TAY
+Dis-moi où|Tell me where|dee mwah OO
+Allons-y|Let's go|a-lon-ZEE
+On y va ?|Shall we go?|on ee VA`],
+["I want to… I must…","verb patterns with an infinitive",`Je veux manger|I want to eat|zhuh vuh mahn-ZHAY|je veux + verb
+Je peux venir|I can come|zhuh puh vuh-NEER
+Je dois partir|I must leave|zhuh dwah par-TEER
+J'ai besoin d'aide|I need help|zhay buh-ZWAN ded
+Je voudrais essayer|I would like to try|zhuh voo-DREH ay-say-YAY
+J'aime parler français|I like speaking French|zhem par-LAY frahn-SAY
+Je n'aime pas attendre|I don't like waiting|zhuh nem pah za-TAHN-druh|ne … pas goes around the verb
+J'essaie de comprendre|I'm trying to understand|zhay-say duh kom-PRAHN-druh
+Tu veux manger ?|Do you want to eat?|too vuh mahn-ZHAY
+Tu as faim ?|Are you hungry?|too a FAN
+Je sais nager|I know how to swim|zhuh say na-ZHAY|savoir = know how to
+Je connais Paris|I know Paris|zhuh ko-NEH pa-REE|connaître = know a person or place`],
+["Adjectives","agreement and position",`Marie est grande|Marie is tall||feminine adds -e
+Les garçons sont heureux|The boys are happy||-eux does not change in the plural
+La voiture est nouvelle|The car is new||nouveau becomes nouvelle
+Les maisons sont blanches|The houses are white||feminine + plural: -es
+Une petite maison|A small house||BAGS go before the noun: Beauty, Age, Goodness, Size
+Un bel appartement|A beautiful flat||beau becomes bel before a vowel
+Un vieil ami|An old friend||vieux becomes vieil before a vowel
+Une fille sportive|A sporty girl||-if becomes -ive
+Des élèves sérieux|Serious pupils||-eux stays the same
+Les chiens sont fidèles|The dogs are loyal||add -s for the plural`,`une vieille femme française|an old French woman
+un nouveau film américain|a new American film
+une nouvelle idée intéressante|a new, interesting idea
+une robe chère et élégante|an expensive, elegant dress
+une jeune femme mince|a slim young woman
+un bon repas indien|a good Indian meal
+un bon chocolat chaud|a good hot chocolate
+une belle table ronde|a beautiful round table
+un enfant sage et intelligent|a well-behaved, intelligent child
+une cravate rouge et noire|a red and black tie`,`Marie est ____.|grande|grand|grands|grandes
+Les garçons sont ____.|heureux|heureuse|heureuses|heureuxes
+La voiture est ____.|nouvelle|nouveau|nouveaux|nouvelles
+Les maisons sont ____.|blanches|blanc|blanche|blancs
+Un exercice ____.|facile|faciles|facilité|facilement
+Une fille ____.|sportive|sportif|sportifs|sportives
+Les fleurs sont ____.|jolies|joli|jolie|jolis
+Un homme ____.|vieux|vieille|vieil|vieilles
+Une histoire ____.|intéressante|intéressant|intéressants|intéressantes
+Des enfants ____.|gentils|gentil|gentille|gentilles
+Une robe ____.|verte|vert|verts|vertes
+Le ciel est ____.|bleu|bleue|bleus|bleues
+Des femmes ____.|actives|actif|active|actifs
+Il a un ____ ami.|vieil|vieux|vieille|vieilles
+C'est une ____ idée.|bonne|bon|bons|bonnes
+Les chiens sont ____.|fidèles|fidèle|fidèlement|fidéles
+Une réponse ____.|longue|long|longs|longues
+Des élèves ____.|sérieux|sérieuse|sérieuses|sérieuxes
+Une ____ femme.|belle|beau|bel|beaux
+Un ____ appartement.|bel|beau|belle|beaux
+Les filles sont ____.|contentes|content|contente|contents
+Une leçon ____.|importante|important|importants|importantes
+Les livres sont ____.|épais|épaisse|épaisses|épaiss`],
+["Negation","ne … pas, jamais, rien, plus",`Je ne parle pas anglais|I don't speak English||ne … pas goes around the verb
+Il n'est pas ici|He isn't here||ne becomes n' before a vowel
+Nous n'avons pas de voiture|We don't have a car||pas de after a negative: no un, une, des
+Je ne mange jamais de viande|I never eat meat
+Elle ne comprend rien|She understands nothing
+Personne n'est là|Nobody is here
+Je n'ai plus faim|I'm not hungry any more
+Ne parle pas !|Don't talk!||commands: ne + verb + pas
+Il n'y a pas de problème|There is no problem
+Je ne sais pas|I don't know`],
+["My, your, his: possessives","mon, ma, mes, ton, son, notre, leur",`mon livre|my book||mon + masculine
+ma voiture|my car||ma + feminine
+mes amis|my friends||mes + plural
+ton frère|your brother
+ta sœur|your sister
+ses clés|his or her keys||son, sa, ses = his or her (matches the object)
+notre maison|our house
+votre nom|your name (formal)
+leur chien|their dog
+Mon ami s'appelle Paul|My friend is called Paul
+C'est ma mère|That's my mother
+Où sont tes clés ?|Where are your keys?
+nos enfants|our children||nos = our (plural)
+vos amis|your friends (formal or plural)||vos = votre (plural)
+leurs enfants|their children||leurs = their (plural)
+tes amis|your friends (informal)
+sa mère|his or her mother||sa = his or her (feminine object)
+son père|his or her father`],
+["Weather and seasons","il fait beau, il pleut, l'été",`Quel temps fait-il ?|What's the weather like?
+Il fait beau|The weather is nice
+Il fait chaud|It's hot
+Il fait froid|It's cold
+Il pleut|It's raining
+Il neige|It's snowing
+Il y a du vent|It's windy
+Il y a du soleil|It's sunny
+le printemps|spring
+l'été|summer
+l'automne|autumn
+l'hiver|winter`],
+["Clothes and shopping","find it, try it, buy it",`la robe|the dress
+la chemise|the shirt
+le pantalon|the trousers
+la veste|the jacket
+les chaussures|the shoes
+le manteau|the coat
+Je cherche une veste|I'm looking for a jacket
+Quelle taille ?|What size?
+C'est trop petit|It's too small
+C'est trop cher|It's too expensive
+Je le prends|I'll take it
+Puis-je payer par carte ?|Can I pay by card?`],
+["Hobbies and likes","what you love, hate and prefer",`J'aime le sport|I like sport
+Je joue au football|I play football||jouer à + sport
+Je joue de la guitare|I play the guitar||jouer de + instrument
+Je regarde des films|I watch films
+J'adore voyager|I love travelling
+Je déteste attendre|I hate waiting
+Je préfère lire|I prefer reading
+Je fais de la natation|I go swimming
+Qu'est-ce que tu aimes faire ?|What do you like doing?
+Le week-end, je me repose|At weekends I rest`],
+["Jobs","say what you do",`Je suis médecin|I'm a doctor||no article before a job
+Il est professeur|He is a teacher
+Elle est infirmière|She is a nurse
+Je travaille dans une banque|I work in a bank
+Quel est votre métier ?|What do you do for a living?
+Je cherche du travail|I'm looking for work
+Il travaille à la maison|He works from home
+Je suis à la retraite|I'm retired
+Mon bureau est près d'ici|My office is near here
+Je suis étudiant|I'm a student`],
+["Numbers 20 to 1000","tens, hundreds and your age",`vingt et un|twenty-one (21)
+trente|thirty (30)
+quarante|forty (40)
+cinquante|fifty (50)
+soixante|sixty (60)
+soixante-dix|seventy (70)||literally sixty-ten
+quatre-vingts|eighty (80)||literally four-twenties
+quatre-vingt-dix|ninety (90)||literally four-twenty-ten
+cent|one hundred (100)
+mille|one thousand (1000)
+J'ai vingt-cinq ans|I am twenty-five years old||French says “I have … years”`],
+["Telling the time","what time is it, at what time",`Quelle heure est-il ?|What time is it?
+Il est trois heures|It's three o'clock
+Il est midi|It's noon
+Il est minuit|It's midnight
+Il est deux heures et demie|It's half past two
+Il est six heures et quart|It's quarter past six
+Il est huit heures moins le quart|It's quarter to eight
+À quelle heure ?|At what time?
+À neuf heures|At nine o'clock
+Le train part à midi dix|The train leaves at ten past twelve`],
+["Health and emergencies","say what hurts and ask for help",`J'ai mal à la tête|I have a headache
+J'ai mal au dos|My back hurts
+J'ai de la fièvre|I have a fever
+Je suis malade|I'm ill
+Au secours !|Help!
+Appelez une ambulance|Call an ambulance
+Où est la pharmacie ?|Where is the pharmacy?
+Je suis allergique|I'm allergic
+C'est urgent|It's urgent
+Je me sens mal|I feel unwell`],
+["A2"],
+["Comparisons","plus … que, moins … que, aussi … que",`Lucien est plus intelligent que Serge|Lucien is more intelligent than Serge||plus … que = more … than
+Serge est moins intelligent que Lucien|Serge is less intelligent than Lucien||moins … que = less … than
+Lucien est plus grand que son frère|Lucien is taller than his brother
+Élodie est plus petite que moi|Élodie is smaller than me||the adjective agrees: petite
+Marie est moins sympathique que Chantal|Marie is less friendly than Chantal
+Lucien est aussi sympathique que Chantal|Lucien is as friendly as Chantal||aussi … que = as … as
+Charles est plus optimiste que Xavier|Charles is more optimistic than Xavier
+Véronique est moins impatiente que Sébastien|Véronique is less impatient than Sébastien
+Luc est aussi inquiet que moi|Luc is as worried as me
+Florent est plus sportif que son frère|Florent is sportier than his brother`,,`30° comparé à 25°, c'est ____ chaud.|plus|moins
+£200 comparé à £2000, c'est ____ cher.|moins|plus
+500 km comparé à 430 km, c'est ____ loin.|plus|moins
+2 heures comparé à 3 heures, c'est ____ court.|plus|moins
+3 heures comparé à 2 heures, c'est ____ long.|plus|moins
+10 kg comparé à 8 kg, c'est ____ lourd.|plus|moins
+8 kg comparé à 10 kg, c'est ____ léger.|plus|moins
+8 kg comparé à 10 kg, c'est ____ lourd.|moins|plus
+1999 comparé à 2010, c'est ____ récent.|moins|plus
+120 km/h comparé à 100 km/h, c'est ____ rapide.|plus|moins`],
+["Superlatives","the most, the least, the biggest",`le journal le plus intéressant|the most interesting newspaper||le plus + adjective, after the noun
+la voiture la plus chère|the most expensive car
+les hôtels les plus chers|the most expensive hotels
+les chanteuses les plus populaires|the most popular female singers
+les plus petits jardins|the smallest gardens||short adjectives like petit and grand can go before
+les plus grands hôpitaux|the biggest hospitals
+la personne la moins optimiste|the least optimistic person||le/la moins = the least
+les dessins les moins attrayants|the least attractive drawings
+les robes les moins attrayantes|the least attractive dresses
+le plus grand magasin de Londres|the biggest shop in London||de = in, after a superlative`],
+["This, that, these: practice","ce, cet, cette, ces and -ci / -là",`Cette voiture est belle|This car is beautiful
+Cette couleur est belle|That colour is lovely
+Cet hôpital est grand|This hospital is big||cet before a vowel or silent h
+Ce jardin est joli|That garden is nice||jardin is masculine: ce
+Ces pantalons sont meilleurs|These trousers are better
+Ces champignons sont bons|These mushrooms are good
+Je vais acheter ce miroir|I'm going to buy that mirror
+Tu veux ces roses ?|Do you want these roses?
+J'aime ce tee-shirt et ces shorts|I like this T-shirt and those shorts
+J'ai ces sacs et cette valise|I've got these bags and that suitcase
+cette personne-là|that person over there||-ci = here, -là = there
+cette veste-ci|this jacket here
+ces enfants-ci|these children here
+ces femmes-là|those women over there
+ce bouton-ci|this button here
+cet hôtel-là|that hotel over there
+ce mot-ci|this word here
+ce guide-là|that guide over there
+ces pommes-ci|these apples here
+ces gâteaux-là|those cakes over there`,,`____ veste est plus chère.|Cette|Ce|Cet|Ces
+____ projet est moins compliqué.|Ce|Cette|Cet|Ces
+____ questions sont plus faciles.|Ces|Ce|Cette|Cet
+____ ville n'est pas aussi grande que Lille.|Cette|Ce|Cet|Ces
+____ hôtel est moins cher.|Cet|Ce|Cette|Ces
+Combien coûte ____ robe ?|cette|ce|cet|ces
+Combien coûtent ____ tomates ?|ces|ce|cette|cet
+Comment s'appelle ____ enfant ?|cet|ce|cette|ces
+Combien coûte ____ pantalon ?|ce|cette|cet|ces
+Comment s'appelle ____ chien ?|ce|cette|cet|ces`],
+["Present tense: -IR, -RE, irregular","prendre, faire, venir, voir, dire and more",`Je prends le métro|I take the metro
+Nous recevons beaucoup de messages|We receive many messages
+Elle sait parler plusieurs langues|She can speak several languages
+Vous faites attention aux détails|You pay attention to details
+Ils doivent respecter les règles|They must follow the rules
+Tu choisis une option intéressante|You choose an interesting option||-ir verbs: -is, -is, -it, -issons, -issez, -issent
+Mes amis viennent souvent me voir|My friends often come to see me
+Il met son téléphone sur la table|He puts his phone on the table
+Nous connaissons bien cette ville|We know this city well
+Ils partent tôt chaque matin|They leave early every morning
+Je conduis prudemment la nuit|I drive carefully at night
+Elle voit ses collègues tous les jours|She sees her colleagues every day`,,`Depuis quelques mois, je ____ le français tous les jours.|étudie|étudiais|étudier|ai étudié
+Mes parents ____ toujours beaucoup d'attention à leurs enfants.|donnent|donné|donner|donnes
+Elle ____ souvent des livres historiques parce qu'elle adore l'histoire.|lit|lire|lis|lisent
+Nous ____ à la campagne mais nous travaillons en ville.|habitons|habiter|habitez|habitent
+Tu ____ pourquoi il est en colère ?|sais|savons|savent|savoir
+Les étudiants ____ toujours leurs projets avant la date limite.|terminent|terminer|termine|terminez
+Mon frère ____ une entreprise internationale.|dirige|dirigent|diriges|diriger
+Vous ____ souvent vos amis pendant les vacances.|voyez|voyons|voient|voir
+Ils ____ toujours leurs promesses.|tiennent|tient|tenons|tenir
+Je ____ que cette solution est la meilleure.|crois|croit|croient|croire
+Les enfants ____ très vite les nouvelles technologies.|comprennent|comprend|comprendre|compris
+Elle ____ beaucoup d'efforts pour réussir.|fait|fais|font|faire
+Nous ____ de plus en plus responsables avec l'âge.|devenons|devenez|deviennent|devenir
+Vous ____ ce problème facilement.|résolvez|résolvons|résolvent|résoudre
+Il ____ toujours la vérité, même dans les situations difficiles.|dit|disent|dites|dire
+Mes voisins ____ un grand jardin derrière leur maison.|possèdent|possède|possédons|posséder
+Je ____ souvent à mes grands-parents.|téléphone|téléphones|téléphonent|téléphoner
+Tu ____ mieux le sujet après l'explication.|comprends|comprend|comprenez|comprendre
+Nous ____ rarement le temps de nous reposer.|avons|avez|ont|avoir
+Les employés ____ ensemble pour finir le projet.|collaborent|collabore|collaborons|collaborer
+Elle ____ son opinion clairement pendant les réunions.|exprime|expriment|exprimes|exprimer
+Vous ____ beaucoup d'expérience dans ce domaine.|avez|avons|ont|avoir
+Je ____ mes erreurs pour progresser.|reconnais|reconnaît|reconnaissent|reconnaître
+Ils ____ une grande importance à l'environnement.|accordent|accorde|accordons|accorder
+Le professeur ____ les étudiants à participer.|encourage|encouragent|encourageons|encourager
+Je ____ (prendre) le métro pour aller au travail.|prends
+Nous ____ (recevoir) beaucoup de messages chaque jour.|recevons
+Elle ____ (savoir) parler plusieurs langues.|sait
+Vous ____ (faire) attention aux détails.|faites
+Ils ____ (devoir) respecter les règles.|doivent
+Tu ____ (choisir) une option intéressante.|choisis
+Mes amis ____ (venir) souvent me rendre visite.|viennent
+Je ____ (écrire) un article pour le journal de l'école.|écris
+Nous ____ (pouvoir) résoudre ce problème ensemble.|pouvons
+Elle ____ (boire) du thé tous les matins.|boit
+Vous ____ (lire) beaucoup de romans français.|lisez
+Les enfants ____ (courir) dans le parc.|courent
+Il ____ (mettre) son téléphone sur la table.|met
+Je ____ (conduire) prudemment la nuit.|conduis
+Nous ____ (connaître) bien cette ville.|connaissons
+Tu ____ (vivre) une expérience incroyable.|vis
+Ils ____ (partir) tôt chaque matin.|partent
+Elle ____ (ouvrir) son ordinateur dès son arrivée.|ouvre
+Vous ____ (suivre) les instructions correctement.|suivez
+Je ____ (attendre) une réponse importante.|attends
+Nous ____ (offrir) notre aide aux voisins.|offrons
+Tu ____ (dire) toujours ce que tu penses.|dis
+Ils ____ (dormir) peu pendant la semaine.|dorment
+Elle ____ (voir) ses collègues tous les jours.|voit
+Je ____ (apprendre) de nouvelles compétences.|apprends`],
+["Past: what I did","le passé composé",`J'ai acheté une voiture hier|I bought a car yesterday|zhay ash-tay oon vwa-TUUR ee-YEHR|avoir + past participle
+J'ai oublié mon portable|I forgot my phone
+Nous avons été au musée|We went to the museum||été = past participle of être
+Nous avons invité nos amis|We invited our friends
+Vous avez compris cette question|You understood this question
+Il a fini ses devoirs|He finished his homework
+Le film a déjà commencé|The film has already started||déjà goes between avoir and the participle
+Le train est arrivé en retard|The train arrived late||movement verbs use être: arrivé, allé, sorti
+Elle est sortie malgré la pluie|She went out despite the rain||with être, the participle agrees: sortie
+Nous avons attendu le bus pendant dix minutes|We waited for the bus for ten minutes
+Je n'ai pas fait mes devoirs|I didn't do my homework||ne … pas surrounds avoir
+Je n'ai jamais mangé d'escargots|I have never eaten snails`],
+["Future: going to, will","je vais, je viens de, nous irons",`Je vais écrire une lettre|I'm going to write a letter||aller + infinitive = near future
+Je vais visiter mes parents|I'm going to visit my parents
+Ils vont partir en vacances|They are going on holiday
+Je viens de manger|I just ate||venir de + infinitive = just did
+Je suis en train de manger|I am in the middle of eating||être en train de = in the middle of
+Nous irons en vacances cet été|We will go on holiday this summer||future: infinitive + -ai, -as, -a, -ons, -ez, -ont
+Vous viendrez à la fête demain|You will come to the party tomorrow
+Demain, je travaillerai|Tomorrow I will work
+Elle ne sortira pas ce soir|She won't go out tonight
+À quelle heure partez-vous demain ?|What time are you leaving tomorrow?`],
+["Morning to night","reflexive verbs for your daily routine",`Je me réveille à sept heures|I wake up at seven|zhuh muh ray-VAY||reflexive: me, te, se, nous, vous, se
+Je me lève|I get up
+Je me douche|I take a shower
+Je m'habille|I get dressed
+Tu te brosses les dents|You brush your teeth
+Il se couche tard|He goes to bed late
+Nous nous promenons le dimanche|We go for a walk on Sundays
+Elle s'appelle Marie|Her name is Marie
+Je me dépêche|I'm hurrying
+Je quitte la maison à huit heures|I leave the house at eight`],
+["Word order workshop","build 50 real sentences",`Il va souvent au cinéma|He often goes to the cinema||adverbs of frequency go right after the verb
+Elle ne boit jamais de café|She never drinks coffee||ne … jamais surrounds the verb; de after a negative
+Ils font souvent du sport|They often do sport||souvent can also end the sentence
+Le dimanche, je visite mes grands-parents|On Sundays I visit my grandparents||time phrases can start the sentence
+Elle parle très bien français|She speaks French very well
+Il ne rentre jamais tard|He never comes home late`,`Il va souvent au cinéma.|He often goes to the cinema.
+J'ai acheté une voiture hier.|I bought a car yesterday.
+Le matin, nous partons à huit heures.|In the morning we leave at eight.
+Elle ne boit jamais de café.|She never drinks coffee.
+Le dimanche, je visite mes grands-parents.|On Sundays I visit my grandparents.
+Le train est arrivé en retard.|The train arrived late.
+Les enfants font leurs devoirs.|The children do their homework.
+Vous avez acheté des légumes au marché.|You bought vegetables at the market.
+Ma sœur regarde la télévision.|My sister watches television.
+Nous irons en vacances cet été.|We will go on holiday this summer.
+Mon père travaille dans une banque.|My father works in a bank.
+Nous avons rencontré un ancien ami.|We met an old friend.
+Fermez la fenêtre, s'il vous plaît.|Close the window, please.
+Il aime beaucoup apprendre les langues.|He really likes learning languages.
+Nous avons attendu le bus pendant dix minutes.|We waited for the bus for ten minutes.
+Elle parle très bien français.|She speaks French very well.
+J'ai oublié mon portable.|I forgot my phone.
+Vous viendrez à la fête demain.|You will come to the party tomorrow.
+Ma mère a acheté des fleurs.|My mother bought some flowers.
+Ils font souvent du sport.|They often do sport.
+Le professeur a expliqué la leçon.|The teacher explained the lesson.
+Nous avons été au musée.|We went to the museum.
+Il ne rentre jamais tard.|He never comes home late.
+Je vais écrire une lettre.|I'm going to write a letter.
+Les enfants jouent avec leurs amis.|The children play with their friends.
+Tu as trouvé mes clés.|You found my keys.
+Elle est sortie malgré la pluie.|She went out despite the rain.
+Nous avons préparé le dîner.|We prepared dinner.
+Mon frère habite à Montréal.|My brother lives in Montreal.
+Les étudiants ont terminé leur examen.|The students finished their exam.
+Elle va au travail en voiture.|She goes to work by car.
+Nous avons reçu un cadeau.|We received a gift.
+Ce livre est très intéressant.|This book is very interesting.
+Il fait souvent beau le dimanche.|The weather is often nice on Sundays.
+Je vais visiter mes parents.|I'm going to visit my parents.
+Le film a déjà commencé.|The film has already started.
+Ils ont acheté du pain au marché.|They bought bread at the market.
+Les enfants jouent dans le jardin.|The children play in the garden.
+Vous avez compris cette question.|You understood this question.
+Nous voulons visiter Paris.|We want to visit Paris.
+Ils vont partir en vacances.|They are going to leave on holiday.
+Elle utilise souvent son téléphone.|She often uses her phone.
+J'aime beaucoup cette chanson.|I really like this song.
+Le professeur écoute les élèves.|The teacher listens to the pupils.
+Il a fini ses devoirs.|He finished his homework.
+À quelle heure partez-vous demain ?|What time are you leaving tomorrow?
+Nous avons invité nos amis.|We invited our friends.
+Ma grand-mère prépare le repas.|My grandmother prepares the meal.
+Il reste à la maison à cause de la pluie.|He stays at home because of the rain.
+J'habite dans cette ville depuis cinq ans.|I have lived in this city for five years.`],
+["B1"],
+["Imperfect: used to, was","l'imparfait for background and habits",`J'habitais à Paris|I used to live in Paris||imparfait: nous-form minus -ons + -ais, -ais, -ait, -ions, -iez, -aient
+Quand j'étais petit, je jouais dehors|When I was little, I played outside
+Il pleuvait ce matin-là|It was raining that morning
+Nous allions à la plage chaque été|We used to go to the beach every summer
+Avant, elle travaillait ici|She used to work here
+Je voulais partir, mais il était tard|I wanted to leave, but it was late
+Je lisais quand tu as téléphoné|I was reading when you called||imparfait = background, passé composé = event
+C'était difficile mais intéressant|It was hard but interesting
+Hier, il faisait très chaud|Yesterday it was very hot`],
+["Conditional: polite and what if","le conditionnel",`Je voudrais un renseignement|I would like some information||conditional = future stem + imparfait endings
+Pourriez-vous m'aider ?|Could you help me?
+J'aimerais voyager en Italie|I would love to travel to Italy
+Si j'avais le temps, je voyagerais|If I had time, I would travel||si + imparfait → conditional
+À ta place, je partirais|If I were you, I would leave
+Il faudrait réserver|We would need to book
+Nous pourrions y aller demain|We could go there tomorrow
+Je préférerais rester ici|I would prefer to stay here
+Pourrais-je avoir l'addition ?|Could I have the bill?`],
+["Opinions and arguments","agree, disagree, contrast, conclude",`À mon avis, c'est une bonne idée|In my opinion, it's a good idea
+Je pense que tu as raison|I think you are right
+Je ne suis pas d'accord|I don't agree
+Selon moi, c'est trop cher|In my view, it's too expensive
+D'un côté, c'est pratique ; de l'autre, c'est cher|On one hand it's practical; on the other, it's expensive
+Cependant, il y a un problème|However, there is a problem
+Pourtant, il a réussi|Yet, he succeeded
+Malgré la pluie, nous sommes sortis|Despite the rain, we went out||malgré + noun
+En effet, tu as raison|Indeed, you are right
+Par exemple, on peut prendre le train|For example, we can take the train
+C'est pourquoi je reste|That's why I'm staying
+En conclusion, je préfère la ville|In conclusion, I prefer the city`],
+["Relative pronouns","qui, que, où, dont, ce que",`L'homme qui parle est mon père|The man who is speaking is my father||qui = subject
+Le livre que j'ai lu est long|The book that I read is long||que = object
+La ville où j'habite est petite|The town where I live is small||où = where
+Le film dont je parle est nouveau|The film I'm talking about is new||dont = of which
+Voilà ce que je veux|Here is what I want||ce que = what (object)
+Je ne sais pas ce qui se passe|I don't know what is happening||ce qui = what (subject)
+C'est la femme que j'ai rencontrée|She's the woman I met
+Le restaurant où nous avons mangé était excellent|The restaurant where we ate was excellent`],
+["Time: since, for, ago","depuis, pendant, il y a, dans",`J'habite ici depuis cinq ans|I've lived here for five years||depuis + present = still true
+J'attends depuis dix minutes|I've been waiting for ten minutes
+Nous avons attendu pendant dix minutes|We waited for ten minutes||pendant + past = finished
+Il y a deux ans, je suis arrivé|Two years ago I arrived||il y a = ago
+Dans trois jours, je pars|In three days I leave||dans = in (future)
+Pendant les vacances, je voyage|During the holidays I travel
+Tout à l'heure|Earlier / in a moment
+De plus en plus responsables|More and more responsible`],
+["Subjunctive starter","il faut que, je veux que, bien que",`Il faut que je parte|I have to leave||il faut que + subjunctive
+Je veux que tu viennes|I want you to come
+Il est important que nous parlions|It's important that we talk
+Bien que je sois fatigué, je viens|Although I'm tired, I'm coming
+Pour que tu comprennes|So that you understand
+Je voudrais que tu m'aides|I'd like you to help me
+Il faut que tu fasses attention|You must pay attention`]
+];
+const LVN={A0:"A0 · Absolute beginner",A1:"A1 · Beginner",A2:"A2 · Elementary",B1:"B1 · Intermediate"};
+let LV="A0";const U=[];
+RAW.forEach(r=>{if(r.length==1){LV=r[0];return}const i=U.length,[nm,d,t,b,g]=r,x=s=>s.replace(/'/g,"’"),L=s=>(s||"").split("\n").filter(Boolean);
+U.push({n:nm,d,lv:LV,c:L(t).map((l,j)=>{const[f,e,p,nt]=l.split("|").map(x);return{id:i+"."+j,f,e,p,n:nt}}),b:L(b).map(l=>l.split("|").map(x)),g:L(g).map(l=>l.split("|").map(x))})});
+const ALL=U.flatMap(u=>u.c);
+const SC=["Order at a café","Meet someone new","Ask for directions","Shop at a market","Talk about your family","Plan a trip","Describe your weekend (past tense)","Give your opinion on a topic"];
+let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:""};
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
+function say(t,r){if(!("speechSynthesis" in window))return toast("Audio isn’t available in this browser.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("fr"));if(v)u.voice=v;u.rate=r?Math.min(r,S.rate):S.rate;speechSynthesis.speak(u)}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return 1-d[m][n]/Math.max(m,n,1)}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+const TY={N:"Nouns",V:"Verbs",A:"Adjectives",D:"Articles and determiners",P:"Pronouns",R:"Prepositions",B:"Adverbs",C:"Connectors",Q:"Question words",J:"Conjugation",M:"Numbers",X:"Expressions"};
+const VB=[
+["A0","Food","N","le pain|bread;le fromage|cheese;le lait|milk;l'eau|water;le café|coffee;le thé|tea;le vin|wine;la pomme|apple;le poulet|chicken;le riz|rice;l'œuf|egg;le sucre|sugar;la soupe|soup;le gâteau|cake;le poisson|fish;la viande|meat;les légumes|vegetables;les fruits|fruit"],
+["A0","Family","N","la famille|family;le père|father;la mère|mother;le frère|brother;la sœur|sister;le fils|son;la fille|daughter, girl;les parents|parents;le grand-père|grandfather;la grand-mère|grandmother;l'ami|friend (m.);l'amie|friend (f.);le mari|husband;la femme|wife, woman;l'enfant|child"],
+["A0","Body","N","la tête|head;la main|hand;le pied|foot;le bras|arm;la jambe|leg;les yeux|eyes;la bouche|mouth;le nez|nose;le dos|back;le ventre|stomach"],
+["A0","Home","N","la maison|house;la chambre|bedroom;la cuisine|kitchen;la salle de bains|bathroom;la porte|door;la fenêtre|window;la table|table;la chaise|chair;le lit|bed;la clé|key"],
+["A0","Town","N","la ville|city;la rue|street;le magasin|shop;le marché|market;l'école|school;la gare|train station;l'hôtel|hotel"],
+["A0","Time","N","le jour|day;la semaine|week;le mois|month;l'année|year;lundi|Monday;mardi|Tuesday;mercredi|Wednesday;jeudi|Thursday;vendredi|Friday;samedi|Saturday;dimanche|Sunday"],
+["A0","Numbers","M","un|one;deux|two;trois|three;quatre|four;cinq|five;six|six;sept|seven;huit|eight;neuf|nine;dix|ten;vingt|twenty;cent|one hundred"],
+["A0","Colors","A","rouge|red;bleu|blue;vert|green;jaune|yellow;noir|black;blanc|white;gris|grey;rose|pink;orange|orange;marron|brown"],
+["A0","Verbs","V","être|to be;avoir|to have;aller|to go;faire|to do, make;parler|to speak;manger|to eat;boire|to drink;aimer|to like, love;vouloir|to want;venir|to come"],
+["A0","Articles","D","le|the (m.);la|the (f.);l'|the (before a vowel);les|the (pl.);un|a (m.);une|a (f.);des|some"],
+["A0","Pronouns","P","je|I;tu|you (informal);il|he;elle|she;nous|we;vous|you (formal, pl.);ils|they (m.);elles|they (f.);on|we, one (casual)"],
+["A0","Questions","Q","qui|who;que|what;où|where;quand|when;pourquoi|why;comment|how;combien|how much, how many"],
+["A0","Basics","X","oui|yes;non|no;bonjour|hello;bonsoir|good evening;au revoir|goodbye;merci|thank you;s'il vous plaît|please;excusez-moi|excuse me;pardon|sorry;de rien|you're welcome"],
+["A0","Adverbs","B","aujourd'hui|today;demain|tomorrow;hier|yesterday;ici|here;là|there;très|very"],
+["A0","Conjugation","J","je suis|I am;tu es|you are;il est|he is;nous sommes|we are;vous êtes|you are;ils sont|they are;j'ai|I have;tu as|you have;il a|he has;nous avons|we have;vous avez|you have;ils ont|they have"],
+["A1","Food","N","le petit-déjeuner|breakfast;le déjeuner|lunch;le dîner|dinner;le beurre|butter;la salade|salad;le jus|juice;la bière|beer;la glace|ice cream;le repas|meal;l'addition|the bill"],
+["A1","Clothes","N","la robe|dress;la chemise|shirt;le pantalon|trousers;la veste|jacket;les chaussures|shoes;le manteau|coat;le chapeau|hat;le sac|bag"],
+["A1","Weather","N","le temps|weather;la pluie|rain;la neige|snow;le soleil|sun;le vent|wind;l'été|summer;l'hiver|winter;le printemps|spring;l'automne|autumn"],
+["A1","Work","N","le travail|work;le bureau|office;le métier|job;le médecin|doctor;le professeur|teacher;l'étudiant|student;l'argent|money;la réunion|meeting"],
+["A1","Town","N","la banque|bank;la pharmacie|pharmacy;la boulangerie|bakery;l'aéroport|airport;le restaurant|restaurant;la poste|post office;l'hôpital|hospital;le supermarché|supermarket"],
+["A1","Travel","N","le billet|ticket;le train|train;l'avion|plane;le bus|bus;la voiture|car;le voyage|trip;la valise|suitcase;le passeport|passport"],
+["A1","Verbs","V","prendre|to take;savoir|to know (a fact);connaître|to know (a person, place);pouvoir|can, to be able;devoir|must, to have to;voir|to see;dire|to say;donner|to give;travailler|to work;habiter|to live (in);acheter|to buy;chercher|to look for;attendre|to wait;regarder|to watch;écouter|to listen;comprendre|to understand;apprendre|to learn;ouvrir|to open;fermer|to close;commencer|to start;finir|to finish;partir|to leave;sortir|to go out;arriver|to arrive;rester|to stay"],
+["A1","Adjectives","A","grand|big, tall;petit|small;bon|good;mauvais|bad;nouveau|new;vieux|old;jeune|young;beau|beautiful;joli|pretty;facile|easy;difficile|hard;content|happy;fatigué|tired;chaud|hot;froid|cold;cher|expensive;gentil|kind;heureux|happy;occupé|busy;prêt|ready"],
+["A1","Possessives and this","D","mon|my (m.);ma|my (f.);mes|my (pl.);ton|your (m.);ta|your (f.);son|his, her (m.);sa|his, her (f.);notre|our;votre|your (formal, pl.);leur|their;ce|this (m.);cette|this (f.);ces|these"],
+["A1","Prepositions","R","à|to, at;de|of, from;dans|in;sur|on;sous|under;avec|with;sans|without;pour|for;chez|at the home of;entre|between;devant|in front of;derrière|behind;près de|near;loin de|far from;en|in, by;par|by, through"],
+["A1","Adverbs","B","souvent|often;toujours|always;jamais|never;parfois|sometimes;déjà|already;encore|again, still;trop|too much;assez|enough;peu|little;beaucoup|a lot;bien|well;mal|badly;vite|fast;maintenant|now;bientôt|soon;tard|late;tôt|early"],
+["A1","Connectors","C","et|and;mais|but;ou|or;parce que|because;donc|so;alors|so, then;aussi|also;puis|then;quand|when;si|if"],
+["A1","Conjugation","J","je parle|I speak;tu parles|you speak;il parle|he speaks;nous parlons|we speak;vous parlez|you speak;ils parlent|they speak;je vais|I go;tu vas|you go;il va|he goes;nous allons|we go;vous allez|you go;ils vont|they go;je fais|I do;nous faisons|we do;vous faites|you do;ils font|they do;je veux|I want;je peux|I can;je dois|I must"],
+["A1","Object pronouns","P","me|me, to me;moi|me (stressed);te|you (object);toi|you (stressed);lui|him, to him, to her;leur|to them;celui-ci|this one (m.);celle-ci|this one (f.);dont|whose, of which"],
+["A1","Position and place","R","avant|before;après|after;au-dessus de|above;au-dessous de|below, under;à côté de|next to;à gauche|on the left;à droite|on the right;tous les deux|both;au|to the, at the (à + le)"],
+["A1","Questions","Q","quelle|which (f.);quoi|what (after a preposition);à qui|to whom, whose"],
+["A1","Connectors","C","ni … ni|neither … nor"],
+["A1","Verb forms","J","on est|we are (casual);on a|we have (casual);on va|we go (casual);on fait|we do (casual);tu fais|you do;il fait|he does;tu veux|you want;il veut|he wants;nous voulons|we want;vous voulez|you want;ils veulent|they want;je ne suis pas|I am not;tu n'es pas|you are not;il n'est pas|he is not;nous ne sommes pas|we are not;vous n'êtes pas|you are not;ils ne sont pas|they are not;je n'ai pas|I don't have;nous n'avons pas|we don't have;ils n'ont pas|they don't have;je ne vais pas|I don't go;nous n'allons pas|we don't go;ils ne vont pas|they don't go"],
+["A2","Verbs","V","choisir|to choose;réussir|to succeed;réfléchir|to think;recevoir|to receive;offrir|to offer;dormir|to sleep;courir|to run;conduire|to drive;mettre|to put;suivre|to follow;vivre|to live;écrire|to write;lire|to read;envoyer|to send;oublier|to forget;aider|to help;inviter|to invite;utiliser|to use;préparer|to prepare;visiter|to visit;rencontrer|to meet;terminer|to finish;décider|to decide;se lever|to get up;se coucher|to go to bed;s'habiller|to get dressed;se reposer|to rest"],
+["A2","Adjectives","A","sportif|sporty;sérieux|serious;intéressant|interesting;important|important;fidèle|loyal;actif|active;léger|light;lourd|heavy;rapide|fast;lent|slow;récent|recent;fort|strong;faible|weak;sympathique|friendly;impatient|impatient;inquiet|worried;optimiste|optimistic;calme|calm"],
+["A2","Health","N","la santé|health;le médicament|medicine;la douleur|pain;la fièvre|fever;le rendez-vous|appointment"],
+["A2","Everyday life","N","l'entreprise|company;le projet|project;la règle|rule;l'expérience|experience;l'explication|explanation;l'environnement|environment;le problème|problem;la solution|solution;l'erreur|mistake;le cadeau|gift;la chanson|song;le musée|museum;le journal|newspaper;les devoirs|homework"],
+["A2","Connectors","C","ensuite|then, next;enfin|finally;pendant|during, for;depuis|since, for;il y a|ago;plus … que|more … than;moins … que|less … than;aussi … que|as … as"],
+["A2","Questions","Q","quel|which, what;lequel|which one;combien de|how many;à quelle heure|at what time"],
+["A2","Conjugation","J","j'ai mangé|I ate;tu as fini|you finished;il a acheté|he bought;nous avons été|we were, went;vous avez compris|you understood;ils ont terminé|they finished;je suis allé|I went (m.);elle est sortie|she went out;nous sommes arrivés|we arrived;je vais partir|I'm going to leave;je viens de manger|I just ate;je mangerai|I will eat"],
+["B1","Verbs","V","réaliser|to achieve;obtenir|to obtain;maintenir|to maintain;devenir|to become;tenir|to hold, keep;résoudre|to solve;reconnaître|to recognise;exprimer|to express;encourager|to encourage;accorder|to grant;posséder|to own;diriger|to lead;collaborer|to collaborate;se plaindre|to complain;s'inquiéter|to worry;se rappeler|to remember;espérer|to hope;prévoir|to plan, foresee;suggérer|to suggest;éviter|to avoid;remarquer|to notice;partager|to share"],
+["B1","Adjectives","A","nécessaire|necessary;possible|possible;impossible|impossible;responsable|responsible;indispensable|essential;différent|different;similaire|similar;disponible|available;prudent|careful;nerveux|nervous;déçu|disappointed;surpris|surprised;fier|proud;libre|free;pratique|practical;dangereux|dangerous"],
+["B1","Connectors","C","cependant|however;pourtant|yet;en effet|indeed;par exemple|for example;c'est pourquoi|that's why;malgré|despite;bien que|although;pour que|so that;afin de|in order to;d'abord|first;d'un côté|on one hand;de l'autre côté|on the other hand;en conclusion|in conclusion;selon|according to;car|because (formal);ainsi|thus;lorsque|when"],
+["B1","Conjugation","J","je faisais|I used to do;nous allions|we used to go;il y avait|there was;c'était|it was;je voudrais|I would like;je pourrais|I could;tu devrais|you should;ce serait|it would be;il faut que je parte|I must leave;que tu viennes|that you come;je serai|I will be;j'aurai|I will have"],
+["B1","Ideas","N","l'avis|opinion;la raison|reason;le choix|choice;la vérité|truth;la promesse|promise;l'importance|importance;le domaine|field, area;la date limite|deadline;l'effort|effort;la compétence|skill;la colère|anger;l'avenir|future;le souvenir|memory;la société|society;le gouvernement|government;la culture|culture"],
+["B1","Prepositions","R","grâce à|thanks to;à cause de|because of;parmi|among;vers|towards;jusqu'à|until;au milieu de|in the middle of;au-dessus de|above;au-dessous de|below"]
+];
+const VOC=[];VB.forEach(([lv,tp,ty,t])=>t.split(";").forEach(s=>{const[fr,en]=s.split("|").map(x=>x.replace(/'/g,"’"));VOC.push({i:VOC.length,fr,en,lv,tp,ty})}));
+const EXT={"Numbers":w=>w.tp==="Numbers","Days and months":w=>w.tp==="Time","Colors":w=>w.tp==="Colors","Family":w=>w.tp==="Family","Food and drink":w=>w.tp==="Food","Places":w=>w.tp==="Town","Pronouns":w=>w.ty==="P","Articles":w=>w.ty==="D"&&w.lv==="A0","Prepositions":w=>w.ty==="R"&&w.lv==="A1","Linking words":w=>w.ty==="C"&&w.lv==="A1","Asking questions":w=>w.ty==="Q","Adjectives":w=>w.ty==="A"&&w.lv==="A1","Clothes and shopping":w=>w.tp==="Clothes","Weather and seasons":w=>w.tp==="Weather","Jobs":w=>w.tp==="Work","Café and travel":w=>w.tp==="Travel","Core verbs":w=>w.ty==="V"&&w.lv==="A0","Health and emergencies":w=>w.tp==="Body"||w.tp==="Health","Comparisons":w=>w.ty==="A"&&w.lv==="A2","Present tense: -IR, -RE, irregular":w=>w.ty==="V"&&w.lv==="A2","Opinions and arguments":w=>w.ty==="C"&&w.lv==="B1"};
+U.forEach((u,i)=>{const f=EXT[u.n];if(!f)return;const have=new Set(u.c.map(c=>norm(c.f)));VOC.filter(f).forEach(w=>{if(have.has(norm(w.fr)))return;have.add(norm(w.fr));const c={id:i+".v"+w.i,f:w.fr,e:w.en,n:"From the vocabulary list"};u.c.push(c);ALL.push(c)})});
+const CM=new Map();ALL.forEach(c=>CM.set(c.id,c));VOC.forEach(w=>CM.set("v"+w.i,{id:"v"+w.i,f:w.fr,e:w.en}));
+let P={srs:{},log:{},tests:[],dlg:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("parlons2")||"{}"))}catch(e){}
+const savep=()=>{try{localStorage.setItem("parlons2",JSON.stringify(P))}catch(e){}fsDirty()};
+const dn=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),G={learn:10,lis:10,spk:8},IV=[0,1,2,4,8,16];
+function act(t,n=1){const k=dn(),l=P.log[k]||(P.log[k]={learn:0,lis:0,spk:0});l[t]+=n;savep()}
+function sAdd(id){if(!P.srs[id]){P.srs[id]={b:1,d:dn()+1};savep()}}
+function sMiss(id){P.srs[id]={b:1,d:dn()};savep()}
+function sGrade(id,ok){const s=P.srs[id]||{b:1,d:dn()};if(ok){s.b=Math.min(5,s.b+1);s.d=dn()+IV[s.b]}else{s.b=1;s.d=dn()}P.srs[id]=s;savep()}
+function dueIds(){const t=dn(),a=new Set(Object.keys(P.srs).filter(id=>P.srs[id].d<=t));K.forEach(id=>{if(!P.srs[id])a.add(id)});return[...a].filter(id=>CM.has(id))}
+function streak(){let k=dn(),n=0;const h=d=>{const l=P.log[d];return l&&l.learn+l.lis+l.spk>0};if(!h(k))k--;while(h(k)){n++;k--}return n}
+const goalMet=d=>{const l=P.log[d];return !!l&&l.learn>=G.learn&&l.lis>=G.lis&&l.spk>=G.spk};
+const DD=(lv,t,l,q)=>({lv,t,l:l.split("~").map(s=>s.replace(/'/g,"’")),q:q.split("~").map(s=>s.split("|"))});
+const DLG=[DD("A1","At the café","Serveur: Bonjour ! Qu'est-ce que vous voulez ?~Client: Je voudrais un café et un croissant, s'il vous plaît.~Serveur: Très bien. Et avec ça ?~Client: Non, merci. C'est tout. Combien ça coûte ?~Serveur: Ça fait quatre euros cinquante.","What does the customer order?|A coffee and a croissant|A tea and a cake|Water and bread|A coffee and a sandwich~How much does it cost?|4.50 euros|4 euros|5.40 euros|14 euros~Does the customer want anything else?|No|Yes, a drink|Yes, a cake|Yes, a sandwich"),
+DD("A1","Meeting someone","Marie: Salut ! Je m'appelle Marie. Et toi ?~Paul: Moi, c'est Paul. Tu habites ici ?~Marie: Oui, j'habite à Lyon. Et toi, tu viens d'où ?~Paul: Je viens de Montréal. Je suis étudiant.~Marie: Enchantée, Paul !","Where does Marie live?|Lyon|Montreal|Paris|Toronto~What does Paul do?|He is a student|He is a teacher|He is a doctor|He is retired"),
+DD("A1","Directions","Touriste: Excusez-moi, où est la gare, s'il vous plaît ?~Passant: Allez tout droit, puis tournez à gauche.~Touriste: C'est loin ?~Passant: Non, c'est à cinq minutes à pied.~Touriste: Merci beaucoup !","Where should the tourist turn?|Left|Right|Straight on|Back~How far is the station?|Five minutes on foot|Five kilometres|Fifteen minutes by bus|Ten minutes by car"),
+DD("A2","Weekend plans","Léa: Qu'est-ce que tu as fait ce week-end ?~Tom: Samedi, j'ai travaillé le matin. L'après-midi, nous sommes allés au cinéma.~Léa: Et dimanche ?~Tom: Dimanche, il a plu, donc je suis resté à la maison. Demain, je vais visiter mes parents.","What did Tom do on Saturday afternoon?|Went to the cinema|Worked|Stayed home|Visited his parents~Why did he stay home on Sunday?|It rained|He was ill|He worked|He was tired~What will he do tomorrow?|Visit his parents|Go to the cinema|Work|Stay home"),
+DD("A2","At the doctor","Médecin: Bonjour. Qu'est-ce qui ne va pas ?~Patient: J'ai mal à la tête et j'ai de la fièvre depuis hier.~Médecin: Vous avez pris un médicament ?~Patient: Non, pas encore.~Médecin: Prenez ce médicament deux fois par jour et reposez-vous.","Since when does the patient have a fever?|Since yesterday|Since last week|For an hour|Since this morning~How often should he take the medicine?|Twice a day|Once a day|Three times a day|Only at night"),
+DD("B1","City or countryside","Anne: À mon avis, la vie en ville est plus pratique qu'à la campagne.~Marc: Je ne suis pas d'accord. D'un côté, il y a plus de services, mais de l'autre, c'est cher et bruyant.~Anne: C'est vrai. Pourtant, j'ai plus d'occasions pour travailler.~Marc: Moi, si j'avais le choix, je vivrais à la campagne.","What is Anne's opinion?|City life is more practical|The countryside is better|Cities are too noisy|She wants to move~Why does Marc disagree?|Cities are expensive and noisy|There are no services|There are no jobs|It is too far~What would Marc do if he could choose?|Live in the countryside|Stay in the city|Move abroad|Change jobs")];
+function playDlg(x,sl){if(!("speechSynthesis" in window))return toast("Audio isn’t available in this browser.");speechSynthesis.cancel();const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("fr"));x.l.forEach((l,k)=>{const u=new SpeechSynthesisUtterance(l.replace(/^[^:]+:\s*/,""));u.lang="fr-FR";if(v.length)u.voice=v[k%2&&v[1]?1:0];u.pitch=k%2?1.3:.8;u.rate=sl?Math.min(.55,S.rate):S.rate;speechSynthesis.speak(u)})}
+/* AI and mic */
+let SM=null,D=null,micOn=false,buf="",cur=null,rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+(async()=>{try{SM=await claude.use("sample")}catch(e){}try{D=await claude.use("dictation");if(D){D.onFinal(e=>buf+=e.text);D.onState(e=>{setMic(e.state!=="idle");if(e.state==="idle")fin()})}}catch(e){}})();
+const errMsg=c=>c==="none"?"The AI tutor works when this page is opened inside Claude.":c==="not_granted"?"AI access was declined. Reload the page to allow it.":c==="rate_limited"?"The AI is busy or your Claude usage limit was reached. Your message is saved. Wait a minute and press Send again.":"The tutor couldn’t answer. Try again.";
+function setMic(on){micOn=on;document.querySelectorAll('[data-a^="mic"]').forEach(b=>{b.textContent=on?"Stop":"Speak";b.classList.toggle("rec",on)})}
+function fin(){setMic(false);const t=buf.trim();buf="";if(t&&cur)cur(t)}
+function mic(cb){
+  if(micOn){D&&D.active()?D.stop():rec&&rec.stop();return}
+  cur=cb;buf="";
+  const sr=()=>{rec=new SR();rec.lang="fr-FR";rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;rec.start();setMic(true)};
+  if(D)D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")});
+  else if(SR)sr();else toast("Speech input isn’t available here. Type your answer instead.");
+}
+
+/* views */
+function home(){
+  if(S.pt)return ptV();
+  const tot=ALL.length,kn=ALL.filter(c=>K.has(c.id)).length;
+  return `<h1>Bonjour.</h1><p class="mut">Start from zero. Hear each phrase, say it out loud, and get corrected. ${kn} of ${tot} phrases learned.</p><button class="pri" data-a="pt">Start here: 14-question placement check</button><p class="mut" style="margin-top:8px">Not sure where to begin? This check recommends your first lesson. Each lesson also ends with its own quiz.</p>`+
+  U.map((u,i)=>{const k=u.c.filter(c=>K.has(c.id)).length;return (i&&U[i-1].lv===u.lv?"":`<h2 style="margin-top:22px">${LVN[u.lv]}</h2>`)+`<button class="unit" data-a="open:${i}"><h2>Lesson ${i+1}: ${u.n}</h2><span class="mut">${u.d}</span><div class="bar"><i style="width:${k/u.c.length*100}%"></i></div></button>`}).join("");
+}
+function unitV(){
+  const u=U[S.u],tabs=["cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
+  return `<button data-a="back">Back to lessons</button><h2 style="margin-top:14px">${u.n}</h2><div class="tabs">${tabs}</div>`+(S[S.m+"V"]?S[S.m+"V"](u):"");
+}
+S.cardsV=u=>{const c=u.c[S.i];return `<p class="mut">${S.i+1} of ${u.c.length}</p><div class="card" data-a="flip" tabindex="0" style="cursor:pointer">${S.cd==="ef"?`<div class="fr" style="font-size:24px">${c.e}</div>`:`<div class="fr">${c.f}</div>`}${S.flip?(S.cd==="ef"?`<div class="fr">${c.f}</div>`:"")+`<div class="pron">${c.p||""}</div>`+(S.cd==="ef"?"":`<p>${c.e}</p>`)+(c.n?`<p class="mut">${c.n}</p>`:""):`<p class="mut">Tap to reveal</p>`}</div><div class="row"><button data-a="say">Listen</button><button data-a="slow">Slow</button><button data-a="cdir">${S.cd==="ef"?"English first":"French first"}</button><span class="grow"></span><button data-a="again">Again</button><button class="pri" data-a="know">Got it</button></div>`};
+S.quizV=u=>{
+  if(!S.q){S.q={L:mkQ(u,30,["fe","ef"]),i:0,s:0,p:null}}
+  const q=S.q;if(q.i>=q.L.length)return `<div class="card"><div class="fr">${q.s} / ${q.L.length}</div><p>${q.s>=q.L.length*.8?"Excellent work.":"Good effort. Review the cards and try again."}</p></div><button class="pri" data-a="retry">New quiz</button>`;
+  const it=q.L[q.i];return `<p class="mut">Question ${q.i+1} of ${q.L.length}</p><div class="card"><div class="fr">${it.d==="fe"?it.c.f:it.c.e}</div>${it.d==="fe"?'<button data-a="say">Listen</button>':""}</div>`+it.o.map((o,k)=>`<button class="opt ${q.p===null?"":o===it.a?"good":q.p===k?"bad":""}" data-a="ans:${k}">${o}</button>`).join("")+(q.p!==null?`<button class="pri" data-a="nextq">Next</button>`:"");
+};
+S.speakV=u=>{const c=u.c[S.sp%u.c.length];
+  return `<div class="card"><p class="mut">Phrase ${S.sp%u.c.length+1} of ${u.c.length}. ${S.sm==="recall"?"Say it in French from memory":"Say it out loud"}</p><div class="fr">${S.sm==="recall"&&S.score===null?c.e:c.f}</div>${S.sm==="recall"&&S.score===null?"":`<div class="pron">${c.p||""}</div><p class="mut">${c.e}</p>`}<div class="row" style="margin-bottom:8px"><button data-a="smode">${S.sm==="recall"?"Mode: recall from English":"Mode: repeat after me"}</button></div><div class="row"><button data-a="say">Listen</button><button data-a="slow">Slow</button><button class="pri" data-a="mic1">Speak</button></div></div>
+  <p class="mut">Speech didn’t work? Type what you said:</p><div class="row"><textarea id="typed" rows="1" class="grow" placeholder="Type in French">${esc(S.heard)}</textarea><button data-a="check">Check</button></div>
+  ${S.score!==null?`<div class="fb"><b>${Math.round(S.score*100)}% match.</b> You said: ${esc(S.heard)}</div><div class="row" style="margin-top:12px"><button class="pri" data-a="ai" ${S.busy?"disabled":""}>Ask the AI tutor</button><button data-a="nextsp">Next phrase</button></div>`:""}
+  ${S.fb?`<div class="fb" id="fb">${esc(S.fb)}</div>`:""}`};
+S.listenV=u=>{if(!S.ls){S.ls={L:mkQ(u,30,["fe","ff"]),i:0,s:0,p:null}}
+  const q=S.ls;if(q.i>=q.L.length)return `<div class="card"><div class="fr">${q.s} / ${q.L.length}</div><p>Listening score. Replay the cards and try again to improve.</p></div><button class="pri" data-a="lretry">Try again</button>`;
+  const it=q.L[q.i];return `<p class="mut">Listen, then choose the ${it.d==="fe"?"meaning":"French you heard"} (${q.i+1} of ${q.L.length})</p><div class="card"><div class="row"><button class="pri" data-a="lsay">Play</button><button data-a="lslow">Slow</button></div>${q.p!==null?`<div class="fr">${it.c.f}</div>`:""}</div>`+it.o.map((o,k)=>`<button class="opt ${q.p===null?"":o===it.a?"good":q.p===k?"bad":""}" data-a="lans:${k}">${o}</button>`).join("")+(q.p!==null?`<button class="pri" data-a="lnext">Next</button>`:"")};
+function mkQ(u,n,ds){const mk=(c,d)=>{const k=d==="fe"?"e":"f",a=c[k],P=[...shuf(u.c),...shuf(ALL)].map(x=>x[k]).filter((x,i,A)=>x&&x!==a&&A.indexOf(x)===i);return{c,d,a,o:shuf([a,...P.slice(0,3)])}};return shuf(u.c.flatMap(c=>ds.map(d=>mk(c,d)))).slice(0,n)}
+function bInit(u,i){const ws=u.b[i][0].split(" ").map((w,k)=>({w,k}));let p=shuf(ws);if(ws.length>2&&p.every((x,k)=>x.k===k))p=ws.slice().reverse();S.bd={i,pool:p,pick:[],r:null}}
+S.buildV=u=>{if(!S.bd)bInit(u,0);const d=S.bd,[f,e]=u.b[d.i];
+  return `<p class="mut">Sentence ${d.i+1} of ${u.b.length}. Tap the words in the right order.</p><div class="card"><p>${e||""}</p><div class="row" style="min-height:48px">${d.pick.map(x=>`<button class="pri" data-a="bun:${x.k}">${x.w}</button>`).join("")}</div></div><div class="row">${d.pool.map(x=>`<button data-a="bpk:${x.k}">${x.w}</button>`).join("")}</div>`+(d.r===null?`<div class="row" style="margin-top:12px"><button class="pri" data-a="bchk" ${d.pool.length?"disabled":""}>Check</button><button data-a="brst">Reset</button></div>`:`<div class="fb"><b>${d.r?"Correct!":"Not quite. Model answer:"}</b> ${f}</div><div class="row" style="margin-top:12px"><button data-a="bsay">Listen</button><button class="pri" data-a="bnext">Next sentence</button></div>`)};
+function dAns(u,t){const d=S.dr,[s,a,...w]=u.g[d.i%u.g.length];d.pk=t;d.r=t.toLowerCase()===a.toLowerCase()?true:(!w.length&&norm(t)===norm(a)?"acc":false);act("learn");if(d.r){d.s++;say(s.replace("____",a).replace(/\(.*?\)/g,""))}}
+S.drillV=u=>{const d=S.dr||(S.dr={i:0,s:0,r:null,o:null,pk:null}),[s,a,...w]=u.g[d.i%u.g.length];if(!d.o&&w.length)d.o=shuf([a,...w]);
+  const st=d.r===null?s:s.replace("____",`<b>${a}</b>`);
+  const body=w.length?d.o.map((o,k)=>`<button class="opt ${d.r===null?"":o===a?"good":d.pk===o?"bad":""}" data-a="dans:${k}">${o}</button>`).join(""):`<div class="row"><textarea id="dtyped" rows="1" class="grow" placeholder="Type the verb form">${d.r===null?"":esc(d.pk)}</textarea><button data-a="mic3">Speak</button><button class="pri" data-a="dchk">Check</button></div>`;
+  return `<p class="mut">Item ${d.i%u.g.length+1} of ${u.g.length}. Correct so far: ${d.s}</p><div class="card"><div class="fr" style="font-size:22px">${st}</div></div>`+body+(d.r===null?"":`<div class="fb"><b>${d.r===false?"Not quite. Answer: "+a:d.r==="acc"?"Correct. Mind the accents: "+a:"Correct!"}</b></div><div class="row" style="margin-top:12px"><button data-a="dsay">Listen</button><button class="pri" data-a="dnext">Next</button></div>`)};
+function ptV(){const p=S.pt;
+  if(p.i>=p.L.length){const m=p.L.findIndex(x=>!x.ok),t=m<0?U.length-1:p.L[m].u;return `<div class="card"><div class="fr">${p.s} / ${p.L.length}</div><p>${m<0?"Great result. You can move on to the later lessons.":"Your first gap is Lesson "+(t+1)+": "+U[t].n+". Start there."}</p></div><div class="row"><button class="pri" data-a="open:${t}">Open Lesson ${t+1}</button><button data-a="ptx">Back to lessons</button></div>`}
+  const it=p.L[p.i];return `<p class="mut">Placement check: ${p.i+1} of ${p.L.length}</p><div class="card"><div class="fr">${it.c.f}</div><button data-a="say">Listen</button></div>`+it.o.map((o,k)=>`<button class="opt ${p.p===null?"":o===it.c.e?"good":p.p===k?"bad":""}" data-a="pta:${k}">${o}</button>`).join("")+(p.p!==null?`<button class="pri" data-a="ptn">Next</button>`:"")}
+S.v={q:"",lv:"All",tp:"All",m:"list",i:0,flip:false,dir:"fe",qz:null,ex:null};
+const speedBar=()=>`<div class="spd"><label for="spd">Voice speed</label><input id="spd" type="range" min=".4" max="1.2" step=".1" value="${S.rate}"><span id="spv">${S.rate.toFixed(1)}×</span></div>`;
+function vf(){const v=S.v,q=norm(v.q);return VOC.filter(w=>(v.lv==="All"||w.lv===v.lv)&&(v.tp==="All"||(v.tp[0]==="t"?w.ty===v.tp.slice(2):w.tp===v.tp.slice(2)))&&(!q||norm(w.fr).includes(q)||norm(w.en).includes(q)))}
+function vopts(){const th=[...new Set(VOC.filter(w=>w.ty==="N").map(w=>w.tp))],o=(v,t)=>`<option value="${v}" ${S.v.tp===v?"selected":""}>${t}</option>`;return o("All","All topics")+Object.entries(TY).map(([k,n])=>o("t:"+k,n)).join("")+th.map(t=>o("h:"+t,"Theme: "+t)).join("")}
+function vq(L){const P=L.length>=4?L:VOC;return{L:shuf(L).slice(0,20).map(w=>({w,o:shuf([w,...shuf(P.filter(x=>x.i!==w.i&&x.en!==w.en&&x.fr!==w.fr)).slice(0,3)])})),i:0,s:0,p:null}}
+function vres(){const v=S.v,L=vf(),h=`<p class="mut">${L.length} words match</p>`;if(!L.length)return h+`<p>No words found. Try another search or filter.</p>`;
+  if(v.m==="list")return h+(v.ex?`<div class="fb"><b>${esc(VOC[v.ex.i].fr)}</b>\n${esc(v.ex.t)}</div>`:"")+L.slice(0,60).map(w=>`<div class="w"><div class="grow"><b>${w.fr}</b><div class="mut">${w.en} · ${w.lv} · ${TY[w.ty]}</div></div><button data-a="vsay:${w.i}">Listen</button><button data-a="vask:${w.i}">Examples</button></div>`).join("")+(L.length>60?`<p class="mut">Showing 60 of ${L.length}. Search or filter to narrow it down.</p>`:"");
+  const dl=v.dir==="fe"?"French to English":"English to French";
+  if(v.m==="cards"){const w=L[v.i%L.length],[a,b]=v.dir==="fe"?[w.fr,w.en]:[w.en,w.fr];return h+`<p class="mut">Card ${v.i%L.length+1} of ${L.length}. Learned: ${L.filter(x=>K.has("v"+x.i)).length}</p><div class="card" data-a="vflip" tabindex="0" style="cursor:pointer"><div class="fr">${a}</div>${v.flip?`<p class="pron">${b}</p><p class="mut">${w.lv} · ${TY[w.ty]}</p>`:`<p class="mut">Tap to flip</p>`}</div><div class="row"><button data-a="vsay:${w.i}">Listen</button><button data-a="vdir">${dl}</button><span class="grow"></span><button data-a="vagain">Again</button><button class="pri" data-a="vknow">Got it</button></div>`}
+  const q=v.qz||(v.qz=vq(L)),it=q.L[q.i];if(!it)return h+`<div class="card"><div class="fr">${q.s} / ${q.L.length}</div></div><button class="pri" data-a="vretry">New quiz</button>`;
+  const[qa,ka]=v.dir==="fe"?["fr","en"]:["en","fr"];
+  return h+`<button data-a="vdir">${dl}</button><p class="mut" style="margin-top:8px">Question ${q.i+1} of ${q.L.length}</p><div class="card"><div class="fr">${it.w[qa]}</div>${v.dir==="fe"||q.p!==null?`<button data-a="vsay:${it.w.i}">Listen</button>`:""}</div>`+it.o.map((o,j)=>`<button class="opt ${q.p===null?"":o.i===it.w.i?"good":q.p===j?"bad":""}" data-a="vans:${j}">${o[ka]}</button>`).join("")+(q.p!==null?`<button class="pri" data-a="vnq">Next</button>`:"")}
+function vocV(){const v=S.v;return `<h1>Vocabulary</h1><p class="mut">${VOC.length} words and forms from A0 to B1. Search in English or French.</p><input id="vq" class="srch" type="search" placeholder="Search English or French" value="${esc(v.q)}"><div class="tabs">${["All","A0","A1","A2","B1"].map(l=>`<button class="${v.lv===l?"on":""}" data-a="vlv:${l}">${l}</button>`).join("")}</div><select id="vtp" aria-label="Topic">${vopts()}</select><div class="tabs">${[["list","List"],["cards","Cards"],["quiz","Quiz"]].map(([m,t])=>`<button class="${v.m===m?"on":""}" data-a="vm:${m}">${t}</button>`).join("")}<button data-a="vtutor">Practise with tutor</button></div><div id="vres">${vres()}</div>`}
+async function vAsk(i){const w=VOC[i];S.v.ex={i,t:"Thinking…"};render();try{const r=await SM(`Give 2 short French example sentences using "${w.fr}" (${w.en}) at CEFR level ${w.lv}, each followed by an English translation in parentheses. Then add one short usage tip. Plain text, at most 70 words, no markdown.`,{modelTier:"quick",cache:false});S.v.ex.t=r.text}catch(e){S.v.ex.t=errMsg(e.code||"none")}render()}
+function tsPool(){let cs=[...K].filter(x=>CM.has(x)&&x[0]!=="v").map(x=>CM.get(x));if(cs.length<30)cs=cs.concat(U.slice(0,12).flatMap(u=>u.c));return [...new Map(cs.map(c=>[c.id,c])).values()]}
+function tsOpts(c){return shuf([c.e,...shuf(ALL.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)])}
+function tsStart(){const p=shuf(tsPool());S.ts={L:[...p.slice(0,5).map(c=>({t:"learn",c,o:tsOpts(c)})),...p.slice(5,10).map(c=>({t:"lis",c,o:tsOpts(c)})),...p.slice(10,15).map(c=>({t:"spk",c}))],i:0,p:null,sc:{learn:0,lis:0,spk:0},h:"",r:null,res:null}}
+function tRec(s){const r={d:dn(),learn:s.sc.learn*20,lis:s.sc.lis*20,spk:s.sc.spk*20};P.tests.push(r);savep();s.res=r}
+function tGrade(t){const s=S.ts,it=s.L[s.i];s.h=t;s.r=sim(t,it.c.f);const ok=s.r>=.75;s.p=ok;if(ok)s.sc.spk++;else sMiss(it.c.id);act("spk")}
+function rGrade(t){const r=S.rv,c=CM.get(r.L[r.i].id);r.h=t;r.sc=sim(t,c.f);const ok=r.sc>=.8;r.p=ok;if(ok)r.s++;sGrade(c.id,ok);act("spk")}
+function startReview(){let ids=dueIds(),ex=false;if(!ids.length){ids=[...K].filter(x=>CM.has(x));ex=ids.length>0}S.rv={L:shuf(ids).slice(0,20).map(id=>({id,t:Math.random()<.5?"lis":"spk"})),i:0,s:0,p:null,sc:null,h:"",ex}}
+function histV(){const T=P.tests.slice(-5).reverse();return T.length?`<h2 style="margin-top:18px">Check history</h2>`+T.map(t=>`<div class="w"><div class="grow"><b>${new Date(t.d*864e5).toISOString().slice(0,10)}</b><div class="mut">Meaning ${t.learn}% · Listening ${t.lis}% · Speaking ${t.spk}%</div></div></div>`).join(""):""}
+function progV(){const pg=S.pg||"home";if(pg==="review")return rvV();if(pg==="dict")return dcV();if(pg==="dlg")return dlV();if(pg==="test")return tsV();
+  const t=P.log[dn()]||{learn:0,lis:0,spk:0},due=dueIds().length,st=streak(),wk=Array.from({length:7},(_,k)=>{const d=dn()-6+k;return{l:"SMTWTFS"[new Date(d*864e5).getUTCDay()],ok:goalMet(d)}}),n=wk.filter(d=>d.ok).length,lt=P.tests[P.tests.length-1];
+  let adv="Take the weekly check to get your first baseline.";if(due>0)adv="Start with your review. "+due+" items are waiting.";else if(lt){const k=["learn","lis","spk"].sort((a,b)=>lt[a]-lt[b])[0];adv="Your weakest skill in the last check was "+{learn:"meaning",lis:"listening",spk:"speaking"}[k]+". Practise that one today."}
+  return `<h1>Your progress</h1><p class="mut">Streak: <b>${st}</b> day${st===1?"":"s"}. Weekly milestone: <b>${n}</b> of 5 goal days${n>=5?" — reached!":"."}</p><div class="card">${[["learn","Learn"],["lis","Listen"],["spk","Speak"]].map(([k,nm])=>`<div style="margin-bottom:10px"><b>${nm}</b> ${t[k]} / ${G[k]}<div class="bar"><i style="width:${Math.min(100,t[k]/G[k]*100)}%"></i></div></div>`).join("")}<div class="row">${wk.map(d=>`<span class="dot ${d.ok?"on":""}">${d.l}</span>`).join("")}</div></div><div class="fb">${adv}</div><h2 style="margin-top:18px">Practise</h2>
+  <button class="unit" data-a="pg:review"><h2>Daily review</h2><span class="mut">${due} due${due?"":" (extra practice available)"}. Hear it, then say it from memory.</span></button>
+  <button class="unit" data-a="pg:dlg"><h2>Listening dialogues</h2><span class="mut">${DLG.length} short conversations with questions</span></button>
+  <button class="unit" data-a="pg:dict"><h2>Dictation</h2><span class="mut">Type what you hear</span></button>
+  <button class="unit" data-a="pg:test"><h2>Weekly check</h2><span class="mut">${lt?"Last check "+(dn()-lt.d)+" days ago":"15 questions on meaning, listening and speaking"}</span></button>${histV()}${fsV()}`}
+function rvV(){const r=S.rv,back=`<button data-a="pgx">Back to progress</button>`;
+  if(!r.L.length)return `<h1>Review</h1><div class="card"><p>Nothing is due and no cards are marked “Got it” yet. Mark cards in the lessons and they will appear here.</p></div>`+back;
+  if(r.i>=r.L.length)return `<h1>Review done</h1><div class="card"><div class="fr">${r.s} / ${r.L.length}</div><p>Missed items come back in your next review.</p></div>`+back;
+  const it=r.L[r.i],c=CM.get(it.id),hd=`<p class="mut">Review ${r.i+1} of ${r.L.length} · ${it.t==="lis"?"listening":"speaking"}${r.ex?" · extra practice":""}</p>`;
+  if(it.t==="lis"){if(!it.o)it.o=tsOpts(c);return hd+`<div class="card"><div class="row"><button class="pri" data-a="rsay">Play</button><button data-a="rslow">Slow</button></div>${r.p!==null?`<div class="fr">${c.f}</div>`:""}</div>`+it.o.map((o,k)=>`<button class="opt ${r.p===null?"":o===c.e?"good":r.p===k?"bad":""}" data-a="rans:${k}">${o}</button>`).join("")+(r.p!==null?`<button class="pri" data-a="rnext">Next</button>`:"")}
+  return hd+`<div class="card"><p class="mut">Say this in French</p><div class="fr" style="font-size:24px">${c.e}</div>${r.p!==null?`<div class="fr">${c.f}</div><p class="${r.p?"":"cor"}">${r.sc!==null?Math.round(r.sc*100)+"% match. You said: "+esc(r.h):"Answer shown"}</p>`:""}</div>`+(r.p===null?`<div class="row"><button class="pri" data-a="mic4">Speak</button><button data-a="rshow">Show answer</button></div><div class="row" style="margin-top:8px"><textarea id="rtyped" rows="1" class="grow" placeholder="Or type it"></textarea><button data-a="rchk">Check</button></div>`:`<div class="row"><button data-a="rsay">Listen</button><button class="pri" data-a="rnext">Next</button></div>`)}
+function dcV(){const d=S.dc||(S.dc={c:shuf(tsPool())[0],r:null,n:0,ok:0});
+  return `<button data-a="pgx">Back to progress</button><h2 style="margin-top:14px">Dictation</h2><p class="mut">Listen and type what you hear. Correct: ${d.ok} of ${d.n}</p><div class="card"><div class="row"><button class="pri" data-a="dsay2">Play</button><button data-a="dslow2">Slow</button></div>${d.r!==null?`<div class="fr">${d.c.f}</div><p class="mut">${d.c.e}</p>`:""}</div><textarea id="dctyped" rows="2" placeholder="Type the French you hear" ${d.r!==null?"disabled":""}></textarea>`+(d.r===null?`<div class="row" style="margin-top:8px"><button class="pri" data-a="dcchk">Check</button><button data-a="dcshow">Show answer</button></div>`:`<div class="fb"><b>${d.r==="ok"?"Perfect!":d.r==="acc"?"Correct. Mind the accents or punctuation.":"Not quite."}</b></div><button class="pri" data-a="dcnext" style="margin-top:12px">Next</button>`)}
+function dlV(){const d=S.dl;if(!d)return `<button data-a="pgx">Back to progress</button><h2 style="margin-top:14px">Listening dialogues</h2><p class="mut">Listen first and answer the questions. The transcript appears when you finish.</p>`+DLG.map((x,i)=>`<button class="unit" data-a="gopen:${i}"><h2>${x.t}</h2><span class="mut">${x.lv} · ${x.q.length} questions${P.dlg[x.t]!=null?" · best "+P.dlg[x.t]+"%":""}</span></button>`).join("");
+  const x=DLG[d.i];if(d.q>=x.q.length)return `<button data-a="gback">Back to dialogues</button><div class="card"><div class="fr">${d.s} / ${x.q.length}</div><p><b>Transcript</b></p>${x.l.map(l=>`<p>${esc(l)}</p>`).join("")}</div><div class="row"><button data-a="gplay">Play again</button><button data-a="gslow">Slow</button></div>`;
+  const q=x.q[d.q],o=d.o||(d.o=shuf(q.slice(1)));
+  return `<button data-a="gback">Back to dialogues</button><h2 style="margin-top:14px">${x.t}</h2><div class="row"><button class="pri" data-a="gplay">Play dialogue</button><button data-a="gslow">Slow</button></div><p class="mut" style="margin-top:12px">Question ${d.q+1} of ${x.q.length}</p><div class="card"><p>${q[0]}</p></div>`+o.map((t,k)=>`<button class="opt ${d.p===null?"":t===q[1]?"good":d.p===k?"bad":""}" data-a="gans:${k}">${t}</button>`).join("")+(d.p!==null?`<button class="pri" data-a="gnext">Next</button>`:"")}
+function tsV(){const s=S.ts;
+  if(!s)return `<button data-a="pgx">Back to progress</button><h2 style="margin-top:14px">Weekly check</h2><div class="card"><p>15 questions: 5 on meaning, 5 on listening and 5 on speaking. It uses phrases from your lessons. Take it once a week and compare your scores.</p></div><button class="pri" data-a="tstart">Start the check</button>`+histV();
+  if(s.i>=15){const r=s.res,pv=P.tests[P.tests.length-2],avg=Math.round((r.learn+r.lis+r.spk)/3),low=["learn","lis","spk"].sort((a,b)=>r[a]-r[b])[0],row=(k,n)=>`<div style="margin-bottom:10px"><b>${n}</b> ${r[k]}%${pv?` (${r[k]-pv[k]>=0?"+":""}${r[k]-pv[k]} since last check)`:""}<div class="bar"><i style="width:${r[k]}%"></i></div></div>`;
+    return `<h2>Weekly check results</h2><div class="card"><div class="fr">${avg}%</div>${row("learn","Meaning")}${row("lis","Listening")}${row("spk","Speaking")}</div><div class="fb">${avg>=80?"Strong result. Move on to the next lessons.":avg>=55?"Solid. Keep reviewing daily.":"Review the earlier lessons before moving on."} Your weakest area is ${{learn:"meaning",lis:"listening",spk:"speaking"}[low]}. ${low==="lis"?"Try a listening dialogue and dictation.":low==="spk"?"Use Speak mode in recall style and the daily review.":"Do the daily review and the lesson quizzes."}</div><button class="pri" data-a="pgx" style="margin-top:12px">Back to progress</button>`}
+  const it=s.L[s.i],c=it.c,hd=`<p class="mut">Question ${s.i+1} of 15 · ${{learn:"meaning",lis:"listening",spk:"speaking"}[it.t]}</p>`;
+  if(it.t==="spk")return hd+`<div class="card"><p class="mut">Say this in French</p><div class="fr" style="font-size:24px">${c.e}</div>${s.p!==null?`<div class="fr">${c.f}</div><p class="${s.p?"":"cor"}">${s.r!==null?Math.round(s.r*100)+"% match. You said: "+esc(s.h):"Answer shown"}</p>`:""}</div>`+(s.p===null?`<div class="row"><button class="pri" data-a="mic5">Speak</button><button data-a="tshow">Show answer</button></div><div class="row" style="margin-top:8px"><textarea id="ttyped" rows="1" class="grow" placeholder="Or type it"></textarea><button data-a="tchk">Check</button></div>`:`<button class="pri" data-a="tnext">Next</button>`);
+  return hd+`<div class="card">${it.t==="lis"?`<div class="row"><button class="pri" data-a="tsay">Play</button><button data-a="tslow">Slow</button></div>${s.p!==null?`<div class="fr">${c.f}</div>`:""}`:`<div class="fr">${c.f}</div><button data-a="tsay">Listen</button>`}</div>`+it.o.map((o,k)=>`<button class="opt ${s.p===null?"":o===c.e?"good":s.p===k?"bad":""}" data-a="tans:${k}">${o}</button>`).join("")+(s.p!==null?`<button class="pri" data-a="tnext">Next</button>`:"")}
+function chatV(){
+  if(!S.sc)return `<h1>Talk to Camille.</h1><p class="mut">Pick your level and a situation. Camille speaks at that level, translates, and corrects each of your replies.</p><div class="tabs">${["A1","A2","B1"].map(l=>`<button class="${S.lvl===l?"on":""}" data-a="lvl:${l}">${l}</button>`).join("")}</div>`+SC.map(s=>`<button class="unit" data-a="sc:${esc(s)}"><h2>${s}</h2></button>`).join("");
+  return `<div class="row"><button data-a="leave">Change situation</button><span class="mut">${S.sc}</span></div><div id="log"></div><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2">Speak</button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div>`;
+}
+function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?"":`<div class="msg ${m.r}">${m.t.split("\n").filter(x=>x.trim()).map(x=>`<p class="${/^correction/i.test(x)?"cor":/^\(/.test(x)?"tr":""}">${esc(x)}</p>`).join("")}${m.r==="a"?`<button data-a="sayi:${i}">Listen</button>`:""}</div>`).join("")+(S.busy&&!S.msgs.at(-1)?.t?'<p class="mut">Thinking…</p>':"")}
+function render(){
+  app.innerHTML=speedBar()+(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="prog"?progV():S.u===null?home():unitV());
+  $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
+  if(S.tab==="chat")log();setMic(micOn);
+}
+
+/* AI actions */
+async function aiFeedback(){
+  const c=U[S.u].c[S.sp%U[S.u].c.length];S.busy=true;S.fb="Thinking…";render();
+  try{const r=await SM(`You are a kind French tutor for an absolute beginner who speaks English. Target phrase: "${c.f}" (meaning: ${c.e}). The learner said or typed: "${S.heard}". In at most 60 words: say whether it is correct, give the corrected French if needed, explain any mistake simply, and add one pronunciation tip using English-style respelling. Plain text, no markdown.`,{modelTier:"quick",cache:false});S.fb=r.text}catch(e){S.fb=errMsg(e.code||"none")}
+  S.busy=false;render();
+}
+const OPEN={"Order at a café":["Bonjour ! Qu’est-ce que vous voulez boire ?","(Hello! What would you like to drink?)"],"Meet someone new":["Salut ! Je m’appelle Camille. Et toi, comment tu t’appelles ?","(Hi! My name is Camille. And you, what’s your name?)"],"Ask for directions":["Bonjour ! Vous êtes perdu ? Où voulez-vous aller ?","(Hello! Are you lost? Where do you want to go?)"],"Shop at a market":["Bonjour ! Qu’est-ce que je vous sers aujourd’hui ?","(Hello! What can I get you today?)"],"Talk about your family":["Parle-moi de ta famille. Tu as des frères ou des sœurs ?","(Tell me about your family. Do you have brothers or sisters?)"],"Plan a trip":["Où est-ce que tu veux voyager cette année ?","(Where do you want to travel this year?)"],"Describe your weekend (past tense)":["Qu’est-ce que tu as fait ce week-end ?","(What did you do this weekend?)"],"Give your opinion on a topic":["Je pense que les réseaux sociaux sont utiles. Et toi, qu’en penses-tu ?","(I think social media is useful. And you, what do you think?)"]};
+function openChat(o){S.turns=[{role:"user",content:"Start the scene."}];S.msgs=[{r:"u",t:"",h:1}];if(o){const t=o.join("\n");S.turns.push({role:"assistant",content:t});S.msgs.push({r:"a",t});render();say(o[0])}else{render();send()}}
+async function send(text){
+  if(S.busy)return;
+  if(!SM)return toast(errMsg("none"));
+  if(text){S.turns.push({role:"user",content:text});S.msgs.push({r:"u",t:text})}
+  const RULES=`You are Camille, a friendly French tutor. Scenario: "${S.sc}".${S.vw?` Vocabulary to practise: ${S.vw}. Work these words into the conversation, ask the learner to use them, and explain any word they miss.`:""} The learner's CEFR level is ${S.lvl} and they speak English. Use only vocabulary and grammar that fit that level (A1: present tense only; A2: add past and future; B1: add imperfect, conditional and opinions). Reply in exactly this format, plain text, no markdown, at most 4 lines. Line 1: your reply in French at the learner's level (one or two short sentences) that keeps the scene going with a question. Line 2: the English translation in parentheses. If the learner's last message had mistakes, line 3 starts with "Correction:" and gives the corrected French plus a short English reason. If it was perfect, line 3 is "Bravo!". If the learner wrote in English, line 3 gives how to say it in French.`;
+  const m={r:"a",t:""};S.msgs.push(m);S.busy=true;render();
+  try{const r=await SM([{role:"user",content:RULES},...S.turns],{cache:false,modelTier:"quick",onText:({text})=>{m.t=text;log()}});m.t=r.text;S.turns.push({role:"assistant",content:r.text});say(r.text.split("\n")[0])}
+  catch(e){S.msgs.pop();toast(errMsg(e.code||"none"));if(text){S.turns.pop();S.msgs.pop();S.draft=text}}
+  S.busy=false;render();
+}
+function check(t){const cc=U[S.u].c[S.sp%U[S.u].c.length];S.heard=t;S.score=sim(t,cc.f);S.fb="";act("spk");if(S.score<.8)sMiss(cc.id);render()}
+
+/* events */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const[a,v]=b.dataset.a.split(/:(.*)/s),u=S.u!==null?U[S.u]:null,c=u&&u.c[(S.m==="speak"?S.sp:S.i)%u.c.length];
+  if(a==="tab"){S.tab=v;S.u=null;if(v==="prog")S.pg="home"}
+  else if(a==="open"){S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;S.m="cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
+  else if(a==="pt"){const ix=[...new Set(Array.from({length:14},(_,k)=>1+Math.round(k*(U.length-2)/13)))],L=ix.map(k=>{const c=shuf(U[k].c)[0];return{c,u:k,ok:false,o:shuf([c.e,...shuf(ALL.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)])}});S.pt={L,i:0,s:0,p:null}}
+  else if(a==="pta"){const p=S.pt,it=p.L[p.i];if(p.p===null){p.p=+v;if(it.o[+v]===it.c.e){p.s++;it.ok=true}}}
+  else if(a==="ptn"){S.pt.i++;S.pt.p=null}
+  else if(a==="ptx")S.pt=null;
+  else if(a==="lvl")S.lvl=v;
+  else if(a==="pg"){S.pg=v;if(v==="review"){startReview();render();const f=S.rv.L[0];if(f&&f.t==="lis")say(CM.get(f.id).f);return}if(v==="dict"){S.dc=null;render();say(S.dc.c.f);return}if(v==="dlg")S.dl=null;if(v==="test")S.ts=null}
+  else if(a==="pgx"){S.pg="home";S.rv=S.dc=S.dl=S.ts=null;speechSynthesis&&speechSynthesis.cancel()}
+  else if(a==="rsay"){say(CM.get(S.rv.L[S.rv.i].id).f);return}
+  else if(a==="rslow"){say(CM.get(S.rv.L[S.rv.i].id).f,.55);return}
+  else if(a==="rans"){const r=S.rv,it=r.L[r.i],cc=CM.get(it.id);if(r.p===null){r.p=+v;const ok=it.o[+v]===cc.e;if(ok)r.s++;sGrade(cc.id,ok);act("lis")}}
+  else if(a==="rchk"){const t=$("#rtyped").value.trim();if(!t||S.rv.p!==null)return;rGrade(t)}
+  else if(a==="mic4"){mic(t=>{if(S.rv&&S.rv.p===null)rGrade(t);render()});return}
+  else if(a==="rshow"){const r=S.rv;if(r.p===null){r.p=false;r.sc=null;sGrade(r.L[r.i].id,false)}}
+  else if(a==="rnext"){const r=S.rv;r.i++;r.p=null;r.sc=null;r.h="";render();const n=r.L[r.i];if(n&&n.t==="lis")say(CM.get(n.id).f);return}
+  else if(a==="dsay2"){say(S.dc.c.f);return}
+  else if(a==="dslow2"){say(S.dc.c.f,.55);return}
+  else if(a==="dcchk"){const d=S.dc,t=$("#dctyped").value.trim();if(!t||d.r!==null)return;const st=x=>x.toLowerCase().replace(/[.,!?«»“”"]/g,"").replace(/’/g,"'").replace(/\s+/g," ").trim();d.n++;d.r=st(t)===st(d.c.f)?"ok":norm(t)===norm(d.c.f)?"acc":"no";if(d.r==="no")sMiss(d.c.id);else d.ok++;act("lis")}
+  else if(a==="dcshow"){const d=S.dc;if(d.r===null){d.r="no";d.n++;sMiss(d.c.id)}}
+  else if(a==="dcnext"){const d=S.dc;d.c=shuf(tsPool())[0];d.r=null;render();say(d.c.f);return}
+  else if(a==="gopen"){S.dl={i:+v,q:0,s:0,p:null,o:null};render();playDlg(DLG[+v]);return}
+  else if(a==="gplay"){playDlg(DLG[S.dl.i]);return}
+  else if(a==="gslow"){playDlg(DLG[S.dl.i],1);return}
+  else if(a==="gans"){const d=S.dl,q=DLG[d.i].q[d.q];if(d.p===null){d.p=+v;if(d.o[+v]===q[1])d.s++;act("lis")}}
+  else if(a==="gnext"){const d=S.dl,x=DLG[d.i];d.q++;d.p=null;d.o=null;if(d.q>=x.q.length){const pc=Math.round(d.s/x.q.length*100);P.dlg[x.t]=Math.max(P.dlg[x.t]||0,pc);savep()}}
+  else if(a==="gback"){S.dl=null;speechSynthesis&&speechSynthesis.cancel()}
+  else if(a==="tstart"){tsStart()}
+  else if(a==="tans"){const s=S.ts,it=s.L[s.i];if(s.p===null){s.p=+v;const ok=it.o[+v]===it.c.e;if(ok)s.sc[it.t]++;else sMiss(it.c.id);act(it.t==="lis"?"lis":"learn")}}
+  else if(a==="tsay"){say(S.ts.L[S.ts.i].c.f);return}
+  else if(a==="tslow"){say(S.ts.L[S.ts.i].c.f,.55);return}
+  else if(a==="mic5"){mic(t=>{if(S.ts&&S.ts.p===null)tGrade(t);render()});return}
+  else if(a==="tchk"){const t=$("#ttyped").value.trim();if(!t||S.ts.p!==null)return;tGrade(t)}
+  else if(a==="tshow"){const s=S.ts;if(s.p===null){s.p=false;s.r=null;sMiss(s.L[s.i].c.id)}}
+  else if(a==="tnext"){const s=S.ts;s.i++;s.p=null;s.r=null;s.h="";if(s.i>=15)tRec(s);render();const n=s.L[s.i];if(n&&n.t==="lis")say(n.c.f);return}
+  else if(a==="vlv"){S.v.lv=v;S.v.i=0;S.v.qz=null}
+  else if(a==="vm"){S.v.m=v;S.v.i=0;S.v.flip=false;S.v.qz=null}
+  else if(a==="vsay"){say(VOC[+v].fr);return}
+  else if(a==="vask"){if(!SM)return toast(errMsg("none"));vAsk(+v);return}
+  else if(a==="vflip")S.v.flip=!S.v.flip;
+  else if(a==="vdir"){S.v.dir=S.v.dir==="fe"?"ef":"fe";S.v.qz=null}
+  else if(a==="vknow"||a==="vagain"){const L=vf(),w=L[S.v.i%L.length];if(a==="vknow"){K.add("v"+w.i);sAdd("v"+w.i)}else{K.delete("v"+w.i);sMiss("v"+w.i)}act("learn");save();S.v.i++;S.v.flip=false}
+  else if(a==="vans"){const q=S.v.qz;if(q.p===null){q.p=+v;if(q.L[q.i].o[+v].i===q.L[q.i].w.i)q.s++;act("learn")}}
+  else if(a==="vnq"){S.v.qz.i++;S.v.qz.p=null}
+  else if(a==="vretry")S.v.qz=null;
+  else if(a==="vtutor"){const L=vf();if(!L.length)return toast("No words to practise. Change the filters.");if(!SM)return toast(errMsg("none"));const W=shuf(L).slice(0,10);S.vw=W.map(w=>w.fr+" ("+w.en+")").join(", ");if(S.v.lv!=="All")S.lvl=S.v.lv==="A0"?"A1":S.v.lv;S.tab="chat";S.sc="Vocabulary practice";S.draft="";openChat(["Bonjour ! Faisons un exercice de vocabulaire. Utilise le mot « "+W[0].fr+" » dans une phrase.","(Hello! Let’s practise vocabulary. Use the word “"+W[0].fr+"” ("+W[0].en+") in a sentence.)"]);return}
+  else if(a==="lsay"){say(S.ls.L[S.ls.i].c.f);return}
+  else if(a==="lslow"){say(S.ls.L[S.ls.i].c.f,.55);return}
+  else if(a==="lans"){const q=S.ls;if(q.p===null){q.p=+v;const it=q.L[q.i];if(it.o[+v]===it.a)q.s++;else sMiss(it.c.id);act("lis")}}
+  else if(a==="lnext"){S.ls.i++;S.ls.p=null;render();if(S.ls.i<S.ls.L.length)say(S.ls.L[S.ls.i].c.f);return}
+  else if(a==="lretry"){S.ls=null;render();say(S.ls.L[0].c.f);return}
+  else if(a==="bpk"||a==="bun"){const d=S.bd;if(d.r===null){const[x,y]=a==="bpk"?[d.pool,d.pick]:[d.pick,d.pool],k=x.findIndex(z=>z.k===+v);y.push(...x.splice(k,1))}}
+  else if(a==="bchk"){const d=S.bd,f=u.b[d.i][0];d.r=norm(d.pick.map(x=>x.w).join(" "))===norm(f);act("learn");if(d.r)say(f)}
+  else if(a==="brst")bInit(u,S.bd.i);
+  else if(a==="bsay"){say(u.b[S.bd.i][0]);return}
+  else if(a==="bnext")bInit(u,(S.bd.i+1)%u.b.length);
+  else if(a==="dans"){const d=S.dr;if(d.r===null)dAns(u,d.o[+v])}
+  else if(a==="dchk"){const t=$("#dtyped").value.trim();if(!t||S.dr.r!==null)return;dAns(u,t)}
+  else if(a==="mic3"){mic(t=>{const i=$("#dtyped");if(i&&S.dr&&S.dr.r===null){dAns(U[S.u],t);render()}});return}
+  else if(a==="dsay"){const[s,a2]=u.g[S.dr.i%u.g.length];say(s.replace("____",a2).replace(/\(.*?\)/g,""));return}
+  else if(a==="dnext"){S.dr.i++;S.dr.r=null;S.dr.o=null;S.dr.pk=null}
+  else if(a==="back")S.u=null;
+  else if(a==="mode"){S.m=v;S.q=null;S.score=null;S.fb="";S.flip=false;S.ls=S.bd=S.dr=null;if(v==="listen"){render();say(S.ls.L[0].c.f);return}}
+  else if(a==="flip")S.flip=!S.flip;
+  else if(a==="cdir"){S.cd=S.cd==="ef"?"fe":"ef";S.flip=false}
+  else if(a==="smode"){S.sm=S.sm==="recall"?"repeat":"recall";S.score=null;S.fb="";S.heard=""}
+  else if(a==="say"){say(S.pt?S.pt.L[S.pt.i].c.f:S.m==="quiz"?S.q.L[S.q.i].c.f:c.f);return}
+  else if(a==="slow"){say(c.f,.55);return}
+  else if(a==="know"||a==="again"){if(a==="know"){K.add(c.id);sAdd(c.id)}else{K.delete(c.id);sMiss(c.id)}act("learn");save();S.i=(S.i+1)%u.c.length;S.flip=false}
+  else if(a==="ans"){if(S.q.p===null){S.q.p=+v;const it=S.q.L[S.q.i];if(it.o[+v]===it.a)S.q.s++;else sMiss(it.c.id);act("learn")}}
+  else if(a==="nextq"){S.q.i++;S.q.p=null}
+  else if(a==="retry")S.q=null;
+  else if(a==="mic1"){mic(t=>check(t));return}
+  else if(a==="check"){const t=$("#typed").value.trim();if(t)check(t);return}
+  else if(a==="ai"){if(!SM)return toast(errMsg("none"));aiFeedback();return}
+  else if(a==="nextsp"){S.sp++;S.score=null;S.heard="";S.fb=""}
+  else if(a==="sc"){S.vw="";S.sc=v;S.draft="";openChat(OPEN[v]);return}
+  else if(a==="leave"){S.sc=null;S.vw="";speechSynthesis&&speechSynthesis.cancel()}
+  else if(a==="mic2"){mic(t=>{const i=$("#inp");if(i){i.value=(i.value+" "+t).trim();S.draft=i.value}});return}
+  else if(a==="send"){const i=$("#inp"),t=i.value.trim();if(t&&!S.busy){S.draft="";send(t)}return}
+  else if(a==="sayi"){say(S.msgs[+v].t.split("\n")[0]);return}
+  render();
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="inp")S.draft=t.value;else if(t.id==="vq"){S.v.q=t.value;S.v.i=0;S.v.qz=null;$("#vres").innerHTML=vres()}else if(t.id==="spd"){S.rate=+t.value;$("#spv").textContent=S.rate.toFixed(1)+"×"}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="vtp"){S.v.tp=t.value;S.v.i=0;S.v.qz=null;render()}else if(t.id==="spd")say("Bonjour, je m’appelle Camille.")});
+document.addEventListener("keydown",e=>{if(e.target.id==="inp"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$('[data-a="send"]').click()}if(/^v?flip$/.test(e.target.dataset?.a)&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
+/* ---- progress file: link a local file (Chrome/Edge) or download/restore a backup (all browsers) ---- */
+var FS={h:null,name:"",st:"none",ts:"",pend:false,t:0,quiet:false};
+const FSA="showSaveFilePicker" in window&&"showOpenFilePicker" in window;
+const FSTYPES=[{description:"Parlons progress",accept:{"application/json":[".json"]}}];
+const fsStamp=()=>{try{return localStorage.getItem("parlons_ts")||""}catch(e){return ""}};
+const fsStampNow=()=>{try{localStorage.setItem("parlons_ts",new Date().toISOString())}catch(e){}};
+const hasLocal=()=>K.size>0||Object.keys(P.srs).length>0||Object.keys(P.log).length>0||P.tests.length>0;
+const fsData=()=>JSON.stringify({app:"parlons",version:1,saved:fsStamp()||new Date().toISOString(),known:[...K],progress:P},null,2);
+const idbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open("parlons-fs",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbDo(mode,fn){try{const d=await idbOpen();return await new Promise((res,rej)=>{const t=d.transaction("h",mode),r=fn(t.objectStore("h"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}catch(e){return null}}
+function fsDirty(){if(FS.quiet)return;fsStampNow();if(!FS.h||FS.st!=="ready")return;FS.pend=true;clearTimeout(FS.t);FS.t=setTimeout(fsWrite,1500)}
+function fsUi(){if(S.tab==="prog"&&(S.pg||"home")==="home")render()}
+function fsParse(txt){
+  const d=JSON.parse(txt);
+  if(!d||d.app!=="parlons"||!Array.isArray(d.known)||!d.progress||typeof d.progress!=="object")throw new Error("bad file");
+  const o=Object.assign({srs:{},log:{},tests:[],dlg:{}},d.progress),isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+  if(!isO(o.srs))o.srs={};if(!isO(o.log))o.log={};if(!isO(o.dlg))o.dlg={};if(!Array.isArray(o.tests))o.tests=[];
+  return{saved:typeof d.saved==="string"?d.saved:"",K:new Set(d.known.filter(x=>typeof x==="string")),P:o};
+}
+function fsApply(d){
+  FS.quiet=true;K=d.K;P=d.P;save();savep();FS.quiet=false;
+  try{localStorage.setItem("parlons_ts",d.saved||new Date().toISOString())}catch(e){}
+  render();
+}
+async function fsWrite(){
+  if(!FS.h)return;FS.pend=false;
+  try{const w=await FS.h.createWritable();await w.write(fsData());await w.close();FS.st="ready";FS.ts=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
+  catch(e){FS.st="needs"}
+  fsUi();
+}
+async function fsSync(h,explicit){
+  let txt="";
+  try{txt=await(await h.getFile()).text()}catch(e){FS.h=h;FS.name=h.name;FS.st="needs";fsUi();return}
+  if(txt.trim()){
+    let d;
+    try{d=fsParse(txt)}catch(e){toast("That file isn’t a Parlons progress file.");if(!explicit){FS.h=h;FS.name=h.name;FS.st="bad";fsUi()}return}
+    if(explicit){
+      if(hasLocal()&&!confirm("Replace the progress in this browser with the progress in "+h.name+"?"))return;
+      fsApply(d);toast("Loaded progress from "+h.name+".");
+    }else if(d.saved>fsStamp()){fsApply(d);toast("Loaded newer progress from "+h.name+".")}
+  }
+  if(!fsStamp())fsStampNow();
+  FS.h=h;FS.name=h.name;FS.st="ready";await idbDo("readwrite",s=>s.put(h,"file"));await fsWrite();
+}
+async function fsNew(){
+  try{
+    const h=await showSaveFilePicker({suggestedName:"parlons-progress.json",types:FSTYPES});
+    if(!fsStamp())fsStampNow();
+    FS.h=h;FS.name=h.name;FS.st="ready";await idbDo("readwrite",s=>s.put(h,"file"));await fsWrite();toast("Saving progress to "+h.name+".");
+  }catch(e){if(e.name!=="AbortError")toast("Couldn’t create the file.")}
+}
+async function fsOpen(){
+  try{const[h]=await showOpenFilePicker({types:FSTYPES});await fsSync(h,true)}
+  catch(e){if(e.name!=="AbortError")toast("Couldn’t open the file.")}
+}
+async function fsRe(){
+  try{if(await FS.h.requestPermission({mode:"readwrite"})==="granted")await fsSync(FS.h,false);else toast("Permission was not granted.")}
+  catch(e){toast("Couldn’t reconnect to the file.")}
+}
+async function fsOff(){clearTimeout(FS.t);FS.h=null;FS.name="";FS.st="none";FS.pend=false;await idbDo("readwrite",s=>s.delete("file"));fsUi()}
+function fsDownload(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fsData()],{type:"application/json"}));
+  a.download="parlons-progress-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Backup downloaded.");
+}
+function fsImport(){
+  const i=document.createElement("input");i.type="file";i.accept=".json,application/json";
+  i.onchange=async()=>{
+    const f=i.files[0];if(!f)return;
+    try{const d=fsParse(await f.text());if(hasLocal()&&!confirm("Replace the progress in this browser with the progress in "+f.name+"?"))return;fsApply(d);toast("Progress restored.")}
+    catch(e){toast("That file isn’t a Parlons progress file.")}
+  };
+  i.click();
+}
+async function fsInit(){
+  if(!FSA)return;
+  const h=await idbDo("readonly",s=>s.get("file"));if(!h)return;
+  FS.h=h;FS.name=h.name;
+  try{if(await h.queryPermission({mode:"readwrite"})==="granted")await fsSync(h,false);else{FS.st="needs";fsUi()}}
+  catch(e){FS.st="needs";fsUi()}
+}
+function fsV(){
+  const b=(a,t,c)=>`<button${c?` class="${c}"`:""} data-fs="${a}">${t}</button>`,m=t=>`<p class="mut" style="margin-top:10px">${t}</p>`;
+  let h=`<h2 style="margin-top:22px">Backup and sync</h2><div class="card">`;
+  if(!FSA)h+=`<p>Keep a copy of your progress in a file. Your browser can’t save to a file automatically, so download a backup now and then and restore it if you switch device or clear your browser data.</p><div class="row">${b("dl","Download backup","pri")}${b("up","Restore from file")}</div>`;
+  else if(FS.st==="ready")h+=`<p>Saving automatically to <b>${esc(FS.name)}</b>${FS.ts?` (last saved ${FS.ts})`:""}. Your progress is read from this file when you open the app.</p><div class="row">${b("open","Open another file")}${b("off","Stop using this file")}</div>${m("Backup copy:")}<div class="row">${b("dl","Download backup")}${b("up","Restore from file")}</div>`;
+  else if(FS.st==="needs")h+=`<p>Your progress file <b>${esc(FS.name)}</b> is linked, but the browser needs your permission to use it again.</p><div class="row">${b("re","Reconnect","pri")}${b("off","Stop using this file")}</div>`;
+  else if(FS.st==="bad")h+=`<p><b>${esc(FS.name)}</b> isn’t a Parlons progress file, so it was left untouched.</p><div class="row">${b("open","Open another file","pri")}${b("off","Stop using this file")}</div>`;
+  else h+=`<p>Keep your progress in a file on your computer. It saves automatically as you practise and is read back from the file when you open the app.</p><div class="row">${b("new","Create progress file","pri")}${b("open","Open existing file")}</div>${m("Or just keep a copy:")}<div class="row">${b("dl","Download backup")}${b("up","Restore from file")}</div>`;
+  return h+`</div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-fs]");if(!b)return;const a=b.dataset.fs;
+  if(a==="new")fsNew();else if(a==="open")fsOpen();else if(a==="re")fsRe();else if(a==="off")fsOff();else if(a==="dl")fsDownload();else if(a==="up")fsImport();
+});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&FS.pend){clearTimeout(FS.t);fsWrite()}});
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+render();
+fsInit();
+</script>
+</body>
+</html>

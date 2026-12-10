@@ -1,0 +1,50 @@
+// Bump CACHE_VERSION whenever parlons.html or other app files change.
+const CACHE_VERSION = "v3";
+const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
+const FONT_CACHE = "parlons-fonts";
+const APP_FILES = [
+  "./parlons.html",
+  "./manifest.webmanifest",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon.png"
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(APP_CACHE).then((c) => c.addAll(APP_FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("parlons-app-") && k !== APP_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Google Fonts: serve from cache, refresh in the background.
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    e.respondWith(
+      caches.open(FONT_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        const fresh = fetch(req).then((res) => { cache.put(req, res.clone()); return res; }).catch(() => cached);
+        return cached || fresh;
+      })
+    );
+    return;
+  }
+
+  // App files: cache first, falling back to network (and offline to the app shell).
+  if (url.origin === location.origin) {
+    e.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((hit) =>
+        hit || fetch(req).catch(() => (req.mode === "navigate" ? caches.match("./parlons.html") : Response.error()))
+      )
+    );
+  }
+});
