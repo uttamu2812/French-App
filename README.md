@@ -4,7 +4,7 @@ A single-file web app for learning French from complete beginner (A0) to B1.
 
 ## Features
 
-- 57 lessons from A0 to B1
+- 65 lessons from A0 to B1
 - Sound chart in A0: tap to hear letters A to Z, accents, vowel pairs (ou, oi, au, eau, eu, ai…), nasals (an, en, on, in, un…), consonant groups (ch, gn, qu, ill…) and silent letters, plus a short listening practice
 - Searchable A0–B1 vocabulary section
 - Daily spaced-repetition review
