@@ -11,6 +11,11 @@ async function startApp(){
     root.innerHTML='<section class="card"><h1>Content could not be loaded</h1><p>Serve this app over HTTP or HTTPS, then reload. Check that data/content.json is available.</p></section>';
     return;
   }
+  let EX={units:[]};
+  try{
+    const exerciseResponse=await fetch("./data/a1plus_exercises.json");
+    if(exerciseResponse.ok)EX=await exerciseResponse.json();
+  }catch(error){console.warn("Unable to load A1+ exercises",error)}
 const LVN=CONTENT.levels;
 const U=CONTENT.lessons.map(lesson=>({
   id:lesson.id,n:lesson.title,d:lesson.description,lv:lesson.level,
@@ -28,7 +33,7 @@ const ALL=U.flatMap(unit=>unit.c);
 const SC=CONTENT.conversationScenarios.map(scenario=>scenario.title);
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
-const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null}};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null},qs:{unit:"u0",i:0,mode:"exercise",picked:null,answer:"",pickedWords:[],result:null,reading:null,readingIndex:0,readingAnswer:null,readingScore:0}};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
@@ -198,14 +203,66 @@ function tsV(){const s=S.ts;
   const it=s.L[s.i],c=it.c,hd=`<p class="mut">Question ${s.i+1} of 15 · ${{learn:"meaning",lis:"listening",spk:"speaking"}[it.t]}</p>`;
   if(it.t==="spk")return hd+`<div class="card"><p class="mut">Say this in French</p><div class="fr" style="font-size:24px">${c.e}</div>${s.p!==null?`<div class="fr">${c.f}</div><p class="${s.p?"":"cor"}">${s.r!==null?Math.round(s.r*100)+"% match. You said: "+esc(s.h):"Answer shown"}</p>`:""}</div>`+(s.p===null?`<div class="row"><button class="pri" data-a="mic5">Speak</button><button data-a="tshow">Show answer</button></div><div class="row" style="margin-top:8px"><textarea id="ttyped" rows="1" class="grow" placeholder="Or type it"></textarea><button data-a="tchk">Check</button></div>`:`<button class="pri" data-a="tnext">Next</button>`);
   return hd+`<div class="card">${it.t==="lis"?`<div class="row"><button class="pri" data-a="tsay">Play</button><button data-a="tslow">Slow</button></div>${s.p!==null?`<div class="fr">${c.f}</div>`:""}`:`<div class="fr">${c.f}</div><button data-a="tsay">Listen</button>`}</div>`+it.o.map((o,k)=>`<button class="opt ${s.p===null?"":o===c.e?"good":s.p===k?"bad":""}" data-a="tans:${k}">${o}</button>`).join("")+(s.p!==null?`<button class="pri" data-a="tnext">Next</button>`:"")}
+function qsUnit(){return EX.units.find(unit=>unit.id===S.qs.unit)||EX.units[0]}
+function qsAcceptedOk(question,text){
+  const accepted=question.accepted||[question.answer];
+  return accepted.some(answer=>norm(String(answer))===norm(String(text)));
+}
+function qsExerciseV(){
+  const unit=qsUnit();
+  if(!unit)return `<h1>Questions</h1><p class="mut">No A1+ exercises are available.</p>`;
+  const unitTabs=EX.units.map(u=>`<button class="${S.qs.unit===u.id?"on":""}" data-a="qsunit:${u.id}">${u.number}</button>`).join("");
+  const modeTabs=`<div class="tabs"><button class="${S.qs.mode==="exercise"?"on":""}" data-a="qsmode:exercise">Exercises</button><button class="${S.qs.mode==="reading"?"on":""}" data-a="qsmode:reading">Reading</button></div>`;
+  if(S.qs.mode==="reading")return qsReadingV(unit,unitTabs,modeTabs);
+  if(!unit.exercises.length)return `<h1>Questions</h1>${unitTabs}${modeTabs}<p>No exercises yet.</p>`;
+  S.qs.i%=unit.exercises.length;
+  const q=unit.exercises[S.qs.i];
+  let body="";
+  if(q.type==="mcq"){
+    body=q.options.map((option,k)=>`<button class="opt ${S.qs.result===null?"":option===q.answer?"good":S.qs.picked===k?"bad":""}" data-a="qsans:${k}">${esc(option)}</button>`).join("");
+  }else if(q.type==="true_false"){
+    body=[true,false].map(value=>`<button class="opt ${S.qs.result===null?"":value===q.answer?"good":S.qs.picked===value?"bad":""}" data-a="qstf:${value}">${value?"True":"False"}</button>`).join("");
+  }else if(q.type==="order"){
+    const picked=S.qs.pickedWords||[];
+    body=`<div class="card"><p class="mut">Tap the words in the right order.</p><div class="row">${picked.map((word,k)=>`<button class="pri" data-a="qsunpick:${k}">${esc(word)}</button>`).join("")}</div></div><div class="row">${q.words.map((word,k)=>picked.includes(word)&&q.words.slice(0,k).filter(w=>w===word).length>=picked.filter(w=>w===word).length?"":`<button data-a="qspick:${k}">${esc(word)}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button data-a="qsreset">Reset</button><button class="pri" data-a="qscheckorder" ${picked.length!==q.words.length?"disabled":""}>Check</button></div>`;
+  }else if(q.type==="match"){
+    body=q.pairs.map((pair,k)=>`<div class="row" style="margin-bottom:8px"><b class="grow">${esc(pair.left)}</b><select data-match="${k}" aria-label="Match ${esc(pair.left)}">${["Choose…",...q.pairs.map(p=>p.right)].map(right=>`<option ${S.qs.match?.[k]===right?"selected":""}>${esc(right)}</option>`).join("")}</select></div>`).join("")+`<button class="pri" data-a="qscheckmatch">Check matches</button>`;
+  }else{
+    body=`${q.type==="listen"?`<div class="row"><button class="pri" data-a="qslisten">Play French</button><button data-a="qsslows">Slow</button></div>`:""}<textarea id="qsanswer" rows="2" placeholder="${q.type==="listen"?"Type what you hear":q.type==="translate"?"Type the French translation":"Type the answer"}">${esc(S.qs.answer||"")}</textarea><button class="pri" data-a="qscheck" style="margin-top:8px">Check</button>`;
+  }
+  let result="";
+  if(S.qs.result!==null)result=`<div class="fb"><b>${S.qs.result?"Correct!":"Not quite."}</b> ${S.qs.result?"":`Answer: ${esc(q.answer)}`}</div><p class="mut">${esc(q.explanation||"")}</p><button class="pri" data-a="qsnext">Next question</button>`;
+  return `<h1>Questions</h1><p class="mut">A1+ · Unit 0–9</p><div class="tabs">${unitTabs}</div>${modeTabs}<h2 style="margin-top:14px">${unit.number}. ${esc(unit.title)}</h2><p class="mut">${esc(unit.topics.join(" · "))}</p><p class="mut">Question ${S.qs.i+1} of ${unit.exercises.length}</p><div class="card"><p>${esc(q.prompt)}</p>${body}</div>${result}`;
+}
+function qsReadingV(unit,unitTabs,modeTabs){
+  const reading=unit.readings?.[S.qs.readingIndex||0];
+  if(!reading)return `<h1>Questions</h1><div class="tabs">${unitTabs}</div>${modeTabs}<p>No reading is available for this unit.</p>`;
+  if(S.qs.readingResult===undefined)S.qs.readingResult=null;
+  S.qs.readingAnswer=S.qs.readingAnswer||0;
+  const question=reading.questions[S.qs.readingAnswer];
+  let body="";
+  if(question.type==="mcq"){
+    body=question.options.map((option,k)=>`<button class="opt ${S.qs.readingResult===null?"":option===question.answer?"good":S.qs.readingPicked===k?"bad":""}" data-a="qsrans:${k}">${esc(option)}</button>`).join("");
+  }else if(question.type==="true_false"){
+    body=[true,false].map(value=>`<button class="opt ${S.qs.readingResult===null?"":value===question.answer?"good":S.qs.readingPicked===value?"bad":""}" data-a="qsrtof:${value}">${value?"True":"False"}</button>`).join("");
+  }else{
+    body=`<textarea id="qsreadinganswer" rows="2" placeholder="Answer from the text">${esc(S.qs.readingText||"")}</textarea><button class="pri" data-a="qsrcheck" style="margin-top:8px">Check</button>`;
+  }
+  let result="";
+  if(S.qs.readingResult!==null)result=`<div class="fb"><b>${S.qs.readingResult?"Correct!":"Not quite."}</b> ${S.qs.readingResult?"":`Answer: ${esc(question.answer)}`}</div><button class="pri" data-a="qsrnext">Next reading question</button>`;
+  return `<h1>Questions</h1><p class="mut">A1+ · Reading comprehension</p><div class="tabs">${unitTabs}</div>${modeTabs}<h2>${esc(reading.title)}</h2><div class="card"><p>${esc(reading.text)}</p></div><p class="mut">Question ${S.qs.readingAnswer+1} of ${reading.questions.length}</p><div class="card"><p>${esc(question.prompt)}</p>${body}</div>${result}`;
+}
+function qsReset(){
+  S.qs.picked=null;S.qs.answer="";S.qs.pickedWords=[];S.qs.result=null;S.qs.match=null;
+}
 function chatV(){
   if(!S.sc)return `<h1>Talk to Camille.</h1><p class="mut">Pick your level and a situation. Camille speaks at that level, translates, and corrects each of your replies.</p><div class="tabs">${["A1","A2","B1"].map(l=>`<button class="${S.lvl===l?"on":""}" data-a="lvl:${l}">${l}</button>`).join("")}</div>`+SC.map(s=>`<button class="unit" data-a="sc:${esc(s)}"><h2>${s}</h2></button>`).join("");
   return `<div class="row"><button data-a="leave">Change situation</button><span class="mut">${S.sc}</span></div><div id="log"></div><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2">Speak</button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div>`;
 }
 function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?"":`<div class="msg ${m.r}">${m.t.split("\n").filter(x=>x.trim()).map(x=>`<p class="${/^correction/i.test(x)?"cor":/^\(/.test(x)?"tr":""}">${esc(x)}</p>`).join("")}${m.r==="a"?`<button data-a="sayi:${i}">Listen</button>`:""}</div>`).join("")+(S.busy&&!S.msgs.at(-1)?.t?'<p class="mut">Thinking…</p>':"")}
 function render(){
-  app.innerHTML=speedBar()+(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="prog"?progV():S.u===null?home():unitV());
-  $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
+  app.innerHTML=speedBar()+(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?qsExerciseV():S.tab==="prog"?progV():S.u===null?home():unitV());
+  $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-questions").className=S.tab==="questions"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
   if(S.tab==="chat")log();setMic(micOn);
 }
 
@@ -253,6 +310,23 @@ function msNext(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const[a,v]=b.dataset.a.split(/:(.*)/s),u=S.u!==null?U[S.u]:null,c=u&&u.c[(S.m==="speak"?S.sp:S.i)%u.c.length];
   if(a==="tab"){S.tab=v;S.u=null;if(v==="prog")S.pg="home"}
+  else if(a==="qsunit"){S.qs.unit=v;S.qs.i=0;S.qs.readingIndex=0;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
+  else if(a==="qsmode"){S.qs.mode=v;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
+  else if(a==="qsans"){const unit=qsUnit(),q=unit.exercises[S.qs.i];if(S.qs.result===null){S.qs.picked=+v;S.qs.result=q.options[+v]===q.answer}}
+  else if(a==="qstf"){const unit=qsUnit(),q=unit.exercises[S.qs.i];if(S.qs.result===null){S.qs.picked=v==="true";S.qs.result=S.qs.picked===q.answer}}
+  else if(a==="qspick"){const unit=qsUnit(),q=unit.exercises[S.qs.i],word=q.words[+v];S.qs.pickedWords.push(word)}
+  else if(a==="qsunpick"){S.qs.pickedWords.splice(+v,1)}
+  else if(a==="qsreset"){S.qs.pickedWords=[];S.qs.result=null}
+  else if(a==="qscheckorder"){const unit=qsUnit(),q=unit.exercises[S.qs.i];S.qs.result=S.qs.pickedWords.join(" ")===q.answer}
+  else if(a==="qscheckmatch"){const unit=qsUnit(),q=unit.exercises[S.qs.i];const values=[...document.querySelectorAll("[data-match]")].map(select=>select.value);S.qs.result=q.pairs.every((pair,k)=>values[k]===q.answer[pair.left])}
+  else if(a==="qslisten"){const unit=qsUnit(),q=unit.exercises[S.qs.i];say(q.audio_text)}
+  else if(a==="qsslows"){const unit=qsUnit(),q=unit.exercises[S.qs.i];say(q.audio_text,.55)}
+  else if(a==="qscheck"){const unit=qsUnit(),q=unit.exercises[S.qs.i],text=($("#qsanswer")||{value:S.qs.answer||""}).value.trim();S.qs.answer=text;S.qs.result=q.type==="mcq"?false:qsAcceptedOk(q,text)}
+  else if(a==="qsnext"){const unit=qsUnit();S.qs.i=(S.qs.i+1)%unit.exercises.length;qsReset()}
+  else if(a==="qsrans"){const unit=qsUnit(),reading=unit.readings[S.qs.readingIndex||0],q=reading.questions[S.qs.readingAnswer];if(S.qs.readingResult===null){S.qs.readingPicked=+v;S.qs.readingResult=q.options[+v]===q.answer}}
+  else if(a==="qsrtof"){const unit=qsUnit(),reading=unit.readings[S.qs.readingIndex||0],q=reading.questions[S.qs.readingAnswer],value=v==="true";if(S.qs.readingResult===null){S.qs.readingPicked=value;S.qs.readingResult=value===q.answer}}
+  else if(a==="qsrcheck"){const unit=qsUnit(),reading=unit.readings[S.qs.readingIndex||0],q=reading.questions[S.qs.readingAnswer],text=($("#qsreadinganswer")||{value:S.qs.readingText||""}).value.trim();S.qs.readingText=text;S.qs.readingResult=qsAcceptedOk(q,text)}
+  else if(a==="qsrnext"){const unit=qsUnit(),reading=unit.readings[S.qs.readingIndex||0];S.qs.readingAnswer=(S.qs.readingAnswer+1)%reading.questions.length;S.qs.readingResult=null;S.qs.readingPicked=null;S.qs.readingText=""}
   else if(a==="learnlv"){S.learnLevel=v;S.pt=null}
   else if(a==="mslv"){S.ms.lv=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
   else if(a==="msmode"){S.ms.mode=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
