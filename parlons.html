@@ -39,6 +39,7 @@ nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-conte
 nav button{flex:1;max-width:190px;border:0;background:none;font-weight:650;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:5px 8px;border-radius:10px}
 nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav .on{color:var(--blue);background:var(--soft)}
+nav button span{white-space:nowrap}
 .opt{display:block;width:100%;text-align:left;margin:8px 0}
 .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
 .bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
@@ -80,6 +81,7 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
 <nav aria-label="Primary">
   <button data-a="tab:learn" id="t-learn" aria-label="Learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 0 3 20.5z"/><path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h3.5A2.5 2.5 0 0 1 21 20.5z"/></svg><span>Learn</span></button>
   <button data-a="tab:vocab" id="t-vocab" aria-label="Vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h6"/></svg><span>Vocabulary</span></button>
+  <button data-a="tab:sentences" id="t-sentences" aria-label="Make sentences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8M8 12h6"/></svg><span>Sentences</span></button>
   <button data-a="tab:prog" id="t-prog" aria-label="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
   <button data-a="tab:chat" id="t-chat" aria-label="Tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M8 10h8M8 14h5"/></svg><span>Tutor</span></button>
 </nav>
@@ -1026,7 +1028,7 @@ const ALL=U.flatMap(u=>u.c);
 const SC=["Order at a café","Meet someone new","Ask for directions","Shop at a market","Talk about your family","Plan a trip","At the airport","Describe how you feel","Describe your weekend (past tense)","Give your opinion on a topic"];
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
-const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:""};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null}};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
@@ -1145,6 +1147,40 @@ function unitV(){
   const u=U[S.u],tabs=["cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
   return `<div class="lesson-header"><div><button class="back-button" data-a="back" aria-label="Back to lessons">← Lessons</button><h1 style="margin-top:14px">${u.n}</h1><p class="mut">${u.d}</p></div></div><div class="tabs mode-tabs">${tabs}</div>`+(S[S.m+"V"]?S[S.m+"V"](u):"");
 }
+function msPool(lv){
+  const pool=[],seen=new Set();
+  U.filter(u=>u.lv===lv).forEach(u=>{
+    u.b.forEach(b=>{
+      const f=b[0],e=b[1];
+      if(f&&e){const k=norm(f);if(!seen.has(k)){seen.add(k);pool.push({f,e,n:u.n})}}
+    });
+    u.c.forEach(c=>{
+      if(c.f&&c.e&&c.f.trim().split(/\s+/).length>=2){
+        const k=norm(c.f);
+        if(!seen.has(k)){seen.add(k);pool.push({f:c.f,e:c.e,n:u.n})}
+      }
+    });
+  });
+  return pool;
+}
+function msV(){
+  const s=S.ms,pool=msPool(s.lv),total=pool.length;
+  if(!pool.length)return `<h1>Make sentences</h1><div class="tabs">${["A0","A1","A2","B1"].map(l=>`<button class="${s.lv===l?"on":""}" data-a="mslv:${l}">${l}</button>`).join("")}</div><div class="card"><p>No sentences are available for this level yet.</p></div>`;
+  s.i%=total;
+  const c=pool[s.i];
+  const levels=`<div class="tabs">${["A0","A1","A2","B1"].map(l=>`<button class="${s.lv===l?"on":""}" data-a="mslv:${l}">${l}</button>`).join("")}</div>`;
+  const modes=`<div class="tabs mode-tabs">${[["write","Write sentence"],["speak","Speak sentence"],["listen","Listen sentence"]].map(([m,t])=>`<button class="${s.mode===m?"on":""}" data-a="msmode:${m}">${t}</button>`).join("")}</div>`;
+  let body="";
+  if(s.mode==="write"){
+    body=`<p class="mut">Sentence ${s.i+1} of ${total} · ${c.n}</p><div class="card"><p class="mut">Write this sentence in French</p><div class="fr" style="font-size:24px">${esc(c.e)}</div><textarea id="msanswer" rows="3" placeholder="Type the French sentence">${esc(s.answer)}</textarea><div class="row" style="margin-top:10px"><button class="pri" data-a="mscheck">Check sentence</button><button data-a="msnext">Next</button></div>${s.score!==null?`<div class="fb"><b>${Math.round(s.score*100)}% match.</b> ${esc(s.feedback)}</div><p><b>Model:</b> ${esc(c.f)}</p><div class="row"><button data-a="msay">Listen</button><button data-a="msslow">Slow</button></div>`:""}</div>`;
+  }else if(s.mode==="speak"){
+    body=`<p class="mut">Sentence ${s.i+1} of ${total} · ${c.n}</p><div class="card"><p class="mut">Say this sentence in French</p><div class="fr" style="font-size:24px">${esc(c.e)}</div><div class="row"><button data-a="msay">Listen model</button><button data-a="msslow">Slow</button><button class="pri" data-a="msmic">Speak</button></div><p class="mut" style="margin-top:12px">Speech didn’t work? Type what you said:</p><div class="row"><textarea id="msheard" rows="2" class="grow" placeholder="Type in French">${esc(s.heard)}</textarea><button data-a="mscheck">Check</button></div>${s.score!==null?`<div class="fb"><b>${Math.round(s.score*100)}% match.</b> ${esc(s.feedback)}</div><p><b>Model:</b> ${esc(c.f)}</p><button class="pri" data-a="msnext">Next sentence</button>`:""}</div>`;
+  }else{
+    if(!s.options)s.options=shuf([c.e,...shuf(pool.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)]);
+    body=`<p class="mut">Listen sentence ${s.i+1} of ${total} · ${c.n}</p><div class="card"><div class="row"><button class="pri" data-a="msay">Play French sentence</button><button data-a="msslow">Slow</button></div>${s.p!==null?`<div class="fr" style="font-size:22px">${esc(c.f)}</div>`:""}</div>${s.options.map((o,k)=>`<button class="opt ${s.p===null?"":o===c.e?"good":s.p===k?"bad":""}" data-a="msans:${k}">${esc(o)}</button>`).join("")}${s.p!==null?`<div class="row" style="margin-top:12px"><button class="pri" data-a="msnext">Next sentence</button></div>`:""}`;
+  }
+  return `<h1>Make sentences</h1><p class="mut">Practise real sentence content at every level.</p>${levels}${modes}${body}`;
+}
 S.cardsV=u=>{const c=u.c[S.i];return `<p class="mut">${S.i+1} of ${u.c.length}</p><div class="card" data-a="flip" tabindex="0" style="cursor:pointer">${S.cd==="ef"?`<div class="fr" style="font-size:24px">${c.e}</div>`:`<div class="fr">${c.f}</div>`}${S.flip?(S.cd==="ef"?`<div class="fr">${c.f}</div>`:"")+`<div class="pron">${c.p||""}</div>`+(S.cd==="ef"?"":`<p>${c.e}</p>`)+(c.n?`<p class="mut">${c.n}</p>`:""):`<p class="mut">Tap to reveal</p>`}</div><div class="row"><button data-a="say">Listen</button><button data-a="slow">Slow</button><button data-a="cdir">${S.cd==="ef"?"English first":"French first"}</button><span class="grow"></span><button data-a="again">Again</button><button class="pri" data-a="know">Got it</button></div>`};
 S.quizV=u=>{
   if(!S.q){S.q={L:mkQ(u,30,["fe","ef"]),i:0,s:0,p:null}}
@@ -1226,8 +1262,8 @@ function chatV(){
 }
 function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?"":`<div class="msg ${m.r}">${m.t.split("\n").filter(x=>x.trim()).map(x=>`<p class="${/^correction/i.test(x)?"cor":/^\(/.test(x)?"tr":""}">${esc(x)}</p>`).join("")}${m.r==="a"?`<button data-a="sayi:${i}">Listen</button>`:""}</div>`).join("")+(S.busy&&!S.msgs.at(-1)?.t?'<p class="mut">Thinking…</p>':"")}
 function render(){
-  app.innerHTML=speedBar()+(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="prog"?progV():S.u===null?home():unitV());
-  $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
+  app.innerHTML=speedBar()+(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="prog"?progV():S.u===null?home():unitV());
+  $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
   if(S.tab==="chat")log();setMic(micOn);
 }
 
@@ -1250,11 +1286,39 @@ async function send(text){
   S.busy=false;render();
 }
 function check(t){const cc=U[S.u].c[S.sp%U[S.u].c.length];S.heard=t;S.score=sim(t,cc.f);S.fb="";act("spk");if(S.score<.8)sMiss(cc.id);render()}
+function msCheck(t){
+  const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];
+  if(!c)return;
+  S.ms.answer=t;
+  S.ms.heard=t;
+  S.ms.score=sim(t,c.f);
+  S.ms.feedback=S.ms.score>=.8?"Great sentence.":"Review the word order and accents, then try again.";
+  act(S.ms.mode==="listen"?"lis":"learn");
+  render();
+}
+function msNext(){
+  const pool=msPool(S.ms.lv);
+  if(pool.length)S.ms.i=(S.ms.i+1)%pool.length;
+  S.ms.answer="";
+  S.ms.heard="";
+  S.ms.score=null;
+  S.ms.feedback="";
+  S.ms.p=null;
+  S.ms.options=null;
+}
 
 /* events */
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const[a,v]=b.dataset.a.split(/:(.*)/s),u=S.u!==null?U[S.u]:null,c=u&&u.c[(S.m==="speak"?S.sp:S.i)%u.c.length];
   if(a==="tab"){S.tab=v;S.u=null;if(v==="prog")S.pg="home"}
+  else if(a==="mslv"){S.ms.lv=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
+  else if(a==="msmode"){S.ms.mode=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
+  else if(a==="msay"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f)}
+  else if(a==="msslow"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f,.55)}
+  else if(a==="mscheck"){const t=S.ms.mode==="write"?($("#msanswer")||{value:""}).value.trim():($("#msheard")||{value:""}).value.trim();if(t)msCheck(t)}
+  else if(a==="msmic"){mic(t=>msCheck(t))}
+  else if(a==="msans"){const s=S.ms,pool=msPool(s.lv),c=pool[s.i%pool.length];if(s.p===null){s.p=+v;if(s.options[+v]===c.e){act("lis");s.feedback="Correct meaning."}}}
+  else if(a==="msnext"){msNext();render();if(S.ms.mode==="listen"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f)}return}
   else if(a==="open"){S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;S.m="cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
   else if(a==="pt"){const ix=[...new Set(Array.from({length:14},(_,k)=>1+Math.round(k*(U.length-2)/13)))],L=ix.map(k=>{const c=shuf(U[k].c)[0];return{c,u:k,ok:false,o:shuf([c.e,...shuf(ALL.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)])}});S.pt={L,i:0,s:0,p:null}}
   else if(a==="pta"){const p=S.pt,it=p.L[p.i];if(p.p===null){p.p=+v;if(it.o[+v]===it.c.e){p.s++;it.ok=true}}}

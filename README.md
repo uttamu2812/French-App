@@ -10,6 +10,7 @@ A single-file web app for learning French from complete beginner (A0) to B1.
 - Daily spaced-repetition review
 - Flashcards with audio
 - Listening dialogues and dictation
+- Make-sentence practice from A0 to B1: write, speak and listen to real lesson sentences
 - Short quizzes, sentence-building and grammar drills
 - Speaking practice
 - Conversation tutor with everyday role-plays (e.g. ordering at a café)
