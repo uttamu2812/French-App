@@ -5,37 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parlons: French from zero</title>
 <meta name="claude:search" content="A French learning app from complete beginner (A0) to B1 with 57 lessons, a searchable A0 to B1 vocabulary section, a daily spaced-repetition review, listening dialogues, dictation, daily goals and weekly progress checks: flashcards with audio, listening practice, short quizzes, sentence-building and grammar drills, speaking practice with AI correction, and a conversation tutor that role-plays everyday situations like ordering at a café. Similar to Duolingo or a phrasebook with a personal tutor.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#f1f4f9;--card:#fff;--ink:#14213d;--mut:#5b6784;--blue:#2748a6;--red:#d9363e;--ok:#1f8a5b;--line:#d8dfec;--onb:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#17223b;--mut:#66728a;--blue:#3659b7;--red:#d9363e;--ok:#23845d;--line:#dde3ef;--onb:#fff;--soft:#edf2ff;--shadow:0 10px 30px rgba(36,51,87,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#182238;--ink:#eef2fb;--mut:#9aa7c4;--blue:#7f9cf5;--red:#ff7a80;--ok:#4cc38a;--line:#2a3855;--onb:#0f1626;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f1626;--card:#182238;--ink:#eef2fb;--mut:#9aa7c4;--blue:#7f9cf5;--red:#ff7a80;--ok:#4cc38a;--line:#2a3855;--onb:#0f1626;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-main{max-width:640px;margin:0 auto;padding:20px 16px}
-h1{font-size:44px;line-height:1.05;margin:8px 0 6px;font-weight:800}
-h2{font-size:22px;margin:0 0 4px}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque","Avenir Next",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+main{max-width:760px;margin:0 auto;padding:18px 16px 28px}
+h1{font-size:40px;line-height:1.05;margin:8px 0 8px;font-weight:800;letter-spacing:-.035em}
+h2{font-size:20px;line-height:1.25;margin:0 0 4px}
 p{margin:0 0 8px}
 .mut{color:var(--mut)}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;transition:border-color .15s,background .15s,transform .15s}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button.pri{background:var(--blue);color:var(--onb);border-color:var(--blue);font-weight:600}
 button.rec{background:var(--red);color:#fff;border-color:var(--red)}
+button:active{transform:scale(.985)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .grow{flex:1}
-.unit{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px}
+.unit{display:block;width:100%;text-align:left;margin:8px 0;padding:16px;box-shadow:0 1px 0 rgba(36,51,87,.02)}
+.unit:hover{border-color:var(--blue)}
 .bar{height:6px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 18px;margin:14px 0;box-shadow:var(--shadow)}
 .fr{font-size:30px;font-weight:800;line-height:1.2;margin:6px 0}
 .pron{color:var(--blue);font-weight:600}
-.tabs{display:flex;gap:6px;margin:12px 0}
-.tabs{flex-wrap:wrap}.tabs button{flex:1 1 22%;padding:8px}
+.tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto;padding:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-width:74px;padding:8px 12px}
 .tabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;border:0;background:none;font-weight:600;color:var(--mut)}
-nav .on{color:var(--blue)}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 94%,transparent);border-top:1px solid var(--line);padding:7px max(8px,calc((100vw - 760px)/2)) calc(7px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(14px)}
+nav button{flex:1;max-width:190px;border:0;background:none;font-weight:650;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:5px 8px;border-radius:10px}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav .on{color:var(--blue);background:var(--soft)}
 .opt{display:block;width:100%;text-align:left;margin:8px 0}
 .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
 .bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
@@ -44,7 +47,7 @@ nav .on{color:var(--blue)}
 .msg p{margin:0 0 4px}.tr{color:var(--mut)}.cor{color:var(--red);font-weight:600}
 textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
 .fb{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px;margin-top:12px}
-.spd{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:6px}.spd input{flex:1;min-height:32px}.srch,select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 0}.w{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.spd{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mut);margin:-4px 0 12px;padding:8px 10px;background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--line);border-radius:12px}.spd label{white-space:nowrap}.spd input{flex:1;min-height:28px}.srch,select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:8px 0}.w{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .dot{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-size:13px;color:var(--mut)}.dot.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;max-width:90%}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
@@ -53,6 +56,17 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
 .snd b{font-size:22px;line-height:1.15}
 .snd small{color:var(--mut);font-size:13px}
 .snd.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.hero{border-radius:22px;padding:22px 20px;margin:4px 0 18px;background:linear-gradient(135deg,var(--blue),#6d82c7);color:#fff;box-shadow:0 16px 36px rgba(54,89,183,.18)}
+.hero h1{margin:0 0 6px;color:#fff}.hero p{color:rgba(255,255,255,.82);max-width:520px}.hero .mut{color:rgba(255,255,255,.78)}
+.placement{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 22px;background:var(--card)}
+.placement p{margin:0}.placement button{flex:0 0 auto}
+.level-section{margin-top:24px}.level-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}.level-heading h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.lesson-grid{display:grid;grid-template-columns:1fr;gap:8px}.lesson-grid .unit{height:100%;margin:0}
+.lesson-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 12px}.lesson-header h1{font-size:32px;margin:0}.lesson-header .mut{max-width:460px}
+.back-button{padding:8px 12px;min-height:40px}
+.mode-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:10;padding:6px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:14px;backdrop-filter:blur(10px)}
+@media (min-width:700px){.lesson-grid{grid-template-columns:1fr 1fr}.hero{padding:28px}.placement{padding:18px 20px}h1{font-size:44px}}
+@media (max-width:520px){main{padding:12px 12px 24px}h1{font-size:34px}.placement{align-items:flex-start;flex-direction:column}.placement button{width:100%}.unit{padding:14px}.card{padding:20px 16px}.lesson-header h1{font-size:28px}.snd-grid{grid-template-columns:repeat(3,1fr)}.row{flex-wrap:wrap}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#2748a6">
@@ -63,7 +77,12 @@ textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:12px
 <body>
 <main id="app"></main>
 <div id="toast" role="status"></div>
-<nav><button data-a="tab:learn" id="t-learn">Learn</button><button data-a="tab:vocab" id="t-vocab">Vocabulary</button><button data-a="tab:prog" id="t-prog">Progress</button><button data-a="tab:chat" id="t-chat">Tutor</button></nav>
+<nav aria-label="Primary">
+  <button data-a="tab:learn" id="t-learn" aria-label="Learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5.5A2.5 2.5 0 0 0 3 20.5z"/><path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h3.5A2.5 2.5 0 0 1 21 20.5z"/></svg><span>Learn</span></button>
+  <button data-a="tab:vocab" id="t-vocab" aria-label="Vocabulary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h6"/></svg><span>Vocabulary</span></button>
+  <button data-a="tab:prog" id="t-prog" aria-label="Progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></button>
+  <button data-a="tab:chat" id="t-chat" aria-label="Tutor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/><path d="M8 10h8M8 14h5"/></svg><span>Tutor</span></button>
+</nav>
 <script>
 const RAW=[
 ["A0"],
@@ -1051,12 +1070,21 @@ function home(){
   if(S.pt)return ptV();
   if(S.sn)return sndV();
   const tot=ALL.length,kn=ALL.filter(c=>K.has(c.id)).length;
-  return `<h1>Bonjour.</h1><p class="mut">Start from zero. Hear each phrase, say it out loud, and get corrected. ${kn} of ${tot} phrases learned.</p><button class="pri" data-a="pt">Start here: 14-question placement check</button><p class="mut" style="margin-top:8px">Not sure where to begin? This check recommends your first lesson. Each lesson also ends with its own quiz.</p>`+
-  U.map((u,i)=>{const k=u.c.filter(c=>K.has(c.id)).length;return (i&&U[i-1].lv===u.lv?"":`<h2 style="margin-top:22px">${LVN[u.lv]}</h2>`)+`<button class="unit" data-a="open:${i}"><h2>Lesson ${i+1}: ${u.n}</h2><span class="mut">${u.d}</span><div class="bar"><i style="width:${k/u.c.length*100}%"></i></div></button>`}).join("").replace("A0 · Absolute beginner</h2>","A0 · Absolute beginner</h2>"+sndEntry());
+  const placement=`<section class="placement" aria-label="Placement check"><div><h2>Find your starting point</h2><p class="mut">A 14-question check can recommend the right first lesson.</p></div><button class="pri" data-a="pt">Start check</button></section>`;
+  const levels=["A0","A1","A2","B1"].map(lv=>{
+    const start=U.findIndex(u=>u.lv===lv);
+    if(start<0)return "";
+    const cards=U.map((u,i)=>u.lv===lv?{u,i}:null).filter(Boolean).map(({u,i})=>{
+      const k=u.c.filter(c=>K.has(c.id)).length;
+      return `<button class="unit" data-a="open:${i}" aria-label="Lesson ${i+1}: ${esc(u.n)}"><h2><span class="mut" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Lesson ${i+1}</span><br>${u.n}</h2><span class="mut">${u.d}</span><div class="bar" aria-label="${k} of ${u.c.length} phrases learned"><i style="width:${k/u.c.length*100}%"></i></div></button>`;
+    }).join("");
+    return `<section class="level-section"><div class="level-heading"><h2>${LVN[lv]}</h2><span class="mut">${U.filter(u=>u.lv===lv).length} lessons</span></div>${lv==="A0"?sndEntry()+"":""}<div class="lesson-grid">${cards}</div></section>`;
+  }).join("");
+  return `<section class="hero"><h1>Bonjour.</h1><p>Hear each phrase, practise it, and get a helpful correction.</p><p class="mut">${kn} of ${tot} phrases learned</p></section>${placement}${levels}`;
 }
 function unitV(){
   const u=U[S.u],tabs=["cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
-  return `<button data-a="back">Back to lessons</button><h2 style="margin-top:14px">${u.n}</h2><div class="tabs">${tabs}</div>`+(S[S.m+"V"]?S[S.m+"V"](u):"");
+  return `<div class="lesson-header"><div><button class="back-button" data-a="back" aria-label="Back to lessons">← Lessons</button><h1 style="margin-top:14px">${u.n}</h1><p class="mut">${u.d}</p></div></div><div class="tabs mode-tabs">${tabs}</div>`+(S[S.m+"V"]?S[S.m+"V"](u):"");
 }
 S.cardsV=u=>{const c=u.c[S.i];return `<p class="mut">${S.i+1} of ${u.c.length}</p><div class="card" data-a="flip" tabindex="0" style="cursor:pointer">${S.cd==="ef"?`<div class="fr" style="font-size:24px">${c.e}</div>`:`<div class="fr">${c.f}</div>`}${S.flip?(S.cd==="ef"?`<div class="fr">${c.f}</div>`:"")+`<div class="pron">${c.p||""}</div>`+(S.cd==="ef"?"":`<p>${c.e}</p>`)+(c.n?`<p class="mut">${c.n}</p>`:""):`<p class="mut">Tap to reveal</p>`}</div><div class="row"><button data-a="say">Listen</button><button data-a="slow">Slow</button><button data-a="cdir">${S.cd==="ef"?"English first":"French first"}</button><span class="grow"></span><button data-a="again">Again</button><button class="pri" data-a="know">Got it</button></div>`};
 S.quizV=u=>{

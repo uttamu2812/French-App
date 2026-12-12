@@ -40,7 +40,7 @@ python3 -m http.server 8000
 
 - **Progress** is saved in the browser via `localStorage`, so it is per browser and per device. See "Progress file" below to keep a copy in a file.
 - **Audio and speaking practice** use the browser's Web Speech APIs (`speechSynthesis`, `SpeechRecognition`). Voice and microphone support varies by browser; Chrome and Safari work best.
-- **Fonts**: loads *Bricolage Grotesque* from Google Fonts, falling back to system fonts when offline.
+- **Fonts**: uses a local system-font stack for fast, reliable rendering offline.
 
 ## Offline and install
 
