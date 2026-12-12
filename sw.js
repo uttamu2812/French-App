@@ -1,11 +1,12 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v11";
+const CACHE_VERSION = "v12";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
   "./parlons.html",
   "./app.js",
   "./data/content.json",
+  "./data/a1plus_exercises.json",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
