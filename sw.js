@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever parlons.html or other app files change.
-const CACHE_VERSION = "v7";
+const CACHE_VERSION = "v8";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
