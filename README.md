@@ -1,6 +1,6 @@
 # Parlons: French from zero
 
-A single-file web app for learning French from complete beginner (A0) to B1.
+A static web app for learning French from complete beginner (A0) to B1.
 
 ## Features
 
@@ -21,7 +21,10 @@ A single-file web app for learning French from complete beginner (A0) to B1.
 
 ```
 parlons/
-├── parlons.html           # the app (HTML, CSS and JS in one file)
+├── parlons.html           # app shell and styles
+├── app.js                 # app behavior and rendering
+├── data/
+│   └── content.json       # lessons, vocabulary, dialogues and sound chart
 ├── sw.js                  # service worker: offline support and caching
 ├── manifest.webmanifest   # makes the app installable
 ├── icons/                 # app icons
@@ -30,7 +33,7 @@ parlons/
 
 ## Running it
 
-No build step and no dependencies to install. Open `parlons.html` in a modern browser, or serve the folder (needed for offline and install features):
+No build step and no dependencies to install. Serve the folder over HTTP (required because the app loads its content from JSON):
 
 ```bash
 python3 -m http.server 8000
@@ -45,9 +48,9 @@ python3 -m http.server 8000
 
 ## Offline and install
 
-When served over `https://` or `http://localhost`, the app registers a service worker that caches the app files and the font, so it works offline after the first visit. Browsers will also offer to install it to the home screen or desktop. These features don't run when the file is opened directly from disk (`file://`); everything else still works.
+When served over `https://` or `http://localhost`, the app registers a service worker that caches the app files and the font, so it works offline after the first visit. Browsers will also offer to install it to the home screen or desktop. Opening the HTML directly from disk (`file://`) is not supported because browsers block loading the external JSON content from that origin.
 
-**When you edit the app**, bump `CACHE_VERSION` in `sw.js` so returning users get the new version.
+**When you edit the app or `data/content.json`**, bump `CACHE_VERSION` in `sw.js` so returning users get the new version.
 
 ## Progress file
 
