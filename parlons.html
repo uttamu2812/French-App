@@ -700,6 +700,62 @@ Où est la pharmacie ?|Where is the pharmacy?
 Je suis allergique|I'm allergic
 C'est urgent|It's urgent
 Je me sens mal|I feel unwell`],
+["Airport and travel","check in, find your gate and get help",`Où est l'aéroport ?|Where is the airport?
+Je voudrais un billet|I would like a ticket
+Un aller-retour, s'il vous plaît|A return ticket, please
+À quelle heure part l'avion ?|What time does the plane leave?
+À quelle heure arrive le vol ?|What time does the flight arrive?
+Où est le comptoir d'enregistrement ?|Where is the check-in desk?
+Voici mon passeport|Here is my passport
+Combien de bagages puis-je prendre ?|How many bags can I take?
+Ma valise est perdue|My suitcase is lost
+Où est la porte d'embarquement ?|Where is the departure gate?
+Mon vol est retardé|My flight is delayed
+Où puis-je changer de monnaie ?|Where can I change money?
+Il me faut une place près du hublot|I need a seat near the window
+Je suis prêt à embarquer|I am ready to board`],
+["Basic descriptions","describe people, objects and how things feel",`C'est facile|It's easy
+C'est difficile|It's difficult
+C'est bon|It's good
+C'est mauvais|It's bad
+Je suis sûr|I am sure
+Je suis désolé|I am sorry
+J'ai faim|I'm hungry
+J'ai soif|I'm thirsty
+J'ai froid|I'm cold
+J'ai chaud|I'm hot
+Je suis en retard|I'm late
+Je suis fatigué|I'm tired
+Je suis perdu|I'm lost
+C'est vrai|That's true
+C'est drôle|It's funny
+C'est étrange|It's strange
+Fais attention|Pay attention
+J'arrive|I'm coming
+Je pars|I'm leaving
+Je reviens|I'll be back
+Attends-moi|Wait for me
+Viens ici|Come here`],
+["Daily expressions","useful phrases for everyday conversations",`Ça marche|That works
+Pas de souci|No worries
+C'est noté|It's noted
+Fais attention|Be careful
+Je suis là|I'm here
+Ça ne fait rien|It doesn't matter
+Je suis d'accord|I agree
+Je ne suis pas d'accord|I don't agree
+Ça ne va pas|Something isn't right
+Je peux vous aider ?|Can I help you?
+Laisse-moi réfléchir|Let me think
+Montre-moi|Show me
+Répète, s'il te plaît|Repeat, please
+Je comprends maintenant|I understand now
+Cela vaut la peine|It's worth it
+Tu me manques|I miss you
+À bientôt|See you soon
+Bonne chance|Good luck
+Soyez prudent|Be careful
+Qu'est-ce que tu en penses ?|What do you think?`],
 ["A2"],
 ["Comparisons","plus … que, moins … que, aussi … que",`Lucien est plus intelligent que Serge|Lucien is more intelligent than Serge||plus … que = more … than
 Serge est moins intelligent que Lucien|Serge is less intelligent than Lucien||moins … que = less … than
@@ -967,7 +1023,7 @@ let LV="A0";const U=[];
 RAW.forEach(r=>{if(r.length==1){LV=r[0];return}const i=U.length,[nm,d,t,b,g]=r,x=s=>s.replace(/'/g,"’"),L=s=>(s||"").split("\n").filter(Boolean);
 U.push({n:nm,d,lv:LV,c:L(t).map((l,j)=>{const[f,e,p,nt]=l.split("|").map(x);return{id:i+"."+j,f,e,p,n:nt}}),b:L(b).map(l=>l.split("|").map(x)),g:L(g).map(l=>l.split("|").map(x))})});
 const ALL=U.flatMap(u=>u.c);
-const SC=["Order at a café","Meet someone new","Ask for directions","Shop at a market","Talk about your family","Plan a trip","Describe your weekend (past tense)","Give your opinion on a topic"];
+const SC=["Order at a café","Meet someone new","Ask for directions","Shop at a market","Talk about your family","Plan a trip","At the airport","Describe how you feel","Describe your weekend (past tense)","Give your opinion on a topic"];
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
 const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:""};
@@ -1002,6 +1058,8 @@ const VB=[
 ["A1","Work","N","le travail|work;le bureau|office;le métier|job;le médecin|doctor;le professeur|teacher;l'étudiant|student;l'argent|money;la réunion|meeting"],
 ["A1","Town","N","la banque|bank;la pharmacie|pharmacy;la boulangerie|bakery;l'aéroport|airport;le restaurant|restaurant;la poste|post office;l'hôpital|hospital;le supermarché|supermarket"],
 ["A1","Travel","N","le billet|ticket;le train|train;l'avion|plane;le bus|bus;la voiture|car;le voyage|trip;la valise|suitcase;le passeport|passport"],
+["A1","Airport","N","l'aéroport|airport;le vol|flight;la porte d'embarquement|departure gate;le comptoir d'enregistrement|check-in desk;le billet aller-retour|return ticket;l'enregistrement|check-in;les bagages|luggage;le hublot|airplane window;le retard|delay;la carte d'embarquement|boarding pass;le siège côté hublot|window seat"],
+["A1","Descriptions","X","c'est facile|it's easy;c'est difficile|it's difficult;c'est bon|it's good;c'est mauvais|it's bad;c'est vrai|that's true;c'est drôle|it's funny;c'est étrange|it's strange;c'est noté|it's noted;pas de souci|no worries;ça marche|that works;je suis sûr|I'm sure;je suis désolé|I'm sorry;je suis en retard|I'm late;je suis fatigué|I'm tired;je suis perdu|I'm lost"],
 ["A1","Verbs","V","prendre|to take;savoir|to know (a fact);connaître|to know (a person, place);pouvoir|can, to be able;devoir|must, to have to;voir|to see;dire|to say;donner|to give;travailler|to work;habiter|to live (in);acheter|to buy;chercher|to look for;attendre|to wait;regarder|to watch;écouter|to listen;comprendre|to understand;apprendre|to learn;ouvrir|to open;fermer|to close;commencer|to start;finir|to finish;partir|to leave;sortir|to go out;arriver|to arrive;rester|to stay"],
 ["A1","Adjectives","A","grand|big, tall;petit|small;bon|good;mauvais|bad;nouveau|new;vieux|old;jeune|young;beau|beautiful;joli|pretty;facile|easy;difficile|hard;content|happy;fatigué|tired;chaud|hot;froid|cold;cher|expensive;gentil|kind;heureux|happy;occupé|busy;prêt|ready"],
 ["A1","Possessives and this","D","mon|my (m.);ma|my (f.);mes|my (pl.);ton|your (m.);ta|your (f.);son|his, her (m.);sa|his, her (f.);notre|our;votre|your (formal, pl.);leur|their;ce|this (m.);cette|this (f.);ces|these"],
@@ -1029,7 +1087,7 @@ const VB=[
 ["B1","Prepositions","R","grâce à|thanks to;à cause de|because of;parmi|among;vers|towards;jusqu'à|until;au milieu de|in the middle of;au-dessus de|above;au-dessous de|below"]
 ];
 const VOC=[];VB.forEach(([lv,tp,ty,t])=>t.split(";").forEach(s=>{const[fr,en]=s.split("|").map(x=>x.replace(/'/g,"’"));VOC.push({i:VOC.length,fr,en,lv,tp,ty})}));
-const EXT={"Numbers":w=>w.tp==="Numbers","Days and months":w=>w.tp==="Time","Colors":w=>w.tp==="Colors","Family":w=>w.tp==="Family","Food and drink":w=>w.tp==="Food","Places":w=>w.tp==="Town","Pronouns":w=>w.ty==="P","Articles":w=>w.ty==="D"&&w.lv==="A0","Prepositions":w=>w.ty==="R"&&w.lv==="A1","Linking words":w=>w.ty==="C"&&w.lv==="A1","Asking questions":w=>w.ty==="Q","Adjectives":w=>w.ty==="A"&&w.lv==="A1","Clothes and shopping":w=>w.tp==="Clothes","Weather and seasons":w=>w.tp==="Weather","Jobs":w=>w.tp==="Work","Café and travel":w=>w.tp==="Travel","Core verbs":w=>w.ty==="V"&&w.lv==="A0","Health and emergencies":w=>w.tp==="Body"||w.tp==="Health","Comparisons":w=>w.ty==="A"&&w.lv==="A2","Present tense: -IR, -RE, irregular":w=>w.ty==="V"&&w.lv==="A2","Opinions and arguments":w=>w.ty==="C"&&w.lv==="B1"};
+const EXT={"Numbers":w=>w.tp==="Numbers","Days and months":w=>w.tp==="Time","Colors":w=>w.tp==="Colors","Family":w=>w.tp==="Family","Food and drink":w=>w.tp==="Food","Places":w=>w.tp==="Town","Pronouns":w=>w.ty==="P","Articles":w=>w.ty==="D"&&w.lv==="A0","Prepositions":w=>w.ty==="R"&&w.lv==="A1","Linking words":w=>w.ty==="C"&&w.lv==="A1","Asking questions":w=>w.ty==="Q","Adjectives":w=>w.ty==="A"&&w.lv==="A1","Clothes and shopping":w=>w.tp==="Clothes","Weather and seasons":w=>w.tp==="Weather","Jobs":w=>w.tp==="Work","Café and travel":w=>w.tp==="Travel","Airport and travel":w=>w.tp==="Airport","Basic descriptions":w=>w.tp==="Descriptions","Daily expressions":w=>w.ty==="X"&&w.lv==="A1","Core verbs":w=>w.ty==="V"&&w.lv==="A0","Health and emergencies":w=>w.tp==="Body"||w.tp==="Health","Comparisons":w=>w.ty==="A"&&w.lv==="A2","Present tense: -IR, -RE, irregular":w=>w.ty==="V"&&w.lv==="A2","Opinions and arguments":w=>w.ty==="C"&&w.lv==="B1"};
 U.forEach((u,i)=>{const f=EXT[u.n];if(!f)return;const have=new Set(u.c.map(c=>norm(c.f)));VOC.filter(f).forEach(w=>{if(have.has(norm(w.fr)))return;have.add(norm(w.fr));const c={id:i+".v"+w.i,f:w.fr,e:w.en,n:"From the vocabulary list"};u.c.push(c);ALL.push(c)})});
 const CM=new Map();ALL.forEach(c=>CM.set(c.id,c));VOC.forEach(w=>CM.set("v"+w.i,{id:"v"+w.i,f:w.fr,e:w.en}));
 let P={srs:{},log:{},tests:[],dlg:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("parlons2")||"{}"))}catch(e){}
@@ -1046,6 +1104,7 @@ const DD=(lv,t,l,q)=>({lv,t,l:l.split("~").map(s=>s.replace(/'/g,"’")),q:q.spl
 const DLG=[DD("A1","At the café","Serveur: Bonjour ! Qu'est-ce que vous voulez ?~Client: Je voudrais un café et un croissant, s'il vous plaît.~Serveur: Très bien. Et avec ça ?~Client: Non, merci. C'est tout. Combien ça coûte ?~Serveur: Ça fait quatre euros cinquante.","What does the customer order?|A coffee and a croissant|A tea and a cake|Water and bread|A coffee and a sandwich~How much does it cost?|4.50 euros|4 euros|5.40 euros|14 euros~Does the customer want anything else?|No|Yes, a drink|Yes, a cake|Yes, a sandwich"),
 DD("A1","Meeting someone","Marie: Salut ! Je m'appelle Marie. Et toi ?~Paul: Moi, c'est Paul. Tu habites ici ?~Marie: Oui, j'habite à Lyon. Et toi, tu viens d'où ?~Paul: Je viens de Montréal. Je suis étudiant.~Marie: Enchantée, Paul !","Where does Marie live?|Lyon|Montreal|Paris|Toronto~What does Paul do?|He is a student|He is a teacher|He is a doctor|He is retired"),
 DD("A1","Directions","Touriste: Excusez-moi, où est la gare, s'il vous plaît ?~Passant: Allez tout droit, puis tournez à gauche.~Touriste: C'est loin ?~Passant: Non, c'est à cinq minutes à pied.~Touriste: Merci beaucoup !","Where should the tourist turn?|Left|Right|Straight on|Back~How far is the station?|Five minutes on foot|Five kilometres|Fifteen minutes by bus|Ten minutes by car"),
+DD("A1","At the airport","Voyageur: Où est le comptoir d'enregistrement ?~Employé: Par là, près de la porte trois.~Voyageur: Voici mon passeport. Ma valise peut-elle voyager en soute ?~Employé: Oui. Voici votre carte d'embarquement.~Voyageur: À quelle heure commence l'embarquement ?~Employé: À dix heures vingt.","Where is the check-in desk?|Near gate three|At customs|At the baggage claim|Outside~What does the employee give the traveller?|A boarding pass|A suitcase|A passport|A ticket refund~When does boarding begin?|At 10:20|At 8:20|At 12:20|It has already begun"),
 DD("A2","Weekend plans","Léa: Qu'est-ce que tu as fait ce week-end ?~Tom: Samedi, j'ai travaillé le matin. L'après-midi, nous sommes allés au cinéma.~Léa: Et dimanche ?~Tom: Dimanche, il a plu, donc je suis resté à la maison. Demain, je vais visiter mes parents.","What did Tom do on Saturday afternoon?|Went to the cinema|Worked|Stayed home|Visited his parents~Why did he stay home on Sunday?|It rained|He was ill|He worked|He was tired~What will he do tomorrow?|Visit his parents|Go to the cinema|Work|Stay home"),
 DD("A2","At the doctor","Médecin: Bonjour. Qu'est-ce qui ne va pas ?~Patient: J'ai mal à la tête et j'ai de la fièvre depuis hier.~Médecin: Vous avez pris un médicament ?~Patient: Non, pas encore.~Médecin: Prenez ce médicament deux fois par jour et reposez-vous.","Since when does the patient have a fever?|Since yesterday|Since last week|For an hour|Since this morning~How often should he take the medicine?|Twice a day|Once a day|Three times a day|Only at night"),
 DD("B1","City or countryside","Anne: À mon avis, la vie en ville est plus pratique qu'à la campagne.~Marc: Je ne suis pas d'accord. D'un côté, il y a plus de services, mais de l'autre, c'est cher et bruyant.~Anne: C'est vrai. Pourtant, j'ai plus d'occasions pour travailler.~Marc: Moi, si j'avais le choix, je vivrais à la campagne.","What is Anne's opinion?|City life is more practical|The countryside is better|Cities are too noisy|She wants to move~Why does Marc disagree?|Cities are expensive and noisy|There are no services|There are no jobs|It is too far~What would Marc do if he could choose?|Live in the countryside|Stay in the city|Move abroad|Change jobs")];
@@ -1178,7 +1237,7 @@ async function aiFeedback(){
   try{const r=await SM(`You are a kind French tutor for an absolute beginner who speaks English. Target phrase: "${c.f}" (meaning: ${c.e}). The learner said or typed: "${S.heard}". In at most 60 words: say whether it is correct, give the corrected French if needed, explain any mistake simply, and add one pronunciation tip using English-style respelling. Plain text, no markdown.`,{modelTier:"quick",cache:false});S.fb=r.text}catch(e){S.fb=errMsg(e.code||"none")}
   S.busy=false;render();
 }
-const OPEN={"Order at a café":["Bonjour ! Qu’est-ce que vous voulez boire ?","(Hello! What would you like to drink?)"],"Meet someone new":["Salut ! Je m’appelle Camille. Et toi, comment tu t’appelles ?","(Hi! My name is Camille. And you, what’s your name?)"],"Ask for directions":["Bonjour ! Vous êtes perdu ? Où voulez-vous aller ?","(Hello! Are you lost? Where do you want to go?)"],"Shop at a market":["Bonjour ! Qu’est-ce que je vous sers aujourd’hui ?","(Hello! What can I get you today?)"],"Talk about your family":["Parle-moi de ta famille. Tu as des frères ou des sœurs ?","(Tell me about your family. Do you have brothers or sisters?)"],"Plan a trip":["Où est-ce que tu veux voyager cette année ?","(Where do you want to travel this year?)"],"Describe your weekend (past tense)":["Qu’est-ce que tu as fait ce week-end ?","(What did you do this weekend?)"],"Give your opinion on a topic":["Je pense que les réseaux sociaux sont utiles. Et toi, qu’en penses-tu ?","(I think social media is useful. And you, what do you think?)"]};
+const OPEN={"Order at a café":["Bonjour ! Qu’est-ce que vous voulez boire ?","(Hello! What would you like to drink?)"],"Meet someone new":["Salut ! Je m’appelle Camille. Et toi, comment tu t’appelles ?","(Hi! My name is Camille. And you, what’s your name?)"],"Ask for directions":["Bonjour ! Vous êtes perdu ? Où voulez-vous aller ?","(Hello! Are you lost? Where do you want to go?)"],"Shop at a market":["Bonjour ! Qu’est-ce que je vous sers aujourd’hui ?","(Hello! What can I get you today?)"],"Talk about your family":["Parle-moi de ta famille. Tu as des frères ou des sœurs ?","(Tell me about your family. Do you have brothers or sisters?)"],"Plan a trip":["Où est-ce que tu veux voyager cette année ?","(Where do you want to travel this year?)"],"At the airport":["Bonjour ! Vous avez votre passeport et votre carte d'embarquement ?","(Hello! Do you have your passport and boarding pass?)"],"Describe how you feel":["Comment vous sentez-vous aujourd'hui ?","(How do you feel today?)"],"Describe your weekend (past tense)":["Qu’est-ce que tu as fait ce week-end ?","(What did you do this weekend?)"],"Give your opinion on a topic":["Je pense que les réseaux sociaux sont utiles. Et toi, qu’en penses-tu ?","(I think social media is useful. And you, what do you think?)"]};
 function openChat(o){S.turns=[{role:"user",content:"Start the scene."}];S.msgs=[{r:"u",t:"",h:1}];if(o){const t=o.join("\n");S.turns.push({role:"assistant",content:t});S.msgs.push({r:"a",t});render();say(o[0])}else{render();send()}}
 async function send(text){
   if(S.busy)return;
