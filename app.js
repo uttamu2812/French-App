@@ -28,7 +28,7 @@ const ALL=U.flatMap(unit=>unit.c);
 const SC=CONTENT.conversationScenarios.map(scenario=>scenario.title);
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
-const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null}};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null}};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
@@ -77,16 +77,13 @@ function home(){
   if(S.sn)return sndV();
   const tot=ALL.length,kn=ALL.filter(c=>K.has(c.id)).length;
   const placement=`<section class="placement" aria-label="Placement check"><div><h2>Find your starting point</h2><p class="mut">A 14-question check can recommend the right first lesson.</p></div><button class="pri" data-a="pt">Start check</button></section>`;
-  const levels=["A0","A1","A2","B1"].map(lv=>{
-    const start=U.findIndex(u=>u.lv===lv);
-    if(start<0)return "";
-    const cards=U.map((u,i)=>u.lv===lv?{u,i}:null).filter(Boolean).map(({u,i})=>{
-      const k=u.c.filter(c=>K.has(c.id)).length;
-      return `<button class="unit" data-a="open:${i}" aria-label="Lesson ${i+1}: ${esc(u.n)}"><h2><span class="mut" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Lesson ${i+1}</span><br>${u.n}</h2><span class="mut">${u.d}</span><div class="bar" aria-label="${k} of ${u.c.length} phrases learned"><i style="width:${k/u.c.length*100}%"></i></div></button>`;
-    }).join("");
-    return `<section class="level-section"><div class="level-heading"><h2>${LVN[lv]}</h2><span class="mut">${U.filter(u=>u.lv===lv).length} lessons</span></div>${lv==="A0"?sndEntry()+"":""}<div class="lesson-grid">${cards}</div></section>`;
+  const levelTabs=["A0","A1","A2","B1"].map(lv=>`<button class="${S.learnLevel===lv?"on":""}" aria-pressed="${S.learnLevel===lv}" data-a="learnlv:${lv}">${lv}</button>`).join("");
+  const lessons=U.map((u,i)=>u.lv===S.learnLevel?{u,i}:null).filter(Boolean);
+  const cards=lessons.map(({u,i})=>{
+    const k=u.c.filter(c=>K.has(c.id)).length;
+    return `<button class="unit" data-a="open:${i}" aria-label="Lesson ${i+1}: ${esc(u.n)}"><h2><span class="mut" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Lesson ${i+1}</span><br>${u.n}</h2><span class="mut">${u.d}</span><div class="bar" aria-label="${k} of ${u.c.length} phrases learned"><i style="width:${k/u.c.length*100}%"></i></div></button>`;
   }).join("");
-  return `<section class="hero"><h1>Bonjour.</h1><p>Hear each phrase, practise it, and get a helpful correction.</p><p class="mut">${kn} of ${tot} phrases learned</p></section>${placement}${levels}`;
+  return `<section class="hero"><h1>Bonjour.</h1><p>Hear each phrase, practise it, and get a helpful correction.</p><p class="mut">${kn} of ${tot} phrases learned</p></section><div class="tabs" role="group" aria-label="Lesson level">${levelTabs}</div>${placement}<section class="level-section"><div class="level-heading"><h2>${LVN[S.learnLevel]}</h2><span class="mut">${lessons.length} lessons</span></div>${S.learnLevel==="A0"?sndEntry():""}<div class="lesson-grid">${cards}</div></section>`;
 }
 function unitV(){
   const u=U[S.u],tabs=["cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
@@ -256,6 +253,7 @@ function msNext(){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const[a,v]=b.dataset.a.split(/:(.*)/s),u=S.u!==null?U[S.u]:null,c=u&&u.c[(S.m==="speak"?S.sp:S.i)%u.c.length];
   if(a==="tab"){S.tab=v;S.u=null;if(v==="prog")S.pg="home"}
+  else if(a==="learnlv"){S.learnLevel=v;S.pt=null}
   else if(a==="mslv"){S.ms.lv=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
   else if(a==="msmode"){S.ms.mode=v;S.ms.i=0;S.ms.answer="";S.ms.heard="";S.ms.score=null;S.ms.p=null;S.ms.options=null}
   else if(a==="msay"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f)}
