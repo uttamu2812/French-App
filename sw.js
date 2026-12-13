@@ -1,9 +1,12 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v11-studio-1";
+const CACHE_VERSION = "v13-adaptive-1";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
   "./parlons.html",
+  "./index.html",
+  "./modules/adaptive.js",
+  "./modules/voice.js",
   "./app.js",
   "./studio.js",
   "./styles.css",
@@ -50,7 +53,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin === location.origin) {
     e.respondWith(
       caches.match(req, { ignoreSearch: true }).then((hit) =>
-        hit || fetch(req).catch(() => (req.mode === "navigate" ? caches.match("./parlons.html") : Response.error()))
+        hit || fetch(req).catch(() => (req.mode === "navigate" ? caches.match("./index.html") : Response.error()))
       )
     );
   }

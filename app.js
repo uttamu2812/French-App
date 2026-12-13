@@ -1,3 +1,5 @@
+import {installAdaptive} from "./modules/adaptive.js";
+import {installVoice} from "./modules/voice.js";
 import { installStudio } from "./studio.js";
 async function startApp(){
   const root=document.querySelector("#app");
@@ -72,7 +74,7 @@ function fin(){setMic(false);const t=buf.trim();buf="";if(t&&cur)cur(t)}
 function mic(cb){
   if(micOn){D&&D.active()?D.stop():rec&&rec.stop();return}
   cur=cb;buf="";
-  const sr=()=>{rec=new SR();rec.lang="fr-FR";rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;rec.start();setMic(true)};
+  const sr=()=>{rec=new SR();rec.lang="fr-CA";rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;rec.start();setMic(true)};
   if(D)D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")});
   else if(SR)sr();else toast("Speech input isn’t available here. Type your answer instead.");
 }
@@ -268,9 +270,9 @@ document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
 function render(){
-  app.innerHTML=speedBar()+(S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
+  app.innerHTML=speedBar()+(S.tab==="adaptive"?adaptive.view():S.tab==="voice"?voice.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
   $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-questions").className=S.tab==="questions"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
-  $("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
+  $("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-voice").className=S.tab==="voice"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
 }
 
 /* AI actions */
@@ -585,6 +587,8 @@ document.addEventListener("click",e=>{
 },true);
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM});
+const voice=installVoice({S,esc,say,render,adaptive});
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast});
 render();
 fsInit();
