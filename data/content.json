@@ -24418,6 +24418,5244 @@
       "type": "R",
       "fr": "au-dessous de",
       "en": "below"
+    },
+    {
+      "id": "dict-pain",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pain",
+      "en": "bread",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fromage",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fromage",
+      "en": "cheese",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-lait",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "lait",
+      "en": "milk",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-eau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "eau",
+      "en": "water",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-café",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "café",
+      "en": "coffee",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-thé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "thé",
+      "en": "tea",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vin",
+      "en": "wine",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pomme",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pomme",
+      "en": "apple",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-poulet",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "poulet",
+      "en": "chicken",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-riz",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "riz",
+      "en": "rice",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-œuf",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "œuf",
+      "en": "egg",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sucre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sucre",
+      "en": "sugar",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-soupe",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "soupe",
+      "en": "soup",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-gâteau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "gâteau",
+      "en": "cake",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-poisson",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "poisson",
+      "en": "fish",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-viande",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "viande",
+      "en": "meat",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-légumes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "légumes",
+      "en": "vegetables",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fruits",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fruits",
+      "en": "fruit",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-famille",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "famille",
+      "en": "family",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-père",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "père",
+      "en": "father",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mère",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mère",
+      "en": "mother",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-frère",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "frère",
+      "en": "brother",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sœur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sœur",
+      "en": "sister",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fils",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fils",
+      "en": "son",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fille",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fille",
+      "en": "daughter, girl",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parents",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parents",
+      "en": "parents",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ami",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ami",
+      "en": "friend (m.)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-amie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "amie",
+      "en": "friend (f.)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mari",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mari",
+      "en": "husband",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-femme",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "femme",
+      "en": "wife, woman",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-enfant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "enfant",
+      "en": "child",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-oncle",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "oncle",
+      "en": "uncle",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-tante",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "tante",
+      "en": "aunt",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cousin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cousin",
+      "en": "male cousin",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cousine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cousine",
+      "en": "female cousin",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-neveu",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "neveu",
+      "en": "nephew",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nièce",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nièce",
+      "en": "niece",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-enfants",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "enfants",
+      "en": "children",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-tête",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "tête",
+      "en": "head",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-main",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "main",
+      "en": "hand",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pied",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pied",
+      "en": "foot",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bras",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bras",
+      "en": "arm",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jambe",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jambe",
+      "en": "leg",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-yeux",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "yeux",
+      "en": "eyes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bouche",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bouche",
+      "en": "mouth",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nez",
+      "en": "nose",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-dos",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "dos",
+      "en": "back",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ventre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ventre",
+      "en": "stomach",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visage",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visage",
+      "en": "face",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-oreilles",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "oreilles",
+      "en": "ears",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cheveux",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cheveux",
+      "en": "hair",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-dents",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "dents",
+      "en": "teeth",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-langue",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "langue",
+      "en": "tongue",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-joue",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "joue",
+      "en": "cheek",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-lèvres",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "lèvres",
+      "en": "lips",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cou",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cou",
+      "en": "neck",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-épaules",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "épaules",
+      "en": "shoulders",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-poitrine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "poitrine",
+      "en": "chest",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-genou",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "genou",
+      "en": "knee",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-corps",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "corps",
+      "en": "body",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cœur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cœur",
+      "en": "heart",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-peau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "peau",
+      "en": "skin",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-maison",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "maison",
+      "en": "house",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chambre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chambre",
+      "en": "bedroom",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cuisine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cuisine",
+      "en": "kitchen",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-porte",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "porte",
+      "en": "door",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fenêtre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fenêtre",
+      "en": "window",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-table",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "table",
+      "en": "table",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chaise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chaise",
+      "en": "chair",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-lit",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "lit",
+      "en": "bed",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-clé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "clé",
+      "en": "key",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-rue",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "rue",
+      "en": "street",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-magasin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "magasin",
+      "en": "shop",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marché",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marché",
+      "en": "market",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-école",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "école",
+      "en": "school",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-gare",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "gare",
+      "en": "train station",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-hôtel",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "hôtel",
+      "en": "hotel",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jour",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jour",
+      "en": "day",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-semaine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "semaine",
+      "en": "week",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mois",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mois",
+      "en": "month",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-année",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "année",
+      "en": "year",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-dîner",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "dîner",
+      "en": "dinner",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-beurre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "beurre",
+      "en": "butter",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-salade",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "salade",
+      "en": "salad",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jus",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jus",
+      "en": "juice",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bière",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bière",
+      "en": "beer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-glace",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "glace",
+      "en": "ice cream",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-repas",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "repas",
+      "en": "meal",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-addition",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "addition",
+      "en": "the bill",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-robe",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "robe",
+      "en": "dress",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chemise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chemise",
+      "en": "shirt",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pantalon",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pantalon",
+      "en": "trousers",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-veste",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "veste",
+      "en": "jacket",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chaussures",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chaussures",
+      "en": "shoes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-manteau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "manteau",
+      "en": "coat",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chapeau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chapeau",
+      "en": "hat",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-temps",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "temps",
+      "en": "weather",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pluie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pluie",
+      "en": "rain",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-neige",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "neige",
+      "en": "snow",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-soleil",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "soleil",
+      "en": "sun",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vent",
+      "en": "wind",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-été",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "été",
+      "en": "summer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-hiver",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "hiver",
+      "en": "winter",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-printemps",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "printemps",
+      "en": "spring",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-automne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "automne",
+      "en": "autumn",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nuage",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nuage",
+      "en": "a cloud",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ciel",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ciel",
+      "en": "sky",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travail",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travail",
+      "en": "work",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bureau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bureau",
+      "en": "office",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-métier",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "métier",
+      "en": "job",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-médecin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "médecin",
+      "en": "doctor",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-professeur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "professeur",
+      "en": "teacher",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudiant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudiant",
+      "en": "student",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-argent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "argent",
+      "en": "money",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-réunion",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "réunion",
+      "en": "meeting",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-banque",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "banque",
+      "en": "bank",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pharmacie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pharmacie",
+      "en": "pharmacy",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-boulangerie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "boulangerie",
+      "en": "bakery",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aéroport",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aéroport",
+      "en": "airport",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restaurant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restaurant",
+      "en": "restaurant",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-poste",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "poste",
+      "en": "post office",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-hôpital",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "hôpital",
+      "en": "hospital",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-supermarché",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "supermarché",
+      "en": "supermarket",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-billet",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "billet",
+      "en": "ticket",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-train",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "train",
+      "en": "train",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-avion",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "avion",
+      "en": "plane",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bus",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bus",
+      "en": "bus",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voiture",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voiture",
+      "en": "car",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voyage",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voyage",
+      "en": "trip",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-valise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "valise",
+      "en": "suitcase",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passeport",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passeport",
+      "en": "passport",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sortie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sortie",
+      "en": "exit",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrée",
+      "en": "entrance",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-métro",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "métro",
+      "en": "metro",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-quai",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "quai",
+      "en": "platform",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-retard",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "retard",
+      "en": "delay",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-correspondance",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "correspondance",
+      "en": "transfer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-plage",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "plage",
+      "en": "beach",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-carte",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "carte",
+      "en": "map",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chargeur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chargeur",
+      "en": "charger",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-auberge",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "auberge",
+      "en": "hostel",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vol",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vol",
+      "en": "flight",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-enregistrement",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "enregistrement",
+      "en": "check-in",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-bagages",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "bagages",
+      "en": "luggage",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-hublot",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "hublot",
+      "en": "airplane window",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-santé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "santé",
+      "en": "health",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-médicament",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "médicament",
+      "en": "medicine",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-douleur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "douleur",
+      "en": "pain",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fièvre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fièvre",
+      "en": "fever",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entreprise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entreprise",
+      "en": "company",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-projet",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "projet",
+      "en": "project",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-règle",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "règle",
+      "en": "rule",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-expérience",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "expérience",
+      "en": "experience",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-explication",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "explication",
+      "en": "explanation",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-environnement",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "environnement",
+      "en": "environment",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-problème",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "problème",
+      "en": "problem",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-erreur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "erreur",
+      "en": "mistake",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cadeau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cadeau",
+      "en": "gift",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chanson",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chanson",
+      "en": "song",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-musée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "musée",
+      "en": "museum",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-journal",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "journal",
+      "en": "newspaper",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-devoirs",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "devoirs",
+      "en": "homework",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-avis",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "avis",
+      "en": "opinion",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-raison",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "raison",
+      "en": "reason",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-choix",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "choix",
+      "en": "choice",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vérité",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vérité",
+      "en": "truth",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-promesse",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "promesse",
+      "en": "promise",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-importance",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "importance",
+      "en": "importance",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-domaine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "domaine",
+      "en": "field, area",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-effort",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "effort",
+      "en": "effort",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-compétence",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "compétence",
+      "en": "skill",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-colère",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "colère",
+      "en": "anger",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-avenir",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "avenir",
+      "en": "future",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-souvenir",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "souvenir",
+      "en": "memory",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-société",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "société",
+      "en": "society",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-gouvernement",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "gouvernement",
+      "en": "government",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-culture",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "culture",
+      "en": "culture",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chat",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chat",
+      "en": "cat",
+      "pronunciation": "SHA"
+    },
+    {
+      "id": "dict-montagne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "montagne",
+      "en": "mountain",
+      "pronunciation": "mon-TAHN-yuh"
+    },
+    {
+      "id": "dict-amis",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "amis",
+      "en": "the friends",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-enchanté",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "enchanté",
+      "en": "Nice to meet you",
+      "pronunciation": "ahn-shahn-TAY"
+    },
+    {
+      "id": "dict-janvier",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "janvier",
+      "en": "January",
+      "pronunciation": "zhahn-VYAY"
+    },
+    {
+      "id": "dict-février",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "février",
+      "en": "February",
+      "pronunciation": "fay-vree-AY"
+    },
+    {
+      "id": "dict-mars",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mars",
+      "en": "March",
+      "pronunciation": "MARS"
+    },
+    {
+      "id": "dict-juin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "juin",
+      "en": "June",
+      "pronunciation": "ZHWAN"
+    },
+    {
+      "id": "dict-décembre",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "décembre",
+      "en": "December",
+      "pronunciation": "day-SAHM-bruh"
+    },
+    {
+      "id": "dict-a",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "a",
+      "en": "letter A",
+      "pronunciation": "AH"
+    },
+    {
+      "id": "dict-b",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "b",
+      "en": "letter B",
+      "pronunciation": "BAY"
+    },
+    {
+      "id": "dict-c",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "c",
+      "en": "letter C",
+      "pronunciation": "SAY"
+    },
+    {
+      "id": "dict-d",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "d",
+      "en": "letter D",
+      "pronunciation": "DAY"
+    },
+    {
+      "id": "dict-e",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "e",
+      "en": "letter E",
+      "pronunciation": "UH"
+    },
+    {
+      "id": "dict-f",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "f",
+      "en": "letter F",
+      "pronunciation": "EFF"
+    },
+    {
+      "id": "dict-g",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "g",
+      "en": "letter G",
+      "pronunciation": "ZHAY"
+    },
+    {
+      "id": "dict-h",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "h",
+      "en": "letter H",
+      "pronunciation": "ASH"
+    },
+    {
+      "id": "dict-i",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "i",
+      "en": "letter I",
+      "pronunciation": "EE"
+    },
+    {
+      "id": "dict-j",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "j",
+      "en": "letter J",
+      "pronunciation": "ZHEE"
+    },
+    {
+      "id": "dict-k",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "k",
+      "en": "letter K",
+      "pronunciation": "KAH"
+    },
+    {
+      "id": "dict-l",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "l",
+      "en": "letter L",
+      "pronunciation": "EL"
+    },
+    {
+      "id": "dict-m",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "m",
+      "en": "letter M",
+      "pronunciation": "EM"
+    },
+    {
+      "id": "dict-n",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "n",
+      "en": "letter N",
+      "pronunciation": "EN"
+    },
+    {
+      "id": "dict-o",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "o",
+      "en": "letter O",
+      "pronunciation": "OH"
+    },
+    {
+      "id": "dict-p",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "p",
+      "en": "letter P",
+      "pronunciation": "PAY"
+    },
+    {
+      "id": "dict-q",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "q",
+      "en": "letter Q",
+      "pronunciation": "KUU"
+    },
+    {
+      "id": "dict-r",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "r",
+      "en": "letter R",
+      "pronunciation": "AIR"
+    },
+    {
+      "id": "dict-s",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "s",
+      "en": "letter S",
+      "pronunciation": "ESS"
+    },
+    {
+      "id": "dict-t",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "t",
+      "en": "letter T",
+      "pronunciation": "TAY"
+    },
+    {
+      "id": "dict-u",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "u",
+      "en": "letter U",
+      "pronunciation": "UU"
+    },
+    {
+      "id": "dict-v",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "v",
+      "en": "letter V",
+      "pronunciation": "VAY"
+    },
+    {
+      "id": "dict-w",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "w",
+      "en": "letter W",
+      "pronunciation": "doo-bluh-VAY"
+    },
+    {
+      "id": "dict-x",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "x",
+      "en": "letter X",
+      "pronunciation": "EEKS"
+    },
+    {
+      "id": "dict-z",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "z",
+      "en": "letter Z",
+      "pronunciation": "ZED"
+    },
+    {
+      "id": "dict-é",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "é",
+      "en": "e with an acute accent",
+      "pronunciation": "AY"
+    },
+    {
+      "id": "dict-è",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "è",
+      "en": "e with a grave accent",
+      "pronunciation": "EH"
+    },
+    {
+      "id": "dict-ê",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ê",
+      "en": "e with a circumflex",
+      "pronunciation": "EH"
+    },
+    {
+      "id": "dict-ç",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ç",
+      "en": "c with a cedilla",
+      "pronunciation": "SAY"
+    },
+    {
+      "id": "dict-côté",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "côté",
+      "en": "the side",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-quand ?",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "quand ?",
+      "en": "When?",
+      "pronunciation": "KAHN"
+    },
+    {
+      "id": "dict-pourquoi ?",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pourquoi ?",
+      "en": "Why?",
+      "pronunciation": "poor-KWAH"
+    },
+    {
+      "id": "dict-ça",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ça",
+      "en": "that / it",
+      "pronunciation": "SA"
+    },
+    {
+      "id": "dict-meilleur",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "meilleur",
+      "en": "better",
+      "pronunciation": "meh-YUR"
+    },
+    {
+      "id": "dict-trente",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trente",
+      "en": "thirty (30)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-quarante",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "quarante",
+      "en": "forty (40)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cinquante",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cinquante",
+      "en": "fifty (50)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-soixante",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "soixante",
+      "en": "sixty (60)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mille",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mille",
+      "en": "one thousand (1000)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-félicitations !",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "félicitations !",
+      "en": "Congratulations!",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-du",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "du",
+      "en": "some / of the",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-d'",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "d'",
+      "en": "of / from",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aux",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aux",
+      "en": "to the (plural)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-y",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "y",
+      "en": "there",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ne",
+      "en": "not (with another negative word)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pas",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pas",
+      "en": "not",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-qu'",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "qu'",
+      "en": "that / what",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cet",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cet",
+      "en": "this",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-se",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "se",
+      "en": "oneself",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ses",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ses",
+      "en": "his / her",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-leurs",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "leurs",
+      "en": "their",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nos",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nos",
+      "en": "our",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vos",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vos",
+      "en": "your",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-complétez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "complétez",
+      "en": "complete / fill in",
+      "pronunciation": "kohm-play-tay"
+    },
+    {
+      "id": "dict-phrases",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "phrases",
+      "en": "sentences",
+      "pronunciation": "frahz"
+    },
+    {
+      "id": "dict-nationalités",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nationalités",
+      "en": "nationalities",
+      "pronunciation": "nah-syoh-nah-lee-tay"
+    },
+    {
+      "id": "dict-suivantes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suivantes",
+      "en": "following (feminine plural)",
+      "pronunciation": "swee-vahnt"
+    },
+    {
+      "id": "dict-suivants",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suivants",
+      "en": "following",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chinois",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chinois",
+      "en": "Chinese (masculine)",
+      "pronunciation": "shee-nwah"
+    },
+    {
+      "id": "dict-chinoise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chinoise",
+      "en": "Chinese (feminine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-allemand",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "allemand",
+      "en": "German (masculine)",
+      "pronunciation": "ahl-mahn"
+    },
+    {
+      "id": "dict-allemande",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "allemande",
+      "en": "German (feminine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-grec",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "grec",
+      "en": "Greek (masculine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-grecque",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "grecque",
+      "en": "Greek (feminine)",
+      "pronunciation": "grek"
+    },
+    {
+      "id": "dict-chilien",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chilien",
+      "en": "Chilean (masculine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chilienne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chilienne",
+      "en": "Chilean (feminine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-suédois",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suédois",
+      "en": "Swedish (masculine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-suédoise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suédoise",
+      "en": "Swedish (feminine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-indien",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "indien",
+      "en": "Indian (masculine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-indienne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "indienne",
+      "en": "Indian (feminine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-français",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "français",
+      "en": "French (masculine)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-française",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "française",
+      "en": "French (feminine)",
+      "pronunciation": "frahn-sehz"
+    },
+    {
+      "id": "dict-m'appelle",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "m'appelle",
+      "en": "my name is",
+      "pronunciation": "mah-pell"
+    },
+    {
+      "id": "dict-s'appelle",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "s'appelle",
+      "en": "his / her name is",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-t'appelles",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "t'appelles",
+      "en": "your name is",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-c'est",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "c'est",
+      "en": "it is / this is",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ans",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ans",
+      "en": "years",
+      "pronunciation": "ahn (nasal)"
+    },
+    {
+      "id": "dict-habite",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habite",
+      "en": "live / lives",
+      "pronunciation": "ah-beet"
+    },
+    {
+      "id": "dict-travaille",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaille",
+      "en": "work / works",
+      "pronunciation": "trah-vahy"
+    },
+    {
+      "id": "dict-shenzhen",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "shenzhen",
+      "en": "Shenzhen (city in China)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-berlin",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "berlin",
+      "en": "Berlin (Germany)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-patras",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "patras",
+      "en": "Patras (Greece)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-santiago",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "santiago",
+      "en": "Santiago (Chile)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-stockholm",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "stockholm",
+      "en": "Stockholm (Sweden)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-delhi",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "delhi",
+      "en": "Delhi (India)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-new",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "new",
+      "en": "New (in New Delhi)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chen",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chen",
+      "en": "Chen (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-markus",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "markus",
+      "en": "Markus (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-alexia",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "alexia",
+      "en": "Alexia (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-alejandro",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "alejandro",
+      "en": "Alejandro (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-britta",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "britta",
+      "en": "Britta (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prem",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prem",
+      "en": "Prem (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-louise",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "louise",
+      "en": "Louise (name)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-lyon",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "lyon",
+      "en": "Lyon (France)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-reliez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "reliez",
+      "en": "match / connect",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-réponse",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "réponse",
+      "en": "answer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-correspondante",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "correspondante",
+      "en": "corresponding",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écrivez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écrivez",
+      "en": "write",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nombres",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nombres",
+      "en": "numbers",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-lettres",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "lettres",
+      "en": "letters",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-répondez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "répondez",
+      "en": "answer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-questions",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "questions",
+      "en": "questions",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-exemple",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "exemple",
+      "en": "example",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-conjuguez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "conjuguez",
+      "en": "conjugate",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-verbes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "verbes",
+      "en": "verbs",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-présent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "présent",
+      "en": "present tense",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-indicatif",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "indicatif",
+      "en": "indicative",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cochez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cochez",
+      "en": "tick / select",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-article",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "article",
+      "en": "article",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-indéfini",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "indéfini",
+      "en": "indefinite",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-convient",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "convient",
+      "en": "is appropriate",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-utilisant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "utilisant",
+      "en": "using",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-forme",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "forme",
+      "en": "form",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-associez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "associez",
+      "en": "match",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-adjectif",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "adjectif",
+      "en": "adjective",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-possessif",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "possessif",
+      "en": "possessive",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chaque",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chaque",
+      "en": "each",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nom",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nom",
+      "en": "name / noun",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-tableau",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "tableau",
+      "en": "table",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-partitif",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "partitif",
+      "en": "partitive",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutez",
+      "en": "listen",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-dialogue",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "dialogue",
+      "en": "dialogue",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-objets",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "objets",
+      "en": "objects",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-agent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "agent",
+      "en": "agent / officer",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sort",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sort",
+      "en": "takes out / goes out",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sac",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sac",
+      "en": "bag",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-solution",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "solution",
+      "en": "solution",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-activité",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "activité",
+      "en": "activity",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-page",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "page",
+      "en": "page",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-salut",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "salut",
+      "en": "hi / bye",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-tout",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "tout",
+      "en": "all / everything",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-compléter",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "compléter",
+      "en": "to complete",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-suivant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suivant",
+      "en": "following",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-phrase",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "phrase",
+      "en": "sentence",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-nationalité",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "nationalité",
+      "en": "nationality",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-an",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "an",
+      "en": "year",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ville",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ville",
+      "en": "city",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pays",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pays",
+      "en": "country",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chine",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chine",
+      "en": "China",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-allemagne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "allemagne",
+      "en": "Germany",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-grèce",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "grèce",
+      "en": "Greece",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-chili",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "chili",
+      "en": "Chile",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-suède",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suède",
+      "en": "Sweden",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-inde",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "inde",
+      "en": "India",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-suis",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "suis",
+      "en": "am",
+      "pronunciation": "swee"
+    },
+    {
+      "id": "dict-es",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "es",
+      "en": "are",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-est",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "est",
+      "en": "is",
+      "pronunciation": "eh"
+    },
+    {
+      "id": "dict-sommes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sommes",
+      "en": "are",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-êtes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "êtes",
+      "en": "are",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sont",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sont",
+      "en": "are",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ai",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ai",
+      "en": "have",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-as",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "as",
+      "en": "have",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-avons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "avons",
+      "en": "have",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-avez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "avez",
+      "en": "have",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-ont",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "ont",
+      "en": "have",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-viens",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "viens",
+      "en": "come",
+      "pronunciation": "vyan (nasal)"
+    },
+    {
+      "id": "dict-vient",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vient",
+      "en": "comes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-venons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "venons",
+      "en": "come",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-venez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "venez",
+      "en": "come",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-viennent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "viennent",
+      "en": "come",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vais",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vais",
+      "en": "go",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vas",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vas",
+      "en": "go",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-va",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "va",
+      "en": "goes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-allons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "allons",
+      "en": "go",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-allez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "allez",
+      "en": "go",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vont",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vont",
+      "en": "go",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fais",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fais",
+      "en": "do / make",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-fait",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "fait",
+      "en": "does / makes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-faisons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "faisons",
+      "en": "do / make",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-faites",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "faites",
+      "en": "do / make",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-font",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "font",
+      "en": "do / make",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prends",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prends",
+      "en": "take",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prend",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prend",
+      "en": "takes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prenons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prenons",
+      "en": "take",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prenez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prenez",
+      "en": "take",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-prennent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "prennent",
+      "en": "take",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-finis",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "finis",
+      "en": "finish",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-finit",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "finit",
+      "en": "finishes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-finissons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "finissons",
+      "en": "finish",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-finissez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "finissez",
+      "en": "finish",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-finissent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "finissent",
+      "en": "finish",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sors",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sors",
+      "en": "go out",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sortons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sortons",
+      "en": "go out",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sortez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sortez",
+      "en": "go out",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-sortent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "sortent",
+      "en": "go out",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-crois",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "crois",
+      "en": "believe",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-croit",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "croit",
+      "en": "believes",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-croyons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "croyons",
+      "en": "believe",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-croyez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "croyez",
+      "en": "believe",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-croient",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "croient",
+      "en": "believe",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-vois",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "vois",
+      "en": "see",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voit",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voit",
+      "en": "sees",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voyons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voyons",
+      "en": "see",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voyez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voyez",
+      "en": "see",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-voient",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "voient",
+      "en": "see",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parle",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parle",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parles",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parles",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlons",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlez",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlent",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlé",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlée",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlés",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlées",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-parlant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "parlant",
+      "en": "speak (form of parler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habites",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habites",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitons",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitez",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitent",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habité",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habité",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitée",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habités",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habités",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitées",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-habitant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "habitant",
+      "en": "live (form of habiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travailles",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travailles",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillons",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillez",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillent",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillé",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillée",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillés",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillées",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-travaillant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "travaillant",
+      "en": "work (form of travailler)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aime",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aime",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimes",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimons",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimez",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aiment",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aiment",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimé",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimée",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimés",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimées",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-aimant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "aimant",
+      "en": "like / love (form of aimer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoute",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoute",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutes",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutons",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutent",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écouté",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écouté",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutée",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutés",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutées",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-écoutant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "écoutant",
+      "en": "listen (form of écouter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regarde",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regarde",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardes",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardons",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardez",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardent",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardé",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardée",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardés",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardées",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-regardant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "regardant",
+      "en": "watch (form of regarder)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherche",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherche",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherches",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherches",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchons",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchez",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchent",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherché",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherché",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchée",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchés",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchées",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-cherchant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "cherchant",
+      "en": "look for (form of chercher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demande",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demande",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandes",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandons",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandez",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandent",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandé",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandée",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandés",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandées",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-demandant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "demandant",
+      "en": "ask (form of demander)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donne",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donne",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnes",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnons",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnez",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnent",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donné",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donné",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnée",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnés",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-données",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "données",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-donnant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "donnant",
+      "en": "give (form of donner)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-joues",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "joues",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouons",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouez",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouent",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-joué",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "joué",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouée",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-joués",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "joués",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouées",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-jouant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "jouant",
+      "en": "play (form of jouer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portes",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portons",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portez",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portent",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-porté",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "porté",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portée",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portés",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portées",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-portant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "portant",
+      "en": "wear / carry (form of porter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrive",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrive",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrives",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrives",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivons",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivez",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivent",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivé",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivée",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivés",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivées",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-arrivant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "arrivant",
+      "en": "arrive (form of arriver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-reste",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "reste",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restes",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restons",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restez",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restent",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-resté",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "resté",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restée",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restés",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restées",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-restant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "restant",
+      "en": "stay (form of rester)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouve",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouve",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouves",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouves",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvons",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvez",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvent",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvé",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvée",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvés",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvées",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-trouvant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "trouvant",
+      "en": "find (form of trouver)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pense",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pense",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-penses",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "penses",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensons",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensez",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensent",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensé",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensée",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensés",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensées",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-pensant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "pensant",
+      "en": "think (form of penser)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passe",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passe",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passes",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passes",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passons",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passez",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passent",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passé",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passée",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passés",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passées",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-passant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "passant",
+      "en": "pass / spend (form of passer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entres",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entres",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrons",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrez",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrent",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entré",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entré",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrés",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrées",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-entrant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "entrant",
+      "en": "enter (form of entrer)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marche",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marche",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marches",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marches",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchons",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchez",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchent",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchée",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchés",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchées",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-marchant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "marchant",
+      "en": "walk (form of marcher)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visite",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visite",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visites",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visites",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitons",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitez",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitent",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visité",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visité",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitée",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visités",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visités",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitées",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-visitant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "visitant",
+      "en": "visit (form of visiter)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudie",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudie",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudies",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudies",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudions",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudions",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudiez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudiez",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudient",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudient",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudié",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudié",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudiée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudiée",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudiés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudiés",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-étudiées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "étudiées",
+      "en": "study (form of étudier)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mange",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mange",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-manges",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "manges",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangeons",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangeons",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangez",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangez",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangent",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangent",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangé",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangé",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangée",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangée",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangés",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangés",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangées",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangées",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
+    },
+    {
+      "id": "dict-mangeant",
+      "level": "A1",
+      "topic": "Dictionary expansion",
+      "type": "X",
+      "fr": "mangeant",
+      "en": "eat (form of manger)",
+      "pronunciation": ""
     }
   ],
   "dialogues": [

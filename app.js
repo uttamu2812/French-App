@@ -19,6 +19,7 @@ async function startApp(){
     const exerciseResponse=await fetch("data/a1plus_exercises.json");
     if(exerciseResponse.ok)EX=await exerciseResponse.json();
   }catch(error){console.warn("Unable to load A1+ exercises",error)}
+try{const r=await fetch("data/dictionary.json");if(r.ok)CONTENT.dictionary=await r.json()}catch(e){console.warn("Dictionary unavailable",e)}
 const LVN=CONTENT.levels;
 const U=CONTENT.lessons.map(lesson=>({
   notes:lesson.studyNotes,id:lesson.id,n:lesson.title,d:lesson.description,lv:lesson.level,
@@ -46,7 +47,7 @@ function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length,d=Array.from({
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 
 const TY=CONTENT.vocabularyTypes;
-const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type}));
+const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type,p:word.pronunciation||""}));
 const CM=new Map();ALL.forEach(card=>CM.set(card.id,card));VOC.forEach(word=>CM.set(word.id,{id:word.id,f:word.fr,e:word.en}));
 let P={srs:{},log:{},tests:[],dlg:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("parlons2")||"{}"))}catch(e){}
 const savep=()=>{try{localStorage.setItem("parlons2",JSON.stringify(P))}catch(e){}fsDirty()};
@@ -166,7 +167,7 @@ function vf(){const v=S.v,q=norm(v.q);return VOC.filter(w=>(v.lv==="All"||w.lv==
 function vopts(){const th=[...new Set(VOC.filter(w=>w.ty==="N").map(w=>w.tp))],o=(v,t)=>`<option value="${v}" ${S.v.tp===v?"selected":""}>${t}</option>`;return o("All","All topics")+Object.entries(TY).map(([k,n])=>o("t:"+k,n)).join("")+th.map(t=>o("h:"+t,"Theme: "+t)).join("")}
 function vq(L){const P=L.length>=4?L:VOC;return{L:shuf(L).slice(0,20).map(w=>({w,o:shuf([w,...shuf(P.filter(x=>x.i!==w.i&&x.en!==w.en&&x.fr!==w.fr)).slice(0,3)])})),i:0,s:0,p:null}}
 function vres(){const v=S.v,L=vf(),h=`<p class="mut">${L.length} words match</p>`;if(!L.length)return h+`<p>No words found. Try another search or filter.</p>`;
-  if(v.m==="list")return h+(v.ex?`<div class="fb"><b>${esc(VOC[v.ex.i].fr)}</b>\n${esc(v.ex.t)}</div>`:"")+L.slice(0,60).map(w=>`<div class="w"><div class="grow"><b>${w.fr}</b><div class="mut">${w.en} · ${w.lv} · ${TY[w.ty]}</div></div><button data-a="vsay:${w.i}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button><button data-a="vask:${w.i}">Examples</button></div>`).join("")+(L.length>60?`<p class="mut">Showing 60 of ${L.length}. Search or filter to narrow it down.</p>`:"");
+  if(v.m==="list")return h+(v.ex?`<div class="fb"><b>${esc(VOC[v.ex.i].fr)}</b>\n${esc(v.ex.t)}</div>`:"")+L.slice(0,60).map(w=>`<div class="w"><div class="grow"><b>${w.fr}</b><div class="mut">${w.en} · ${w.lv} · ${TY[w.ty]}${w.p?" · "+esc(w.p):""}</div></div><button data-a="vsay:${w.i}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button><button data-a="vask:${w.i}">Examples</button></div>`).join("")+(L.length>60?`<p class="mut">Showing 60 of ${L.length}. Search or filter to narrow it down.</p>`:"");
   const dl=v.dir==="fe"?"French to English":"English to French";
   if(v.m==="cards"){const w=L[v.i%L.length],[a,b]=v.dir==="fe"?[w.fr,w.en]:[w.en,w.fr];return h+`<p class="mut">Card ${v.i%L.length+1} of ${L.length}. Learned: ${L.filter(x=>K.has(x.id)).length}</p><div class="card" data-a="vflip" tabindex="0" style="cursor:pointer"><div class="fr">${a}</div>${v.flip?`<p class="pron">${b}</p><p class="mut">${w.lv} · ${TY[w.ty]}</p>`:`<p class="mut">Tap to flip</p>`}</div><div class="row"><button data-a="vsay:${w.i}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button><button data-a="vdir">${dl}</button><span class="grow"></span><button data-a="vagain">Again</button><button class="pri" data-a="vknow">Got it</button></div>`}
   const q=v.qz||(v.qz=vq(L)),it=q.L[q.i];if(!it)return h+`<div class="card"><div class="fr">${q.s} / ${q.L.length}</div></div><button class="pri" data-a="vretry">New quiz</button>`;
@@ -587,7 +588,8 @@ document.addEventListener("click",e=>{
 },true);
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM});
+const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC});
+CONTENT.queueWord=adaptive.queueWord;
 const voice=installVoice({S,esc,say,render,adaptive});
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast});
 render();
