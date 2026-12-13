@@ -8,155 +8,1602 @@
       "number": 0,
       "module": "Introduction",
       "title": "Mes cinq sens en action",
-      "topics": ["introductions", "être / avoir", "numbers", "tu vs vous"],
+      "topics": [
+        "introductions",
+        "être / avoir",
+        "numbers",
+        "tu vs vous"
+      ],
       "exercises": [
-        {"id":"u0-q1","type":"fill","prompt":"Je ___ Camille.","answer":"m’appelle","accepted":["m’appelle"],"explanation":"Je m’appelle = my name is."},
-        {"id":"u0-q2","type":"fill","prompt":"Nous ___ français.","answer":"sommes","accepted":["sommes"],"explanation":"Être: nous sommes."},
-        {"id":"u0-q3","type":"fill","prompt":"Elle ___ vingt ans.","answer":"a","accepted":["a"],"explanation":"Avoir: elle a."},
-        {"id":"u0-q4","type":"mcq","prompt":"Greet a teacher politely.","options":["Salut, ça va ?","Bonjour, comment allez-vous ?","Coucou !","Ça roule ?"],"answer":"Bonjour, comment allez-vous ?","explanation":"Use vous with a teacher or elder."},
-        {"id":"u0-q5","type":"order","prompt":"Put the words in the right order.","words":["Il","habite","à","Lyon","."],"answer":"Il habite à Lyon.","explanation":"Subject + verb + place."},
-        {"id":"u0-q6","type":"fill","prompt":"Tu ___ de Madrid ?","answer":"viens","accepted":["viens"],"explanation":"Venir: tu viens."},
-        {"id":"u0-q7","type":"true_false","prompt":"The feminine of « japonais » is « japonaise ».","answer":true,"explanation":"Add -e."},
-        {"id":"u0-q8","type":"match","prompt":"Match the number and the word.","pairs":[{"left":"quinze","right":"15"},{"left":"soixante","right":"60"},{"left":"quatre-vingts","right":"80"},{"left":"douze","right":"12"}],"answer":{"quinze":"15","soixante":"60","quatre-vingts":"80","douze":"12"},"explanation":"Numbers."},
-        {"id":"u0-q9","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Je suis marocain et j’habite à Montréal.","lang":"fr-FR","answer":"Je suis marocain et j’habite à Montréal.","accepted":["Je suis marocain et j’habite à Montréal."],"explanation":"Dictation."},
-        {"id":"u0-q10","type":"translate","prompt":"Translate into French: I am twenty years old.","answer":"J’ai vingt ans.","accepted":["J’ai vingt ans."],"explanation":"Use avoir for age."}
+        {
+          "id": "u0-q1",
+          "type": "fill",
+          "prompt": "Je ___ Camille.",
+          "answer": "m’appelle",
+          "accepted": [
+            "m’appelle"
+          ],
+          "explanation": "Je m’appelle = my name is."
+        },
+        {
+          "id": "u0-q2",
+          "type": "fill",
+          "prompt": "Nous ___ français.",
+          "answer": "sommes",
+          "accepted": [
+            "sommes"
+          ],
+          "explanation": "Être: nous sommes."
+        },
+        {
+          "id": "u0-q3",
+          "type": "fill",
+          "prompt": "Elle ___ vingt ans.",
+          "answer": "a",
+          "accepted": [
+            "a"
+          ],
+          "explanation": "Avoir: elle a."
+        },
+        {
+          "id": "u0-q4",
+          "type": "mcq",
+          "prompt": "Greet a teacher politely.",
+          "options": [
+            "Salut, ça va ?",
+            "Bonjour, comment allez-vous ?",
+            "Coucou !",
+            "Ça roule ?"
+          ],
+          "answer": "Bonjour, comment allez-vous ?",
+          "explanation": "Use vous with a teacher or elder."
+        },
+        {
+          "id": "u0-q5",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Il",
+            "habite",
+            "à",
+            "Lyon",
+            "."
+          ],
+          "answer": "Il habite à Lyon.",
+          "explanation": "Subject + verb + place."
+        },
+        {
+          "id": "u0-q6",
+          "type": "fill",
+          "prompt": "Tu ___ de Madrid ?",
+          "answer": "viens",
+          "accepted": [
+            "viens"
+          ],
+          "explanation": "Venir: tu viens."
+        },
+        {
+          "id": "u0-q7",
+          "type": "true_false",
+          "prompt": "The feminine of « japonais » is « japonaise ».",
+          "answer": true,
+          "explanation": "Add -e."
+        },
+        {
+          "id": "u0-q8",
+          "type": "match",
+          "prompt": "Match the number and the word.",
+          "pairs": [
+            {
+              "left": "quinze",
+              "right": "15"
+            },
+            {
+              "left": "soixante",
+              "right": "60"
+            },
+            {
+              "left": "quatre-vingts",
+              "right": "80"
+            },
+            {
+              "left": "douze",
+              "right": "12"
+            }
+          ],
+          "answer": {
+            "quinze": "15",
+            "soixante": "60",
+            "quatre-vingts": "80",
+            "douze": "12"
+          },
+          "explanation": "Numbers."
+        },
+        {
+          "id": "u0-q9",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Je suis marocain et j’habite à Montréal.",
+          "lang": "fr-FR",
+          "answer": "Je suis marocain et j’habite à Montréal.",
+          "accepted": [
+            "Je suis marocain et j’habite à Montréal."
+          ],
+          "explanation": "Dictation."
+        },
+        {
+          "id": "u0-q10",
+          "type": "translate",
+          "prompt": "Translate into French: I am twenty years old.",
+          "answer": "J’ai vingt ans.",
+          "accepted": [
+            "J’ai vingt ans."
+          ],
+          "explanation": "Use avoir for age."
+        }
       ],
-      "readings":[{"id":"u0-r1","title":"Karim","text":"Salut ! Je m’appelle Karim. J’ai vingt-cinq ans. Je suis marocain et j’habite à Montréal.","questions":[{"id":"u0-r1-q1","type":"mcq","prompt":"Quel âge a Karim ?","options":["vingt ans","vingt-cinq ans","trente ans","quinze ans"],"answer":"vingt-cinq ans","explanation":"See the text."},{"id":"u0-r1-q2","type":"true_false","prompt":"Karim habite à Montréal.","answer":true,"explanation":"See the text."},{"id":"u0-r1-q3","type":"fill","prompt":"Karim est ___.","answer":"marocain","accepted":["marocain"],"explanation":"See the text."}]}]
+      "readings": [
+        {
+          "id": "u0-r1",
+          "title": "Karim",
+          "text": "Salut ! Je m’appelle Karim. J’ai vingt-cinq ans. Je suis marocain et j’habite à Montréal.",
+          "questions": [
+            {
+              "id": "u0-r1-q1",
+              "type": "mcq",
+              "prompt": "Quel âge a Karim ?",
+              "options": [
+                "vingt ans",
+                "vingt-cinq ans",
+                "trente ans",
+                "quinze ans"
+              ],
+              "answer": "vingt-cinq ans",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u0-r1-q2",
+              "type": "true_false",
+              "prompt": "Karim habite à Montréal.",
+              "answer": true,
+              "explanation": "See the text."
+            },
+            {
+              "id": "u0-r1-q3",
+              "type": "fill",
+              "prompt": "Karim est ___.",
+              "answer": "marocain",
+              "accepted": [
+                "marocain"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u1","number":1,"module":"Module 1 – Entrer en contact","title":"S’ouvrir aux autres",
-      "topics":["professions","possessives","questions","negation"],
-      "exercises":[
-        {"id":"u1-q1","type":"mcq","prompt":"Quelle est ta profession ?","options":["Je suis infirmière.","J’ai infirmière.","Je m’appelle infirmière.","Je vais infirmière."],"answer":"Je suis infirmière.","explanation":"Use être for professions."},
-        {"id":"u1-q2","type":"fill","prompt":"Mon frère ___ à Paris.","answer":"travaille","accepted":["travaille"],"explanation":"Il travaille."},
-        {"id":"u1-q3","type":"mcq","prompt":"Marie présente ses parents : « Ce sont ___ parents. »","options":["son","sa","ses","leur"],"answer":"ses","explanation":"Parents is plural."},
-        {"id":"u1-q4","type":"order","prompt":"Put the words in the right order.","words":["Est-ce","que","tu","parles","français","?"],"answer":"Est-ce que tu parles français ?","explanation":"Est-ce que + subject + verb."},
-        {"id":"u1-q5","type":"fill","prompt":"Je ___ parle ___ allemand.","answer":"ne … pas","accepted":["ne … pas","ne pas","ne...pas"],"explanation":"Negation surrounds the verb."},
-        {"id":"u1-q6","type":"true_false","prompt":"Use « tu » when talking to a friend.","answer":true,"explanation":"Tu is informal."},
-        {"id":"u1-q7","type":"match","prompt":"Match each profession.","pairs":[{"left":"un médecin","right":"soigne les malades"},{"left":"un boulanger","right":"fait le pain"},{"left":"un professeur","right":"enseigne"}],"answer":{"un médecin":"soigne les malades","un boulanger":"fait le pain","un professeur":"enseigne"},"explanation":"Professions."},
-        {"id":"u1-q8","type":"translate","prompt":"Translate into French: I don’t speak German.","answer":"Je ne parle pas allemand.","accepted":["Je ne parle pas allemand."],"explanation":"Negation."}
+      "id": "u1",
+      "number": 1,
+      "module": "Module 1 – Entrer en contact",
+      "title": "S’ouvrir aux autres",
+      "topics": [
+        "professions",
+        "possessives",
+        "questions",
+        "negation"
       ],
-      "readings":[{"id":"u1-r1","title":"Ma famille","text":"Voici ma famille. Mon père est médecin et ma mère est professeure. J’ai une sœur, Inès.","questions":[{"id":"u1-r1-q1","type":"mcq","prompt":"Que fait le père ?","options":["Il est professeur.","Il est médecin.","Il est étudiant.","Il est serveur."],"answer":"Il est médecin.","explanation":"See the text."},{"id":"u1-r1-q2","type":"true_false","prompt":"Inès est professeure.","answer":false,"explanation":"Inès is a student."},{"id":"u1-r1-q3","type":"fill","prompt":"La mère est ___.","answer":"professeure","accepted":["professeure","professeur","enseignante"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u1-q1",
+          "type": "mcq",
+          "prompt": "Quelle est ta profession ?",
+          "options": [
+            "Je suis infirmière.",
+            "J’ai infirmière.",
+            "Je m’appelle infirmière.",
+            "Je vais infirmière."
+          ],
+          "answer": "Je suis infirmière.",
+          "explanation": "Use être for professions."
+        },
+        {
+          "id": "u1-q2",
+          "type": "fill",
+          "prompt": "Mon frère ___ à Paris.",
+          "answer": "travaille",
+          "accepted": [
+            "travaille"
+          ],
+          "explanation": "Il travaille."
+        },
+        {
+          "id": "u1-q3",
+          "type": "mcq",
+          "prompt": "Marie présente ses parents : « Ce sont ___ parents. »",
+          "options": [
+            "son",
+            "sa",
+            "ses",
+            "leur"
+          ],
+          "answer": "ses",
+          "explanation": "Parents is plural."
+        },
+        {
+          "id": "u1-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Est-ce",
+            "que",
+            "tu",
+            "parles",
+            "français",
+            "?"
+          ],
+          "answer": "Est-ce que tu parles français ?",
+          "explanation": "Est-ce que + subject + verb."
+        },
+        {
+          "id": "u1-q5",
+          "type": "fill",
+          "prompt": "Je ___ parle ___ allemand.",
+          "answer": "ne … pas",
+          "accepted": [
+            "ne … pas",
+            "ne pas",
+            "ne...pas"
+          ],
+          "explanation": "Negation surrounds the verb."
+        },
+        {
+          "id": "u1-q6",
+          "type": "true_false",
+          "prompt": "Use « tu » when talking to a friend.",
+          "answer": true,
+          "explanation": "Tu is informal."
+        },
+        {
+          "id": "u1-q7",
+          "type": "match",
+          "prompt": "Match each profession.",
+          "pairs": [
+            {
+              "left": "un médecin",
+              "right": "soigne les malades"
+            },
+            {
+              "left": "un boulanger",
+              "right": "fait le pain"
+            },
+            {
+              "left": "un professeur",
+              "right": "enseigne"
+            }
+          ],
+          "answer": {
+            "un médecin": "soigne les malades",
+            "un boulanger": "fait le pain",
+            "un professeur": "enseigne"
+          },
+          "explanation": "Professions."
+        },
+        {
+          "id": "u1-q8",
+          "type": "translate",
+          "prompt": "Translate into French: I don’t speak German.",
+          "answer": "Je ne parle pas allemand.",
+          "accepted": [
+            "Je ne parle pas allemand."
+          ],
+          "explanation": "Negation."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u1-r1",
+          "title": "Ma famille",
+          "text": "Voici ma famille. Mon père est médecin et ma mère est professeure. J’ai une sœur, Inès.",
+          "questions": [
+            {
+              "id": "u1-r1-q1",
+              "type": "mcq",
+              "prompt": "Que fait le père ?",
+              "options": [
+                "Il est professeur.",
+                "Il est médecin.",
+                "Il est étudiant.",
+                "Il est serveur."
+              ],
+              "answer": "Il est médecin.",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u1-r1-q2",
+              "type": "true_false",
+              "prompt": "Inès est professeure.",
+              "answer": false,
+              "explanation": "Inès is a student."
+            },
+            {
+              "id": "u1-r1-q3",
+              "type": "fill",
+              "prompt": "La mère est ___.",
+              "answer": "professeure",
+              "accepted": [
+                "professeure",
+                "professeur",
+                "enseignante"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u2","number":2,"module":"Module 1 – Entrer en contact","title":"Partager son lieu de vie",
-      "topics":["rooms and furniture","il y a","place prepositions","adjectives"],
-      "exercises":[
-        {"id":"u2-q1","type":"mcq","prompt":"Il y a ___ canapé dans le salon.","options":["un","une","des","du"],"answer":"un","explanation":"Canapé is masculine."},
-        {"id":"u2-q2","type":"fill","prompt":"Les clés sont ___ la table.","answer":"sur","accepted":["sur"],"explanation":"Sur = on."},
-        {"id":"u2-q3","type":"mcq","prompt":"La cuisine est ___ salon.","options":["à côté du","à côté de la","à côté des","à côté de l’"],"answer":"à côté du","explanation":"de + le = du."},
-        {"id":"u2-q4","type":"order","prompt":"Put the words in the right order.","words":["J’habite","dans","un","petit","appartement","."],"answer":"J’habite dans un petit appartement.","explanation":"Subject + place."},
-        {"id":"u2-q5","type":"true_false","prompt":"On dort dans la salle de bains.","answer":false,"explanation":"We sleep in the bedroom."},
-        {"id":"u2-q6","type":"fill","prompt":"Il n’y a pas ___ jardin.","answer":"de","accepted":["de"],"explanation":"Negation uses de."},
-        {"id":"u2-q7","type":"translate","prompt":"Translate into French: The book is on the table.","answer":"Le livre est sur la table.","accepted":["Le livre est sur la table."],"explanation":"Place preposition."},
-        {"id":"u2-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Il y a un salon, une cuisine et deux chambres.","lang":"fr-FR","answer":"Il y a un salon, une cuisine et deux chambres.","accepted":["Il y a un salon, une cuisine et deux chambres."],"explanation":"Dictation."}
+      "id": "u2",
+      "number": 2,
+      "module": "Module 1 – Entrer en contact",
+      "title": "Partager son lieu de vie",
+      "topics": [
+        "rooms and furniture",
+        "il y a",
+        "place prepositions",
+        "adjectives"
       ],
-      "readings":[{"id":"u2-r1","title":"Mon appartement","text":"J’habite dans un appartement au troisième étage. Il y a un salon, une cuisine et deux chambres.","questions":[{"id":"u2-r1-q1","type":"mcq","prompt":"Combien de chambres y a-t-il ?","options":["une","deux","trois","quatre"],"answer":"deux","explanation":"See the text."},{"id":"u2-r1-q2","type":"fill","prompt":"L’appartement est au ___ étage.","answer":"troisième","accepted":["troisième"],"explanation":"See the text."},{"id":"u2-r1-q3","type":"true_false","prompt":"Il y a une cuisine.","answer":true,"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u2-q1",
+          "type": "mcq",
+          "prompt": "Il y a ___ canapé dans le salon.",
+          "options": [
+            "un",
+            "une",
+            "des",
+            "du"
+          ],
+          "answer": "un",
+          "explanation": "Canapé is masculine."
+        },
+        {
+          "id": "u2-q2",
+          "type": "fill",
+          "prompt": "Les clés sont ___ la table.",
+          "answer": "sur",
+          "accepted": [
+            "sur"
+          ],
+          "explanation": "Sur = on."
+        },
+        {
+          "id": "u2-q3",
+          "type": "mcq",
+          "prompt": "La cuisine est ___ salon.",
+          "options": [
+            "à côté du",
+            "à côté de la",
+            "à côté des",
+            "à côté de l’"
+          ],
+          "answer": "à côté du",
+          "explanation": "de + le = du."
+        },
+        {
+          "id": "u2-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "J’habite",
+            "dans",
+            "un",
+            "petit",
+            "appartement",
+            "."
+          ],
+          "answer": "J’habite dans un petit appartement.",
+          "explanation": "Subject + place."
+        },
+        {
+          "id": "u2-q5",
+          "type": "true_false",
+          "prompt": "On dort dans la salle de bains.",
+          "answer": false,
+          "explanation": "We sleep in the bedroom."
+        },
+        {
+          "id": "u2-q6",
+          "type": "fill",
+          "prompt": "Il n’y a pas ___ jardin.",
+          "answer": "de",
+          "accepted": [
+            "de"
+          ],
+          "explanation": "Negation uses de."
+        },
+        {
+          "id": "u2-q7",
+          "type": "translate",
+          "prompt": "Translate into French: The book is on the table.",
+          "answer": "Le livre est sur la table.",
+          "accepted": [
+            "Le livre est sur la table."
+          ],
+          "explanation": "Place preposition."
+        },
+        {
+          "id": "u2-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Il y a un salon, une cuisine et deux chambres.",
+          "lang": "fr-FR",
+          "answer": "Il y a un salon, une cuisine et deux chambres.",
+          "accepted": [
+            "Il y a un salon, une cuisine et deux chambres."
+          ],
+          "explanation": "Dictation."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u2-r1",
+          "title": "Mon appartement",
+          "text": "J’habite dans un appartement au troisième étage. Il y a un salon, une cuisine et deux chambres.",
+          "questions": [
+            {
+              "id": "u2-r1-q1",
+              "type": "mcq",
+              "prompt": "Combien de chambres y a-t-il ?",
+              "options": [
+                "une",
+                "deux",
+                "trois",
+                "quatre"
+              ],
+              "answer": "deux",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u2-r1-q2",
+              "type": "fill",
+              "prompt": "L’appartement est au ___ étage.",
+              "answer": "troisième",
+              "accepted": [
+                "troisième"
+              ],
+              "explanation": "See the text."
+            },
+            {
+              "id": "u2-r1-q3",
+              "type": "true_false",
+              "prompt": "Il y a une cuisine.",
+              "answer": true,
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u3","number":3,"module":"Module 1 – Entrer en contact","title":"Vivre au quotidien",
-      "topics":["daily routine","pronominal verbs","time","frequency","futur proche"],
-      "exercises":[
-        {"id":"u3-q1","type":"fill","prompt":"Je ___ à sept heures.","answer":"me lève","accepted":["me lève","me leve"],"explanation":"Se lever: je me lève."},
-        {"id":"u3-q2","type":"mcq","prompt":"How do you say 8:15?","options":["huit heures et quart","huit heures moins le quart","huit heures et demie","neuf heures"],"answer":"huit heures et quart","explanation":"Quarter past."},
-        {"id":"u3-q3","type":"order","prompt":"Put the words in the right order.","words":["Nous","prenons","le","bus","à","huit","heures","."],"answer":"Nous prenons le bus à huit heures.","explanation":"Subject + verb + time."},
-        {"id":"u3-q4","type":"mcq","prompt":"Which adverb means “never”?","options":["toujours","souvent","jamais","parfois"],"answer":"jamais","explanation":"Jamais = never."},
-        {"id":"u3-q5","type":"fill","prompt":"Elle ___ au travail en métro.","answer":"va","accepted":["va"],"explanation":"Aller: elle va."},
-        {"id":"u3-q6","type":"true_false","prompt":"« Tu te couches » is a pronominal verb.","answer":true,"explanation":"Se coucher is pronominal."},
-        {"id":"u3-q7","type":"translate","prompt":"Translate into French: I get up at seven o’clock.","answer":"Je me lève à sept heures.","accepted":["Je me lève à sept heures."],"explanation":"Routine."},
-        {"id":"u3-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Le soir, je regarde la télévision et je me couche à onze heures.","lang":"fr-FR","answer":"Le soir, je regarde la télévision et je me couche à onze heures.","accepted":["Le soir, je regarde la télévision et je me couche à onze heures."],"explanation":"Dictation."}
+      "id": "u3",
+      "number": 3,
+      "module": "Module 1 – Entrer en contact",
+      "title": "Vivre au quotidien",
+      "topics": [
+        "daily routine",
+        "pronominal verbs",
+        "time",
+        "frequency",
+        "futur proche"
       ],
-      "readings":[{"id":"u3-r1","title":"Ma journée","text":"Le matin, je me lève à sept heures. Je prends le bus à huit heures. Le soir, je regarde la télévision.","questions":[{"id":"u3-r1-q1","type":"mcq","prompt":"À quelle heure se lève la personne ?","options":["six heures","sept heures","huit heures","cinq heures"],"answer":"sept heures","explanation":"See the text."},{"id":"u3-r1-q2","type":"true_false","prompt":"Elle prend le bus.","answer":true,"explanation":"See the text."},{"id":"u3-r1-q3","type":"fill","prompt":"Le soir, elle regarde ___.","answer":"la télévision","accepted":["la télévision","television"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u3-q1",
+          "type": "fill",
+          "prompt": "Je ___ à sept heures.",
+          "answer": "me lève",
+          "accepted": [
+            "me lève",
+            "me leve"
+          ],
+          "explanation": "Se lever: je me lève."
+        },
+        {
+          "id": "u3-q2",
+          "type": "mcq",
+          "prompt": "How do you say 8:15?",
+          "options": [
+            "huit heures et quart",
+            "huit heures moins le quart",
+            "huit heures et demie",
+            "neuf heures"
+          ],
+          "answer": "huit heures et quart",
+          "explanation": "Quarter past."
+        },
+        {
+          "id": "u3-q3",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Nous",
+            "prenons",
+            "le",
+            "bus",
+            "à",
+            "huit",
+            "heures",
+            "."
+          ],
+          "answer": "Nous prenons le bus à huit heures.",
+          "explanation": "Subject + verb + time."
+        },
+        {
+          "id": "u3-q4",
+          "type": "mcq",
+          "prompt": "Which adverb means “never”?",
+          "options": [
+            "toujours",
+            "souvent",
+            "jamais",
+            "parfois"
+          ],
+          "answer": "jamais",
+          "explanation": "Jamais = never."
+        },
+        {
+          "id": "u3-q5",
+          "type": "fill",
+          "prompt": "Elle ___ au travail en métro.",
+          "answer": "va",
+          "accepted": [
+            "va"
+          ],
+          "explanation": "Aller: elle va."
+        },
+        {
+          "id": "u3-q6",
+          "type": "true_false",
+          "prompt": "« Tu te couches » is a pronominal verb.",
+          "answer": true,
+          "explanation": "Se coucher is pronominal."
+        },
+        {
+          "id": "u3-q7",
+          "type": "translate",
+          "prompt": "Translate into French: I get up at seven o’clock.",
+          "answer": "Je me lève à sept heures.",
+          "accepted": [
+            "Je me lève à sept heures."
+          ],
+          "explanation": "Routine."
+        },
+        {
+          "id": "u3-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Le soir, je regarde la télévision et je me couche à onze heures.",
+          "lang": "fr-FR",
+          "answer": "Le soir, je regarde la télévision et je me couche à onze heures.",
+          "accepted": [
+            "Le soir, je regarde la télévision et je me couche à onze heures."
+          ],
+          "explanation": "Dictation."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u3-r1",
+          "title": "Ma journée",
+          "text": "Le matin, je me lève à sept heures. Je prends le bus à huit heures. Le soir, je regarde la télévision.",
+          "questions": [
+            {
+              "id": "u3-r1-q1",
+              "type": "mcq",
+              "prompt": "À quelle heure se lève la personne ?",
+              "options": [
+                "six heures",
+                "sept heures",
+                "huit heures",
+                "cinq heures"
+              ],
+              "answer": "sept heures",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u3-r1-q2",
+              "type": "true_false",
+              "prompt": "Elle prend le bus.",
+              "answer": true,
+              "explanation": "See the text."
+            },
+            {
+              "id": "u3-r1-q3",
+              "type": "fill",
+              "prompt": "Le soir, elle regarde ___.",
+              "answer": "la télévision",
+              "accepted": [
+                "la télévision",
+                "television"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u4","number":4,"module":"Module 2 – Comprendre son environnement","title":"S’ouvrir à la culture",
-      "topics":["outings","vouloir / pouvoir / devoir","demonstratives","dates"],
-      "exercises":[
-        {"id":"u4-q1","type":"mcq","prompt":"Tu ___ venir au musée avec moi ?","options":["veux","voulez","veut","voulons"],"answer":"veux","explanation":"Tu veux."},
-        {"id":"u4-q2","type":"fill","prompt":"On ___ acheter les billets en ligne.","answer":"peut","accepted":["peut"],"explanation":"Pouvoir: on peut."},
-        {"id":"u4-q3","type":"mcq","prompt":"___ film est très drôle.","options":["Ce","Cet","Cette","Ces"],"answer":"Ce","explanation":"Film is masculine."},
-        {"id":"u4-q4","type":"order","prompt":"Put the words in the right order.","words":["Est-ce","que","tu","veux","aller","au","théâtre","?"],"answer":"Est-ce que tu veux aller au théâtre ?","explanation":"Vouloir + infinitive."},
-        {"id":"u4-q5","type":"fill","prompt":"Elle ___ travailler ce week-end.","answer":"doit","accepted":["doit"],"explanation":"Devoir: elle doit."},
-        {"id":"u4-q6","type":"match","prompt":"Match cultural places.","pairs":[{"left":"un concert","right":"écouter de la musique"},{"left":"un musée","right":"voir des tableaux"},{"left":"un cinéma","right":"regarder un film"},{"left":"un théâtre","right":"voir une pièce"}],"answer":{"un concert":"écouter de la musique","un musée":"voir des tableaux","un cinéma":"regarder un film","un théâtre":"voir une pièce"},"explanation":"Culture."},
-        {"id":"u4-q7","type":"translate","prompt":"Translate into French: I want to go to the cinema.","answer":"Je veux aller au cinéma.","accepted":["Je veux aller au cinéma."],"explanation":"Vouloir + aller."},
-        {"id":"u4-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Léa invite Tom, mais Tom ne peut pas venir : il doit travailler.","lang":"fr-FR","answer":"Léa invite Tom, mais Tom ne peut pas venir : il doit travailler.","accepted":["Léa invite Tom, mais Tom ne peut pas venir : il doit travailler."],"explanation":"Dictation."}
+      "id": "u4",
+      "number": 4,
+      "module": "Module 2 – Comprendre son environnement",
+      "title": "S’ouvrir à la culture",
+      "topics": [
+        "outings",
+        "vouloir / pouvoir / devoir",
+        "demonstratives",
+        "dates"
       ],
-      "readings":[{"id":"u4-r1","title":"Un concert","text":"Samedi, il y a un concert de jazz au théâtre. Tom ne peut pas venir : il doit travailler.","questions":[{"id":"u4-r1-q1","type":"mcq","prompt":"Quel type de concert y a-t-il ?","options":["rock","jazz","classique","rap"],"answer":"jazz","explanation":"See the text."},{"id":"u4-r1-q2","type":"true_false","prompt":"Tom accepte l’invitation.","answer":false,"explanation":"He cannot come."},{"id":"u4-r1-q3","type":"fill","prompt":"Pourquoi Tom ne peut-il pas venir ?","answer":"Il doit travailler.","accepted":["Il doit travailler.","Parce qu’il doit travailler."],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u4-q1",
+          "type": "mcq",
+          "prompt": "Tu ___ venir au musée avec moi ?",
+          "options": [
+            "veux",
+            "voulez",
+            "veut",
+            "voulons"
+          ],
+          "answer": "veux",
+          "explanation": "Tu veux."
+        },
+        {
+          "id": "u4-q2",
+          "type": "fill",
+          "prompt": "On ___ acheter les billets en ligne.",
+          "answer": "peut",
+          "accepted": [
+            "peut"
+          ],
+          "explanation": "Pouvoir: on peut."
+        },
+        {
+          "id": "u4-q3",
+          "type": "mcq",
+          "prompt": "___ film est très drôle.",
+          "options": [
+            "Ce",
+            "Cet",
+            "Cette",
+            "Ces"
+          ],
+          "answer": "Ce",
+          "explanation": "Film is masculine."
+        },
+        {
+          "id": "u4-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Est-ce",
+            "que",
+            "tu",
+            "veux",
+            "aller",
+            "au",
+            "théâtre",
+            "?"
+          ],
+          "answer": "Est-ce que tu veux aller au théâtre ?",
+          "explanation": "Vouloir + infinitive."
+        },
+        {
+          "id": "u4-q5",
+          "type": "fill",
+          "prompt": "Elle ___ travailler ce week-end.",
+          "answer": "doit",
+          "accepted": [
+            "doit"
+          ],
+          "explanation": "Devoir: elle doit."
+        },
+        {
+          "id": "u4-q6",
+          "type": "match",
+          "prompt": "Match cultural places.",
+          "pairs": [
+            {
+              "left": "un concert",
+              "right": "écouter de la musique"
+            },
+            {
+              "left": "un musée",
+              "right": "voir des tableaux"
+            },
+            {
+              "left": "un cinéma",
+              "right": "regarder un film"
+            },
+            {
+              "left": "un théâtre",
+              "right": "voir une pièce"
+            }
+          ],
+          "answer": {
+            "un concert": "écouter de la musique",
+            "un musée": "voir des tableaux",
+            "un cinéma": "regarder un film",
+            "un théâtre": "voir une pièce"
+          },
+          "explanation": "Culture."
+        },
+        {
+          "id": "u4-q7",
+          "type": "translate",
+          "prompt": "Translate into French: I want to go to the cinema.",
+          "answer": "Je veux aller au cinéma.",
+          "accepted": [
+            "Je veux aller au cinéma."
+          ],
+          "explanation": "Vouloir + aller."
+        },
+        {
+          "id": "u4-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Léa invite Tom, mais Tom ne peut pas venir : il doit travailler.",
+          "lang": "fr-FR",
+          "answer": "Léa invite Tom, mais Tom ne peut pas venir : il doit travailler.",
+          "accepted": [
+            "Léa invite Tom, mais Tom ne peut pas venir : il doit travailler."
+          ],
+          "explanation": "Dictation."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u4-r1",
+          "title": "Un concert",
+          "text": "Samedi, il y a un concert de jazz au théâtre. Tom ne peut pas venir : il doit travailler.",
+          "questions": [
+            {
+              "id": "u4-r1-q1",
+              "type": "mcq",
+              "prompt": "Quel type de concert y a-t-il ?",
+              "options": [
+                "rock",
+                "jazz",
+                "classique",
+                "rap"
+              ],
+              "answer": "jazz",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u4-r1-q2",
+              "type": "true_false",
+              "prompt": "Tom accepte l’invitation.",
+              "answer": false,
+              "explanation": "He cannot come."
+            },
+            {
+              "id": "u4-r1-q3",
+              "type": "fill",
+              "prompt": "Pourquoi Tom ne peut-il pas venir ?",
+              "answer": "Il doit travailler.",
+              "accepted": [
+                "Il doit travailler.",
+                "Parce qu’il doit travailler."
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u5","number":5,"module":"Module 2 – Comprendre son environnement","title":"Goûter à la campagne",
-      "topics":["food","partitive articles","quantities","imperative"],
-      "exercises":[
-        {"id":"u5-q1","type":"mcq","prompt":"Je mange ___ pain.","options":["du","de la","des","de l’"],"answer":"du","explanation":"Masculine partitive: du."},
-        {"id":"u5-q2","type":"fill","prompt":"Elle boit ___ eau.","answer":"de l’","accepted":["de l’","de l'"],"explanation":"Before a vowel."},
-        {"id":"u5-q3","type":"mcq","prompt":"Je n’ai pas ___ lait.","options":["du","de","de la","des"],"answer":"de","explanation":"Negation becomes de."},
-        {"id":"u5-q4","type":"order","prompt":"Put the words in the right order.","words":["Ajoutez","deux","œufs","et","mélangez","."],"answer":"Ajoutez deux œufs et mélangez.","explanation":"Imperative."},
-        {"id":"u5-q5","type":"true_false","prompt":"« Prenez » is an imperative form.","answer":true,"explanation":"Vous imperative."},
-        {"id":"u5-q6","type":"match","prompt":"Match quantities.","pairs":[{"left":"une bouteille","right":"d’eau"},{"left":"un kilo","right":"de pommes"},{"left":"un paquet","right":"de pâtes"},{"left":"une tranche","right":"de jambon"}],"answer":{"une bouteille":"d’eau","un kilo":"de pommes","un paquet":"de pâtes","une tranche":"de jambon"},"explanation":"Quantity + de."},
-        {"id":"u5-q7","type":"translate","prompt":"Translate into French: We don’t eat meat.","answer":"Nous ne mangeons pas de viande.","accepted":["Nous ne mangeons pas de viande."],"explanation":"Negation."},
-        {"id":"u5-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Épluchez les fruits et coupez-les en morceaux.","lang":"fr-FR","answer":"Épluchez les fruits et coupez-les en morceaux.","accepted":["Épluchez les fruits et coupez-les en morceaux."],"explanation":"Recipe instruction."}
+      "id": "u5",
+      "number": 5,
+      "module": "Module 2 – Comprendre son environnement",
+      "title": "Goûter à la campagne",
+      "topics": [
+        "food",
+        "partitive articles",
+        "quantities",
+        "imperative"
       ],
-      "readings":[{"id":"u5-r1","title":"Une salade de fruits","text":"Pour la salade de fruits, il faut trois pommes, deux bananes et une orange. Épluchez les fruits, puis ajoutez du sucre.","questions":[{"id":"u5-r1-q1","type":"mcq","prompt":"Combien de bananes faut-il ?","options":["une","deux","trois","quatre"],"answer":"deux","explanation":"See the text."},{"id":"u5-r1-q2","type":"true_false","prompt":"Il faut du chocolat.","answer":false,"explanation":"It does not mention chocolate."},{"id":"u5-r1-q3","type":"fill","prompt":"Que faut-il faire en premier ?","answer":"Éplucher les fruits.","accepted":["Éplucher les fruits","Épluchez les fruits"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u5-q1",
+          "type": "mcq",
+          "prompt": "Je mange ___ pain.",
+          "options": [
+            "du",
+            "de la",
+            "des",
+            "de l’"
+          ],
+          "answer": "du",
+          "explanation": "Masculine partitive: du."
+        },
+        {
+          "id": "u5-q2",
+          "type": "fill",
+          "prompt": "Elle boit ___ eau.",
+          "answer": "de l’",
+          "accepted": [
+            "de l’",
+            "de l'"
+          ],
+          "explanation": "Before a vowel."
+        },
+        {
+          "id": "u5-q3",
+          "type": "mcq",
+          "prompt": "Je n’ai pas ___ lait.",
+          "options": [
+            "du",
+            "de",
+            "de la",
+            "des"
+          ],
+          "answer": "de",
+          "explanation": "Negation becomes de."
+        },
+        {
+          "id": "u5-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Ajoutez",
+            "deux",
+            "œufs",
+            "et",
+            "mélangez",
+            "."
+          ],
+          "answer": "Ajoutez deux œufs et mélangez.",
+          "explanation": "Imperative."
+        },
+        {
+          "id": "u5-q5",
+          "type": "true_false",
+          "prompt": "« Prenez » is an imperative form.",
+          "answer": true,
+          "explanation": "Vous imperative."
+        },
+        {
+          "id": "u5-q6",
+          "type": "match",
+          "prompt": "Match quantities.",
+          "pairs": [
+            {
+              "left": "une bouteille",
+              "right": "d’eau"
+            },
+            {
+              "left": "un kilo",
+              "right": "de pommes"
+            },
+            {
+              "left": "un paquet",
+              "right": "de pâtes"
+            },
+            {
+              "left": "une tranche",
+              "right": "de jambon"
+            }
+          ],
+          "answer": {
+            "une bouteille": "d’eau",
+            "un kilo": "de pommes",
+            "un paquet": "de pâtes",
+            "une tranche": "de jambon"
+          },
+          "explanation": "Quantity + de."
+        },
+        {
+          "id": "u5-q7",
+          "type": "translate",
+          "prompt": "Translate into French: We don’t eat meat.",
+          "answer": "Nous ne mangeons pas de viande.",
+          "accepted": [
+            "Nous ne mangeons pas de viande."
+          ],
+          "explanation": "Negation."
+        },
+        {
+          "id": "u5-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Épluchez les fruits et coupez-les en morceaux.",
+          "lang": "fr-FR",
+          "answer": "Épluchez les fruits et coupez-les en morceaux.",
+          "accepted": [
+            "Épluchez les fruits et coupez-les en morceaux."
+          ],
+          "explanation": "Recipe instruction."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u5-r1",
+          "title": "Une salade de fruits",
+          "text": "Pour la salade de fruits, il faut trois pommes, deux bananes et une orange. Épluchez les fruits, puis ajoutez du sucre.",
+          "questions": [
+            {
+              "id": "u5-r1-q1",
+              "type": "mcq",
+              "prompt": "Combien de bananes faut-il ?",
+              "options": [
+                "une",
+                "deux",
+                "trois",
+                "quatre"
+              ],
+              "answer": "deux",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u5-r1-q2",
+              "type": "true_false",
+              "prompt": "Il faut du chocolat.",
+              "answer": false,
+              "explanation": "It does not mention chocolate."
+            },
+            {
+              "id": "u5-r1-q3",
+              "type": "fill",
+              "prompt": "Que faut-il faire en premier ?",
+              "answer": "Éplucher les fruits.",
+              "accepted": [
+                "Éplucher les fruits",
+                "Épluchez les fruits"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u6","number":6,"module":"Module 2 – Comprendre son environnement","title":"Voyager dans sa ville",
-      "topics":["directions","transport","prepositions of place","imperative"],
-      "exercises":[
-        {"id":"u6-q1","type":"mcq","prompt":"Pour aller à la gare, ___ tout droit.","options":["allez","tournez","prenez","traversez"],"answer":"allez","explanation":"Allez tout droit."},
-        {"id":"u6-q2","type":"fill","prompt":"Tournez ___ droite.","answer":"à","accepted":["à"],"explanation":"À droite."},
-        {"id":"u6-q3","type":"mcq","prompt":"La poste est ___ la banque et la pharmacie.","options":["entre","devant","sous","loin"],"answer":"entre","explanation":"Entre = between."},
-        {"id":"u6-q4","type":"order","prompt":"Put the words in the right order.","words":["Prenez","la","deuxième","rue","à","gauche","."],"answer":"Prenez la deuxième rue à gauche.","explanation":"Direction."},
-        {"id":"u6-q5","type":"true_false","prompt":"« Loin de » means “near”.","answer":false,"explanation":"Loin de = far from."},
-        {"id":"u6-q6","type":"match","prompt":"Match transport.","pairs":[{"left":"le métro","right":"sous la terre"},{"left":"le bus","right":"dans la rue"},{"left":"le tram","right":"sur des rails"},{"left":"le vélo","right":"avec des pédales"}],"answer":{"le métro":"sous la terre","le bus":"dans la rue","le tram":"sur des rails","le vélo":"avec des pédales"},"explanation":"Transport."},
-        {"id":"u6-q7","type":"translate","prompt":"Translate into French: Turn left.","answer":"Tournez à gauche.","accepted":["Tournez à gauche.","Tourne à gauche."],"explanation":"Imperative."},
-        {"id":"u6-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"La bibliothèque est en face du parc.","lang":"fr-FR","answer":"La bibliothèque est en face du parc.","accepted":["La bibliothèque est en face du parc."],"explanation":"Directions."}
+      "id": "u6",
+      "number": 6,
+      "module": "Module 2 – Comprendre son environnement",
+      "title": "Voyager dans sa ville",
+      "topics": [
+        "directions",
+        "transport",
+        "prepositions of place",
+        "imperative"
       ],
-      "readings":[{"id":"u6-r1","title":"La bibliothèque","text":"La bibliothèque est près de la gare. Prenez la rue de la Paix tout droit, puis tournez à gauche après la boulangerie.","questions":[{"id":"u6-r1-q1","type":"mcq","prompt":"Où est la bibliothèque ?","options":["près de la gare","loin de la gare","derrière le parc","sous le pont"],"answer":"près de la gare","explanation":"See the text."},{"id":"u6-r1-q2","type":"true_false","prompt":"Il faut tourner à droite.","answer":false,"explanation":"Turn left."},{"id":"u6-r1-q3","type":"fill","prompt":"Après quel magasin faut-il tourner ?","answer":"la boulangerie","accepted":["la boulangerie","boulangerie"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u6-q1",
+          "type": "mcq",
+          "prompt": "Pour aller à la gare, ___ tout droit.",
+          "options": [
+            "allez",
+            "tournez",
+            "prenez",
+            "traversez"
+          ],
+          "answer": "allez",
+          "explanation": "Allez tout droit."
+        },
+        {
+          "id": "u6-q2",
+          "type": "fill",
+          "prompt": "Tournez ___ droite.",
+          "answer": "à",
+          "accepted": [
+            "à"
+          ],
+          "explanation": "À droite."
+        },
+        {
+          "id": "u6-q3",
+          "type": "mcq",
+          "prompt": "La poste est ___ la banque et la pharmacie.",
+          "options": [
+            "entre",
+            "devant",
+            "sous",
+            "loin"
+          ],
+          "answer": "entre",
+          "explanation": "Entre = between."
+        },
+        {
+          "id": "u6-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Prenez",
+            "la",
+            "deuxième",
+            "rue",
+            "à",
+            "gauche",
+            "."
+          ],
+          "answer": "Prenez la deuxième rue à gauche.",
+          "explanation": "Direction."
+        },
+        {
+          "id": "u6-q5",
+          "type": "true_false",
+          "prompt": "« Loin de » means “near”.",
+          "answer": false,
+          "explanation": "Loin de = far from."
+        },
+        {
+          "id": "u6-q6",
+          "type": "match",
+          "prompt": "Match transport.",
+          "pairs": [
+            {
+              "left": "le métro",
+              "right": "sous la terre"
+            },
+            {
+              "left": "le bus",
+              "right": "dans la rue"
+            },
+            {
+              "left": "le tram",
+              "right": "sur des rails"
+            },
+            {
+              "left": "le vélo",
+              "right": "avec des pédales"
+            }
+          ],
+          "answer": {
+            "le métro": "sous la terre",
+            "le bus": "dans la rue",
+            "le tram": "sur des rails",
+            "le vélo": "avec des pédales"
+          },
+          "explanation": "Transport."
+        },
+        {
+          "id": "u6-q7",
+          "type": "translate",
+          "prompt": "Translate into French: Turn left.",
+          "answer": "Tournez à gauche.",
+          "accepted": [
+            "Tournez à gauche.",
+            "Tourne à gauche."
+          ],
+          "explanation": "Imperative."
+        },
+        {
+          "id": "u6-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "La bibliothèque est en face du parc.",
+          "lang": "fr-FR",
+          "answer": "La bibliothèque est en face du parc.",
+          "accepted": [
+            "La bibliothèque est en face du parc."
+          ],
+          "explanation": "Directions."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u6-r1",
+          "title": "La bibliothèque",
+          "text": "La bibliothèque est près de la gare. Prenez la rue de la Paix tout droit, puis tournez à gauche après la boulangerie.",
+          "questions": [
+            {
+              "id": "u6-r1-q1",
+              "type": "mcq",
+              "prompt": "Où est la bibliothèque ?",
+              "options": [
+                "près de la gare",
+                "loin de la gare",
+                "derrière le parc",
+                "sous le pont"
+              ],
+              "answer": "près de la gare",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u6-r1-q2",
+              "type": "true_false",
+              "prompt": "Il faut tourner à droite.",
+              "answer": false,
+              "explanation": "Turn left."
+            },
+            {
+              "id": "u6-r1-q3",
+              "type": "fill",
+              "prompt": "Après quel magasin faut-il tourner ?",
+              "answer": "la boulangerie",
+              "accepted": [
+                "la boulangerie",
+                "boulangerie"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u7","number":7,"module":"Module 3 – Changer de vie","title":"Faire du neuf avec du vieux",
-      "topics":["passé composé","comparatives","objects and reuse"],
-      "exercises":[
-        {"id":"u7-q1","type":"fill","prompt":"Hier, j’___ une vieille lampe.","answer":"ai acheté","accepted":["ai acheté"],"explanation":"Passé composé with avoir."},
-        {"id":"u7-q2","type":"mcq","prompt":"Elle ___ la table.","options":["a peint","est peint","peint","a peinte"],"answer":"a peint","explanation":"Peindre uses avoir."},
-        {"id":"u7-q3","type":"mcq","prompt":"Nous ___ au marché aux puces.","options":["sommes allés","avons allé","avons allés","sommes allé"],"answer":"sommes allés","explanation":"Aller uses être."},
-        {"id":"u7-q4","type":"fill","prompt":"Il a ___ son projet.","answer":"fini","accepted":["fini"],"explanation":"Finir → fini."},
-        {"id":"u7-q5","type":"order","prompt":"Put the words in the right order.","words":["Ce","fauteuil","est","plus","confortable","que","ce","canapé","."],"answer":"Ce fauteuil est plus confortable que ce canapé.","explanation":"Plus … que."},
-        {"id":"u7-q6","type":"true_false","prompt":"« Plus grand que » expresses a comparison.","answer":true,"explanation":"More … than."},
-        {"id":"u7-q7","type":"match","prompt":"Match reused objects.","pairs":[{"left":"une bouteille","right":"un vase"},{"left":"un pneu","right":"une balançoire"},{"left":"une vieille chemise","right":"un chiffon"},{"left":"un pot en verre","right":"une bougie"}],"answer":{"une bouteille":"un vase","un pneu":"une balançoire","une vieille chemise":"un chiffon","un pot en verre":"une bougie"},"explanation":"Upcycling."},
-        {"id":"u7-q8","type":"translate","prompt":"Translate into French: We repaired the bike.","answer":"Nous avons réparé le vélo.","accepted":["Nous avons réparé le vélo."],"explanation":"Passé composé."}
+      "id": "u7",
+      "number": 7,
+      "module": "Module 3 – Changer de vie",
+      "title": "Faire du neuf avec du vieux",
+      "topics": [
+        "passé composé",
+        "comparatives",
+        "objects and reuse"
       ],
-      "readings":[{"id":"u7-r1","title":"Une vieille chaise","text":"Hier, Sophie a trouvé une vieille chaise dans la rue. Elle a peint la chaise en jaune.","questions":[{"id":"u7-r1-q1","type":"mcq","prompt":"Où Sophie a-t-elle trouvé la chaise ?","options":["dans un magasin","dans la rue","chez sa mère","au marché"],"answer":"dans la rue","explanation":"See the text."},{"id":"u7-r1-q2","type":"true_false","prompt":"La chaise est rouge.","answer":false,"explanation":"The chair is yellow."},{"id":"u7-r1-q3","type":"fill","prompt":"La chaise est peinte en ___.","answer":"jaune","accepted":["jaune"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u7-q1",
+          "type": "fill",
+          "prompt": "Hier, j’___ une vieille lampe.",
+          "answer": "ai acheté",
+          "accepted": [
+            "ai acheté"
+          ],
+          "explanation": "Passé composé with avoir."
+        },
+        {
+          "id": "u7-q2",
+          "type": "mcq",
+          "prompt": "Elle ___ la table.",
+          "options": [
+            "a peint",
+            "est peint",
+            "peint",
+            "a peinte"
+          ],
+          "answer": "a peint",
+          "explanation": "Peindre uses avoir."
+        },
+        {
+          "id": "u7-q3",
+          "type": "mcq",
+          "prompt": "Nous ___ au marché aux puces.",
+          "options": [
+            "sommes allés",
+            "avons allé",
+            "avons allés",
+            "sommes allé"
+          ],
+          "answer": "sommes allés",
+          "explanation": "Aller uses être."
+        },
+        {
+          "id": "u7-q4",
+          "type": "fill",
+          "prompt": "Il a ___ son projet.",
+          "answer": "fini",
+          "accepted": [
+            "fini"
+          ],
+          "explanation": "Finir → fini."
+        },
+        {
+          "id": "u7-q5",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Ce",
+            "fauteuil",
+            "est",
+            "plus",
+            "confortable",
+            "que",
+            "ce",
+            "canapé",
+            "."
+          ],
+          "answer": "Ce fauteuil est plus confortable que ce canapé.",
+          "explanation": "Plus … que."
+        },
+        {
+          "id": "u7-q6",
+          "type": "true_false",
+          "prompt": "« Plus grand que » expresses a comparison.",
+          "answer": true,
+          "explanation": "More … than."
+        },
+        {
+          "id": "u7-q7",
+          "type": "match",
+          "prompt": "Match reused objects.",
+          "pairs": [
+            {
+              "left": "une bouteille",
+              "right": "un vase"
+            },
+            {
+              "left": "un pneu",
+              "right": "une balançoire"
+            },
+            {
+              "left": "une vieille chemise",
+              "right": "un chiffon"
+            },
+            {
+              "left": "un pot en verre",
+              "right": "une bougie"
+            }
+          ],
+          "answer": {
+            "une bouteille": "un vase",
+            "un pneu": "une balançoire",
+            "une vieille chemise": "un chiffon",
+            "un pot en verre": "une bougie"
+          },
+          "explanation": "Upcycling."
+        },
+        {
+          "id": "u7-q8",
+          "type": "translate",
+          "prompt": "Translate into French: We repaired the bike.",
+          "answer": "Nous avons réparé le vélo.",
+          "accepted": [
+            "Nous avons réparé le vélo."
+          ],
+          "explanation": "Passé composé."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u7-r1",
+          "title": "Une vieille chaise",
+          "text": "Hier, Sophie a trouvé une vieille chaise dans la rue. Elle a peint la chaise en jaune.",
+          "questions": [
+            {
+              "id": "u7-r1-q1",
+              "type": "mcq",
+              "prompt": "Où Sophie a-t-elle trouvé la chaise ?",
+              "options": [
+                "dans un magasin",
+                "dans la rue",
+                "chez sa mère",
+                "au marché"
+              ],
+              "answer": "dans la rue",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u7-r1-q2",
+              "type": "true_false",
+              "prompt": "La chaise est rouge.",
+              "answer": false,
+              "explanation": "The chair is yellow."
+            },
+            {
+              "id": "u7-r1-q3",
+              "type": "fill",
+              "prompt": "La chaise est peinte en ___.",
+              "answer": "jaune",
+              "accepted": [
+                "jaune"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u8","number":8,"module":"Module 3 – Changer de vie","title":"Changer d’air",
-      "topics":["countries","weather","travel","passé composé"],
-      "exercises":[
-        {"id":"u8-q1","type":"mcq","prompt":"Je vais ___ États-Unis.","options":["aux","en","au","à"],"answer":"aux","explanation":"Plural countries use aux."},
-        {"id":"u8-q2","type":"fill","prompt":"Il habite ___ Japon.","answer":"au","accepted":["au"],"explanation":"Masculine country."},
-        {"id":"u8-q3","type":"mcq","prompt":"Elle va ___ Italie.","options":["en","au","aux","à"],"answer":"en","explanation":"Feminine country."},
-        {"id":"u8-q4","type":"fill","prompt":"Demain, nous ___ partir en vacances.","answer":"allons","accepted":["allons"],"explanation":"Futur proche."},
-        {"id":"u8-q5","type":"order","prompt":"Put the words in the right order.","words":["Il","fait","beau","et","chaud","."],"answer":"Il fait beau et chaud.","explanation":"Weather."},
-        {"id":"u8-q6","type":"true_false","prompt":"« Il pleut » means it is snowing.","answer":false,"explanation":"Il pleut = it is raining."},
-        {"id":"u8-q7","type":"translate","prompt":"Translate into French: We are going to Spain.","answer":"Nous allons en Espagne.","accepted":["Nous allons en Espagne."],"explanation":"Feminine country."},
-        {"id":"u8-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"À Barcelone, il fait chaud et il fait beau.","lang":"fr-FR","answer":"À Barcelone, il fait chaud et il fait beau.","accepted":["À Barcelone, il fait chaud et il fait beau."],"explanation":"Weather."}
+      "id": "u8",
+      "number": 8,
+      "module": "Module 3 – Changer de vie",
+      "title": "Changer d’air",
+      "topics": [
+        "countries",
+        "weather",
+        "travel",
+        "passé composé"
       ],
-      "readings":[{"id":"u8-r1","title":"Les vacances","text":"L’été prochain, nous allons partir en Espagne. Nous allons prendre l’avion le 10 juillet. À Barcelone, il fait chaud.","questions":[{"id":"u8-r1-q1","type":"mcq","prompt":"Où vont-ils en vacances ?","options":["en Italie","en Espagne","au Canada","aux États-Unis"],"answer":"en Espagne","explanation":"See the text."},{"id":"u8-r1-q2","type":"true_false","prompt":"Ils vont prendre le train.","answer":false,"explanation":"They take the plane."},{"id":"u8-r1-q3","type":"fill","prompt":"Quel temps fait-il à Barcelone ?","answer":"Il fait chaud.","accepted":["Il fait chaud","chaud"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u8-q1",
+          "type": "mcq",
+          "prompt": "Je vais ___ États-Unis.",
+          "options": [
+            "aux",
+            "en",
+            "au",
+            "à"
+          ],
+          "answer": "aux",
+          "explanation": "Plural countries use aux."
+        },
+        {
+          "id": "u8-q2",
+          "type": "fill",
+          "prompt": "Il habite ___ Japon.",
+          "answer": "au",
+          "accepted": [
+            "au"
+          ],
+          "explanation": "Masculine country."
+        },
+        {
+          "id": "u8-q3",
+          "type": "mcq",
+          "prompt": "Elle va ___ Italie.",
+          "options": [
+            "en",
+            "au",
+            "aux",
+            "à"
+          ],
+          "answer": "en",
+          "explanation": "Feminine country."
+        },
+        {
+          "id": "u8-q4",
+          "type": "fill",
+          "prompt": "Demain, nous ___ partir en vacances.",
+          "answer": "allons",
+          "accepted": [
+            "allons"
+          ],
+          "explanation": "Futur proche."
+        },
+        {
+          "id": "u8-q5",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "Il",
+            "fait",
+            "beau",
+            "et",
+            "chaud",
+            "."
+          ],
+          "answer": "Il fait beau et chaud.",
+          "explanation": "Weather."
+        },
+        {
+          "id": "u8-q6",
+          "type": "true_false",
+          "prompt": "« Il pleut » means it is snowing.",
+          "answer": false,
+          "explanation": "Il pleut = it is raining."
+        },
+        {
+          "id": "u8-q7",
+          "type": "translate",
+          "prompt": "Translate into French: We are going to Spain.",
+          "answer": "Nous allons en Espagne.",
+          "accepted": [
+            "Nous allons en Espagne."
+          ],
+          "explanation": "Feminine country."
+        },
+        {
+          "id": "u8-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "À Barcelone, il fait chaud et il fait beau.",
+          "lang": "fr-FR",
+          "answer": "À Barcelone, il fait chaud et il fait beau.",
+          "accepted": [
+            "À Barcelone, il fait chaud et il fait beau."
+          ],
+          "explanation": "Weather."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u8-r1",
+          "title": "Les vacances",
+          "text": "L’été prochain, nous allons partir en Espagne. Nous allons prendre l’avion le 10 juillet. À Barcelone, il fait chaud.",
+          "questions": [
+            {
+              "id": "u8-r1-q1",
+              "type": "mcq",
+              "prompt": "Où vont-ils en vacances ?",
+              "options": [
+                "en Italie",
+                "en Espagne",
+                "au Canada",
+                "aux États-Unis"
+              ],
+              "answer": "en Espagne",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u8-r1-q2",
+              "type": "true_false",
+              "prompt": "Ils vont prendre le train.",
+              "answer": false,
+              "explanation": "They take the plane."
+            },
+            {
+              "id": "u8-r1-q3",
+              "type": "fill",
+              "prompt": "Quel temps fait-il à Barcelone ?",
+              "answer": "Il fait chaud.",
+              "accepted": [
+                "Il fait chaud",
+                "chaud"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     },
     {
-      "id":"u9","number":9,"module":"Module 3 – Changer de vie","title":"Devenir éco-citoyen",
-      "topics":["eco-actions","il faut / devoir","imperative negative","futur proche"],
-      "exercises":[
-        {"id":"u9-q1","type":"mcq","prompt":"Il ___ trier les déchets.","options":["faut","fais","font","faire"],"answer":"faut","explanation":"Il faut + infinitive."},
-        {"id":"u9-q2","type":"fill","prompt":"Nous ___ économiser l’eau.","answer":"devons","accepted":["devons"],"explanation":"Devoir: nous devons."},
-        {"id":"u9-q3","type":"mcq","prompt":"Pour réduire les déchets, on utilise une ___ réutilisable.","options":["gourde","voiture","télévision","usine"],"answer":"gourde","explanation":"Reusable bottle."},
-        {"id":"u9-q4","type":"order","prompt":"Put the words in the right order.","words":["N’oubliez","pas","d’éteindre","la","lumière","."],"answer":"N’oubliez pas d’éteindre la lumière.","explanation":"Negative imperative."},
-        {"id":"u9-q5","type":"true_false","prompt":"Prendre le vélo is good for the environment.","answer":true,"explanation":"Low emissions."},
-        {"id":"u9-q6","type":"match","prompt":"Match eco actions.","pairs":[{"left":"le recyclage","right":"transformer les déchets"},{"left":"le compost","right":"déchets de cuisine pour le jardin"},{"left":"l’énergie solaire","right":"électricité du soleil"},{"left":"le covoiturage","right":"voyager à plusieurs"}],"answer":{"le recyclage":"transformer les déchets","le compost":"déchets de cuisine pour le jardin","l’énergie solaire":"électricité du soleil","le covoiturage":"voyager à plusieurs"},"explanation":"Eco vocabulary."},
-        {"id":"u9-q7","type":"translate","prompt":"Translate into French: Turn off the light.","answer":"Éteignez la lumière.","accepted":["Éteignez la lumière.","Éteins la lumière."],"explanation":"Imperative."},
-        {"id":"u9-q8","type":"listen","prompt":"Listen and type what you hear.","audio_text":"Demain, nous allons planter des arbres.","lang":"fr-FR","answer":"Demain, nous allons planter des arbres.","accepted":["Demain, nous allons planter des arbres."],"explanation":"Futur proche."}
+      "id": "u9",
+      "number": 9,
+      "module": "Module 3 – Changer de vie",
+      "title": "Devenir éco-citoyen",
+      "topics": [
+        "eco-actions",
+        "il faut / devoir",
+        "imperative negative",
+        "futur proche"
       ],
-      "readings":[{"id":"u9-r1","title":"Mon quartier","text":"Dans mon quartier, nous trions les déchets : le verre, le papier et le plastique. Je prends le vélo pour aller au travail.","questions":[{"id":"u9-r1-q1","type":"mcq","prompt":"Comment la personne va-t-elle au travail ?","options":["en voiture","en bus","à vélo","à pied"],"answer":"à vélo","explanation":"See the text."},{"id":"u9-r1-q2","type":"true_false","prompt":"On trie le verre.","answer":true,"explanation":"See the text."},{"id":"u9-r1-q3","type":"fill","prompt":"Quels déchets sont triés ?","answer":"le verre, le papier et le plastique","accepted":["le verre, le papier et le plastique","verre papier plastique"],"explanation":"See the text."}]}]
+      "exercises": [
+        {
+          "id": "u9-q1",
+          "type": "mcq",
+          "prompt": "Il ___ trier les déchets.",
+          "options": [
+            "faut",
+            "fais",
+            "font",
+            "faire"
+          ],
+          "answer": "faut",
+          "explanation": "Il faut + infinitive."
+        },
+        {
+          "id": "u9-q2",
+          "type": "fill",
+          "prompt": "Nous ___ économiser l’eau.",
+          "answer": "devons",
+          "accepted": [
+            "devons"
+          ],
+          "explanation": "Devoir: nous devons."
+        },
+        {
+          "id": "u9-q3",
+          "type": "mcq",
+          "prompt": "Pour réduire les déchets, on utilise une ___ réutilisable.",
+          "options": [
+            "gourde",
+            "voiture",
+            "télévision",
+            "usine"
+          ],
+          "answer": "gourde",
+          "explanation": "Reusable bottle."
+        },
+        {
+          "id": "u9-q4",
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "N’oubliez",
+            "pas",
+            "d’éteindre",
+            "la",
+            "lumière",
+            "."
+          ],
+          "answer": "N’oubliez pas d’éteindre la lumière.",
+          "explanation": "Negative imperative."
+        },
+        {
+          "id": "u9-q5",
+          "type": "true_false",
+          "prompt": "Prendre le vélo is good for the environment.",
+          "answer": true,
+          "explanation": "Low emissions."
+        },
+        {
+          "id": "u9-q6",
+          "type": "match",
+          "prompt": "Match eco actions.",
+          "pairs": [
+            {
+              "left": "le recyclage",
+              "right": "transformer les déchets"
+            },
+            {
+              "left": "le compost",
+              "right": "déchets de cuisine pour le jardin"
+            },
+            {
+              "left": "l’énergie solaire",
+              "right": "électricité du soleil"
+            },
+            {
+              "left": "le covoiturage",
+              "right": "voyager à plusieurs"
+            }
+          ],
+          "answer": {
+            "le recyclage": "transformer les déchets",
+            "le compost": "déchets de cuisine pour le jardin",
+            "l’énergie solaire": "électricité du soleil",
+            "le covoiturage": "voyager à plusieurs"
+          },
+          "explanation": "Eco vocabulary."
+        },
+        {
+          "id": "u9-q7",
+          "type": "translate",
+          "prompt": "Translate into French: Turn off the light.",
+          "answer": "Éteignez la lumière.",
+          "accepted": [
+            "Éteignez la lumière.",
+            "Éteins la lumière."
+          ],
+          "explanation": "Imperative."
+        },
+        {
+          "id": "u9-q8",
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Demain, nous allons planter des arbres.",
+          "lang": "fr-FR",
+          "answer": "Demain, nous allons planter des arbres.",
+          "accepted": [
+            "Demain, nous allons planter des arbres."
+          ],
+          "explanation": "Futur proche."
+        }
+      ],
+      "readings": [
+        {
+          "id": "u9-r1",
+          "title": "Mon quartier",
+          "text": "Dans mon quartier, nous trions les déchets : le verre, le papier et le plastique. Je prends le vélo pour aller au travail.",
+          "questions": [
+            {
+              "id": "u9-r1-q1",
+              "type": "mcq",
+              "prompt": "Comment la personne va-t-elle au travail ?",
+              "options": [
+                "en voiture",
+                "en bus",
+                "à vélo",
+                "à pied"
+              ],
+              "answer": "à vélo",
+              "explanation": "See the text."
+            },
+            {
+              "id": "u9-r1-q2",
+              "type": "true_false",
+              "prompt": "On trie le verre.",
+              "answer": true,
+              "explanation": "See the text."
+            },
+            {
+              "id": "u9-r1-q3",
+              "type": "fill",
+              "prompt": "Quels déchets sont triés ?",
+              "answer": "le verre, le papier et le plastique",
+              "accepted": [
+                "le verre, le papier et le plastique",
+                "verre papier plastique"
+              ],
+              "explanation": "See the text."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
