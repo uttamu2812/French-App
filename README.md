@@ -32,3 +32,6 @@ Sentences → Quick Review: compact table, 15/20 daily goal, batch selection. Qu
 
 ## V14.7 Quick Review audio
 Choose today's batch, then Play all today. Set normal/slow speed, 1–5 repetitions and 0–10 second gaps before starting. Pause cancels the current utterance; Resume restarts that repetition. Stop or another navigation/button action ends batch playback. Individual audio remains available. Browser French voices are required.
+
+## V14.8
+Questions > Sentence recall > Speak: record, stop, replay original audio, optionally save or download, check answer, then compare reference and original. Optional speech-to-text is separate. See VALIDATION_V14_8.md.
