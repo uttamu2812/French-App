@@ -40,7 +40,7 @@ const ALL=U.flatMap(unit=>unit.c);
 const SC=[...new Set([...CONTENT.conversationScenarios.map(scenario=>scenario.title),"Everyday greetings","Workplace meeting","Job interview","Québec shopping","TEF information request","TCF expressing an opinion","Ask my tutor","Grammar and vocabulary lesson","Sentence correction","Listening practice","Assessment","Practise weak areas","Build sentences","Teach current lesson"])];
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
-const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A0",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null},qs:{unit:"u0",i:0,mode:"exercise",picked:null,answer:"",pickedWords:[],result:null,reading:null,readingIndex:0,readingAnswer:null,readingScore:0}};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A0",learnLevel:"A0",tab:"today",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null},qs:{unit:"u0",i:0,mode:"exercise",picked:null,answer:"",pickedWords:[],result:null,reading:null,readingIndex:0,readingAnswer:null,readingScore:0}};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
@@ -110,7 +110,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.map;if(k){mapSta
 
 function unitV(){
   const u=U[S.u],tabs=[...(u.notes?["notes"]:[]),"map","cards","listen","quiz","speak",...(u.b.length?["build"]:[]),...(u.g.length?["drill"]:[])].map(m=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${{notes:"Study notes",map:"Sentence map",cards:"Cards",listen:"Listen",quiz:"Quiz",speak:"Speak",build:"Build",drill:"Drill"}[m]}</button>`).join("");
-  return `<div class="lesson-header"><div><button class="back-button" data-a="back" aria-label="Back to lessons">← Lessons</button><h1 style="margin-top:14px">${u.n}</h1><p class="mut">${u.d}</p></div></div>${["a0-sounds-and-spelling","a0-alphabet-and-spelling"].includes(u.id)?`<button class="pri" data-sn="${u.id==="a0-sounds-and-spelling"?"patterns":"open"}">Interactive pronunciation lab ▶</button>`:""}<p class="mut">${S.m==="notes"?"1 · Learn the rules":"2 · Practice"}</p><div class="tabs mode-tabs">${tabs}</div>`+(S.m==="notes"?guideV(u):"")+(S[S.m+"V"]?S[S.m+"V"](u):"");
+  return `<div class="lesson-breadcrumb">Lessons / ${esc(u.lv)} / Lesson ${S.u+1} of ${U.length}</div><div class="lesson-header"><div><button class="back-button" data-a="back" aria-label="Back to lessons">← Lessons</button><h1 style="margin-top:14px">${u.n}</h1><p class="mut">${u.d}</p></div></div>${["a0-sounds-and-spelling","a0-alphabet-and-spelling"].includes(u.id)?`<button class="pri" data-sn="${u.id==="a0-sounds-and-spelling"?"patterns":"open"}">Interactive pronunciation lab ▶</button>`:""}<p class="mut">${S.m==="notes"?"1 · Learn the rules":"2 · Practice"}</p><div class="lesson-stage">${[["notes","Overview & rules"],["cards","Examples"],["build","Practice"],["quiz","Assessment"]].filter(([m])=>m!=="notes"||u.notes).map(([m,t])=>`<button class="${S.m===m?"on":""}" data-a="mode:${m}">${t}</button>`).join("")}</div><div class="tabs mode-tabs">${tabs}</div>`+(S.m==="notes"?guideV(u):"")+(S[S.m+"V"]?S[S.m+"V"](u):"");
 }
 function msPool(lv){
   const pool=[],seen=new Set();
@@ -292,10 +292,18 @@ function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?
 document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return;const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.study-ref').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true;d.querySelectorAll('tr').forEach((r,i)=>r.hidden=!!q&&i>0&&!r.textContent.toLowerCase().includes(q)&&!d.querySelector('summary').textContent.toLowerCase().includes(q));});});
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
+
+const shellGroups=[['Learn',[['today','Today'],['learn','Lessons'],['vocab','Vocabulary'],['sentences','Sentences'],['questions','Questions'],['pronunciation','Pronunciation'],['workbook','Workbook']]],['AI coaching',[['chat','Camille AI'],['adaptive','Adaptive'],['weak','Weak Areas']]],['My learning',[['prog','Progress'],['studio','Daily studio'],['wordbook','Wordbook']]]];
+let lastLesson=0,coachOpen=true;try{lastLesson=Number(localStorage.getItem('parlons-resume-v143'))||0;coachOpen=localStorage.getItem('parlons-coach-v143')!=='closed'}catch{};if(!U[lastLesson])lastLesson=0;
+const shellButton=(id,label)=>`<button data-a="tab:${id}" ${S.tab===id?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
+function todayV(){const u=U[lastLesson],l=P.log[dn()]||{},done=(l.learn||0)+(l.lis||0)+(l.spk||0);return `<div class="page-kicker">YOUR LEARNING SPACE</div><h1>Bonjour !</h1><p class="mut">Build confidence in French, one day at a time.</p><section class="resume-card"><div class="page-kicker">CONTINUE LEARNING · ${esc(u.lv)}</div><h2>${esc(u.n)}</h2><p>${esc(u.d)}</p><button class="pri" data-a="resume143">Resume lesson</button></section><div class="dashboard-grid"><section class="card"><h2>Today's plan</h2><p class="mut">30-minute suggested routine</p>${[['learn','Learn',10],['vocab','Vocabulary',5],['sentences','Make sentences',5],['pronunciation','Listening & sounds',5],['chat','Speaking with Camille',5]].map(([id,t,m])=>`<button class="plan-row" data-a="tab:${id}"><span>${t}</span><small>${m} min</small></button>`).join('')}</section><section class="card"><h2>Today's activity</h2><div class="big-stat">${done}</div><p class="mut">Recorded practice actions, not minutes</p><p>Learn ${l.learn||0} · Listen ${l.lis||0} · Speak ${l.spk||0}</p><button data-a="tab:prog">View progress</button><h2>Recommended revision</h2><button data-a="tab:weak">Review weak areas</button><button data-a="tab:wordbook">Review saved words</button></section></div><section class="card"><h2>Explore your labs</h2><div class="dashboard-grid">${[['vocab','Vocabulary'],['sentences','Sentence Mastery'],['questions','Question Mastery'],['workbook','Saison workbook']].map(([id,t])=>shellButton(id,t)).join('')}</div></section>`}
+function shellRender(){const u=S.u!==null?U[S.u]:null;document.querySelector('#desktop-nav').innerHTML=shellGroups.map(([g,items])=>`<section><h2>${g}</h2>${items.map(([id,t])=>shellButton(id,t)).join('')}</section>`).join('');const c=document.querySelector('#coach');c.hidden=!coachOpen;document.body.classList.toggle('coach-closed',!coachOpen);document.querySelector('#shell-coach').setAttribute('aria-expanded',String(coachOpen));c.innerHTML=`<div class="coach-label">YOUR AI COACH</div><h2>Camille</h2><p class="mut">${u?esc(u.n):'Personal French tutor'}</p>${u?['Explain simply','More examples','Common mistakes','Quiz me'].map(t=>`<button data-a="coach143:${t}">${t}</button>`).join(''):'<button data-a="tab:chat">Open AI Tutor</button>'}<hr><h2>Daily goal</h2><p>30 minutes suggested</p><button data-a="tab:weak">Recommended review</button><details><summary>Learning settings</summary><p>Voice speed and text size are above the learning workspace.</p></details>`;document.querySelectorAll('#mobile-nav button').forEach(b=>b.classList.toggle('active',b.dataset.a==='tab:'+S.tab));}
+document.querySelector('#shell-coach').onclick=()=>{if(innerWidth<1200){coachOpen=true;document.body.classList.toggle("coach-mobile-open");shellRender();return}coachOpen=!coachOpen;try{localStorage.setItem('parlons-coach-v143',coachOpen?'open':'closed')}catch{}shellRender()};document.querySelector('#shell-theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('parlons-theme-v143',r.dataset.theme)}catch{}};try{const t=localStorage.getItem('parlons-theme-v143');if(t)document.documentElement.dataset.theme=t}catch{};
+
 function render(){
-  app.innerHTML=speedBar()+`<div class="vm-settings">${mastery.settings()}</div>`+(S.tab==="weak"?weak.view():S.tab==="adaptive"?adaptive.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?mastery.questions():S.tab==="prog"?progV():S.u===null?home():unitV()));
+  app.innerHTML=`<details class="workspace-settings"><summary>Audio & text settings</summary>${speedBar()}<div class="vm-settings">${mastery.settings()}</div></details>`+(S.tab==="today"?todayV():S.tab==="pronunciation"?sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():S.tab==="weak"?weak.view():S.tab==="adaptive"?adaptive.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?`<div class="lab-banner">LEARN WORDS · Explore, practise and revise</div>${mastery.vocab()}`:S.tab==="sentences"?`<div class="lab-banner">BUILD CONFIDENCE · Rules, construction and speaking</div>${sentenceLab.view()}`:S.tab==="questions"?`<div class="lab-banner">ASK & ANSWER · Question patterns and assessments</div>${mastery.questions()}`:S.tab==="prog"?progV():S.u===null?home():unitV()));
   $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-questions").className=S.tab==="questions"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
-  $("#t-weak").className=S.tab==="weak"?"on":"";$("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions"&&mastery.workbook())document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
+  $("#t-weak").className=S.tab==="weak"?"on":"";$("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="workbook"||(S.tab==="questions"&&mastery.workbook()))document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();
 }
 
 /* AI actions */
@@ -345,7 +353,9 @@ document.addEventListener("click",e=>{
   if(a==="mapverb"){mapState.verb=Number(v);render();return}
   if(a==="lessonTutor"){if(S.busy)return;S.lessonContext=u;S.lvl=u.lv;S.vw="";S.tab="chat";S.sc="Teach current lesson";S.draft="";openChat(["Bonjour ! On va pratiquer.","(Hello! We are going to practise "+u.n+".)"]);return}
   if(a==="noteaudio"){say(decodeURIComponent(v));return}
-  if(a==="tab"){S.tab=v;S.u=null;if(v==="prog")S.pg="home"}
+  if(a==="resume143"){S.tab="learn";document.querySelector('#mobile-more').hidden=true;document.querySelector(`[data-a="open:${lastLesson}"]`)?.blur();S.u=lastLesson;S.m=U[lastLesson].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.ls=S.bd=S.dr=null;render();return}
+  if(a==="coach143"&&u){S.lessonContext=u;S.lvl=u.lv;S.tab="chat";S.sc="Teach current lesson";S.draft=v;openChat(["Bonjour !", "Let's practise "+u.n]);if(SM)send(v);return}
+  if(a==="tab"){S.tab=v;S.u=null;document.querySelector('#mobile-more').hidden=true;if(v==="prog")S.pg="home";if(v==="pronunciation")S.sn={sec:"letters",sel:null,q:null};else S.sn=null;if(v==="wordbook")mastery.selectVocab("Wordbook");}
   else if(a==="qsunit"){S.qs.unit=v;S.qs.i=0;S.qs.readingIndex=0;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsmode"){S.qs.mode=v;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsans"){const unit=qsUnit(),q=unit.exercises[S.qs.i];if(S.qs.result===null){S.qs.picked=+v;S.qs.result=q.options[+v]===q.answer}}
@@ -372,7 +382,7 @@ document.addEventListener("click",e=>{
   else if(a==="msmic"){mic(t=>msCheck(t))}
   else if(a==="msans"){const s=S.ms,pool=msPool(s.lv),c=pool[s.i%pool.length];if(s.p===null){s.p=+v;if(s.options[+v]===c.e){act("lis");s.feedback="Correct meaning."}}}
   else if(a==="msnext"){msNext();render();if(S.ms.mode==="listen"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f)}return}
-  else if(a==="open"){S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;S.m=U[S.u].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
+  else if(a==="open"){S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;lastLesson=S.u;try{localStorage.setItem("parlons-resume-v143",String(lastLesson))}catch{};S.m=U[S.u].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
   else if(a==="pt"){const ix=[...new Set(Array.from({length:14},(_,k)=>1+Math.round(k*(U.length-2)/13)))],L=ix.map(k=>{const c=shuf(U[k].c)[0];return{c,u:k,ok:false,o:shuf([c.e,...shuf(ALL.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)])}});S.pt={L,i:0,s:0,p:null}}
   else if(a==="pta"){const p=S.pt,it=p.L[p.i];if(p.p===null){p.p=+v;if(it.o[+v]===it.c.e){p.s++;it.ok=true}}}
   else if(a==="ptn"){S.pt.i++;S.pt.p=null}
@@ -603,12 +613,12 @@ function sndV(){
 }
 document.addEventListener("click",e=>{
   const n=S.sn;
-  if(n&&e.target.closest('[data-a^="tab:"]')){S.sn=null;return}
+  if(n&&e.target.closest('[data-a^="tab:"]')){return}
   const b=e.target.closest("[data-sn]");if(!b)return;
   const[a,v]=b.dataset.sn.split(":");
   if(a==="open"||a==="patterns"){S.sn={sec:a==="patterns"?"vowels":"letters",sel:null,q:null};render();scrollTo(0,0);return}
   if(!n)return;
-  if(a==="back"){S.sn=null;snStop()}
+  if(a==="back"){S.sn=null;if(S.tab==="pronunciation")S.tab="learn";snStop()}
   else if(a==="sec"){n.sec=v;n.sel=null}
   else if(a==="t"){n.sel=+v;snStop()}
   else if(a==="name"){snName(TL[n.sel]);return}
@@ -634,6 +644,7 @@ const sentenceLab=installSentenceLab({U,esc,say,render,toast,weak,act,mic,legacy
 
 const mastery=installMastery({VOC,U,CONTENT,S,esc,say,render,act,weak,mic,legacy:vocV,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error('Claude unavailable');const r=await SM(prompt,{modelTier:'quick',cache:false});return r.text;}});
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
+document.querySelector("#more-toggle").onclick=()=>{const m=document.querySelector("#mobile-more");m.hidden=!m.hidden;m.innerHTML=shellGroups.flatMap(x=>x[1]).map(([id,t])=>shellButton(id,t)).join("")};
 render();
 fsInit();
 }
