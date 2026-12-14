@@ -34,3 +34,6 @@ npx wrangler deploy
 ```
 
 Enter the account ID, Cloudflare API token and a separate strong random app password respectively at the prompts. Generate the app password with `openssl rand -hex 32`. In Voice AI enter the deployed Worker HTTPS URL and only the app password. Check connection confirms configuration, not actual upstream authorization; send a message to test AI. Never commit secrets. The frontend uses browser speech recognition and synthesis (fr-CA where available); no cloud audio processing added. Local WebLLM remains experimental. Free quota depends on account and model. If the model is retired, update MODEL to a supported text generation model. Do not publish backend files as static assets. Live deployment not tested.
+
+## V13.5 experimental direct API
+Open Voice AI, select Cloudflare Direct API, enter the 32-character account ID and a restricted Workers AI token, and click Check connection. This sends a small real inference request and consumes quota. The token is held in memory only, cleared on reload or mode change, and not exported. Browser scripts/extensions can still access it. Do not use a Global API key. If browser CORS blocks the request, use the existing secure Worker mode; no browser workaround is provided. Existing progress storage is unchanged. Live API and microphone testing require your own account/browser.
