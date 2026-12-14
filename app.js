@@ -1,3 +1,4 @@
+import {installWeak} from "./modules/weak.js";
 import {installAdaptive} from "./modules/adaptive.js";
 import {installVoice} from "./modules/voice.js";
 import { installStudio } from "./studio.js";
@@ -54,8 +55,8 @@ const savep=()=>{try{localStorage.setItem("parlons2",JSON.stringify(P))}catch(e)
 const dn=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),G={learn:10,lis:10,spk:8},IV=[0,1,2,4,8,16];
 function act(t,n=1){const k=dn(),l=P.log[k]||(P.log[k]={learn:0,lis:0,spk:0});l[t]+=n;savep()}
 function sAdd(id){if(!P.srs[id]){P.srs[id]={b:1,d:dn()+1};savep()}}
-function sMiss(id){P.srs[id]={b:1,d:dn()};savep()}
-function sGrade(id,ok){const s=P.srs[id]||{b:1,d:dn()};if(ok){s.b=Math.min(5,s.b+1);s.d=dn()+IV[s.b]}else{s.b=1;s.d=dn()}P.srs[id]=s;savep()}
+function sMiss(id){const c=CM.get(id);if(c)weak.record({fr:c.f,skill:"Review",lesson:"Lesson or vocabulary",reason:"Missed or marked for review"});P.srs[id]={b:1,d:dn()};savep()}
+function sGrade(id,ok){const c=CM.get(id);if(c)weak.record({fr:c.f,skill:"Review",ok,lesson:"Spaced revision"});const s=P.srs[id]||{b:1,d:dn()};if(ok){s.b=Math.min(5,s.b+1);s.d=dn()+IV[s.b]}else{s.b=1;s.d=dn()}P.srs[id]=s;savep()}
 function dueIds(){const t=dn(),a=new Set(Object.keys(P.srs).filter(id=>P.srs[id].d<=t));K.forEach(id=>{if(!P.srs[id])a.add(id)});return[...a].filter(id=>CM.has(id))}
 function streak(){let k=dn(),n=0;const h=d=>{const l=P.log[d];return l&&l.learn+l.lis+l.spk>0};if(!h(k))k--;while(h(k)){n++;k--}return n}
 const goalMet=d=>{const l=P.log[d];return !!l&&l.learn>=G.learn&&l.lis>=G.lis&&l.spk>=G.spk};
@@ -153,7 +154,7 @@ function mkQ(u,n,ds){const mk=(c,d)=>{const k=d==="fe"?"e":"f",a=c[k],P=[...shuf
 function bInit(u,i){const ws=u.b[i][0].split(" ").map((w,k)=>({w,k}));let p=shuf(ws);if(ws.length>2&&p.every((x,k)=>x.k===k))p=ws.slice().reverse();S.bd={i,pool:p,pick:[],r:null}}
 S.buildV=u=>{if(!S.bd)bInit(u,0);const d=S.bd,[f,e]=u.b[d.i];
   return `<p class="mut">Sentence ${d.i+1} of ${u.b.length}. Tap the words in the right order.</p><div class="card"><p>${e||""}</p><div class="row" style="min-height:48px">${d.pick.map(x=>`<button class="pri" data-a="bun:${x.k}">${x.w}</button>`).join("")}</div></div><div class="row">${d.pool.map(x=>`<button data-a="bpk:${x.k}">${x.w}</button>`).join("")}</div>`+(d.r===null?`<div class="row" style="margin-top:12px"><button class="pri" data-a="bchk" ${d.pool.length?"disabled":""}>Check</button><button data-a="brst">Reset</button></div>`:`<div class="fb"><b>${d.r?"Correct!":"Not quite. Model answer:"}</b> ${f}</div><div class="row" style="margin-top:12px"><button data-a="bsay" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button><button class="pri" data-a="bnext">Next sentence</button></div>`)};
-function dAns(u,t){const d=S.dr,[s,a,...w]=u.g[d.i%u.g.length];d.pk=t;d.r=t.toLowerCase()===a.toLowerCase()?true:(!w.length&&norm(t)===norm(a)?"acc":false);act("learn");if(d.r){d.s++;say(s.replace("____",a).replace(/\(.*?\)/g,""))}}
+function dAns(u,t){const d=S.dr,[s,a,...w]=u.g[d.i%u.g.length];weak.record({fr:a,prompt:s,answer:t,skill:"Grammar",lesson:u.n,ok:norm(t)===norm(a)});d.pk=t;d.r=t.toLowerCase()===a.toLowerCase()?true:(!w.length&&norm(t)===norm(a)?"acc":false);act("learn");if(d.r){d.s++;say(s.replace("____",a).replace(/\(.*?\)/g,""))}}
 S.drillV=u=>{const d=S.dr||(S.dr={i:0,s:0,r:null,o:null,pk:null}),[s,a,...w]=u.g[d.i%u.g.length];if(!d.o&&w.length)d.o=shuf([a,...w]);
   const st=d.r===null?s:s.replace("____",`<b>${a}</b>`);
   const body=w.length?d.o.map((o,k)=>`<button class="opt ${d.r===null?"":o===a?"good":d.pk===o?"bad":""}" data-a="dans:${k}">${o}</button>`).join(""):`<div class="row"><textarea id="dtyped" rows="1" class="grow" placeholder="Type the verb form">${d.r===null?"":esc(d.pk)}</textarea><button data-a="mic3" class="audio-icon audio-mic" title="Speak" aria-label="Speak"></button><button class="pri" data-a="dchk">Check</button></div>`;
@@ -271,9 +272,9 @@ document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
 function render(){
-  app.innerHTML=speedBar()+(S.tab==="adaptive"?adaptive.view():S.tab==="voice"?voice.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
+  app.innerHTML=speedBar()+(S.tab==="weak"?weak.view():S.tab==="adaptive"?adaptive.view():S.tab==="voice"?voice.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
   $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-questions").className=S.tab==="questions"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
-  $("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-voice").className=S.tab==="voice"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
+  $("#t-weak").className=S.tab==="weak"?"on":"";$("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-voice").className=S.tab==="voice"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
 }
 
 /* AI actions */
@@ -294,13 +295,13 @@ async function send(text){
   catch(e){S.msgs.pop();toast(errMsg(e.code||"none"));if(text){S.turns.pop();S.msgs.pop();S.draft=text}}
   S.busy=false;render();
 }
-function check(t){const cc=U[S.u].c[S.sp%U[S.u].c.length];S.heard=t;S.score=sim(t,cc.f);S.fb="";act("spk");if(S.score<.8)sMiss(cc.id);render()}
+function check(t){const cc=U[S.u].c[S.sp%U[S.u].c.length];S.heard=t;S.score=sim(t,cc.f);weak.record({fr:cc.f,answer:t,skill:"Speaking",lesson:U[S.u].n,ok:S.score>=.8,reason:"Transcript comparison"});S.fb="";act("spk");if(S.score<.8)sMiss(cc.id);render()}
 function msCheck(t){
   const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];
   if(!c)return;
   S.ms.answer=t;
   S.ms.heard=t;
-  S.ms.score=sim(t,c.f);
+  S.ms.score=sim(t,c.f);weak.record({fr:c.f,answer:t,skill:S.ms.mode==="write"?"Writing":"Speaking",ok:S.ms.score>=.8,lesson:"Sentences"});
   S.ms.feedback=S.ms.score>=.8?"Great sentence.":"Review the word order and accents, then try again.";
   act(S.ms.mode==="listen"?"lis":"learn");
   render();
@@ -388,7 +389,7 @@ document.addEventListener("click",e=>{
   else if(a==="vflip")S.v.flip=!S.v.flip;
   else if(a==="vdir"){S.v.dir=S.v.dir==="fe"?"ef":"fe";S.v.qz=null}
   else if(a==="vknow"||a==="vagain"){const L=vf(),w=L[S.v.i%L.length];if(a==="vknow"){K.add(w.id);sAdd(w.id)}else{K.delete(w.id);sMiss(w.id)}act("learn");save();S.v.i++;S.v.flip=false}
-  else if(a==="vans"){const q=S.v.qz;if(q.p===null){q.p=+v;if(q.L[q.i].o[+v].i===q.L[q.i].w.i)q.s++;act("learn")}}
+  else if(a==="vans"){const q=S.v.qz;if(q.p===null){q.p=+v;weak.record({fr:q.L[q.i].w.fr,skill:"Vocabulary",lesson:"Vocabulary quiz",ok:q.L[q.i].o[+v].i===q.L[q.i].w.i});if(q.L[q.i].o[+v].i===q.L[q.i].w.i)q.s++;act("learn")}}
   else if(a==="vnq"){S.v.qz.i++;S.v.qz.p=null}
   else if(a==="vretry")S.v.qz=null;
   else if(a==="vtutor"){const L=vf();if(!L.length)return toast("No words to practise. Change the filters.");if(!SM)return toast(errMsg("none"));const W=shuf(L).slice(0,10);S.vw=W.map(w=>w.fr+" ("+w.en+")").join(", ");if(S.v.lv!=="All")S.lvl=S.v.lv==="A0"?"A1":S.v.lv;S.tab="chat";S.sc="Vocabulary practice";S.draft="";openChat(["Bonjour ! Faisons un exercice de vocabulaire. Utilise le mot « "+W[0].fr+" » dans une phrase.","(Hello! Let’s practise vocabulary. Use the word “"+W[0].fr+"” ("+W[0].en+") in a sentence.)"]);return}
@@ -398,7 +399,7 @@ document.addEventListener("click",e=>{
   else if(a==="lnext"){S.ls.i++;S.ls.p=null;render();if(S.ls.i<S.ls.L.length)say(S.ls.L[S.ls.i].c.f);return}
   else if(a==="lretry"){S.ls=null;render();say(S.ls.L[0].c.f);return}
   else if(a==="bpk"||a==="bun"){const d=S.bd;if(d.r===null){const[x,y]=a==="bpk"?[d.pool,d.pick]:[d.pick,d.pool],k=x.findIndex(z=>z.k===+v);y.push(...x.splice(k,1))}}
-  else if(a==="bchk"){const d=S.bd,f=u.b[d.i][0];d.r=norm(d.pick.map(x=>x.w).join(" "))===norm(f);act("learn");if(d.r)say(f)}
+  else if(a==="bchk"){const d=S.bd,f=u.b[d.i][0];d.r=norm(d.pick.map(x=>x.w).join(" "))===norm(f);weak.record({fr:f,answer:d.pick.map(x=>x.w).join(" "),skill:"Sentence building",lesson:u.n,ok:d.r});act("learn");if(d.r)say(f)}
   else if(a==="brst")bInit(u,S.bd.i);
   else if(a==="bsay"){say(u.b[S.bd.i][0]);return}
   else if(a==="bnext")bInit(u,(S.bd.i+1)%u.b.length);
@@ -588,10 +589,12 @@ document.addEventListener("click",e=>{
 },true);
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC});
+const weak=installWeak({esc,say,render,toast});
+window.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===practiceFrame.contentWindow&&e.data?.type==="parlons-weak")weak.record(e.data.item)});
+const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC,weak});
 CONTENT.queueWord=adaptive.queueWord;
 const voice=installVoice({S,esc,say,render,adaptive});
-const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast});
+const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
 render();
 fsInit();
 }

@@ -18,3 +18,6 @@ Adaptive practice covers vocabulary, grammar, listening and writing using existi
 
 ## V13.2 dictionary and workbook support
 Offline dictionary is cached with the application. Double-click a word to see its gloss, related form and available pronunciation; use Add to smart revision, then select A1 in Adaptive. Possible related forms are explicitly marked. See COVERAGE.md for incomplete mapping and source audit. The original page 5 activity 6 bank and example are restored; English hints are supplementary. Existing Cloudflare setup is unchanged. No live browser or AI deployment test was performed.
+
+## V13.3 Weak Areas
+Local JSON in localStorage (parlons-weak-v1), export/restore from tab. Tracks selected graded exercises, workbook checks/reveals, adaptive and AI corrections. Self-rated retry is not pronunciation scoring. Existing progress is retained; historical misses are not imported.
