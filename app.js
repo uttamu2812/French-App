@@ -1,6 +1,6 @@
 import {installWeak} from "./modules/weak.js";
 import {installAdaptive} from "./modules/adaptive.js";
-import {installVoice} from "./modules/voice.js";
+
 import { installStudio } from "./studio.js";
 async function startApp(){
   const root=document.querySelector("#app");
@@ -35,10 +35,10 @@ U.forEach((unit,index)=>CONTENT.lessons[index].vocabularyCards.forEach(link=>{
   unit.c.push({id:link.id,f:word.fr,e:word.en,n:"From the vocabulary list"});
 }));
 const ALL=U.flatMap(unit=>unit.c);
-const SC=CONTENT.conversationScenarios.map(scenario=>scenario.title);
+const SC=[...new Set([...CONTENT.conversationScenarios.map(scenario=>scenario.title),"Everyday greetings","Workplace meeting","Job interview","Québec shopping","TEF information request","TCF expressing an opinion","Ask my tutor","Grammar and vocabulary lesson","Sentence correction","Listening practice","Assessment"])];
 let K=new Set();try{K=new Set(JSON.parse(localStorage.getItem("parlons")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("parlons",JSON.stringify([...K]))}catch(e){}fsDirty()};
-const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A1",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null},qs:{unit:"u0",i:0,mode:"exercise",picked:null,answer:"",pickedWords:[],result:null,reading:null,readingIndex:0,readingAnswer:null,readingScore:0}};
+const S={sm:"repeat",cd:"fe",rate:.9,vw:"",lvl:"A0",learnLevel:"A0",tab:"learn",u:null,m:"cards",i:0,flip:false,q:null,sp:0,heard:"",score:null,fb:"",busy:false,sc:null,turns:[],msgs:[],draft:"",ms:{lv:"A0",mode:"write",i:0,answer:"",heard:"",score:null,p:null,feedback:"",options:null},qs:{unit:"u0",i:0,mode:"exercise",picked:null,answer:"",pickedWords:[],result:null,reading:null,readingIndex:0,readingAnswer:null,readingScore:0}};
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3500)};
@@ -69,7 +69,8 @@ function playDlg(x,sl){if(!("speechSynthesis" in window))return toast("Audio isn
 /* AI and mic */
 let SM=null,D=null,micOn=false,buf="",cur=null,rec=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-(async()=>{try{SM=await claude.use("sample")}catch(e){}try{D=await claude.use("dictation");if(D){D.onFinal(e=>buf+=e.text);D.onState(e=>{setMic(e.state!=="idle");if(e.state==="idle")fin()})}}catch(e){}})();
+async function connectClaude(){try{SM=await window.claude.use("sample")}catch(e){}try{if(!D){D=await window.claude.use("dictation");if(D){D.onFinal(e=>buf+=e.text);D.onState(e=>{setMic(e.state!=="idle");if(e.state==="idle")fin()})}}}catch(e){}if(S.tab==="chat")render();return !!SM;}
+connectClaude();
 const errMsg=c=>c==="none"?"The AI tutor works when this page is opened inside Claude.":c==="not_granted"?"AI access was declined. Reload the page to allow it.":c==="rate_limited"?"The AI is busy or your Claude usage limit was reached. Your message is saved. Wait a minute and press Send again.":"The tutor couldn’t answer. Try again.";
 function setMic(on){micOn=on;document.querySelectorAll('[data-a^="mic"]').forEach(b=>{b.setAttribute("aria-label",on?"Stop microphone":"Speak");b.title=on?"Stop microphone":"Speak";if(!b.classList.contains("audio-icon"))b.textContent=on?"Stop":"Speak";b.classList.toggle("rec",on)})}
 function fin(){setMic(false);const t=buf.trim();buf="";if(t&&cur)cur(t)}
@@ -264,17 +265,17 @@ function qsReset(){
   S.qs.picked=null;S.qs.answer="";S.qs.pickedWords=[];S.qs.result=null;S.qs.match=null;
 }
 function chatV(){
-  if(!S.sc)return `<h1>Talk to Camille.</h1><p class="mut">Pick your level and a situation. Camille speaks at that level, translates, and corrects each of your replies.</p><div class="tabs">${["A1","A2","B1"].map(l=>`<button class="${S.lvl===l?"on":""}" data-a="lvl:${l}">${l}</button>`).join("")}</div>`+SC.map(s=>`<button class="unit" data-a="sc:${esc(s)}"><h2>${s}</h2></button>`).join("");
-  return `<div class="row"><button data-a="leave">Change situation</button><span class="mut">${S.sc}</span></div><div id="log"></div><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2" class="audio-icon audio-mic" title="Speak" aria-label="Speak"></button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div>`;
+  if(!S.sc)return `<h1>AI Tutor · Camille</h1><p class="mut">Claude only · Teaching, text and voice practice. Open inside a Claude AI-enabled Artifact and grant AI access. Microphone transcripts are not pronunciation scores.</p><p role="status">${SM?"Claude AI available":"Claude AI not connected — local lessons remain available"}</p><button data-a="aiconnect">Connect Claude AI</button><div class="tabs">${["A0","A1","A2","B1","B2"].map(l=>`<button class="${S.lvl===l?"on":""}" data-a="lvl:${l}">${l}</button>`).join("")}</div>`+SC.map(s=>`<button class="unit" data-a="sc:${esc(s)}"><h2>${s}</h2></button>`).join("");
+  return `<div class="row"><button data-a="leave" ${S.busy?"disabled":""}>Change situation</button><span class="mut">${esc(S.sc)}</span></div><label><input type="checkbox" id="tutor-auto" ${S.autoSpeak!==false?"checked":""}> Read French replies aloud</label><p class="mut">Review microphone text before sending.</p><div id="log"></div><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2" ${S.busy?"disabled":""} class="audio-icon audio-mic" title="Speak" aria-label="Speak"></button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div>`;
 }
 function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?"":`<div class="msg ${m.r}">${m.t.split("\n").filter(x=>x.trim()).map(x=>`<p class="${/^correction/i.test(x)?"cor":/^\(/.test(x)?"tr":""}">${esc(x)}</p>`).join("")}${m.r==="a"?`<button data-a="sayi:${i}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button>`:""}</div>`).join("")+(S.busy&&!S.msgs.at(-1)?.t?'<p class="mut">Thinking…</p>':"")}
 document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return;const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.study-ref').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true;d.querySelectorAll('tr').forEach((r,i)=>r.hidden=!!q&&i>0&&!r.textContent.toLowerCase().includes(q)&&!d.querySelector('summary').textContent.toLowerCase().includes(q));});});
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
 function render(){
-  app.innerHTML=speedBar()+(S.tab==="weak"?weak.view():S.tab==="adaptive"?adaptive.view():S.tab==="voice"?voice.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
+  app.innerHTML=speedBar()+(S.tab==="weak"?weak.view():S.tab==="adaptive"?adaptive.view():S.tab==="studio"?studio.view():(S.tab==="chat"?chatV():S.tab==="vocab"?vocV():S.tab==="sentences"?msV():S.tab==="questions"?`<div id="practice-slot"></div>`:S.tab==="prog"?progV():S.u===null?home():unitV()));
   $("#t-learn").className=S.tab==="learn"?"on":"";$("#t-chat").className=S.tab==="chat"?"on":"";$("#t-vocab").className=S.tab==="vocab"?"on":"";$("#t-sentences").className=S.tab==="sentences"?"on":"";$("#t-questions").className=S.tab==="questions"?"on":"";$("#t-prog").className=S.tab==="prog"?"on":"";
-  $("#t-weak").className=S.tab==="weak"?"on":"";$("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-voice").className=S.tab==="voice"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
+  $("#t-weak").className=S.tab==="weak"?"on":"";$("#t-adaptive").className=S.tab==="adaptive"?"on":"";$("#t-studio").className=S.tab==="studio"?"on":"";if(S.tab==="questions")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);
 }
 
 /* AI actions */
@@ -289,9 +290,9 @@ async function send(text){
   if(S.busy)return;
   if(!SM)return toast(errMsg("none"));
   if(text){S.turns.push({role:"user",content:text});S.msgs.push({r:"u",t:text})}
-  const RULES=`You are Camille, a friendly French tutor. Scenario: "${S.sc}".${S.vw?` Vocabulary to practise: ${S.vw}. Work these words into the conversation, ask the learner to use them, and explain any word they miss.`:""} The learner's CEFR level is ${S.lvl} and they speak English. Use only vocabulary and grammar that fit that level (A1: present tense only; A2: add past and future; B1: add imperfect, conditional and opinions). Reply in exactly this format, plain text, no markdown, at most 4 lines. Line 1: your reply in French at the learner's level (one or two short sentences) that keeps the scene going with a question. Line 2: the English translation in parentheses. If the learner's last message had mistakes, line 3 starts with "Correction:" and gives the corrected French plus a short English reason. If it was perfect, line 3 is "Bravo!". If the learner wrote in English, line 3 gives how to say it in French.`;
+  const RULES=`You are Camille, a friendly Canadian French tutor. For Ask my tutor, grammar lessons, sentence correction, listening or assessment, teach the requested topic instead of role-playing; give one small exercise at a time. At A0 use extremely simple French and English explanations; B2 may use complex structures. Never claim to score pronunciation from text. For a genuine learner error use Correction: corrected French | short English reason. For teaching modes give additional concise English explanation after the first French line and its translation. Scenario: "${S.sc}".${S.vw?` Vocabulary to practise: ${S.vw}. Work these words into the conversation, ask the learner to use them, and explain any word they miss.`:""} The learner's CEFR level is ${S.lvl} and they speak English. Use only vocabulary and grammar that fit that level (A1: present tense only; A2: add past and future; B1: add imperfect, conditional and opinions). Reply in exactly this format, plain text, no markdown, at most 8 lines. Line 1: your reply in French at the learner's level (one or two short sentences) that keeps the scene going with a question. Line 2: the English translation in parentheses. If the learner's last message had mistakes, line 3 starts with "Correction:" and gives the corrected French plus a short English reason. If it was perfect, line 3 is "Bravo!". If the learner wrote in English, line 3 gives how to say it in French.`;
   const m={r:"a",t:""};S.msgs.push(m);S.busy=true;render();
-  try{const r=await SM([{role:"user",content:RULES},...S.turns],{cache:false,modelTier:"quick",onText:({text})=>{m.t=text;log()}});m.t=r.text;S.turns.push({role:"assistant",content:r.text});say(r.text.split("\n")[0])}
+  try{const r=await SM([{role:"user",content:RULES},...S.turns.slice(-12)],{cache:false,modelTier:"quick",onText:({text})=>{m.t=text;log()}});m.t=r.text;S.turns.push({role:"assistant",content:r.text});if(S.autoSpeak!==false)say(r.text.split("\n")[0]);if(text){act(S.voiceDraft?"spk":"learn");const correction=r.text.split("\n").find(x=>/^Correction:/i.test(x));if(correction){const fr=correction.replace(/^Correction:\s*/i,"").split("|")[0].trim();if(fr)adaptive.record({id:"claude:"+Date.now(),skill:S.voiceDraft?"Speaking":"Writing",lesson:S.sc,fr,answer:text,ok:false,category:"Claude tutor correction"})}S.voiceDraft=false}}
   catch(e){S.msgs.pop();toast(errMsg(e.code||"none"));if(text){S.turns.pop();S.msgs.pop();S.draft=text}}
   S.busy=false;render();
 }
@@ -392,7 +393,7 @@ document.addEventListener("click",e=>{
   else if(a==="vans"){const q=S.v.qz;if(q.p===null){q.p=+v;weak.record({fr:q.L[q.i].w.fr,skill:"Vocabulary",lesson:"Vocabulary quiz",ok:q.L[q.i].o[+v].i===q.L[q.i].w.i});if(q.L[q.i].o[+v].i===q.L[q.i].w.i)q.s++;act("learn")}}
   else if(a==="vnq"){S.v.qz.i++;S.v.qz.p=null}
   else if(a==="vretry")S.v.qz=null;
-  else if(a==="vtutor"){const L=vf();if(!L.length)return toast("No words to practise. Change the filters.");if(!SM)return toast(errMsg("none"));const W=shuf(L).slice(0,10);S.vw=W.map(w=>w.fr+" ("+w.en+")").join(", ");if(S.v.lv!=="All")S.lvl=S.v.lv==="A0"?"A1":S.v.lv;S.tab="chat";S.sc="Vocabulary practice";S.draft="";openChat(["Bonjour ! Faisons un exercice de vocabulaire. Utilise le mot « "+W[0].fr+" » dans une phrase.","(Hello! Let’s practise vocabulary. Use the word “"+W[0].fr+"” ("+W[0].en+") in a sentence.)"]);return}
+  else if(a==="vtutor"){const L=vf();if(!L.length)return toast("No words to practise. Change the filters.");if(!SM)return toast(errMsg("none"));const W=shuf(L).slice(0,10);S.vw=W.map(w=>w.fr+" ("+w.en+")").join(", ");if(S.v.lv!=="All")S.lvl=S.v.lv;S.tab="chat";S.sc="Vocabulary practice";S.draft="";openChat(["Bonjour ! Faisons un exercice de vocabulaire. Utilise le mot « "+W[0].fr+" » dans une phrase.","(Hello! Let’s practise vocabulary. Use the word “"+W[0].fr+"” ("+W[0].en+") in a sentence.)"]);return}
   else if(a==="lsay"){say(S.ls.L[S.ls.i].c.f);return}
   else if(a==="lslow"){say(S.ls.L[S.ls.i].c.f,.55);return}
   else if(a==="lans"){const q=S.ls;if(q.p===null){q.p=+v;const it=q.L[q.i];if(it.o[+v]===it.a)q.s++;else sMiss(it.c.id);act("lis")}}
@@ -423,14 +424,15 @@ document.addEventListener("click",e=>{
   else if(a==="check"){const t=$("#typed").value.trim();if(t)check(t);return}
   else if(a==="ai"){if(!SM)return toast(errMsg("none"));aiFeedback();return}
   else if(a==="nextsp"){S.sp++;S.score=null;S.heard="";S.fb=""}
-  else if(a==="sc"){S.vw="";S.sc=v;S.draft="";openChat(OPEN[v]);return}
-  else if(a==="leave"){S.sc=null;S.vw="";speechSynthesis&&speechSynthesis.cancel()}
-  else if(a==="mic2"){mic(t=>{const i=$("#inp");if(i){i.value=(i.value+" "+t).trim();S.draft=i.value}});return}
+  else if(a==="aiconnect"){connectClaude().then(ok=>toast(ok?"Claude AI connected":"Claude AI bridge unavailable. Open an AI-enabled Artifact."));return}
+  else if(a==="sc"){if(S.busy)return;S.vw="";S.sc=v;S.draft="";openChat(OPEN[v]);return}
+  else if(a==="leave"){if(S.busy)return;S.sc=null;S.vw="";S.voiceDraft=false;window.speechSynthesis?.cancel()}
+  else if(a==="mic2"){mic(t=>{const i=$("#inp");if(i){i.value=(i.value+" "+t).trim();S.draft=i.value;S.voiceDraft=true}});return}
   else if(a==="send"){const i=$("#inp"),t=i.value.trim();if(t&&!S.busy){S.draft="";send(t)}return}
   else if(a==="sayi"){say(S.msgs[+v].t.split("\n")[0]);return}
   render();
 });
-document.addEventListener("input",e=>{const t=e.target;if(t.id==="inp")S.draft=t.value;else if(t.id==="vq"){S.v.q=t.value;S.v.i=0;S.v.qz=null;$("#vres").innerHTML=vres()}else if(t.id==="spd"){S.rate=+t.value;$("#spv").textContent=S.rate.toFixed(1)+"×"}});
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="tutor-auto")S.autoSpeak=t.checked;else if(t.id==="inp")S.draft=t.value;else if(t.id==="vq"){S.v.q=t.value;S.v.i=0;S.v.qz=null;$("#vres").innerHTML=vres()}else if(t.id==="spd"){S.rate=+t.value;$("#spv").textContent=S.rate.toFixed(1)+"×"}});
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="vtp"){S.v.tp=t.value;S.v.i=0;S.v.qz=null;render()}else if(t.id==="spd")say("Bonjour, je m’appelle Camille.")});
 document.addEventListener("keydown",e=>{if(e.target.id==="inp"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();$('[data-a="send"]').click()}if(/^v?flip$/.test(e.target.dataset?.a)&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.target.click()}});
 /* ---- progress file: link a local file (Chrome/Edge) or download/restore a backup (all browsers) ---- */
@@ -593,7 +595,7 @@ const weak=installWeak({esc,say,render,toast});
 window.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===practiceFrame.contentWindow&&e.data?.type==="parlons-weak")weak.record(e.data.item)});
 const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC,weak});
 CONTENT.queueWord=adaptive.queueWord;
-const voice=installVoice({S,esc,say,render,adaptive});
+
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
 render();
 fsInit();
