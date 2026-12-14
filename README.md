@@ -23,3 +23,6 @@ Vocabulary opens the new lab; Original retains the earlier vocabulary modes. Que
 
 ## V14.3 structural redesign
 New Today dashboard, grouped sidebar, collapsible contextual coach, five mobile categories, dedicated pronunciation/workbook/wordbook routes and shared lesson stages. Original practice engines and data retained. Resume stores last lesson index, not exact exercise position. Daily plan is suggested minutes; activity counts are actual recorded actions. Browser smoke test used Chromium with embedded HTML via set_content because direct navigation is blocked in the environment. Dashboard checked at 1440, 900 and 390 pixels; desktop navigation and resume checked. Live Claude, microphone, persistence across reloads and exhaustive lesson interactions not tested. Vocabulary/sentence/question internals retain V14.2 engines with shared layout styling.
+
+## V14.4
+Navigation consolidation; see VALIDATION.md for scope and limitations.
