@@ -21,3 +21,16 @@ Offline dictionary is cached with the application. Double-click a word to see it
 
 ## V13.3 Weak Areas
 Local JSON in localStorage (parlons-weak-v1), export/restore from tab. Tracks selected graded exercises, workbook checks/reveals, adaptive and AI corrections. Self-rated retry is not pronunciation scoring. Existing progress is retained; historical misses are not imported.
+
+## V13.4 Voice AI REST API setup
+Existing frontend content and local progress keys are unchanged. The Worker now uses the Cloudflare Workers AI REST API instead of an AI binding. Create a scoped Workers AI API token in Cloudflare (Workers AI access for your account). In backend/wrangler.toml set ALLOWED_ORIGIN to your exact website origin (no path or trailing slash). From backend/ run:
+
+```sh
+npx wrangler login
+npx wrangler secret put CF_ACCOUNT_ID
+npx wrangler secret put CF_AI_TOKEN
+npx wrangler secret put ACCESS_TOKEN
+npx wrangler deploy
+```
+
+Enter the account ID, Cloudflare API token and a separate strong random app password respectively at the prompts. Generate the app password with `openssl rand -hex 32`. In Voice AI enter the deployed Worker HTTPS URL and only the app password. Check connection confirms configuration, not actual upstream authorization; send a message to test AI. Never commit secrets. The frontend uses browser speech recognition and synthesis (fr-CA where available); no cloud audio processing added. Local WebLLM remains experimental. Free quota depends on account and model. If the model is retired, update MODEL to a supported text generation model. Do not publish backend files as static assets. Live deployment not tested.
