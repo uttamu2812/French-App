@@ -355,7 +355,9 @@ document.addEventListener("click",e=>{
   if(a==="noteaudio"){say(decodeURIComponent(v));return}
   if(a==="resume143"){S.tab="learn";document.querySelector('#mobile-more').hidden=true;document.querySelector(`[data-a="open:${lastLesson}"]`)?.blur();S.u=lastLesson;S.m=U[lastLesson].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.ls=S.bd=S.dr=null;render();return}
   if(a==="coach143"&&u){S.lessonContext=u;S.lvl=u.lv;S.tab="chat";S.sc="Teach current lesson";S.draft=v;openChat(["Bonjour !", "Let's practise "+u.n]);if(SM)send(v);return}
-  if(a==="tab"){S.tab=v==="studio"?"today":v==="wordbook"?"vocab":v;S.u=null;document.querySelector('#mobile-more').hidden=true;if(v==="prog")S.pg="home";if(v==="pronunciation")S.sn={sec:"letters",sel:null,q:null};else S.sn=null;if(v==="wordbook")mastery.selectVocab("Wordbook");}
+  if(a==="qrpractice"){S.tab="questions";S.u=null;sentenceLab.openPractice();mastery.selectQuestions("Sentence recall");}
+  else if(a==="qrreview"){S.tab="sentences";S.u=null;sentenceLab.openReview();}
+  else if(a==="tab"){S.tab=v==="studio"?"today":v==="wordbook"?"vocab":v;S.u=null;document.querySelector('#mobile-more').hidden=true;if(v==="prog")S.pg="home";if(v==="pronunciation")S.sn={sec:"letters",sel:null,q:null};else S.sn=null;if(v==="wordbook")mastery.selectVocab("Wordbook");}
   else if(a==="qsunit"){S.qs.unit=v;S.qs.i=0;S.qs.readingIndex=0;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsmode"){S.qs.mode=v;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsans"){const unit=qsUnit(),q=unit.exercises[S.qs.i];if(S.qs.result===null){S.qs.picked=+v;S.qs.result=q.options[+v]===q.answer}}
@@ -642,7 +644,7 @@ const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC,weak});
 CONTENT.queueWord=adaptive.queueWord;
 const sentenceLab=installSentenceLab({U,esc,say,render,toast,weak,act,mic,legacy:msV,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error("Open an AI-enabled Claude Artifact and grant access");const r=await SM(prompt,{modelTier:"quick",cache:false});if(typeof r?.text!=="string"||!r.text.trim())throw Error("Empty Claude response");return r.text;}});
 
-const mastery=installMastery({VOC,U,CONTENT,S,esc,say,render,act,weak,mic,legacy:vocV,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error('Claude unavailable');const r=await SM(prompt,{modelTier:'quick',cache:false});return r.text;}});
+const mastery=installMastery({sentenceLab,VOC,U,CONTENT,S,esc,say,render,act,weak,mic,legacy:vocV,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error('Claude unavailable');const r=await SM(prompt,{modelTier:'quick',cache:false});return r.text;}});
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
 document.querySelector("#more-toggle").onclick=()=>{const m=document.querySelector("#mobile-more");m.hidden=!m.hidden;m.innerHTML=shellGroups.flatMap(x=>x[1]).map(([id,t])=>shellButton(id,t)).join("")};
 render();

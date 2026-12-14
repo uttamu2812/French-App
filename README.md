@@ -26,3 +26,9 @@ New Today dashboard, grouped sidebar, collapsible contextual coach, five mobile 
 
 ## V14.4
 Navigation consolidation; see VALIDATION.md for scope and limitations.
+
+## V14.6
+Sentences → Quick Review: compact table, 15/20 daily goal, batch selection. Questions → Sentence recall: speak, listen or recall today, previous days, favorites or all sentences.
+
+## V14.7 Quick Review audio
+Choose today's batch, then Play all today. Set normal/slow speed, 1–5 repetitions and 0–10 second gaps before starting. Pause cancels the current utterance; Resume restarts that repetition. Stop or another navigation/button action ends batch playback. Individual audio remains available. Browser French voices are required.
