@@ -1,0 +1,20 @@
+# Parlons V15 — Foundations Mastery validation
+
+## Implemented
+- V14.9 base: identical 78 lesson records; 4,033 existing vocabulary records retained, 12 new verb lemmas = 4,045. A1+ and Saison workbook retained.
+- One Practice Lab route (mobile More → Foundations Mastery). Vocabulary → Verb library links to the unified 68-verb reference, replacing the older duplicate 10-verb table. The separate sentence generator retains its existing 50-verb sentence-specific templates.
+- Six tenses (présent, passé composé, imparfait, futur proche, futur simple, conditionnel), nine subjects, gender and vous number selection, side-by-side display, individual French speech controls, optional English, hide/reveal and single-tense focus.
+- Eight non-verb categories with 124 curated prompts and references; mixed practice; typing, multiple choice, listening/dictation, speaking with optional original voice playback, tense and pronoun transformation. Voice recording is transient and self-rated, with no inferred pronunciation score.
+- Due-item review, local mastery and skill counters, dedicated JSON backup/restore and integration with Weak Areas and daily activity. Four consecutive successes mark an item mastered; correct-answer intervals are 1/3/7/14/30 days. Incorrect or revealed answers become due.
+- Claude explanation is optional; no new AI provider or key required. Existing browser-local progress keys kept. Service worker cache bumped and new modules precached.
+
+## Tests executed
+1. node test-foundations.mjs — passed 35 targeted conjugation/English assertions, 14,688 generated subject/tense/gender/number cases (including repeated identical forms), 1,897 distinct orthographic tokens in generated forms and curated exercises, 124 foundation prompts. Mock interactions covered table shape, reveal, filters, correct/incorrect checks, scheduled review, all reference categories, practice modes, Weak Areas, activity counters and local persistence. Not an independent linguistic review of every generated form.
+2. node test-dictionary.mjs — passed 24 dictionary examples, gesture mocks, 4,802 lesson-token instances and 32,256 original sentence-generator combinations (1,645 distinct spellings).
+3. Re-ran the V14.9 saved static corpus inventory against V15's resolver: zero unresolved tokens after existing English and notation classifications. All 5,565 prior dictionary entries unchanged; 9,653 total entries after additions (words, forms and complete phrases, not distinct lemmas). All 1,897 new Foundations tokens have a meaning from the offline resolver. Coverage applies to the supplied static learning content and predefined generated forms, not an exhaustive French dictionary or arbitrary AI-generated/user-entered text.
+4. Node syntax checks for modular JS and the standalone inline module; embedded content, exercises and dictionary parsed and compared equal to modular JSON. Service worker references checked against actual files. ZIP integrity checked. No source lesson changes; vocabulary append only.
+
+## Remaining limitations
+- Live Chromium launch could not run: browser executable wrapper exists but the binary is absent. No claim of live visual, microphone, audio output, browser permissions, service worker or real Claude Artifact runtime testing. Responsive CSS and horizontal scrolling were implemented and code-reviewed; confirm on desktop/mobile devices.
+- Six practical tenses, not all literary/advanced French moods or tenses. English tense glosses are context-neutral. Some verbs have other meanings or alternate auxiliary choices; everyday senses are selected, with notes where applicable. Input checks target the requested form; optional Claude feedback can assess alternative grammatical answers. No phoneme-level scoring or verified native recordings.
+- Foundations recordings are held in memory until retry or navigation. Existing Sentence Recall recording remains unchanged. Foundations JSON backup is separate from older progress exports, and browser storage remains origin-specific.

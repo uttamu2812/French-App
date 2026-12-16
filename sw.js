@@ -1,11 +1,14 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v14-8-recall-audio-1";
+const CACHE_VERSION = "v15-1-compact-audio";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
   "./parlons.html",
   "./index.html",
   "./modules/adaptive.js",
+  "./modules/foundations.js",
+  "./modules/foundations-data.js",
+  "./modules/dictionary.js",
   "./modules/weak.js",
   "./modules/sentence-lab.js",
   "./modules/mastery.js",
