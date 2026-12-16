@@ -1,0 +1,19 @@
+# Parlons V15.2 — Common phrases and speaking partner
+
+## Changes
+- 16 → 113 Common Phrases (97 additional original contextual entries), grouped in 10 topics; searchable French and English, category filters also apply to practice. Original indices retained.
+- All eight non-verb Foundations reference categories now have labeled **All entries + examples** and **Examples only** controls. Playlists interleave each French entry/variant with its completed example, respect filters, and exclude unrevealed examples in recall mode. Batch controls continue to support slow and stop. Verb table keeps all 54 cell, row and column controls.
+- 94 new expression vocabulary records; 177 new offline dictionary entries. All 4,045 older vocabulary records and 9,653 older dictionary entries preserved; totals 4,139 and 9,830. Dictionary entries include words and complete phrases, not distinct lemmas.
+- Under AI coaching, new Speaking partner route, independent of existing Camille AI tutor. 12 dynamic scenarios, optional custom topic, A0–B2, gentle/detailed correction, microphone transcription or typed reply, optional auto send and auto speak, spoken corrections, English, reply ideas, retry matching, transcript export. Conversation follows actual learner input and recent history. No raw acoustic pronunciation grading. Weak Areas and daily activity integration. Claude only.
+- User explicitly initiates the microphone per turn. Default transcript review permits correction of recognition mistakes before sending; auto-send is opt-in. Transcript is in-memory except optional JSON export and correction entries stored in Weak Areas. User-submitted messages go to Claude when sent.
+
+## Automated tests
+- test-foundations.mjs PASS: 35 targeted conjugation/gloss assertions; 14,688 generated cases; 2,029 distinct French tokens and 221 foundation prompts (all supplied static tokens resolved). Checks exact combined and example-only playlist payload for each of eight reference categories, hidden example exclusion, reference variants, filters, slow/stop/cancellation, legacy grading and progress.
+- test-partner.mjs PASS: mocked Claude reply validation and 12 scenarios; dynamic history and learner input; microphone callback/transcript review, optional auto-send, correction and weak-area record, spoken correction/reply chain, exact retry, error/draft recovery, mic cancellation, disconnected handling. Mocked provider is not a live Claude integration test.
+- test-dictionary.mjs PASS: existing dictionary regression and gesture mocks; 4,802 prior lesson word instances; 32,256 original sentence-generator combinations. New phrases' missing words and examples added to dictionary. Arbitrary AI-generated content is not pre-mapped; existing optional Claude lookup remains available.
+- Node syntax checks for modular and standalone JS; embedded JSON equals source data. All 78 lesson records, original dictionary/vocabulary entries, A1+ exercises, Saison workbook and legacy learning module files preserved. Cache references checked. ZIP integrity checked.
+
+## Limitations
+- The actual browser binary is absent in the execution environment. Live visual appearance, audible playback, recognition accuracy, microphone permission, browser PWA behavior, Claude host bridge and actual model output could not be tested. Automated tests verify payloads and simulated interactions only.
+- Browser speech synthesis prefers fr-CA, falling back to another French voice if available. Browser/host speech recognition uses the transcript; acoustic phoneme/intonation accuracy is not evaluated. Corrections may be mistaken; learner can review the transcript.
+- AI-enabled Claude Artifact and Claude usage allowance are required for dynamic dialogue; plain GitHub Pages does not supply the Claude bridge. Existing offline learning content remains usable without AI. No paid external API or additional key has been embedded.

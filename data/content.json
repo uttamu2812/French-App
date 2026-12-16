@@ -57213,6 +57213,758 @@
       "type": "V",
       "fr": "se souvenir",
       "en": "to remember"
+    },
+    {
+      "id": "fd-v152-phrase-2",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Merci beaucoup.",
+      "en": "Thank you very much"
+    },
+    {
+      "id": "fd-v152-phrase-5",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je ne comprends pas.",
+      "en": "I don’t understand"
+    },
+    {
+      "id": "fd-v152-phrase-6",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Pouvez-vous répéter ?",
+      "en": "Can you repeat?"
+    },
+    {
+      "id": "fd-v152-phrase-11",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "J’ai besoin de…",
+      "en": "I need…"
+    },
+    {
+      "id": "fd-v152-phrase-13",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Pas de problème.",
+      "en": "No problem"
+    },
+    {
+      "id": "fd-v152-phrase-14",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Bonne journée !",
+      "en": "Have a good day!"
+    },
+    {
+      "id": "fd-v152-phrase-16",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "C’est correct.",
+      "en": "It’s okay / that’s fine (Québec)"
+    },
+    {
+      "id": "fd-v152-phrase-19",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Enchanté / Enchantée",
+      "en": "Nice to meet you"
+    },
+    {
+      "id": "fd-v152-phrase-20",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Ça va bien.",
+      "en": "I’m doing well."
+    },
+    {
+      "id": "fd-v152-phrase-21",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Et vous ?",
+      "en": "And you? (formal)"
+    },
+    {
+      "id": "fd-v152-phrase-22",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Et toi ?",
+      "en": "And you? (informal)"
+    },
+    {
+      "id": "fd-v152-phrase-23",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Ça fait longtemps !",
+      "en": "It’s been a long time!"
+    },
+    {
+      "id": "fd-v152-phrase-25",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "À demain !",
+      "en": "See you tomorrow!"
+    },
+    {
+      "id": "fd-v152-phrase-26",
+      "level": "A1",
+      "topic": "Greetings & small talk",
+      "type": "X",
+      "fr": "Bonne soirée !",
+      "en": "Have a good evening!"
+    },
+    {
+      "id": "fd-v152-phrase-28",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Désolé / Désolée",
+      "en": "Sorry"
+    },
+    {
+      "id": "fd-v152-phrase-30",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Je vous en prie.",
+      "en": "You’re welcome (polite)."
+    },
+    {
+      "id": "fd-v152-phrase-31",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Ce n’est pas grave.",
+      "en": "It’s no big deal."
+    },
+    {
+      "id": "fd-v152-phrase-32",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Est-ce que vous pouvez m’aider ?",
+      "en": "Can you help me?"
+    },
+    {
+      "id": "fd-v152-phrase-33",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "J’ai une question.",
+      "en": "I have a question."
+    },
+    {
+      "id": "fd-v152-phrase-34",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Un instant, s’il vous plaît.",
+      "en": "One moment, please."
+    },
+    {
+      "id": "fd-v152-phrase-36",
+      "level": "A1",
+      "topic": "Politeness & help",
+      "type": "X",
+      "fr": "Je peux vous aider ?",
+      "en": "Can I help you?"
+    },
+    {
+      "id": "fd-v152-phrase-37",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je ne sais pas.",
+      "en": "I don’t know."
+    },
+    {
+      "id": "fd-v152-phrase-38",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je vois.",
+      "en": "I see / I understand."
+    },
+    {
+      "id": "fd-v152-phrase-41",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je ne suis pas sûr / sûre.",
+      "en": "I’m not sure."
+    },
+    {
+      "id": "fd-v152-phrase-42",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Qu’est-ce que ça veut dire ?",
+      "en": "What does that mean?"
+    },
+    {
+      "id": "fd-v152-phrase-43",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Comment dit-on… en français ?",
+      "en": "How do you say… in French?"
+    },
+    {
+      "id": "fd-v152-phrase-44",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Parlez plus lentement.",
+      "en": "Speak more slowly."
+    },
+    {
+      "id": "fd-v152-phrase-45",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je parle un peu français.",
+      "en": "I speak a little French."
+    },
+    {
+      "id": "fd-v152-phrase-46",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Je suis en train d’apprendre.",
+      "en": "I’m in the process of learning."
+    },
+    {
+      "id": "fd-v152-phrase-47",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Vous voulez dire… ?",
+      "en": "Do you mean…?"
+    },
+    {
+      "id": "fd-v152-phrase-48",
+      "level": "A1",
+      "topic": "Understanding & conversation",
+      "type": "X",
+      "fr": "Ça dépend.",
+      "en": "It depends."
+    },
+    {
+      "id": "fd-v152-phrase-49",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je me lève tôt.",
+      "en": "I get up early."
+    },
+    {
+      "id": "fd-v152-phrase-50",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je vais au travail.",
+      "en": "I’m going to work."
+    },
+    {
+      "id": "fd-v152-phrase-51",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je rentre à la maison.",
+      "en": "I’m going home."
+    },
+    {
+      "id": "fd-v152-phrase-52",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "J’ai faim.",
+      "en": "I’m hungry."
+    },
+    {
+      "id": "fd-v152-phrase-53",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "J’ai soif.",
+      "en": "I’m thirsty."
+    },
+    {
+      "id": "fd-v152-phrase-54",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je suis fatigué / fatiguée.",
+      "en": "I’m tired."
+    },
+    {
+      "id": "fd-v152-phrase-55",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je n’ai pas le temps.",
+      "en": "I don’t have time."
+    },
+    {
+      "id": "fd-v152-phrase-56",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je suis prêt / prête.",
+      "en": "I’m ready."
+    },
+    {
+      "id": "fd-v152-phrase-57",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "On y va ?",
+      "en": "Shall we go?"
+    },
+    {
+      "id": "fd-v152-phrase-58",
+      "level": "A1",
+      "topic": "Everyday activities",
+      "type": "X",
+      "fr": "Je reviens tout de suite.",
+      "en": "I’ll be right back."
+    },
+    {
+      "id": "fd-v152-phrase-59",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Je regarde seulement.",
+      "en": "I’m just looking."
+    },
+    {
+      "id": "fd-v152-phrase-60",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Je prends ça.",
+      "en": "I’ll take that."
+    },
+    {
+      "id": "fd-v152-phrase-61",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "C’est trop cher.",
+      "en": "It’s too expensive."
+    },
+    {
+      "id": "fd-v152-phrase-62",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Avez-vous une autre taille ?",
+      "en": "Do you have another size?"
+    },
+    {
+      "id": "fd-v152-phrase-63",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Je peux essayer ?",
+      "en": "Can I try it on?"
+    },
+    {
+      "id": "fd-v152-phrase-64",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Je paie par carte.",
+      "en": "I’m paying by card."
+    },
+    {
+      "id": "fd-v152-phrase-65",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "L’addition, s’il vous plaît.",
+      "en": "The bill, please."
+    },
+    {
+      "id": "fd-v152-phrase-66",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "C’est pour emporter.",
+      "en": "It’s to go."
+    },
+    {
+      "id": "fd-v152-phrase-67",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Je voudrais réserver une table.",
+      "en": "I’d like to book a table."
+    },
+    {
+      "id": "fd-v152-phrase-68",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Qu’est-ce que vous recommandez ?",
+      "en": "What do you recommend?"
+    },
+    {
+      "id": "fd-v152-phrase-69",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "Sans sucre, s’il vous plaît.",
+      "en": "Without sugar, please."
+    },
+    {
+      "id": "fd-v152-phrase-70",
+      "level": "A1",
+      "topic": "Shopping & dining",
+      "type": "X",
+      "fr": "C’est délicieux !",
+      "en": "It’s delicious!"
+    },
+    {
+      "id": "fd-v152-phrase-71",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Où est la station ?",
+      "en": "Where is the station?"
+    },
+    {
+      "id": "fd-v152-phrase-73",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "C’est loin ?",
+      "en": "Is it far?"
+    },
+    {
+      "id": "fd-v152-phrase-74",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Allez tout droit.",
+      "en": "Go straight ahead."
+    },
+    {
+      "id": "fd-v152-phrase-75",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Tournez à droite.",
+      "en": "Turn right."
+    },
+    {
+      "id": "fd-v152-phrase-76",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Je suis perdu / perdue.",
+      "en": "I’m lost."
+    },
+    {
+      "id": "fd-v152-phrase-77",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Quel autobus dois-je prendre ?",
+      "en": "Which bus should I take?"
+    },
+    {
+      "id": "fd-v152-phrase-78",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Je descends ici.",
+      "en": "I’m getting off here."
+    },
+    {
+      "id": "fd-v152-phrase-79",
+      "level": "A1",
+      "topic": "Transport & directions",
+      "type": "X",
+      "fr": "Un aller-retour, s’il vous plaît.",
+      "en": "A round-trip ticket, please."
+    },
+    {
+      "id": "fd-v152-phrase-80",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Je voudrais prendre rendez-vous.",
+      "en": "I’d like to make an appointment."
+    },
+    {
+      "id": "fd-v152-phrase-81",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Êtes-vous disponible ?",
+      "en": "Are you available?"
+    },
+    {
+      "id": "fd-v152-phrase-82",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Ça me convient.",
+      "en": "That works for me."
+    },
+    {
+      "id": "fd-v152-phrase-83",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Je dois annuler.",
+      "en": "I have to cancel."
+    },
+    {
+      "id": "fd-v152-phrase-84",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Je peux changer l’heure ?",
+      "en": "Can I change the time?"
+    },
+    {
+      "id": "fd-v152-phrase-85",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "J’ai mal à la tête.",
+      "en": "I have a headache."
+    },
+    {
+      "id": "fd-v152-phrase-86",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "Je ne me sens pas bien.",
+      "en": "I don’t feel well."
+    },
+    {
+      "id": "fd-v152-phrase-87",
+      "level": "A1",
+      "topic": "Appointments & services",
+      "type": "X",
+      "fr": "J’ai besoin d’aide.",
+      "en": "I need help."
+    },
+    {
+      "id": "fd-v152-phrase-88",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je travaille dans l’informatique.",
+      "en": "I work in IT."
+    },
+    {
+      "id": "fd-v152-phrase-89",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "J’ai une réunion.",
+      "en": "I have a meeting."
+    },
+    {
+      "id": "fd-v152-phrase-90",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je vous envoie un courriel.",
+      "en": "I’ll send you an email."
+    },
+    {
+      "id": "fd-v152-phrase-91",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je vais vérifier.",
+      "en": "I’ll check."
+    },
+    {
+      "id": "fd-v152-phrase-92",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je suis d’accord.",
+      "en": "I agree."
+    },
+    {
+      "id": "fd-v152-phrase-93",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je ne suis pas d’accord.",
+      "en": "I disagree."
+    },
+    {
+      "id": "fd-v152-phrase-94",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Pouvez-vous expliquer ?",
+      "en": "Can you explain?"
+    },
+    {
+      "id": "fd-v152-phrase-95",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Je vais essayer.",
+      "en": "I’m going to try."
+    },
+    {
+      "id": "fd-v152-phrase-96",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "On peut en parler ?",
+      "en": "Can we talk about it?"
+    },
+    {
+      "id": "fd-v152-phrase-97",
+      "level": "A1",
+      "topic": "Work & study",
+      "type": "X",
+      "fr": "Merci pour votre temps.",
+      "en": "Thank you for your time."
+    },
+    {
+      "id": "fd-v152-phrase-98",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "Allô !",
+      "en": "Hello / hi (Québec)"
+    },
+    {
+      "id": "fd-v152-phrase-99",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "À tantôt !",
+      "en": "See you later (Québec)"
+    },
+    {
+      "id": "fd-v152-phrase-101",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "Je vais au dépanneur.",
+      "en": "I’m going to the convenience store."
+    },
+    {
+      "id": "fd-v152-phrase-102",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "On dîne ensemble ?",
+      "en": "Shall we have lunch together?"
+    },
+    {
+      "id": "fd-v152-phrase-103",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "Qu’est-ce qu’on mange pour souper ?",
+      "en": "What are we having for dinner?"
+    },
+    {
+      "id": "fd-v152-phrase-104",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "C’est le fun !",
+      "en": "It’s fun! (Québec, informal)"
+    },
+    {
+      "id": "fd-v152-phrase-105",
+      "level": "A1",
+      "topic": "Québec & Canadian French",
+      "type": "X",
+      "fr": "J’ai hâte !",
+      "en": "I can’t wait!"
+    },
+    {
+      "id": "fd-v152-phrase-106",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "Je pense que…",
+      "en": "I think that…"
+    },
+    {
+      "id": "fd-v152-phrase-107",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "À mon avis…",
+      "en": "In my opinion…"
+    },
+    {
+      "id": "fd-v152-phrase-108",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "Je préfère…",
+      "en": "I prefer…"
+    },
+    {
+      "id": "fd-v152-phrase-109",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "J’aime bien…",
+      "en": "I quite like…"
+    },
+    {
+      "id": "fd-v152-phrase-110",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "Je suis content / contente.",
+      "en": "I’m happy."
+    },
+    {
+      "id": "fd-v152-phrase-111",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "Ça m’intéresse.",
+      "en": "I’m interested in that."
+    },
+    {
+      "id": "fd-v152-phrase-112",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "Je ne pense pas.",
+      "en": "I don’t think so."
+    },
+    {
+      "id": "fd-v152-phrase-113",
+      "level": "A1",
+      "topic": "Feelings & opinions",
+      "type": "X",
+      "fr": "C’est une bonne idée.",
+      "en": "That’s a good idea."
     }
   ],
   "dialogues": [

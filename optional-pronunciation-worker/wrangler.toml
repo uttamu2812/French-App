@@ -1,0 +1,7 @@
+name = "parlons-pronunciation"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+[vars]
+# Replace with exact published site origin (no path or trailing slash).
+ALLOWED_ORIGINS = "https://YOUR-USERNAME.github.io"
+AZURE_SPEECH_REGION = "canadacentral"
