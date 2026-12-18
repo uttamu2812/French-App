@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V15.4 — Level Mastery and Guided Learning Path**
+**Current learning release: V16.0 — Conversation First Learning Path**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Start today’s learning
+
+The Today dashboard now offers a saved, level-specific five-stage guided session: retrieval, sentence patterns, listening comprehension, speaking/recording, and lesson-connected Camille conversation. The 30 minutes are suggested, not a timer or certified proficiency claim. Resume an unfinished session even on another day. Independent practice remains available from the existing menus. On every seventh finished session the plan reviews prior material. If Claude or microphone access is unavailable, skip or self-check without creating fake speaking evidence.
 
 ### What is included
 
@@ -48,6 +52,6 @@ The build regenerates both HTML derivatives from canonical source. Validation ch
 - [Deployment and microphone troubleshooting](docs/DEPLOYMENT.md)
 - [Learning data and local progress](docs/DATA_AND_PROGRESS.md)
 - [Release history](CHANGELOG.md) and [future improvement backlog](docs/ROADMAP.md)
-- [V15.4 validation](docs/validation/VALIDATION_V15_4.md) and [documentation index](docs/README.md)
+- [V16.0 validation](docs/validation/VALIDATION_V16_0.md) and [documentation index](docs/README.md)
 
 **Known limits:** browser/host permissions and installed French voices affect speech input/output; Claude cannot score acoustic pronunciation from transcripts. Previous tests used simulated DOM and voice APIs, not a live authenticated Claude session. Optional external pronunciation assessment requires separately configured credentials and may incur usage charges. Never commit those credentials, private learning progress or audio recordings.

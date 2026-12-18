@@ -1,6 +1,6 @@
 # Suggested next improvements
 
-These are candidate tasks, not committed releases or completed features. Discuss scope before implementing. Keep the current A0–B1 learning path, 78 lessons and local/offline capabilities intact.
+V16.0 delivers the initial guided conversation-first workflow. These remaining items are candidate tasks, not completed features. Discuss scope before implementing. Keep the current A0–B1 learning path, 78 lessons and local/offline capabilities intact.
 
 | Priority | Opportunity | Acceptance criteria |
 |---|---|---|
@@ -13,3 +13,5 @@ These are candidate tasks, not committed releases or completed features. Discuss
 | P2 | More beginner-friendly speech practice | Add curated Canadian workplace/everyday micro-conversations per level, gradual response length and immediate actionable correction; no unsupported acoustic claims. |
 
 For each approved change create a focused issue/branch, define tests and documented acceptance criteria, then update the changelog and validation report. Prefer small releases over adding duplicate menus.
+
+Next conversation-first increments: expand varied listening passages and connected Canadian speech; add structured shadowing and target contrast drills; expand beginner micro-conversations and A2/B1 workplace coverage; refine alternative valid recall answers and richer adaptive mastery evidence. Keep the V16.0 guided session and all independent tools available.

@@ -15,7 +15,7 @@ MODULES = [
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",
-    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js",
+    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js",
 ]
 
 def read(path):

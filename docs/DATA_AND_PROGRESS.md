@@ -22,6 +22,7 @@ Changing canonical JSON requires rebuilding the standalone Artifact. Historical 
 | `parlons-adaptive-v1`, `parlons-weak-v1` | Adaptive review and Weak Areas |
 | `parlons-foundations-v15` | Foundations exercise history / revision |
 | `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
+| `parlons-guided-v16` | Guided sessions, level-specific history, spaced-review schedule and lesson coverage. Separate export/import, no recordings. |
 | `parlons-level-path-v1` | Level selection, checked targets, activity, readiness history |
 | `parlons-dictionary-cache-v149` | Locally cached user-triggered Claude lookup suggestions |
 
