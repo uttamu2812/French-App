@@ -27,6 +27,7 @@ flowchart TD
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
 | Core verbs, six tense table, forms, Foundations practice | `modules/foundations.js`, `modules/foundations-data.js` | `test-foundations.mjs` |
 | Dictionary normalization, contextual lookup, double-click and Claude fallback | `modules/dictionary.js`, `data/dictionary.json` | `test-dictionary.mjs` |
+| Conversation-first guided Today session, sequence, revision, listening, local recording, partner context | `modules/guided.js`, `app.js` | `test-guided.mjs`, `test-shell.mjs` |
 | Level selection, readiness, six-skill evidence and level progress | `modules/level-path.js` | `test-level-path.mjs`, `test-shell.mjs` |
 | Adaptive review and weak records | `modules/adaptive.js`, `modules/weak.js` | Level-path and shell checks |
 | Dynamic speaking partner, turn history, correction prompts | `modules/partner.js` | `test-partner.mjs`, `test-handsfree.mjs` |

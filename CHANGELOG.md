@@ -2,7 +2,15 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
-## Unreleased — repository maintenance
+## V16.0 — Conversation First Learning Path
+
+- Today now offers a level-specific, persistent guided session with five activities and a recommended 30-minute allocation. A0 starts with greetings and simple core-verb starter phrases; independent lessons remain unchanged.
+- Retrieve due and weak targets, study patterns, answer audio-first comprehension choices, practice spoken recall with real local recording and replay, then open a lesson-aligned Camille conversation. Record-only and self-check paths remain distinct from checked transcript evidence.
+- Guided sessions and spaced-review history are stored separately per level, with JSON backup/restore. Every seventh finished session is a review; next-day progression requires listening and speaking practice rather than merely skipping a session. Claude can be skipped.
+- Readiness defaults to meaning-based listening comprehension; the original dictation mode remains selectable. Both are learning indicators, not official certification.
+- All existing 78 lessons, dictionary and vocabulary entries, independent modules, existing storage keys and hosting paths retained. [Validation](docs/validation/VALIDATION_V16_0.md).
+
+## Repository maintenance — V15.4
 
 - Organized validation reports, coverage audits and historical documentation under `docs/`; tests under `tests/`; audit utility under `scripts/`.
 - Added a concise repository README, development and agent instructions, architecture, data/progress and deployment guides, and a suggested roadmap.
