@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.3 — Reading workspace & Basics
+
+- Reading uses the full width of the learning surface, an expandable compact passage library, a quick selector, previous/next and a direct introduction link. Optional English columns and continuous French display, with normal/slow playback preserved.
+- Add four level-specific introductions using the fictional name Arjun and the supplied background, plus comprehension questions. All 40 older passages remain. Optional private local pack import and separate personal passage progress.
+- Add My learning → Basics: 128 curated audio-first entries across five categories, normal/slow audio, example playback, continuous category playback, local microphone record/replay, self-rated recall, repeat-later filter, and checked listening. No extra AI provider or paid dependency.
+- Preserve 78 lessons and stable previous IDs. Add 16 dictionary mappings and 80 vocabulary records. [Validation](docs/validation/VALIDATION_V16_3.md).
+
 ## V16.2 — Reading & Listening (based on V16.0)
 
 - Add a dedicated Practice Lab module for 40 graded passages, 316 bilingual text groups and 85 comprehension checks. Includes the learner-supplied sample themes, corrected shopping phrase, tenses made consistent for travel and a fictionalized B1 personal introduction.

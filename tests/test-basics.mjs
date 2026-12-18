@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {BASIC_ITEMS} from '../modules/basics-data.js';
+import {installBasics} from '../modules/basics.js';
+import {makeDictionaryResolver} from '../modules/dictionary.js';
+assert.equal(BASIC_ITEMS.length,128);assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,128);
+const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
+let words=0;for(const x of BASIC_ITEMS)for(const text of [x.fr,x.example])for(const w of text.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){words++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Missing '+w)}
+const events={},stored={},spoken=[],weak=[];let markup='',rec=false,cb,active=true,lab;
+const doc={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null};
+const recorder={active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['audio']))},abort:()=>{rec=false}};
+const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),render:()=>markup=lab.view(),stopAudio(){},toast(){},weak:{record:x=>weak.push(x)},isActive:()=>active,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},recorder,doc,env:{URL:{createObjectURL:()=> 'blob:basic-clip',revokeObjectURL(){}},addEventListener(){}}};
+lab=installBasics(opts);markup=lab.view();
+const click=a=>events.click[0]({target:{closest:()=>({dataset:{basic:a}})}});
+assert.match(markup,/A0 starter/);assert.match(markup,/être/);
+click('slow');assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();assert.equal(lab.stats().heard,1);
+click('example');assert.equal(spoken.at(-1).fr,'Je suis ici.');click('stop');spoken.at(-1).end();assert.equal(lab.stats().heard,1);
+click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);click('filter');assert.equal(lab.stats().again,1);click('ready');assert.equal(lab.stats().ready,1);assert.match(markup,/No words marked/);click('filter');
+click('record');assert.match(markup,/Stop recording/);click('record');assert.match(markup,/blob:basic-clip/);click('delete');assert.doesNotMatch(markup,/blob:basic-clip/);
+click('listen');assert.doesNotMatch(markup,/être/);assert.match(markup,/unlock the choices/);click('answer:basic-0-0');assert.equal(weak.length,1);click('play');spoken.at(-1).end();assert.match(markup,/to be/);click('answer:basic-0-0');assert.equal(weak.at(-1).kind,'checked');assert.equal(weak.at(-1).ok,true);
+click('cat:1');assert.match(markup,/Listen. What did you hear/);click('repeat');assert.match(markup,/un chat/);lab.leave();const restored=installBasics(opts);assert.equal(restored.stats().ready,1);
+console.log('PASS: 128 basic entries, '+words+' mapped French token occurrences; normal/slow audio callbacks, stale cancellation, local recording, confidence and listening checks, review filter, persistence.');

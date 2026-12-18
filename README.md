@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V16.2 — Reading & Listening (Claude-only, based on V16.0)**
+**Current learning release: V16.3 — Reading workspace & Basics (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -17,11 +17,14 @@ The Today dashboard now offers a saved, level-specific five-stage guided session
 
 ### Reading & Listening Lab
 
-Open **Practice lab → Reading & Listening**. The existing study-level selector filters the 40 passage library: A0 (10), A1 (15), A2 (10), B1 (5). Use the full-text player (normal or slow), individual line audio, optional English translations, keyword/topic filters, and 85 comprehension questions. Listen-first mode conceals the passage and requires complete playback before questions unlock. Read aloud, record a short clip locally (up to 30 seconds), replay and self-check; this is not acoustic scoring. Each level has separate resume and checked comprehension progress; missed answers enter Weak Areas. Paste personal texts into the local-only editor rather than adding personal details to a published source. The 40 curated texts include the supplied examples (with small language corrections and a fictionalized self-introduction) and all 22 topic themes from the supplied document. V16.1 multi-AI remains parked; Claude is the only AI provider.
+Open **Practice lab → Reading & Listening**. The existing study-level selector filters the 44 passage library: A0 (11), A1 (16), A2 (11), B1 (6). Use the full-text player (normal or slow), individual line audio, optional English translations, keyword/topic filters, and 93 comprehension questions. Listen-first mode conceals the passage and requires complete playback before questions unlock. Read aloud, record a short clip locally (up to 30 seconds), replay and self-check; this is not acoustic scoring. Each level has separate resume and checked comprehension progress; missed answers enter Weak Areas. Paste personal texts into the local-only editor rather than adding personal details to a published source. Use the compact passage selector and expandable library; the full-width workspace shows bilingual columns or continuous French text. The four level-specific introductions use Arjun, a fictional name, with the supplied background; advanced levels add more detail and natural connectors. All earlier passages remain. A private introduction pack can override these examples on your device. V16.1 multi-AI remains parked; Claude is the only AI provider.
+
+### Basics — audio-first starter
+Open **My learning → Basics** (mobile: More, or shortcut on Today). 128 starter entries in five categories: verbs, nouns, adjectives, common phrases, and numbers & colours. Listen normally or slowly, play examples and the full category with pauses, record and replay a short local voice clip, self-rate speaking confidence, revisit repeat-later entries, or check listening by choosing the meaning after audio. No typing, no AI required. Basics uses a separate A0 progress record accessible from every level; self-rating is not pronunciation scoring.
 
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,266 vocabulary entries, 10,109 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,346 vocabulary entries, 10,125 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 
