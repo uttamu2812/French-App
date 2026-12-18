@@ -1,0 +1,15 @@
+{
+  "name": "parlons-french-app",
+  "version": "15.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_artifact.py",
+    "check:build": "python3 scripts/build_artifact.py --check",
+    "test": "node scripts/validate.mjs",
+    "audit:foundations": "node scripts/audit-foundations.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

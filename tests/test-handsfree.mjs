@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {installPartner} from './modules/partner.js';
-import {createPartnerVoice,parsePartnerAssessment} from './modules/partner-voice.js';
+import {installPartner} from '../modules/partner.js';
+import {createPartnerVoice,parsePartnerAssessment} from '../modules/partner-voice.js';
 const events={};globalThis.document={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null,hidden:false};
 let markup='',connected=true,active=true,said=[],onEnd,onError,voiceJob,voiceStarts=0,voiceAborts=0,requestCount=0,weak=[],asked=[],assessed=0;
 const voice={supported:()=>true,active:()=>!!voiceJob,abort(){voiceAborts++;voiceJob=null},stop(){},start(job){voiceStarts++;voiceJob=job;job.state('Listening…')}};

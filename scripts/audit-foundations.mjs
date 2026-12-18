@@ -1,8 +1,8 @@
 import fs from 'node:fs';
-import {FOUNDATION_VERBS,FOUNDATION_CATEGORIES} from './modules/foundations-data.js';
-import {fdConjugate,fdEnglish,FD_TENSES,FD_SUBJECTS} from './modules/foundations.js';
-import {makeDictionaryResolver,normalizeDictionary} from './modules/dictionary.js';
-const dict=JSON.parse(fs.readFileSync(new URL('./data/dictionary.json',import.meta.url)));
+import {FOUNDATION_VERBS,FOUNDATION_CATEGORIES} from '../modules/foundations-data.js';
+import {fdConjugate,fdEnglish,FD_TENSES,FD_SUBJECTS} from '../modules/foundations.js';
+import {makeDictionaryResolver,normalizeDictionary} from '../modules/dictionary.js';
+const dict=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
 const own=x=>Object.hasOwn(dict,x);
 const add=(fr,en,base=fr)=>{const k=normalizeDictionary(fr);if(!k||own(k))return;dict[k]={fr,en,base,source:'V15 Foundations curated form'};};
 let count=0;
@@ -27,4 +27,4 @@ const resolver=makeDictionaryResolver(dict);
 const tokens=new Set(corpus.flatMap(x=>x.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]));
 const misses=[...tokens].filter(x=>{const r=resolver(x);return !r?.item?.en});
 console.log({forms:count,entries:Object.keys(dict).length,uniqueTokens:tokens.size,misses});
-if(process.argv.includes('--write'))fs.writeFileSync(new URL('./data/dictionary.json',import.meta.url),JSON.stringify(dict));
+if(process.argv.includes('--write'))fs.writeFileSync(new URL('../data/dictionary.json',import.meta.url),JSON.stringify(dict));

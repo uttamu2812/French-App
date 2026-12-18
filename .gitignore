@@ -1,0 +1,22 @@
+# Local developer artifacts
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+coverage/
+test-results/
+playwright-report/
+# Personal, user-specific learning data must not be committed
+local-progress/
+progress-backups/
+recordings/
+parlons-level-progress*.json
+parlons-progress*.json
+parlons-conversation*.json
+parlons-weak-areas*.json

@@ -1,78 +1,53 @@
-# Parlons V14.1 - Sentence Mastery Lab
+# Parlons — French from A0 to B1
 
-Open Claude.ai and upload `Parlons_Claude_Artifact.html`. Ask Claude to create an AI-enabled interactive Artifact from the complete file, preserving the embedded data and existing `claude.use("sample")` bridge. Grant AI access if offered. This HTML is a candidate, not a published Claude Artifact. Claude may require adapting the bridge or may reject the file size or iframe; no live Claude runtime test was possible. Do not paste API keys.
+**Current learning release: V15.4 — Level Mastery and Guided Learning Path**
 
-The AI Tutor combines teaching and voice conversation. Select a level A0–B2, choose a scenario, type or use microphone, review the transcript, then send. Browser audio depends on available voices and permissions. Claude usage limits apply. Local lessons remain available without AI. The B2 tutor level does not imply a complete B2 curriculum. Existing workbook coverage is partial (see COVERAGE.md).
+A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
-The modular source remains available for ordinary web hosting, but Claude AI requires a compatible Artifact runtime. The standalone HTML embeds the same data and workbook. Service worker is disabled in the standalone file. Progress is browser-local; export from the old version and import in the new one where supported. Artifact storage and microphone permissions are unverified.
+## Start learning
 
-## Pronunciation lab
-Separate letter/ accent names, isolated synthetic eSpeak French sounds, example words and slow playback. Browser speech prefers fr-CA; isolated clips are not native Quebec recordings. Contrast examples and common exceptions are included. No phoneme scoring.
+- **Static website:** serve the repository root over HTTPS. Open `index.html`. GitHub Pages or Cloudflare Pages can publish the root without a build command.
+- **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
+- **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
+- **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
 
-## V13.8 Numbers
-Expanded A0 and A1 number lessons with 0–100, large numbers, contextual examples and audio. Existing card IDs retained where possible. Browser speech is not native-speaker recorded audio. Existing listening, quiz and transcript-based speaking modes use the expanded cards. No live Claude runtime test.
+### What is included
 
-## V14 learning studio
-78 lessons (67 retained, 11 added). Each has a new concise rule, contrast, two translated audio examples, sentence-building and grammar/meaning practice. Open Learn > lesson > Sentence map. Past: what I did contains the interactive etre scaffold; other lessons have clickable model sentence scaffolds. Teach me with Claude sends current lesson and up to five unresolved weak-area targets to the existing Claude host integration. No API token required. Existing browser storage keys remain unchanged. New content is introductory, not a full B2 or TEF/TCF curriculum. Legacy reference notes are retained and may contain inaccurate pronunciation or imported text artifacts. Live browser/Claude audio and AI integration not verified. Static syntax and data coverage checks only.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,151 vocabulary entries, 9,843 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
-## V14.1 Sentence Mastery Lab
-Open Sentences. Eleven modes include rules, word ordering, constrained generator, sentence scaffold, transformations, expansion, writing, dictation, speaking, story and original practice. Select level and lesson for model-based exercises. Generator uses six verbs, eight subjects, six tenses, three forms, two objects per verb and four time choices. It is not a general-purpose conjugator. Claude correction accepts alternative translations when the host bridge works; unmatched independent answers are not automatically marked wrong. Mastery is local (three correct retries); the existing Weak Areas and daily activity counters are updated on graded attempts. Story review is AI feedback, not a formal mastery score. Browser audio and microphone availability vary. The new mastery key is separate from existing progress exports. No live browser or Claude account testing was performed. Node mock tests covered 864 generator combinations, 11 view render functions and grading, not linguistic validation of every combination. Existing 78 lessons and data files are unchanged.
+Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 
-## V14.2 — Vocabulary and Question Mastery
-Vocabulary opens the new lab; Original retains the earlier vocabulary modes. Questions opens the new question lab; Saison workbook retains the embedded workbook. New local data uses parlons-v142 and is not included in the old progress export. Ten curated verbs, fifteen starter enrichment entries, ten regional entries, two topic maps and eight new question-formation drills are included; the lesson bank reuses existing drills. Visual cues are emoji, not photographs. IPA is inherited and not a verified Quebec transcription. Claude, microphone and actual browser layout require live testing. Existing dashboard, lesson views and Sentence Lab remain in place; word-specific sentence coaching uses Claude rather than a direct Sentence Lab handoff. No full dictionary linguistic audit has been performed.
+## Repository guide
 
-## V14.3 structural redesign
-New Today dashboard, grouped sidebar, collapsible contextual coach, five mobile categories, dedicated pronunciation/workbook/wordbook routes and shared lesson stages. Original practice engines and data retained. Resume stores last lesson index, not exact exercise position. Daily plan is suggested minutes; activity counts are actual recorded actions. Browser smoke test used Chromium with embedded HTML via set_content because direct navigation is blocked in the environment. Dashboard checked at 1440, 900 and 390 pixels; desktop navigation and resume checked. Live Claude, microphone, persistence across reloads and exhaustive lesson interactions not tested. Vocabulary/sentence/question internals retain V14.2 engines with shared layout styling.
+| Location | Responsibility |
+| --- | --- |
+| [index.html](index.html), [app.js](app.js), [styles.css](styles.css) | Canonical app shell, core learning UI and shared styles |
+| [modules/](modules/) | Separate learning features: vocabulary, sentences, Foundations, level progress, dictionary, adaptive revision and voice |
+| [data/](data/) | Canonical lesson, dictionary and workbook exercise JSON |
+| [studio.js](studio.js), [saison-practice.html](saison-practice.html) | Learning studio and original interactive workbook |
+| [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest), [icons/](icons/) | Offline cache and PWA |
+| [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html), [parlons.html](parlons.html) | Generated HTML; do not hand-edit |
+| [backend/](backend/) | Existing Cloudflare REST AI Worker (legacy/separate integration); deployment path retained |
+| [optional-pronunciation-worker/](optional-pronunciation-worker/) | Optional Azure acoustic assessment; disabled by default |
+| [tests/](tests/), [scripts/](scripts/) | Regression tests, validation, audits and reproducible generation |
+| [docs/](docs/) | Technical and historical documentation |
 
-## V14.4
-Navigation consolidation; see VALIDATION.md for scope and limitations.
+## Development and release
 
-## V14.6
-Sentences → Quick Review: compact table, 15/20 daily goal, batch selection. Questions → Sentence recall: speak, listen or recall today, previous days, favorites or all sentences.
+Use Node.js 22+ and Python 3. No npm packages are required.
 
-## V14.7 Quick Review audio
-Choose today's batch, then Play all today. Set normal/slow speed, 1–5 repetitions and 0–10 second gaps before starting. Pause cancels the current utterance; Resume restarts that repetition. Stop or another navigation/button action ends batch playback. Individual audio remains available. Browser French voices are required.
+```sh
+npm run build
+npm test
+```
 
-## V14.8
-Questions > Sentence recall > Speak: record, stop, replay original audio, optionally save or download, check answer, then compare reference and original. Optional speech-to-text is separate. See VALIDATION_V14_8.md.
+The build regenerates both HTML derivatives from canonical source. Validation checks source/HTML consistency, JS syntax, cache paths, lesson/dictionary inventory, level flows, dictionary and Foundations, partner and voice mocks, and the optional Worker.
 
-## V14.9 — Dictionary Mastery
-Expanded offline dictionary and vocabulary; double-click French text, or use the Dictionary toggle for question choices and search. Press Alt+D to search. Smart revision persists new lookup entries. The optional Claude lookup is user-triggered and locally cached. See DICTIONARY_COVERAGE_V14_9.md and run node test-dictionary.mjs for regression checks. Existing 78 lessons and V14.8 voice recording retained.
+- [Architecture and module map](docs/ARCHITECTURE.md)
+- [Development workflow](CONTRIBUTING.md) and [agent instructions](AGENTS.md)
+- [Deployment and microphone troubleshooting](docs/DEPLOYMENT.md)
+- [Learning data and local progress](docs/DATA_AND_PROGRESS.md)
+- [Release history](CHANGELOG.md) and [future improvement backlog](docs/ROADMAP.md)
+- [V15.4 validation](docs/validation/VALIDATION_V15_4.md) and [documentation index](docs/README.md)
 
-## V15 — Foundations Mastery
-Open Practice Lab → Foundations Mastery (mobile: More → Foundations Mastery). The former Vocabulary → Verb library now links to this central comparison rather than a separate 10-verb table. Choose from 68 frequent verbs, nine subject pronouns and six core tenses, see aligned forms and optional English glosses, hide/reveal cells, or concentrate on one tense. The comparative table scrolls horizontally within its own region on narrow screens. Choose gender/number agreement settings; on is shown with singular agreement. The eight other topics contain 124 contextual exercises and references, plus mixed practice. Practice supports written recall, multiple choice, dictation, spoken self-rated recall with optional in-memory recording, pronoun changes and tense transformations. Optional Claude explanations require a compatible AI-enabled Artifact. Offline rules and grading do not require AI.
-
-Foundations progress uses the parlons-foundations-v15 key and dedicated JSON backup/restore. Correct answers schedule the next review at 1/3/7/14/30 days; a miss makes an item immediately due. Four consecutive successes are labelled mastered. Weak Areas and daily activity are updated on attempts. Existing app keys and data remain, and V14.9 dictionary lookups continue to work. The dictionary adds forms and phrases; 12 verb lemmas were appended to vocabulary. See VALIDATION_V15.md. Deploy the full ZIP contents on GitHub Pages; no build step is required. Browser recording and French speech voices depend on the device/browser. The standalone HTML embeds all data and works offline for built-in practice. Browser visual/microphone validation was unavailable.
-
-## V15.1 — Compact Foundations & audio
-Foundations opens in a wider workspace, with Camille's optional panel floating over the page instead of permanently occupying a desktop column. Progress, topic controls and settings use less vertical space. The seven-column conjugation comparison fills the available main area, with a sticky pronoun column and horizontal scrolling on narrow devices. Every conjugated form has its own play icon; each pronoun row, tense column and the complete visible table can be played sequentially. Reference topics use compact aligned rows (responsive two-column cards on mobile), with separate audio for every French variant and completed example. Rules can be revealed without losing examples. Multiple-choice options, transformation cues, incomplete grammar prompts, dictation and revealed answers have independent audio controls. Hidden recall answers remain hidden and cannot be played through batch buttons. Normal audio uses the existing app-wide rate; Slow uses at most 0.55×. Stop audio cancels the sequence. Audio is browser speech synthesis preferring fr-CA, not prerecorded native speech. Actual sound/voice availability depends on the browser and installed voices. V15 progress keys, all 78 lessons, dictionary and previous features are preserved.
-
-## V15.2 — Phrase library and virtual speaking partner
-Open Foundations Mastery → Common phrases. There are 113 curated phrases (97 newly added), organized into 10 topics with a French/English search and matching practice filters. The old phrase indices are unchanged. For all eight non-verb Foundations reference categories, **All entries + examples** plays each entry (including variants), followed by the completed example. **Examples only** plays the completed sentences. Topic/search filters limit the playlists; hidden examples are not leaked in recall mode. Stop and slow controls remain available. The complete conjugation table and row/column playback remain unchanged. 94 previously absent phrase vocabulary records and 177 dictionary entries were appended.
-
-Open AI coaching → Speaking partner. Choose one of 12 situations, a level, optional custom topic and correction preference; start a dynamic conversation with Camille. Press Speak for each turn, review/edit the recognized transcript, and Send, or opt into automatic voice submission. Camille replies in French with optional English, automatically reads corrections/replies aloud, and offers replay, slow audio, possible replies, and repeat-the-correction practice. Actual grammar/vocabulary corrections are saved in Weak Areas; attempts update daily activity. The conversation stays in memory by default and can be exported as JSON; AI corrections and learner text recorded in Weak Areas persist locally. A new conversation resets the current transcript. The microphone is not continuously open. Speech recognition is not a pronunciation assessment: results reflect the transcript, not acoustic scoring. Valid alternate phrasing is intended to be accepted by the Claude prompt, but AI suggestions can be mistaken.
-
-Dynamic conversation requires Claude's existing sample bridge inside an AI-enabled Claude Artifact and appropriate access/usage allowance. GitHub Pages supports the existing offline modules and local voice controls where available, but does not itself provide the Claude bridge; no new API key or alternative provider is bundled. Voice recognition and fr-CA speech depend on browser/host permissions and device voices. No live Claude or microphone testing was possible here. See VALIDATION_V15_2.md.
-
-## V15.3 — Hands-free conversation and pronunciation review
-
-Open **AI coaching → Speaking partner**. Select a scenario and level, leave Hands-free conversation enabled, then press Start conversation. Camille asks a question aloud; when playback finishes, the app starts browser French (Canada) speech recognition. Speak a short reply. After a configurable pause (default 3.5 seconds) the recognition is finalized, the transcript is sent to Claude, Camille corrects the transcript and responds aloud, and the microphone opens for the next turn. This is alternating speech, not overlapping full-duplex audio.
-
-- Pause microphone immediately stops/discards the current unfinished recognition, and stops playback; Resume hands-free restarts. Repeat last question pauses the loop for review. End/new clears the session and local audio. A hidden page pauses capture, navigation stops capture, and the app falls back to manual operation after errors or silence. If the current draft is unsent, send or clear it before resuming.
-- The microphone and synthesis are sequenced; browser/host permissions, speech recognition service availability, voice availability, and automatic restart restrictions determine whether hands-free works. If automatic recognition fails, try **Speak** again, **Host mic** (existing Claude/browser dictation fallback), or type. Host mic is transcript-only and does not capture local audio through this new feature. Browser recognition may use the browser provider's remote service. A speech turn ends at no more than approximately 27 seconds; audio conversion limits assessment to 30 seconds.
-- Recording is enabled by default on the setup screen, with a visible checkbox. Disable it before starting if you only want transcripts. The most recent browser voice recording is held in memory, not saved to localStorage or uploaded automatically. Listen at normal/slow speed, compare with a French reference, repeat the reference, edit the reference, or delete the recording. The next recorded reply replaces the previous one. Leaving the section or ending the conversation clears the recording. Transcript export does not include voice or credentials.
-- Claude only receives the submitted transcript and conversation history. Claude cannot infer acoustic pronunciation accuracy from that transcript; it corrects grammar and wording. Local A/B practice provides no acoustic score. The existing 78 lessons, vocabulary, Foundations, workbook, Sentence Recall recordings and progress remain unchanged.
-- Optional acoustic assessment is OFF by default and only sends audio when you explicitly press the assessment button. See optional-pronunciation-worker/README.md if you want this. It is a separate Azure Speech integration, not a Claude model or an included unlimited free API. The actual audio, edited intended reference, score and word estimates are handled separately from Claude. The scores are not official exam results. If you use the recognized transcript as the reference, recognition errors can affect the assessment; use the intended/corrected sentence for focused pronunciation practice.
-- Standalone Artifact: use an AI-enabled Claude Artifact with the existing sample bridge. Ordinary GitHub Pages does not provide that bridge, but all local study content remains available. HTTPS and user microphone permission are needed for browser recording. The optional assessment Worker can be deployed separately. See VALIDATION_V15_3.md for test scope and remaining limitations.
-
-## V15.4 — Level Mastery and Guided Learning Path
-
-- Choose A0, A1, A2 or B1 under Study level in the desktop navigation, or from the level bar on mobile. Practice Lab and AI Coaching follow the chosen study level. Changing level ends the current partner session; save its transcript first if needed. Existing module-specific filters remain available for browsing or explicit cross-level review.
-- Today proposes a 30-minute cycle: retrieve due material, learn a lesson, focus on an under-practised skill, construct sentences, and speak with Camille. Resume is tracked per level. Use the Quick Review batch of 15–20 sentences and Sentence Recall for daily application.
-- Foundations retains all reference material and side-by-side verb tenses. Choose Current + earlier levels, New targets, or All content to practise. Reference content is intentionally not restricted. Pronunciation offers level-specific examples above the shared sound chart. Saison remains a shared A1 workbook.
-- Level Mastery records local, checked target results separately for Vocabulary, Grammar, Reading, Listening, Writing, Speaking. Self-ratings, AI-only verdicts and editable spoken recall are excluded from checked mastery. A spoken readiness check uses recognized text only. Known-card totals are distinct from checked mastery. Earlier ambiguous records are left in the old all-time views; no inferred proficiency or fabricated historical scores.
-- Readiness check: 24 mixed tasks (four in each skill); at least 3/4 correct in every skill with all tasks graded for practice readiness. The result is an app learning recommendation, not a CEFR/TEF/TCF certification. Speaking requires a transcript; skip when permission is unavailable. Writing/speech model recall does not accept every valid alternative automatically.
-- Adaptive and Weak Areas support scoped/cumulative review, and Camille uses selected level and recent unresolved weak targets. The new level progress store is `parlons-level-path-v1`. Export/restore it under Level Mastery, separately from the existing legacy progress, Foundations and Adaptive backups. The local browser storage remains origin-specific. Actual recordings remain separate from JSON.
-- The partner microphone check requests permission, stops the diagnostic stream, and explains browser or host restrictions. On browser recognition permission/start failure, a compatible Claude host dictation bridge is tried automatically, with visible transcript-only status. Host dictation does not provide raw recorded voice, and final transcript/silence behavior depends on the host. Use manual Speak / Host mic / typing where automatic restarting is blocked. Optional pre-existing Azure acoustic assessment remains disabled by default; no new paid AI provider or credential is required for local study.
-- GitHub Pages / HTTPS: serve the complete extracted source at its root; `index.html` is the entry point and the PWA cache is versioned. For Claude AI use the standalone HTML as an AI-enabled Claude Artifact. Ordinary GitHub Pages does not supply Claude's Artifact bridge. No source secrets included.
-- Validation: node test-level-path.mjs; node test-shell.mjs; node test-dictionary.mjs; node test-foundations.mjs; node test-partner.mjs; node test-handsfree.mjs; node test-pronunciation-client.mjs. See VALIDATION_V15_4.md.
+**Known limits:** browser/host permissions and installed French voices affect speech input/output; Claude cannot score acoustic pronunciation from transcripts. Previous tests used simulated DOM and voice APIs, not a live authenticated Claude session. Optional external pronunciation assessment requires separately configured credentials and may incur usage charges. Never commit those credentials, private learning progress or audio recordings.

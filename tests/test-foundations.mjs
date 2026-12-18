@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {FOUNDATION_VERBS as verbs,FOUNDATION_CATEGORIES as cats} from './modules/foundations-data.js';
-import {FD_TENSES,FD_SUBJECTS,fdConjugate,fdEnglish,installFoundations} from './modules/foundations.js';
-import {makeDictionaryResolver} from './modules/dictionary.js';
+import {FOUNDATION_VERBS as verbs,FOUNDATION_CATEGORIES as cats} from '../modules/foundations-data.js';
+import {FD_TENSES,FD_SUBJECTS,fdConjugate,fdEnglish,installFoundations} from '../modules/foundations.js';
+import {makeDictionaryResolver} from '../modules/dictionary.js';
 const verb=x=>verbs.find(v=>v.fr===x);
 const cases=[
  ['être','je','present','j','je suis'], ['être','nous','imperfect','m','nous étions'],
@@ -27,7 +27,7 @@ assert.equal(fdEnglish(verb('être'),'nous','past'),'We were');
 assert.equal(fdEnglish(verb('pouvoir'),'elle','present'),'She is able to');
 assert.equal(fdEnglish(verb('faire'),'il','present'),'He does');
 assert.equal(fdEnglish(verb('se lever'),'je','near'),'I am going to get up');
-let n=0;const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('./data/dictionary.json',import.meta.url))));
+let n=0;const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
 const tokens=new Set();
 function checkWords(x){for(const tok of x.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens.add(tok);assert.ok(resolve(tok)?.item?.en,tok)}}
 for(const v of verbs)for(const [s] of FD_SUBJECTS)for(const [t] of FD_TENSES)for(const g of ['m','f'])for(const p of [false,true]){
@@ -91,6 +91,6 @@ change('fd-mode','speak');assert.match(markup,/Record your voice/);await click('
 change('fd-mode','transform');assert.match(markup,/Change .* to /);assert.match(markup,/fd-cue[^]*?data-fd="audio"/);
 lab.openVerbs();render();assert.match(markup,/Compare verb tenses/);
 const before=lab.stats().today;const again=installFoundations({esc,say:()=>{},render:()=>{},toast:()=>{},weak:{record:()=>{}},act:()=>{},ai:async()=>'',isActive:()=>true});assert.equal(again.stats().today,before);
-const d=JSON.parse(fs.readFileSync(new URL('./data/content.json',import.meta.url)));assert.equal(d.lessons.length,78);
+const d=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));assert.equal(d.lessons.length,78);
 console.log('PASS: entry+example and example-only batch payloads for all eight reference categories; phrase topic/search filters; individual, row/column and batch audio controls; sequential callback and cancellation; slow mode; each reference variant and sentence; answer concealment.');
 console.log('PASS:',cases.length+5,'specific form/gloss assertions;',n,'generated cases;',tokens.size,'distinct French tokens;',Object.values(cats).reduce((n,c)=>n+c.items.length,0),'foundation prompts; all reference categories, hidden cells, filters, typing, wrong answer, due review, modes, local persistence and Weak Areas mock interactions.');
