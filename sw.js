@@ -1,11 +1,12 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v15-3-handsfree-pronunciation";
+const CACHE_VERSION = "v15-4-level-mastery";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
   "./parlons.html",
   "./index.html",
   "./modules/adaptive.js",
+  "./modules/level-path.js",
   "./modules/foundations.js",
   "./modules/partner.js",
   "./modules/partner-voice.js",

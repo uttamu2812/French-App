@@ -20,8 +20,8 @@ let cover=testStrings(lesson,new Set(['cat']));console.log('Lesson token instanc
 assert.equal(content.lessons.length,78);
 assert.equal(new Set(content.vocabulary.map(x=>x.id)).size,content.vocabulary.length);
 // Execute unchanged generator code with a minimal DOM stub and expose only test state.
-let src=read('modules/sentence-lab.js').replace('export function installSentenceLab','function installSentenceLab').replace('return {view,generate,practice,openPractice,openReview};','return {view,generate,practice,openPractice,openReview,s,verbs};');
-const store={},scope={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},document:{addEventListener(){},body:{},querySelector(){return null}},window:{addEventListener(){}},MutationObserver:class{observe(){}},console,setTimeout,clearTimeout};
+let src=read('modules/sentence-lab.js').replace('export function installSentenceLab','function installSentenceLab').replace('return {view,generate,practice,openPractice,openReview,','return {view,generate,practice,openPractice,openReview,s,verbs,');
+const store={},scope={localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>store[k]=v},document:{addEventListener(){},body:{},querySelector(){return null},getElementById(){return null}},window:{addEventListener(){}},MutationObserver:class{observe(){}},console,setTimeout,clearTimeout};
 vm.createContext(scope);
 vm.runInContext(src+'\nthis.install=installSentenceLab',scope);
 const U=content.lessons.map(l=>({id:l.id,n:l.title,lv:l.level,b:l.sentenceExercises.map(c=>[c.fr,c.en]),c:[],g:[]}));

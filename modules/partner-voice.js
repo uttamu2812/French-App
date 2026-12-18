@@ -81,3 +81,38 @@ export async function assessPartnerRecording({url,token,blob,reference,signal,en
  if(!res.ok){let message='Assessment failed (HTTP '+res.status+').';try{const j=await res.json();if(typeof j.error==='string')message=j.error.slice(0,200)}catch{}throw Error(message)}
  return parsePartnerAssessment(await res.json())
 }
+
+// Claude dictation is a transcript-only alternative. No raw voice blob is exposed.
+// Final text or an idle event drives turn-taking; if host emits final text only on
+// stop, it falls back to bounded collection and a manual stop button.
+export function createPartnerHostVoice({getHost,setMic=()=>{},onNotice=()=>{}}){
+ let job=null;
+ const clear=j=>{clearTimeout(j.timer);clearTimeout(j.max);clearTimeout(j.wait)};
+ function finish(j,error=''){
+  if(job!==j)return;job=null;clear(j);setMic(false);
+  const text=j.text.trim();if(error)j.fail(error);else if(text)j.result({text,blob:null,source:'host'});else j.fail('Claude host mic returned no transcript. Resume, stop after speaking, or type your reply.')
+ }
+ function stop(){const j=job;if(!j)return;clear(j);try{Promise.resolve(j.host.stop()).catch(()=>finish(j,'Claude host microphone could not stop.'))}catch{finish(j,'Claude host microphone could not stop.');return}if(job===j)j.wait=setTimeout(()=>finish(j),2500)}
+ async function start(opts){
+  abort();const host=getHost();if(!host){opts.fail('Claude host microphone is unavailable.');return}
+  const j=job={...opts,host,text:'',timer:null,max:null,wait:null};opts.state?.('Preparing Claude host microphone…');onNotice('Using Claude host dictation; actual voice recording is unavailable in this mode.');
+  j.max=setTimeout(()=>{if(job===j)stop()},27000);
+  try{await host.start({language:'fr'});if(job!==j){if(!job)try{Promise.resolve(host.stop()).catch(()=>{})}catch{};return}setMic(true);opts.state?.('Listening · Claude host mic…');if(!j.text)j.timer=setTimeout(()=>{if(job===j)stop()},14000)}
+  catch(e){if(job===j)finish(j,'Claude host microphone could not start. Click Host mic or type.')}
+ }
+ function abort(){const j=job;if(!j)return;job=null;clear(j);try{Promise.resolve(j.host.stop()).catch(()=>{})}catch{}setMic(false)}
+ function final(text){const j=job;if(!j)return false;j.text+=(j.text?' ':'')+String(text||'');clearTimeout(j.timer);j.timer=setTimeout(()=>{if(job===j)stop()},j.silence||3500);return true}
+ function state(s){const j=job;if(!j)return false;if(s==='idle')finish(j);else{setMic(true);j.state?.('Listening · Claude host mic…')}return true}
+ return {start,stop,abort,final,state,supported:()=>!!getHost(),active:()=>!!job}
+}
+export function createCompatiblePartnerVoice(primary,host){
+ let backend=null,preferHost=false;
+ function abort(){primary.abort();host.abort();backend=null}
+ function start(opts){
+  abort();const beginHost=()=>{backend=host;preferHost=true;host.start(opts)};
+  if((preferHost||!primary.supported())&&host.supported()){beginHost();return}
+  backend=primary;
+  primary.start({...opts,fail:msg=>{if(backend!==primary)return;if(host.supported()&&/permission|unavailable|could not start|service-not-allowed|blocked/i.test(msg)){opts.state?.('Browser microphone blocked · trying Claude host mic');beginHost()}else opts.fail(msg)}});
+ }
+ return {start,stop:()=>backend?.stop(),abort,supported:()=>primary.supported()||host.supported(),active:()=>!!backend?.active(),backend:()=>backend===host?'host':'browser',preferBrowser:()=>{preferHost=false}}
+}

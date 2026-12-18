@@ -51,12 +51,31 @@ const fdBare=s=>fdNorm(s).normalize('NFD').replace(/\p{M}/gu,'');
 const fdDay=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const fdIntervals=[0,1,3,7,14,30];
 const fdKey='parlons-foundations-v15';
+export function foundationMinLevel(category,i,r){
+ const lv=['A0','A1','A2','B1'];
+ if(category==='pronouns')return i<9?'A0':i<17?'A1':'A2';
+ if(category==='articles')return i<7?'A0':i<14?'A1':'A2';
+ if(category==='prepositions')return [0,1,2,4,5,6,10,11,12].includes(i)?'A0':i<13?'A1':i<17?'A2':'B1';
+ if(category==='adjectives')return [0,1,2,9,11,12,13].includes(i)?'A0':'A1';
+ if(category==='adverbs')return [6,7,8,9,12,13,14].includes(i)?'A0':i<12?'A1':'A2';
+ if(category==='connectors')return i<3?'A0':i<7||i===10||i===11?'A1':i===9?'B1':'A2';
+ if(category==='questions')return i<8?'A0':'A1';
+ if(category==='phrases')return i<7||[13,14,16,17,18,19,20,21,23,24].includes(i)?'A0':r?.topic==='Feelings & opinions'?'B1':r?.topic==='Work & study'||r?.topic==='Appointments & services'||r?.topic==='Québec & Canadian French'?'A2':'A1';
+ return lv[1]
+}
+export function foundationVerbLevel(v,t){
+ const core=['être','avoir','aller','faire','manger','boire','parler','habiter','aimer','s’appeler','travailler','écouter','lire','regarder','jouer'];
+ const a2=['connaître','croire','sentir','conduire','recevoir','se souvenir','se lever','se laver','vivre','préférer'];
+ const verb=core.includes(v.fr)?0:a2.includes(v.fr)?2:1;
+ const tense=({present:0,near:1,past:2,imperfect:2,future:2,conditional:3})[t]??1;
+ return ['A0','A1','A2','B1'][Math.max(verb,tense)]
+}
 export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,act,ai,isActive}){
- let storage={items:{},days:{}};try{const x=JSON.parse(localStorage.getItem(fdKey)||'null');if(x?.items&&x?.days)storage=x}catch{}
+ let pathLv=null,pathScope='cumulative';const pathRank=l=>['A0','A1','A2','B1'].indexOf(l);const pathAllows=l=>!pathLv||pathScope==='all'||(pathScope==='new'?l===pathLv:pathRank(l)<=pathRank(pathLv));let storage={items:{},days:{}};try{const x=JSON.parse(localStorage.getItem(fdKey)||'null');if(x?.items&&x?.days)storage=x}catch{}
  let batchEpoch=0,slowAudio=false,showRules=false,phraseTopic='all',phraseSearch='',cat='verbs',verb=FOUNDATION_VERBS.find(v=>v.fr==='être'),view='compare',focus='all',gender='m',vousPlural=false,hidden=false,enShow=false,revealed=new Set(),mode='fill',scope='selected',tenseFilter='all',person='all',question=null,answer='',result=null,hint=false,selectedReview=false,aiText='',aiBusy=false,stream=null,recorder=null,recUrl='',recStatus='',recordEpoch=0,lastId='';
  const save=()=>{try{localStorage.setItem(fdKey,JSON.stringify(storage))}catch{toast('Foundations progress could not be saved.')}};
  const categoryList=[['verbs','Verbs'],...Object.entries(FOUNDATION_CATEGORIES).map(([k,v])=>[k,v.title]),['mixed','Mixed practice']];
- const stats=()=>{const vals=Object.values(storage.items);return {today:storage.days[fdDay()]||0,mastered:vals.filter(r=>r.level>=4).length,due:vals.filter(r=>r.due<=Date.now()).length,seen:vals.length}};
+ const stats=()=>{const vals=Object.entries(storage.items).filter(([id,r])=>!pathLv||pathScope==='all'||(r.studyLevel&&pathAllows(r.studyLevel))).map(x=>x[1]);return {today:!pathLv||pathScope==='all'?(storage.days[fdDay()]||0):Object.entries(storage.levelDays?.[fdDay()]||{}).filter(([l])=>pathAllows(l)).reduce((n,[,v])=>n+v,0),mastered:vals.filter(r=>r.level>=4).length,due:vals.filter(r=>r.due<=Date.now()).length,seen:vals.length}};
  const toggle=(a,t,on)=>`<button type="button" class="${on?'fd-on':''}" aria-pressed="${on}" data-fd="${a}">${esc(t)}</button>`;
  const play=(t,slow=false,label='')=>`<button type="button" class="audio-icon ${slow?'audio-slow':'audio-play'}" data-fd="${slow?'slow':'audio'}" data-fd-text="${esc(t)}" aria-label="${esc(label||(slow?'Play slowly: ':'Listen: ')+t)}" title="${esc(label||(slow?'Slow audio: ':'Listen: ')+t)}"></button>`;
  const playBatch=(texts,label,caption="")=>`<button type="button" class="audio-icon audio-play fd-batch-play ${caption?"fd-batch-labeled":""}" data-fd="audio-batch" data-fd-text="${esc(JSON.stringify(texts))}" aria-label="${esc(label)}" title="${esc(label)}">${esc(caption)}</button>`;
@@ -86,13 +105,13 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
    const agreement=v.aux==='être'&&t[0]==='past'&&['je','tu','on','nous','vous'].includes(s);
    const variants=selectedReview&&agreement?['m','f']:[gender],pluralOptions=selectedReview&&agreement&&s==='vous'?[false,true]:[vousPlural];
    for(const g of variants)for(const vp of pluralOptions){
-   const fr=fdConjugate(v,s,t[0],g,vp),en=fdEnglish(v,s,t[0]);
-   pool.push({id:'v:'+v.fr+':'+s+':'+t[0]+':'+(agreement?g+(s==='vous'&&vp?'p':'s'):'') ,kind:'verb',fr,en,title:v.fr+' — '+v.en,desc:t[1]+' · '+t[2]+(agreement?' · '+(g==='f'?'feminine':'masculine/mixed')+(s==='vous'?(vp?' plural':' singular'):''):''),v,s,t,g,vp,rule:t[3]+' '+v.note});
+   const studyLevel=foundationVerbLevel(v,t[0]);if(!pathAllows(studyLevel))continue;const fr=fdConjugate(v,s,t[0],g,vp),en=fdEnglish(v,s,t[0]);
+   pool.push({id:'v:'+v.fr+':'+s+':'+t[0]+':'+(agreement?g+(s==='vous'&&vp?'p':'s'):'') ,kind:'verb',studyLevel,fr,en,title:v.fr+' — '+v.en,desc:t[1]+' · '+t[2]+(agreement?' · '+(g==='f'?'feminine':'masculine/mixed')+(s==='vous'?(vp?' plural':' singular'):''):''),v,s,t,g,vp,rule:t[3]+' '+v.note});
    }
   }
   if((cat!=='verbs'||selectedReview)&&!(['transform','person-transform'].includes(mode)&&(cat==='mixed'||selectedReview)))for(const [k,c] of Object.entries(FOUNDATION_CATEGORIES))if(k===cat||cat==='mixed'||selectedReview)for(let i=0;i<c.items.length;i++){
-   const r=c.items[i];if(cat==='phrases'&&!selectedReview&&!matchesPhrase(r))continue;const fr=r.prompt.replace('___',r.answer).replace(/\s+([.!?])/g,'$1').replace(/([’'])\s+/g,'$1');
-   pool.push({id:'g:'+k+':'+i,kind:'grammar',fr,en:r.translation,title:c.title,desc:r.en,r,rule:r.rule,category:k});
+   const r=c.items[i],studyLevel=foundationMinLevel(k,i,r);if(!pathAllows(studyLevel))continue;if(cat==='phrases'&&!selectedReview&&!matchesPhrase(r))continue;const fr=r.prompt.replace('___',r.answer).replace(/\s+([.!?])/g,'$1').replace(/([’'])\s+/g,'$1');
+   pool.push({id:'g:'+k+':'+i,kind:'grammar',studyLevel,fr,en:r.translation,title:c.title,desc:r.en,r,rule:r.rule,category:k});
   }
   let candidates=pool.filter(q=>q.id!==lastId);
   if(selectedReview){candidates=candidates.filter(q=>storage.items[q.id]&&storage.items[q.id].due<=Date.now());if(!candidates.length)candidates=pool.filter(q=>storage.items[q.id]&&storage.items[q.id].due<=Date.now());if(!candidates.length){question=null;return}}
@@ -126,7 +145,7 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
   ${cat==='phrases'?phraseControls():''}<div class="fd-actions">${toggle('hide',hidden?'Reveal meanings':'Hide meanings',hidden)}${toggle('rules',showRules?'Hide rules':'Show rules',showRules)}${rows.length?`<span class="fd-batch">${playBatch(entriesAndExamples,'Listen to each entry and its visible example','All entries + examples')}</span>`:''}${examples.length?`<span class="fd-batch">${playBatch(examples,'Listen to examples only','Examples only')}</span>`:''}${audioTools()}</div>
   <div class="fd-reference-grid ${showRules?'fd-with-rules':''} ${hidden?'fd-hidden-meanings':''}" aria-label="${esc(c.title)} reference">
   <div class="fd-ref-header"><span>French</span><span>English</span><span>Example · listen & meaning</span>${showRules?'<span>Rule</span>':''}</div>
-  ${rows.map(({r,i})=>{const visible=!hidden||revealed.has('r'+i),sentence=sentenceOf(r);return `<article class="fd-ref-row"><div class="fd-entry">${formsAudio(r.fr)}${cat==='phrases'&&phraseTopic==='all'?`<small class="fd-topic-tag">${esc(r.topic)}</small>`: ''}</div>${visible?`<div class="fd-meaning">${esc(r.en)}</div><div class="fd-example-cell"><div class="fd-example" lang="fr-CA"><span>${esc(sentence)}</span>${play(sentence)}</div><small class="mut">${esc(r.translation)}</small></div>${showRules?`<div class="fd-ref-rule">${esc(r.rule)}</div>`:''}`:`<div class="fd-hidden-cell"><button data-fd="reveal" data-fd-text="r${i}">Reveal meaning</button></div>`}</article>`}).join('')}</div></section>`;
+  ${rows.map(({r,i})=>{const visible=!hidden||revealed.has('r'+i),sentence=sentenceOf(r);return `<article class="fd-ref-row"><div class="fd-entry">${formsAudio(r.fr)}${pathLv?'<small class="fd-topic-tag">'+foundationMinLevel(cat,i,r)+'</small>':''}${cat==='phrases'&&phraseTopic==='all'?`<small class="fd-topic-tag">${esc(r.topic)}</small>`: ''}</div>${visible?`<div class="fd-meaning">${esc(r.en)}</div><div class="fd-example-cell"><div class="fd-example" lang="fr-CA"><span>${esc(sentence)}</span>${play(sentence)}</div><small class="mut">${esc(r.translation)}</small></div>${showRules?`<div class="fd-ref-rule">${esc(r.rule)}</div>`:''}`:`<div class="fd-hidden-cell"><button data-fd="reveal" data-fd-text="r${i}">Reveal meaning</button></div>`}</article>`}).join('')}</div></section>`;
  }
  function practice(){
   if(!question)installQuestion();
@@ -138,8 +157,8 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
  }
  function markup(){
   const st=stats();
-  return `<div class="fd-lab"><header class="fd-head"><div><h1>Foundations Mastery</h1><p class="mut">Practise the core structures of everyday French.</p></div><button data-fd="review" class="pri">Review due (${st.due})</button></header>
-  <div class="fd-stats"><div><b>${st.today}</b><small>Today</small></div><div><b>${st.seen}</b><small>Practised</small></div><div><b>${st.mastered}</b><small>Mastered</small></div><div><b>${st.due}</b><small>Due</small></div></div>
+  return `<div class="fd-lab"><header class="fd-head"><div><h1>Foundations Mastery</h1><p class="mut">Practise the core structures of everyday French.${pathLv?' · '+pathLv+' study path':''}</p></div><button data-fd="review" class="pri">Review due (${st.due})</button></header>
+  ${pathLv?`<div class="fd-controls path-foundation-scope">${select('fd-path-scope','Practice range',[['cumulative','Current + earlier levels'],['new','New '+pathLv+' targets'],['all','All content / earlier progress']],pathScope)}<p class="mut">The complete reference and six-tense comparison stay available at every level. Practice is filtered by your range.</p></div>`:''}<div class="fd-stats"><div><b>${st.today}</b><small>Today</small></div><div><b>${st.seen}</b><small>Practised</small></div><div><b>${st.mastered}</b><small>Mastered</small></div><div><b>${st.due}</b><small>Due</small></div></div>
   <div role="navigation" class="fd-categories" aria-label="Foundation topics">${categoryList.map(([k,t])=>toggle('cat:'+k,t,cat===k&&!selectedReview)).join('')}</div><div class="fd-actions fd-mode-bar">${cat!=='mixed'&&!selectedReview?toggle('learn',cat==='verbs'?'Compare tenses':'Reference',view==='compare'):''}${toggle('practice','Active recall',view==='practice')}</div>
   ${view==='compare'&&cat==='verbs'?compare():view==='compare'&&cat!=='mixed'?reference():practice()}
   <details class="fd-backup"><summary>Foundations progress backup</summary><div class="fd-actions"><button data-fd="export">Export progress JSON</button><label>Restore Foundations progress (replaces this lab only) <input type="file" id="fd-import" accept="application/json"></label></div></details></div>`;
@@ -147,9 +166,9 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
  }
  function grade(ok,skip=false,accent=false){
   if(!question||result&&!result.pending)return;
-  const q=question,r=storage.items[q.id]||{level:0,attempts:0};r.attempts++;r.skills??={};const sr=r.skills[mode]??={attempts:0,correct:0};sr.attempts++;if(ok)sr.correct++;r.level=ok?Math.min(5,r.level+1):0;r.due=Date.now()+fdIntervals[r.level]*86400000;storage.items[q.id]=r;storage.days[fdDay()]=(storage.days[fdDay()]||0)+1;save();
+  const q=question,r=storage.items[q.id]||{level:0,attempts:0};r.studyLevel=q.studyLevel;r.attempts++;r.skills??={};const sr=r.skills[mode]??={attempts:0,correct:0};sr.attempts++;if(ok)sr.correct++;r.level=ok?Math.min(5,r.level+1):0;r.due=Date.now()+fdIntervals[r.level]*86400000;storage.items[q.id]=r;storage.days[fdDay()]=(storage.days[fdDay()]||0)+1;storage.levelDays??={};const ld=storage.levelDays[fdDay()]??={};ld[q.studyLevel]=(ld[q.studyLevel]||0)+1;save();
   const skill=mode==='speak'?'Speaking':mode==='listen'?'Listening':'Foundations';
-  weak.record({fr:q.fr,prompt:q.id,answer:mode==='speak'?(ok?'Self-rated recalled':'Self-rated needs practice'):answer,skill,lesson:'Foundations Mastery',ok,reason:skip?'Answer revealed':mode==='speak'?'Self-rated recall':accent?'Accent/spelling mismatch':ok?'Correct recall':'Incorrect recall'});
+  weak.record({level:q.studyLevel,fr:q.fr,prompt:q.id,answer:mode==='speak'?(ok?'Self-rated recalled':'Self-rated needs practice'):answer,skill,lesson:'Foundations Mastery',ok,reason:skip?'Answer revealed':mode==='speak'?'Self-rated recall':accent?'Accent/spelling mismatch':ok?'Correct recall':'Incorrect recall'});
   act(mode==='listen'?'lis':mode==='speak'?'spk':'learn');result={ok,skip,accent};render();
  }
  function check(){
@@ -191,7 +210,7 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
     storage=z;save();resetQuestion();render();toast('Foundations progress restored.');
    }catch{toast('Invalid Foundations progress file. Existing progress was not changed.')}return
   }
-  if(x==='fd-verb')verb=FOUNDATION_VERBS.find(v=>v.fr===val)||verb;
+  if(x==='fd-path-scope')pathScope=val;else if(x==='fd-verb')verb=FOUNDATION_VERBS.find(v=>v.fr===val)||verb;
   else if(x==='fd-focus')focus=val;else if(x==='fd-gender')gender=val;else if(x==='fd-vous')vousPlural=val==='p';
   else if(x==='fd-phrase-topic')phraseTopic=val;else if(x==='fd-mode')mode=val;else if(x==='fd-scope')scope=val;else if(x==='fd-tense')tenseFilter=val;else if(x==='fd-person')person=val;else return;
   revealed.clear();resetQuestion();render();
@@ -233,5 +252,5 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
   }else return;
   render();
  });
- return {view:markup,stats,leave:cleanupAudio,openVerbs:()=>{cat='verbs';view='compare';selectedReview=false;hidden=false;revealed.clear();resetQuestion()}};
+ return {view:markup,stats,busy:()=>aiBusy,setLevel:l=>{pathLv=l;pathScope='cumulative';focus='all';tenseFilter='all';person='all';scope='all';selectedReview=false;resetQuestion()},leave:cleanupAudio,openVerbs:()=>{cat='verbs';view='compare';selectedReview=false;hidden=false;revealed.clear();resetQuestion()}};
 }
