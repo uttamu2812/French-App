@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {installPartner,parsePartnerReply,partnerPrompt,PARTNER_SCENARIOS} from './modules/partner.js';
+import {installPartner,parsePartnerReply,partnerPrompt,PARTNER_SCENARIOS} from '../modules/partner.js';
 const open={reply:'Bonjour ! Comment allez-vous ?',translation:'Hello! How are you?',status:'opening',corrected:'',explanation:'',suggestions:[{fr:'Je vais bien.',en:'I am well.'}]};
 const correction={reply:'Très bien ! Où habitez-vous ?',translation:'Very good! Where do you live?',status:'correction',corrected:'Je vais bien.',explanation:'Use vais with je.',suggestions:[]};
 const correct={reply:'Excellent ! Quel temps fait-il ?',translation:'Excellent! What is the weather like?',status:'correct',corrected:'',explanation:'Your sentence works.',suggestions:[]};

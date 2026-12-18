@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-const dir=new URL('.',import.meta.url);
+const dir=new URL('../',import.meta.url);
 const read=f=>fs.readFileSync(new URL(f,dir),'utf8');
 const dict=JSON.parse(read('data/dictionary.json')),content=JSON.parse(read('data/content.json'));
 const moduleCode=read('modules/dictionary.js');

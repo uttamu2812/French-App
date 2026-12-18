@@ -1,0 +1,38 @@
+# Parlons changelog
+
+Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
+
+## Unreleased — repository maintenance
+
+- Organized validation reports, coverage audits and historical documentation under `docs/`; tests under `tests/`; audit utility under `scripts/`.
+- Added a concise repository README, development and agent instructions, architecture, data/progress and deployment guides, and a suggested roadmap.
+- Added deterministic generation of the legacy HTML entry and Claude standalone from canonical source, and a single automated validation command. The generated HTML matches the existing V15.4 bytes.
+- Kept all application and Worker file paths, lesson content, dictionary, source code, and storage identifiers unchanged. No new learning version or external deployment.
+
+## V15.4 — Level Mastery and Guided Learning Path
+
+- A0/A1/A2/B1 study paths, daily plan and level-specific lesson resume; six-skill mastery and 24-task readiness checks per level.
+- Scoped practice, cumulative review, level-aware Claude coaching and microphone diagnostics/fallback.
+- 13 new contextual dictionary entries and 12 new vocabulary entries; all previous lessons and dictionary entries preserved.
+- [Validation and known limitations](docs/validation/VALIDATION_V15_4.md).
+
+## Earlier releases
+
+| Version | Highlights |
+|---|---|
+| V15.3 | Hands-free partner, original-recording review, optional acoustic assessment |
+| V15.2 | Expanded phrases, examples/batch audio and dynamic speaking partner |
+| V15.1 | Compact Foundations, tense and row/column playback |
+| V15 | Foundations Mastery, unified conjugations and spaced review |
+| V14.9 | Offline dictionary mastery and lookup |
+| V14.8 | Sentence recall recording and playback |
+| V14.7 | Daily Quick Review batch playback |
+| V14.6 | Daily sentence batches and recall |
+| V14.5 | Expanded smart generator and translations |
+| V14.4 | Navigation consolidation |
+| V14.3 | Application shell redesign |
+| V14.2 | Vocabulary and Question Mastery |
+| V14.1 | Sentence Mastery Lab |
+| V14 / V13.8 | Learning studio, expanded lessons and numbers |
+
+Consult the archived README and original reports for exact historical scope and test limitations. This summary does not imply every historical claim was independently reverified.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {partnerWav,assessPartnerRecording} from './modules/partner-voice.js';
+import {partnerWav,assessPartnerRecording} from '../modules/partner-voice.js';
 class AC{async decodeAudioData(){return {duration:1,sampleRate:48000}}async close(){}}
 class Off{constructor(ch,n,sr){assert.equal(ch,1);assert.equal(n,16000);assert.equal(sr,16000)}createBufferSource(){return {connect(){},start(){}}}async startRendering(){return {getChannelData:()=>Float32Array.from({length:16000},(_,i)=>Math.sin(i)*.5)}}}
 let requests=0;

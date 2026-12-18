@@ -1,0 +1,32 @@
+# Learning data and local progress
+
+## Canonical content
+
+- `data/content.json`: lesson, card, vocabulary, sentence exercise, grammar, sound and dialogue data. Current schemaVersion is 1. Preserve stable lesson, card and vocabulary IDs. V15.4 contains 78 lessons (10 A0, 47 A1, 12 A2, 9 B1) and 4,151 vocabulary entries.
+- `data/dictionary.json`: normalized French lookup keys with English glosses, base forms and pronunciation information where available (9,843 entries at V15.4). New content should be audited for inflections, contextual phrases and missing words. Avoid silently replacing existing meanings or inventing pronunciation.
+- `data/a1plus_exercises.json`: structured supplemental exercises; source workbook is `saison-practice.html`.
+- `modules/foundations-data.js`: curated verbs and forms, pronouns, articles, prepositions, adjectives, adverbs, questions, connectors and common phrases.
+- `modules/sentence-lab.js`: curated generation rules, review sentences and recall workflows.
+
+Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
+
+## Local storage (current keys)
+
+| Key | Responsibility |
+|---|---|
+| `parlons`, `parlons2`, `parlons_ts` | Known cards, primary progress/logs and legacy backup stamps |
+| `parlons11`, `parlons-rate` | Learning studio and global audio rate |
+| `parlons-resume-v143`, `parlons-resume-by-level-v154` | Lesson resume |
+| `parlons-theme-v143`, `parlons-coach-v143` | Theme and tutor panel |
+| `parlons-v142` | Vocabulary/wordbook and question mastery |
+| `parlons-adaptive-v1`, `parlons-weak-v1` | Adaptive review and Weak Areas |
+| `parlons-foundations-v15` | Foundations exercise history / revision |
+| `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
+| `parlons-level-path-v1` | Level selection, checked targets, activity, readiness history |
+| `parlons-dictionary-cache-v149` | Locally cached user-triggered Claude lookup suggestions |
+
+IndexedDB `parlons-recall-audio-v1` holds explicitly saved recall audio; `parlons-fs` supports linked progress-file handles where allowed. The speaking partner's latest voice clip is in-memory. It is not automatically uploaded to external assessment. See the V15.4 validation for specifics.
+
+Storage is per browser profile and origin, not a cloud user account. Progress exports are separated by module at present; export the relevant existing progress, adaptive, Foundations and level mastery JSON files. Recordings are not embedded in those JSON backups. When moving device/host, import supported backups instead of assuming data follows the account.
+
+Never clear or rename these keys casually. For any schema evolution add a versioned migration that preserves original data and a test on old progress shapes. Historical unlabelled results must not be assigned a guessed level. Keep self-rated/AI evidence distinct from objectively checked evidence. Don't push personal records, voice or API credentials into the public repository.
