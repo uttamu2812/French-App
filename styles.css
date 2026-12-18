@@ -410,3 +410,35 @@ body.foundations-active .workspace-settings{margin:0 0 5px;padding:4px 8px;font-
 .guide-phrases button{grid-column:2;grid-row:1/3}
 #guided-recording{width:min(100%,380px);display:block;margin:8px 0}
 @media(max-width:700px){.guide-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-choices,.guide-phrases{grid-template-columns:1fr}.guide-step{padding:6px}.guide-body button{white-space:normal}}
+
+/* V16.2 — Reading & Listening, shared theme and compact responsive library. */
+.reading-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 16px}
+.reading-heading h1,.reading-title h2{margin:0 0 4px}
+.reading-heading p,.reading-title p{margin:0}
+.reading-totals{display:grid;grid-template-columns:auto auto;align-items:center;gap:6px 9px;min-width:140px;color:var(--mut);font-size:13px}
+.reading-totals b{color:var(--ink);font-size:20px}.reading-totals progress{grid-column:1/-1;width:100%;height:8px}
+.reading-layout{display:grid;grid-template-columns:minmax(190px,255px) minmax(0,1fr);gap:12px;align-items:start}
+.reading-library{margin:0;padding:12px;min-width:0;position:sticky;top:74px}
+.reading-library h2{margin:0 0 12px}.reading-library h2 small{font-size:12px;color:var(--mut)}
+.reading-library label,.reading-personal label{display:grid;gap:6px;margin:8px 0;font-size:13px;color:var(--mut)}
+.reading-library input,.reading-library select,.reading-personal input,.reading-personal textarea{width:100%;min-width:0;max-width:100%}
+.reading-items{display:grid;gap:5px;max-height:60vh;overflow:auto}
+.reading-item{text-align:left;display:grid;gap:3px;padding:9px;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.reading-item small{font-size:11px;color:var(--mut);font-weight:400}.reading-item.on{border-color:var(--blue);background:var(--soft)}.reading-main{min-width:0}
+.reading-main>.card{margin:0 0 12px;padding:16px;min-width:0}
+.reading-title{margin-bottom:12px}.reading-title h2{font-size:clamp(20px,3vw,30px);overflow-wrap:anywhere}
+.reading-playbar{padding:10px 0;display:grid;gap:6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.reading-playbar .row{gap:6px;flex-wrap:wrap}.reading-playbar button{min-height:38px}
+.reading-text{margin-top:10px}
+.reading-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:9px 8px;border-radius:6px}
+.reading-line:last-child{border-bottom:0}.reading-line p{margin:0;overflow-wrap:anywhere;line-height:1.55}
+.reading-line p[lang]{font-weight:550;font-size:1.06rem}.reading-line p.mut{margin:4px 0 0;font-size:.89rem}
+.reading-line-audio{display:flex;gap:4px;align-items:center}.reading-line-audio button{min-width:34px;min-height:34px}
+.reading-active{background:var(--soft);box-shadow:inset 3px 0 var(--blue)}
+.reading-hidden{background:var(--soft);border-radius:8px;padding:16px}
+.reading-quiz progress{width:100%;height:8px;margin:4px 0 12px}.reading-options{display:grid;gap:7px}.reading-options button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.reading-feedback{padding:10px;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+.reading-feedback p{margin:5px 0}.reading-main audio{max-width:100%;width:100%;margin:8px 0}
+.reading-bottom{flex-wrap:wrap;gap:6px}.reading-import{font-size:12px;display:grid;gap:3px;min-width:0;max-width:100%}.reading-import input{max-width:180px}
+@media(max-width:1000px){.reading-layout{grid-template-columns:minmax(0,1fr)}.reading-library{position:static}.reading-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));max-height:190px;overflow:auto}.reading-library h2{font-size:17px}}
+@media(max-width:480px){.reading-main>.card{padding:11px}.reading-line{padding:8px 3px;gap:4px}.reading-line-audio{gap:3px}.reading-line-audio button{min-width:30px;min-height:32px}.reading-heading{margin-bottom:8px}.reading-totals{min-width:110px}.reading-items{grid-template-columns:repeat(2,minmax(0,1fr))}}

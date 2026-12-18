@@ -6,6 +6,7 @@
 - `data/dictionary.json`: normalized French lookup keys with English glosses, base forms and pronunciation information where available (9,843 entries at V15.4). New content should be audited for inflections, contextual phrases and missing words. Avoid silently replacing existing meanings or inventing pronunciation.
 - `data/a1plus_exercises.json`: structured supplemental exercises; source workbook is `saison-practice.html`.
 - `modules/foundations-data.js`: curated verbs and forms, pronouns, articles, prepositions, adjectives, adverbs, questions, connectors and common phrases.
+- `data/reading.json`: V16.2 level-tagged bilingual passages and comprehension options, stable passage IDs and evidence line indices.
 - `modules/sentence-lab.js`: curated generation rules, review sentences and recall workflows.
 
 Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
@@ -22,6 +23,7 @@ Changing canonical JSON requires rebuilding the standalone Artifact. Historical 
 | `parlons-adaptive-v1`, `parlons-weak-v1` | Adaptive review and Weak Areas |
 | `parlons-foundations-v15` | Foundations exercise history / revision |
 | `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
+| `parlons-reading-v1` | Separate level-scoped passage resume, completed playback, self-practice and latest comprehension results; optional locally saved personal text. Audio clips are session-only. Export includes the saved personal text. |
 | `parlons-guided-v16` | Guided sessions, level-specific history, spaced-review schedule and lesson coverage. Separate export/import, no recordings. |
 | `parlons-level-path-v1` | Level selection, checked targets, activity, readiness history |
 | `parlons-dictionary-cache-v149` | Locally cached user-triggered Claude lookup suggestions |
