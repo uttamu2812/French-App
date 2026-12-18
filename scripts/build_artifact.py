@@ -15,7 +15,7 @@ MODULES = [
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",
-    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js",
+    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js",
 ]
 
 def read(path):
@@ -50,6 +50,7 @@ def build():
         "content": json.loads(read("data/content.json")),
         "exercises": json.loads(read("data/a1plus_exercises.json")),
         "dictionary": json.loads(read("data/dictionary.json")),
+        "reading": json.loads(read("data/reading.json")),
         "workbook": workbook,
     }
     payloads = []
@@ -61,6 +62,7 @@ def build():
     app = sub_once(r'const response=await fetch\("data/content.json"\);.*?CONTENT=await response.json\(\);', 'CONTENT=JSON.parse(document.getElementById("bundle-content").textContent);', app)
     app = sub_once(r'const exerciseResponse=await fetch\("data/a1plus_exercises.json"\);\s*if\(exerciseResponse.ok\)EX=await exerciseResponse.json\(\);', 'EX=JSON.parse(document.getElementById("bundle-exercises").textContent);', app)
     app = replace_once(app, 'const r=await fetch("data/dictionary.json");if(r.ok)CONTENT.dictionary=await r.json()', 'CONTENT.dictionary=JSON.parse(document.getElementById("bundle-dictionary").textContent)')
+    app = replace_once(app, 'let READING_DATA=null;try{const readingResponse=await fetch("data/reading.json");if(readingResponse.ok)READING_DATA=await readingResponse.json()}catch{}', 'const READING_DATA=JSON.parse(document.getElementById("bundle-reading").textContent);')
     app = replace_once(app, 'practiceFrame.src="saison-practice.html"', 'practiceFrame.srcdoc=JSON.parse(document.getElementById("bundle-workbook").textContent)')
     app = sub_once(r'if\("serviceWorker" in navigator.*?;\n', "", app)
     js = js + "\n" + app

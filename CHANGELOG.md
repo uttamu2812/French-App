@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.2 — Reading & Listening (based on V16.0)
+
+- Add a dedicated Practice Lab module for 40 graded passages, 316 bilingual text groups and 85 comprehension checks. Includes the learner-supplied sample themes, corrected shopping phrase, tenses made consistent for travel and a fictionalized B1 personal introduction.
+- Normal and slow sequential passage playback, individual line playback, active line highlighting, English toggle, topic/title search, listen-first answer concealment, comprehension feedback, local 30-second recordings and self-checks.
+- Per-level resume, reading and listening evidence, Weak Areas integration, progress backup, optional private local personal text. Add 266 offline dictionary keys and 115 vocabulary entries without altering earlier entries.
+- Preserve all 78 lessons and Claude-only coaching; V16.1 multi-provider AI is not included. [Validation](docs/validation/VALIDATION_V16_2.md).
+
 ## V16.0 — Conversation First Learning Path
 
 - Today now offers a level-specific, persistent guided session with five activities and a recommended 30-minute allocation. A0 starts with greetings and simple core-verb starter phrases; independent lessons remain unchanged.

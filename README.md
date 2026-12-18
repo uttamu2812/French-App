@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V16.0 — Conversation First Learning Path**
+**Current learning release: V16.2 — Reading & Listening (Claude-only, based on V16.0)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -15,9 +15,13 @@ A personal interactive French-learning application with Canadian French audio an
 
 The Today dashboard now offers a saved, level-specific five-stage guided session: retrieval, sentence patterns, listening comprehension, speaking/recording, and lesson-connected Camille conversation. The 30 minutes are suggested, not a timer or certified proficiency claim. Resume an unfinished session even on another day. Independent practice remains available from the existing menus. On every seventh finished session the plan reviews prior material. If Claude or microphone access is unavailable, skip or self-check without creating fake speaking evidence.
 
+### Reading & Listening Lab
+
+Open **Practice lab → Reading & Listening**. The existing study-level selector filters the 40 passage library: A0 (10), A1 (15), A2 (10), B1 (5). Use the full-text player (normal or slow), individual line audio, optional English translations, keyword/topic filters, and 85 comprehension questions. Listen-first mode conceals the passage and requires complete playback before questions unlock. Read aloud, record a short clip locally (up to 30 seconds), replay and self-check; this is not acoustic scoring. Each level has separate resume and checked comprehension progress; missed answers enter Weak Areas. Paste personal texts into the local-only editor rather than adding personal details to a published source. The 40 curated texts include the supplied examples (with small language corrections and a fictionalized self-introduction) and all 22 topic themes from the supplied document. V16.1 multi-AI remains parked; Claude is the only AI provider.
+
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,151 vocabulary entries, 9,843 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,266 vocabulary entries, 10,109 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 
@@ -26,7 +30,7 @@ Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Spe
 | Location | Responsibility |
 | --- | --- |
 | [index.html](index.html), [app.js](app.js), [styles.css](styles.css) | Canonical app shell, core learning UI and shared styles |
-| [modules/](modules/) | Separate learning features: vocabulary, sentences, Foundations, level progress, dictionary, adaptive revision and voice |
+| [modules/](modules/) | Separate learning features: vocabulary, sentences, Foundations, level progress, dictionary, reading, adaptive revision and voice |
 | [data/](data/) | Canonical lesson, dictionary and workbook exercise JSON |
 | [studio.js](studio.js), [saison-practice.html](saison-practice.html) | Learning studio and original interactive workbook |
 | [sw.js](sw.js), [manifest.webmanifest](manifest.webmanifest), [icons/](icons/) | Offline cache and PWA |
