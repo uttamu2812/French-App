@@ -37,3 +37,5 @@ IndexedDB `parlons-recall-audio-v1` holds explicitly saved recall audio; `parlon
 Storage is per browser profile and origin, not a cloud user account. Progress exports are separated by module at present; export the relevant existing progress, adaptive, Foundations and level mastery JSON files. Recordings are not embedded in those JSON backups. When moving device/host, import supported backups instead of assuming data follows the account.
 
 Never clear or rename these keys casually. For any schema evolution add a versioned migration that preserves original data and a test on old progress shapes. Historical unlabelled results must not be assigned a guessed level. Keep self-rated/AI evidence distinct from objectively checked evidence. Don't push personal records, voice or API credentials into the public repository.
+
+V16.7 question bank keeps the 80 original intent IDs and prior model wording as accepted reference alternatives. Sixteen new intents have new IDs; existing level evidence and storage keys are unchanged. The active level models prefer vous, and the reference style comparison does not change the selected level.

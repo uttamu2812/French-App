@@ -2,6 +2,19 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.7 — Question Bank: Polite Styles
+
+- Extend the everyday Question bank to 96 intents across 16 topics (six per topic), with all 288 style models in a compact comparison and 384 active level forms. Prefer vous for direct address in the bank and Formation guide; keep natural non-address pronouns.
+- Preserve the original 320 forms in Earlier examples and accepted recall, all 80 original IDs and level-scoped history; add 16 question intents including why, who and everyday situations.
+- Add 4 dictionary entries and resolve reflexive elided inversion; normal/slow audio, English toggle, search, review, play page, level comparison and listening/recall remain.
+- [Validation](docs/validation/VALIDATION_V16_7.md).
+
+## V16.6 — Question Style Comparison
+
+- Expand the existing Formation lab comparison into a responsive, filterable table of 122 compatible verb/question combinations across 28 verbs. All six core WH families appear on the first page, with English meaning, three styles (where supported), and normal/slow audio on every French question.
+- Add à qui, avec qui, and useful how combinations. Preserve earlier exercise IDs, add compatible practice prompts, retain the shared Study level, and keep all learning modules and saved progress.
+- [Validation](docs/validation/VALIDATION_V16_6.md).
+
 ## V16.5 — Question Formation Lab
 
 - Add a Formation lab inside Questions: 30 explained patterns, English examples, normal/slow Canadian French preference, controlled question builder with 28 verbs, curated complements, 9 subject pronouns, 6 tenses and 3 styles. Global level controls practice; full comparisons remain available.
