@@ -578,3 +578,27 @@ body.foundations-active .workspace-settings{margin:0 0 5px;padding:4px 8px;font-
 .cq-style-cell button{width:30px;height:30px;min-width:30px;min-height:30px}
 @media(max-width:900px){.cq-style-row{grid-template-columns:minmax(0,1fr);gap:6px}.cq-style-intent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.cq-style-intent .cq-meaning{flex:1 1 150px}}
 @media(max-width:520px){.cq-style-grid{grid-template-columns:minmax(0,1fr)}.cq-style-cell{grid-template-columns:minmax(75px,25%) minmax(0,1fr) auto;align-items:start;border-left:0;border-top:1px solid var(--line);padding:6px 0}.cq-style-cell .reading-line-audio{flex-wrap:wrap}.cq-style-cell span[lang]{font-size:.9rem}}
+
+.cq-style-cell.cq-speaking{box-shadow:inset 3px 0 var(--blue);background:var(--soft);border-radius:5px}
+.cq-style-cell.cq-speaking small{color:var(--blue)}
+
+/* Question & Conversation Mastery */
+.cq-player{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+.cq-player summary{cursor:pointer;font-weight:650}
+.cq-settings-grid,.cq-daily-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:8px 0}
+.cq-settings-grid label,.cq-stage{min-width:0;overflow-wrap:anywhere}
+.cq-settings-grid label{display:grid;gap:4px;align-content:start}
+.cq-stage{display:grid;align-content:start;gap:7px;border:1px solid var(--line);border-radius:8px;padding:10px}
+.cq-stage small{color:var(--mut)}
+.cq-stage progress{width:100%}
+.cq-answer-row{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr);gap:8px;border-bottom:1px solid var(--line);padding:9px 4px}
+.cq-answer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:5px;min-width:0}
+.cq-answer-grid .cq-style-cell{overflow-wrap:anywhere}
+.cq-answer-grid .mut{font-size:.83rem}
+.cq-review-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+.cq-review-row>span{flex:1 1 170px;overflow-wrap:anywhere}
+.cq-mistake{border-bottom:1px solid var(--line);padding:6px 0}
+.cq-mistake p{margin:4px 0}
+.cq-lab textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:900px){.cq-answer-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cq-answer-grid{grid-template-columns:1fr}.cq-answer-grid .cq-style-cell{display:grid;grid-template-columns:1fr}.cq-settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
