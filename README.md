@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V16.3 — Reading workspace & Basics (Claude-only)**
+**Current learning release: V16.4 — Everyday Questions & one study level (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -22,9 +22,14 @@ Open **Practice lab → Reading & Listening**. The existing study-level selector
 ### Basics — audio-first starter
 Open **My learning → Basics** (mobile: More, or shortcut on Today). 128 starter entries in five categories: verbs, nouns, adjectives, common phrases, and numbers & colours. Listen normally or slowly, play examples and the full category with pauses, record and replay a short local voice clip, self-rate speaking confidence, revisit repeat-later entries, or check listening by choosing the meaning after audio. No typing, no AI required. Basics uses a separate A0 progress record accessible from every level; self-rating is not pronunciation scoring.
 
+### Everyday Questions
+Open **Practice lab → Questions**. The topic bank covers 80 real question intents (five for each of 16 everyday topics) with 320 distinct wording examples across A0–B1. The shared top Study level button sets the active wording and practice progress; use Compare A0–B1 wording only to inspect alternative registers side by side. Search, filter by topic, play individual questions or the visible page normally/slowly, and mark repeat-later items. Listen & understand checks an English meaning after playback, Ask aloud offers local recording/replay and optional transcript/model matching, and Answer aloud offers conversational self-practice and optional Claude text feedback. Model matching accepts all four curated variants and does not mark other wording incorrect. Speaking confidence is self-rated and no acoustic score is inferred. Questions no longer mixes general sentence drills; **Sentences → Quick Review → Sentence Recall** and **Sentences → Write → Lesson drills** retain previous sentence functionality and storage.
+
+The top Study level control is the only A0–B1 selector. The independent scope controls (e.g. current plus earlier material) remain available for review, and shared reference, A0 Basics and the original A1 workbook remain accessible from any study level.
+
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,346 vocabulary entries, 10,125 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,365 vocabulary entries, 10,169 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 

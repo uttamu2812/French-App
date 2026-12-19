@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {QUESTION_INTENTS,QUESTION_LEVELS} from '../modules/question-data.js';
+import {installQuestions,questionMatches} from '../modules/questions.js';
+import {makeDictionaryResolver} from '../modules/dictionary.js';
+
+assert.equal(QUESTION_INTENTS.length,80);
+assert.equal(new Set(QUESTION_INTENTS.map(x=>x.id)).size,80);
+assert.equal(new Set(QUESTION_INTENTS.map(x=>x.topic)).size,16);
+assert.equal(new Set(QUESTION_INTENTS.flatMap(x=>Object.values(x.forms))).size,320);
+const dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
+const resolve=makeDictionaryResolver(dictionary);let tokens=0;
+for(const item of QUESTION_INTENTS){assert.deepEqual(Object.keys(item.forms),QUESTION_LEVELS);assert.equal(new Set(Object.values(item.forms)).size,4,item.id);for(const fr of Object.values(item.forms)){assert.match(fr,/\?$/);for(const w of fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped: '+w)}}}
+const first=QUESTION_INTENTS[0];assert.ok(questionMatches(first,first.forms.A0.toUpperCase().replaceAll('’',"'")+'  '));assert.ok(questionMatches(first,first.forms.B1));assert.ok(!questionMatches(first,'Je suis Paul.'));
+const events={},stored={},spoken=[],weak=[];let markup='',rec=false,cb,active=true,lv='A0',lab,voiceCb;
+const doc={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null};
+const recorder={active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['sample']))},abort:()=>{rec=false}};
+const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),render:()=>markup=lab.view(),stopAudio(){},toast(){},weak:{record:x=>weak.push(x)},isActive:()=>active,getLevel:()=>lv,mic:fn=>voiceCb=fn,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},recorder,doc,env:{URL:{createObjectURL:()=> 'blob:cq-test',revokeObjectURL(){}},addEventListener(){}},ai:async()=> 'Claude feedback'};
+lab=installQuestions(opts);markup=lab.view();
+const click=async a=>await events.click[0]({target:{closest:()=>({dataset:{cq:a}})}});
+const input=(id,value)=>events.input[0]({target:{id,value}});const change=(id,value)=>events.change[0]({target:{id,value}}); 
+assert.match(markup,/80 question intents/);assert.match(markup,/Tu t’appelles comment/);assert.doesNotMatch(markup,/Pourriez-vous me dire comment vous vous appelez/);
+await click('compare');assert.match(markup,/Pourriez-vous me dire comment vous vous appelez/);
+await click('slow:name:B1');assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,first.forms.B1);spoken.at(-1).end();assert.equal(lab.stats().heard,0);
+await click('play:name:A0');spoken.at(-1).end();assert.equal(lab.stats().heard,1);
+change('cq-topic','Dates, days & months');assert.match(markup,/5 question intents/);assert.match(markup,/On est le combien/);assert.doesNotMatch(markup,/Tu t’appelles comment/);
+change('cq-topic','All');input('cq-search','washroom');assert.match(markup,/1 question intents/);assert.match(markup,/toilettes/);input('cq-search','');await click('mode:listen');assert.match(markup,/unlock the choices/);assert.doesNotMatch(markup,/Tu t’appelles comment/);
+await click('choice:name');assert.equal(weak.length,0);
+await click('hear');const stale=spoken.at(-1);await click('stop');stale.end();assert.match(markup,/unlock the choices/);
+await click('hear-slow');spoken.at(-1).end();assert.match(markup,/What is your name/);await click('choice:name');assert.equal(weak.at(-1).kind,'checked');assert.equal(weak.at(-1).ok,true);assert.equal(lab.stats().checked,1);await click('choice:name');assert.equal(weak.length,1);
+await click('mode:ask');assert.doesNotMatch(markup,/Tu t’appelles comment/);await click('record');assert.match(markup,/Stop recording/);await click('record');assert.match(markup,/blob:cq-test/);await click('delete');assert.doesNotMatch(markup,/blob:cq-test/);
+await click('mic');voiceCb(first.forms.A1);await click('check');assert.equal(lab.stats().recalled,1);assert.equal(weak.at(-1).skill,'Speaking');
+await click('next');await click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);
+await click('mode:bank');await click('filter');assert.match(markup,/1 question intents/);await click('filter');
+lv='B1';lab.setLevel();markup=lab.view();assert.match(markup,/Pourriez-vous me dire comment vous vous appelez/);assert.equal(lab.stats().checked,0);assert.equal(lab.stats('A0').checked,1);
+await click('mode:reply');assert.match(markup,/Answer this question aloud/);input('cq-answer','Je m’appelle Paul.');await click('ai');assert.match(markup,/Claude feedback/);
+const restored=installQuestions(opts);assert.equal(restored.stats('A0').checked,1);
+console.log('PASS: 80 intents, 320 distinct within-intent question forms, 16 topics, '+tokens+' mapped token occurrences; level isolation, search/topic, comparison, audio gate, stale callbacks, checked listening, alternate forms, real-clip mock, transcript and self-rating evidence, local restore.');
