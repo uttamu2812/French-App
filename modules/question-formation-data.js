@@ -5,34 +5,34 @@ export const QF_LEVELS=['A0','A1','A2','B1'];
 export const QF_TENSES=FD_TENSES;
 export const QF_SUBJECTS=FD_SUBJECTS;
 export const QF_ACTIONS=[
- ['parler','français','speak French','A0',['yes','where','why','how'],{}],
+ ['parler','français','speak French','A0',['yes','where','why','how','towhom','withwhom'],{towhom:['','speak'],withwhom:['français','speak French']}],
  ['habiter','au Canada','live in Canada','A0',['yes','where','why'],{where:['','live']}],
- ['travailler','ici','work here','A0',['yes','where','when','why'],{where:['','work']}],
+ ['travailler','ici','work here','A0',['yes','where','when','why','withwhom'],{where:['','work'],withwhom:['','work']}],
  ['avoir','le temps','have time','A0',['yes','when'],{}],
  ['être','ici','be here','A0',['yes','when','why'],{}],
- ['manger','du pain','eat bread','A0',['yes','what','where','when'],{what:['','eat']}],
- ['boire','du café','drink coffee','A0',['yes','what','when'],{what:['','drink']}],
- ['faire','les courses','do the shopping','A0',['yes','what','where','when','why'],{what:['','do']}],
+ ['manger','du pain','eat bread','A0',['yes','what','where','when','withwhom'],{what:['','eat'],withwhom:['','eat']}],
+ ['boire','du café','drink coffee','A0',['yes','what','when','withwhom'],{what:['','drink']}],
+ ['faire','les courses','do the shopping','A0',['yes','what','where','when','why','how','withwhom'],{what:['','do']}],
  ['aimer','le café','like coffee','A0',['yes','what','why'],{what:['','like']}],
  ['comprendre','la question','understand the question','A0',['yes','what','why'],{what:['','understand']}],
  ['pouvoir','parler français','be able to speak French','A0',['yes','where','when'],{}],
  ['vouloir','manger','want to eat','A0',['yes','what','where','when'],{what:['manger','want to eat']}],
  ['voir','mon collègue','see my colleague','A1',['yes','who','when','where'],{who:['','see']}],
  ['prendre','l’autobus','take the bus','A1',['yes','what','where','when','why'],{what:['','take']}],
- ['aller','au marché','go to the market','A1',['yes','where','when','why'],{where:['','go']}],
+ ['aller','au marché','go to the market','A1',['yes','where','when','why','how','withwhom'],{where:['','go']}],
  ['acheter','des billets','buy tickets','A1',['yes','what','where','when','howmany'],{what:['','buy'],howmany:['','buy']}],
  ['lire','un livre','read a book','A1',['yes','what','which','when','where'],{what:['','read'],which:['','read']}],
- ['étudier','le français','study French','A1',['yes','what','where','how','why'],{what:['','study']}],
+ ['étudier','le français','study French','A1',['yes','what','where','how','why','withwhom'],{what:['','study']}],
  ['attendre','le médecin','wait for the doctor','A1',['yes','who','where','why'],{who:['','wait for']}],
  ['devoir','travailler','have to work','A1',['yes','where','when','why'],{}],
  ['savoir','cuisiner','know how to cook','A1',['yes'],{}],
- ['partir','','leave','A1',['yes','when','why','how'],{}],
- ['arriver','','arrive','A1',['yes','when','how','where'],{}],
+ ['partir','','leave','A1',['yes','when','why','how','withwhom'],{}],
+ ['arriver','','arrive','A1',['yes','when','how','where','withwhom'],{}],
  ['écouter','la radio','listen to the radio','A2',['yes','what','where','when'],{what:['','listen to']}],
  ['chercher','un emploi','look for a job','A2',['yes','what','where','why'],{what:['','look for']}],
- ['apprendre','le français','learn French','A2',['yes','what','where','how','why'],{what:['','learn']}],
+ ['apprendre','le français','learn French','A2',['yes','what','where','how','why','withwhom'],{what:['','learn']}],
  ['payer','par carte','pay by card','A2',['yes','how','when','howmuch'],{how:['','pay'],howmuch:['','pay']}],
- ['venir','au bureau','come to the office','A2',['yes','when','where','why','how'],{where:['','come']}],
+ ['venir','au bureau','come to the office','A2',['yes','when','where','why','how','withwhom'],{where:['','come']}],
 ].map(([id,fr,en,min,patterns,variants])=>({id,fr,en,min,patterns,variants}));
 // Optional objects/actions/destinations are curated, not freely concatenated.
 export const QF_COMPLEMENTS={
@@ -65,7 +65,8 @@ export const QF_PATTERNS=[
  ['yes','Yes / no','', '','A0'],['what','What','que','what','A0'],['where','Where','où','where','A0'],
  ['when','When','quand','when','A0'],['why','Why','pourquoi','why','A1'],['how','How','comment','how','A1'],
  ['who','Who (object)','qui','who','A1'],['which','Which book','quel livre','which book','A1'],
- ['howmany','How many tickets','combien de billets','how many tickets','A1'],['howmuch','How much','combien','how much','A2']
+ ['howmany','How many tickets','combien de billets','how many tickets','A1'],['howmuch','How much','combien','how much','A2'],
+ ['towhom','Who … to?','à qui','who','A1','to'],['withwhom','Who … with?','avec qui','who','A1','with']
 ];
 export const QF_STYLES=[['spoken','Everyday speech','A0'],['standard','Est-ce que','A0'],['inversion','Inversion','A1']];
 export const QF_GUIDE=[
@@ -145,7 +146,33 @@ export function qfGenerate({action='parler',pattern='yes',subject='vous',tense='
  else if(tense==='near')en=join(be,eSub,'going to',enbase);
  else if(tense==='future')en=join('will',eSub,enbase);
  else en=action==='pouvoir'?join('could',eSub,enbase.replace(/^be able to /,'')):action==='vouloir'?join('would',eSub,enbase.replace(/^want to /,'like to ')):join('would',eSub,enbase);
- return {fr:qfUpper(fr)+' ?',en:qfUpper(join(p[3],en))+'?',statement:qfUpper(join(clause,chosen[0]))+'.',verb:v.fr,finite,pattern:p[1],tense,subject,style};
+ return {fr:qfUpper(fr)+' ?',en:qfUpper(join(p[3],en,p[5]))+'?',statement:qfUpper(join(clause,chosen[0]))+'.',verb:v.fr,finite,pattern:p[1],tense,subject,style};
 }
 export const qfNormalized=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[’‘ʼ]/g,"'").replace(/[‐‑–]/g,'-').trim().replace(/[?!.,;:]+$/,'').trim().replace(/\s+/g,' ').trim();
 export function qfAlternatives(state){return QF_STYLES.map(([style])=>qfGenerate({...state,style})).filter(Boolean)}
+
+// Reference only: all supported verbs, independently of the active practice level.
+// Each row fixes subject, tense, agreement and complement; only the question style changes.
+export const QF_COMPARISON_TYPES=[
+ ['who','Who · qui / à qui / avec qui'],['what','What · que / quoi'],
+ ['why','Why · pourquoi'],['where','Where · où'],['when','When · quand'],
+ ['how','How · comment'],['yes','Yes / no'],['which','Which · quel'],
+ ['howmany','How many · combien de'],['howmuch','How much · combien']
+];
+const qfComparisonType=p=>['towhom','withwhom'].includes(p)?'who':p;
+const qfCompareFirst={who:'voir',what:'faire',why:'travailler',where:'habiter',when:'partir',how:'payer',yes:'parler',which:'lire',howmany:'acheter',howmuch:'payer'};
+export function qfComparisonRows(state,{verb='all',type='all'}={}){
+ const actions=QF_ACTIONS.filter(v=>verb==='all'||v.id===(verb==='selected'?state.action:verb));
+ const groups=QF_COMPARISON_TYPES.filter(([k])=>type==='all'||type===k).map(([k])=>{
+  const sorted=[...actions].sort((a,b)=>Number(b.id===qfCompareFirst[k])-Number(a.id===qfCompareFirst[k]));
+  return sorted.flatMap(action=>action.patterns.filter(p=>qfComparisonType(p)===k).map(pattern=>{
+   const complement=action.id===state.action&&qfComplements(action.id,pattern)[state.complement]?state.complement:0;
+   const params={...state,action:action.id,pattern,complement};
+   const styles=qfAlternatives(params);
+   if(!styles.length)return null;
+   return {action:action.id,type:k,pattern,word:QF_PATTERNS.find(p=>p[0]===pattern)[2],en:styles[0].en,styles,params};
+  })).filter(Boolean);
+ });
+ // Interleave question families so all core WH words appear on the first page.
+ return Array.from({length:Math.max(0,...groups.map(g=>g.length))},(_,i)=>groups.map(g=>g[i]).filter(Boolean)).flat();
+}
