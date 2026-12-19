@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V16.4 — Everyday Questions & one study level (Claude-only)**
+**Current learning release: V16.5 — Question Formation Lab (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -25,11 +25,14 @@ Open **My learning → Basics** (mobile: More, or shortcut on Today). 128 starte
 ### Everyday Questions
 Open **Practice lab → Questions**. The topic bank covers 80 real question intents (five for each of 16 everyday topics) with 320 distinct wording examples across A0–B1. The shared top Study level button sets the active wording and practice progress; use Compare A0–B1 wording only to inspect alternative registers side by side. Search, filter by topic, play individual questions or the visible page normally/slowly, and mark repeat-later items. Listen & understand checks an English meaning after playback, Ask aloud offers local recording/replay and optional transcript/model matching, and Answer aloud offers conversational self-practice and optional Claude text feedback. Model matching accepts all four curated variants and does not mark other wording incorrect. Speaking confidence is self-rated and no acoustic score is inferred. Questions no longer mixes general sentence drills; **Sentences → Quick Review → Sentence Recall** and **Sentences → Write → Lesson drills** retain previous sentence functionality and storage.
 
+### Question Formation Lab
+Open **Practice lab → Questions → Formation lab**. Learn 30 reusable question patterns (including do you, have you, can you, what/where/when/why/how, subject/object who, polite and indirect questions). The builder uses 28 core verbs with curated compatible objects, actions and destinations; select a pronoun, tense and question style, then compare spoken, est-ce que and inversion, all pronouns and six tenses in one place. Normal/slow audio and offline English meanings accompany each generated question. Practice word order, listen-first meaning checks, or speak/type with hidden models, session-only voice recording and optional Claude feedback. Use Ask Camille this question to enter the existing speaking partner in question-practice mode. The global level controls the learning patterns and exercise queue; full tense/style comparisons are reference only. Separate level-scoped history, matched transcripts, self-ratings and review items are stored locally. Other valid wording is not automatically marked incorrect. This is a controlled template builder, not unrestricted French grammar or acoustic scoring.
+
 The top Study level control is the only A0–B1 selector. The independent scope controls (e.g. current plus earlier material) remain available for review, and shared reference, A0 Basics and the original A1 workbook remain accessible from any study level.
 
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,365 vocabulary entries, 10,169 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,366 vocabulary entries, 10,172 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 

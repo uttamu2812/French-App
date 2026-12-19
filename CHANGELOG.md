@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.5 — Question Formation Lab
+
+- Add a Formation lab inside Questions: 30 explained patterns, English examples, normal/slow Canadian French preference, controlled question builder with 28 verbs, curated complements, 9 subject pronouns, 6 tenses and 3 styles. Global level controls practice; full comparisons remain available.
+- Add word-order, listening and speaking/typing exercises with concealed model answers, actual local voice recording and replay, alternative matching, per-level progress, repeat-later, Weak Areas, optional Claude feedback and question-led speaking partner.
+- Audit 121,680 parameter combinations (30,960 distinct French question forms), 2,772 distinct word tokens; add three dictionary keys and one vocabulary expression, and resolve elided inversion combinations such as qu’aime-t-il. No changes to the earlier bank, lessons or storage keys.
+- [Validation](docs/validation/VALIDATION_V16_5.md).
+
 ## V16.4 — Everyday Questions and unified study level
 
 - Replace the mixed Question Mastery screen with 80 practical question intents, four levels of wording per intent (320 distinct forms), 16 daily-life topics, comparison reference, search, normal/slow playback, repeat-later list, listening comprehension, speaking and conversational reply modes.

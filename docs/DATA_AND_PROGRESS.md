@@ -23,6 +23,7 @@ Changing canonical JSON requires rebuilding the standalone Artifact. Historical 
 | `parlons-adaptive-v1`, `parlons-weak-v1` | Adaptive review and Weak Areas |
 | `parlons-foundations-v15` | Foundations exercise history / revision |
 | `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
+| `parlons-question-formation-v1` | Per-level formation exercise history: checked word/model matches, recognized spoken matches, checked listening, self-ratings, review state and custom builder prompt parameters. Voice clips are session-only; no automatic upload. |
 | `parlons-conversation-questions-v1` | Separate question intent activity by level: completed model audio, checked listening, curated model matches, and self-rated review confidence. Voice recordings are session-only. |
 | `parlons-basic-v1` | A0 starter category, item index, completed playback, self-rated confidence, and checked listening counts. |
 | `parlons-reading-intros-v1` | Optional local four-level introduction override; not included in reading progress export. |

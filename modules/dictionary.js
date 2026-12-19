@@ -20,7 +20,7 @@ export function makeDictionaryResolver(dictionary){
   const el=w.match(/^([a-z]+)'(.+)$/);
   if(el&&ELISIONS[el[1]]){
    const part=resolve(el[2],nesting+1);
-   if(part&&part.kind!=='english'&&part.kind!=='parts')return {kind:'parts',word:w,parts:[{fr:el[1]+"'",en:ELISIONS[el[1]]},{fr:part.word,en:part.item.en}],item:{fr:w,base:part.item.base,en:ELISIONS[el[1]]+' + '+part.item.en,source:'Elided form: component meanings; context determines the full translation'}};
+   if(part?.item&&part.kind!=='english'&&(part.kind!=='parts'||el[1]==='qu'))return {kind:'parts',word:w,parts:[{fr:el[1]+"'",en:ELISIONS[el[1]]},...(part.kind==='parts'?part.parts:[{fr:part.word,en:part.item.en}])],item:{fr:w,base:part.item.base,en:ELISIONS[el[1]]+' + '+part.item.en,source:'Elided form: component meanings; context determines the full translation'}};
   }
   // Inversion and imperative hyphens; numbers/lexical compounds already match exactly.
   if(w.includes('-')){
