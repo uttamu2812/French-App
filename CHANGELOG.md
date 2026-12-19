@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.8 — Question Bank page playback fix
+
+- Play page and Slowly in three-style comparison queue every displayed question in row order: everyday speech, est-ce que, inversion, then the next question. Highlight the current style. Stop, filtering, page changes and errors cancel queued playback. Active level evidence and other reference modes remain unchanged.
+- [Validation](docs/validation/VALIDATION_V16_8.md).
+
 ## V16.7 — Question Bank: Polite Styles
 
 - Extend the everyday Question bank to 96 intents across 16 topics (six per topic), with all 288 style models in a compact comparison and 384 active level forms. Prefer vous for direct address in the bank and Formation guide; keep natural non-address pronouns.

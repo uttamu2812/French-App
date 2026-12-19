@@ -578,3 +578,6 @@ body.foundations-active .workspace-settings{margin:0 0 5px;padding:4px 8px;font-
 .cq-style-cell button{width:30px;height:30px;min-width:30px;min-height:30px}
 @media(max-width:900px){.cq-style-row{grid-template-columns:minmax(0,1fr);gap:6px}.cq-style-intent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.cq-style-intent .cq-meaning{flex:1 1 150px}}
 @media(max-width:520px){.cq-style-grid{grid-template-columns:minmax(0,1fr)}.cq-style-cell{grid-template-columns:minmax(75px,25%) minmax(0,1fr) auto;align-items:start;border-left:0;border-top:1px solid var(--line);padding:6px 0}.cq-style-cell .reading-line-audio{flex-wrap:wrap}.cq-style-cell span[lang]{font-size:.9rem}}
+
+.cq-style-cell.cq-speaking{box-shadow:inset 3px 0 var(--blue);background:var(--soft);border-radius:5px}
+.cq-style-cell.cq-speaking small{color:var(--blue)}
