@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.4 — Everyday Questions and unified study level
+
+- Replace the mixed Question Mastery screen with 80 practical question intents, four levels of wording per intent (320 distinct forms), 16 daily-life topics, comparison reference, search, normal/slow playback, repeat-later list, listening comprehension, speaking and conversational reply modes.
+- Preserve general lesson exercises and sentence recall in Sentence Mastery, not in Questions. Previous result storage is unchanged; new question progress is separate per study level.
+- One top-level A0–B1 selector controls app practice. Remove redundant sidebar, dashboard, lesson, vocabulary, sentence, quick review, tutor, partner and adaptive selectors; retain scope filters and reference comparisons.
+- Add 44 offline dictionary mappings and 19 vocabulary records. 78 lessons, 44 reading passages and 128 Basics entries remain unchanged.
+- [Validation](docs/validation/VALIDATION_V16_4.md).
+
 ## V16.3 — Reading workspace & Basics
 
 - Reading uses the full width of the learning surface, an expandable compact passage library, a quick selector, previous/next and a direct introduction link. Optional English columns and continuous French display, with normal/slow playback preserved.
