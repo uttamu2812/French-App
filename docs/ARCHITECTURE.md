@@ -24,7 +24,7 @@ flowchart TD
 | Application shell, navigation, lessons, sound chart, number tables, legacy study, core progress, Claude bridge | `app.js`, `index.html` | `test-shell.mjs`, `test-level-path.mjs` |
 | Shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
 | Vocabulary / Wordbook / original lesson drills | `modules/mastery.js` | Shell and level-path checks; add feature-specific tests |
-| Everyday question bank, question recall, listening and conversation reply | `modules/question-data.js`, `modules/questions.js` | `test-questions.mjs`, `test-shell.mjs` |
+| Everyday question bank, curated three-style and legacy reference, question recall, listening and conversation reply | `modules/question-data.js`, `modules/questions.js` | `test-questions.mjs`, `test-shell.mjs` |
 | Question formation, reusable patterns, curated generation, filterable 3-style comparison, audio, practice & level history | `modules/question-formation-data.js`, `modules/question-formation.js` | `test-question-formation.mjs`, `test-shell.mjs` |
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
 | Core verbs, six tense table, forms, Foundations practice | `modules/foundations.js`, `modules/foundations-data.js` | `test-foundations.mjs` |

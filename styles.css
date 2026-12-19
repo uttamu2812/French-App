@@ -563,3 +563,18 @@ body.foundations-active .workspace-settings{margin:0 0 5px;padding:4px 8px;font-
  .qf-matrix td{display:grid;grid-template-columns:minmax(77px,26%) minmax(0,1fr);gap:6px;align-items:start}
  .qf-matrix .qf-line>span:first-child{flex:1 1 105px}
 }
+
+/* Everyday Question Bank: same compact three-column reference as the Formation lab. */
+.cq-display{flex-wrap:wrap;gap:6px;margin:9px 0}
+.cq-display button.on{border-color:var(--blue);background:var(--soft)}
+.cq-style-row{display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,3fr);border-bottom:1px solid var(--line);padding:8px 4px;gap:8px}
+.cq-style-intent{min-width:0;display:grid;align-content:start;gap:7px}
+.cq-style-intent p{margin:0;overflow-wrap:anywhere}
+.cq-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+.cq-style-cell{min-width:0;display:grid;align-content:start;gap:3px;padding:6px 8px;border-left:1px solid var(--line);overflow-wrap:anywhere}
+.cq-style-cell small{color:var(--mut);font-weight:650;font-size:.78rem}
+.cq-style-cell span[lang]{font-size:.93rem;line-height:1.4}
+.cq-style-cell .reading-line-audio{justify-content:flex-start;gap:4px}
+.cq-style-cell button{width:30px;height:30px;min-width:30px;min-height:30px}
+@media(max-width:900px){.cq-style-row{grid-template-columns:minmax(0,1fr);gap:6px}.cq-style-intent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.cq-style-intent .cq-meaning{flex:1 1 150px}}
+@media(max-width:520px){.cq-style-grid{grid-template-columns:minmax(0,1fr)}.cq-style-cell{grid-template-columns:minmax(75px,25%) minmax(0,1fr) auto;align-items:start;border-left:0;border-top:1px solid var(--line);padding:6px 0}.cq-style-cell .reading-line-audio{flex-wrap:wrap}.cq-style-cell span[lang]{font-size:.9rem}}
