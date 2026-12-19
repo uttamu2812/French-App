@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V16.9 — Question & Conversation Mastery
+
+- Expand to 160 everyday intents and 480 styles, preserving all prior IDs; 160 sample reply sets, 63 negative alternatives, and related follow-ups. Prefer vous.
+- Add 16 guided offline conversations, optional Camille handoff, dictation, 12 statement transformations and eight common mistakes. Add a 15-minute, level-specific daily workout and review dashboard.
+- Add Q→A playback, adjustable pauses and repeats, style selection and optional scrolling. Keep normal/slow audio and the V16.8 row-major playback fix.
+- Preserve the original question-progress key, add optional daily and reply fields, and map 68 new question/reply vocabulary entries offline.
+- [Validation](docs/validation/VALIDATION_V16_9.md).
+
 ## V16.8 — Question Bank page playback fix
 
 - Play page and Slowly in three-style comparison queue every displayed question in row order: everyday speech, est-ce que, inversion, then the next question. Highlight the current style. Stop, filtering, page changes and errors cancel queued playback. Active level evidence and other reference modes remain unchanged.

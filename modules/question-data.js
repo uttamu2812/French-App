@@ -196,3 +196,74 @@ for(const line of questionExtra.split('\n')){
  const [topic,id,en,spoken,standard,inversion,B1]=line.split('|');
  QUESTION_INTENTS.push({id,topic,en,styles:{spoken,standard,inversion},legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1}});
 }
+
+// V16.9: four additional curated intents for each of the 16 original topics.
+// All existing identifiers and forms are retained.
+const questionMore=`Identity & greetings|introduce|Could you introduce yourself?|Vous pouvez vous présenter ?|Est-ce que vous pouvez vous présenter ?|Pouvez-vous vous présenter ?|Pourriez-vous vous présenter en quelques mots ?
+Identity & greetings|new-here|Are you new here?|Vous êtes nouveau ici ?|Est-ce que vous êtes nouveau ici ?|Êtes-vous nouveau ici ?|Pourriez-vous me dire si vous venez d’arriver ici ?
+Identity & greetings|canada-since|How long have you lived in Canada?|Vous habitez au Canada depuis combien de temps ?|Depuis combien de temps est-ce que vous habitez au Canada ?|Depuis combien de temps habitez-vous au Canada ?|Pourriez-vous me dire depuis quand vous habitez au Canada ?
+Identity & greetings|french-speak|Do you speak French?|Vous parlez français ?|Est-ce que vous parlez français ?|Parlez-vous français ?|Pourriez-vous me dire si vous parlez français ?
+Family & people|family-visit|How often do you visit your family?|Vous rendez visite à votre famille à quelle fréquence ?|À quelle fréquence est-ce que vous rendez visite à votre famille ?|À quelle fréquence rendez-vous visite à votre famille ?|Pourriez-vous me dire à quelle fréquence vous voyez votre famille ?
+Family & people|spouse|Are you married?|Vous êtes marié ?|Est-ce que vous êtes marié ?|Êtes-vous marié ?|Pourriez-vous me dire si vous êtes marié ?
+Family & people|child-age|How old is your child?|Votre enfant a quel âge ?|Quel âge est-ce que votre enfant a ?|Quel âge votre enfant a-t-il ?|Pourriez-vous me préciser l’âge de votre enfant ?
+Family & people|family-for|Who is this gift for?|C’est pour qui, ce cadeau ?|Pour qui est-ce que ce cadeau est prévu ?|Pour qui ce cadeau est-il prévu ?|Pourriez-vous me dire à qui ce cadeau est destiné ?
+Dates, days & months|date-tomorrow|What is tomorrow’s date?|Demain, on sera le combien ?|Quel jour du mois est-ce qu’on sera demain ?|Quel jour du mois serons-nous demain ?|Pourriez-vous me confirmer la date de demain ?
+Dates, days & months|date-holiday|When is the holiday?|Le jour férié tombe quand ?|Quand est-ce que le jour férié tombe ?|Quand le jour férié tombe-t-il ?|Pourriez-vous me préciser la date du jour férié ?
+Dates, days & months|date-until|Until when will you be here?|Vous restez ici jusqu’à quand ?|Jusqu’à quand est-ce que vous restez ici ?|Jusqu’à quand restez-vous ici ?|Pourriez-vous me préciser jusqu’à quelle date vous restez ici ?
+Dates, days & months|date-next|Which date suits you?|Vous préférez quelle date ?|Quelle date est-ce que vous préférez ?|Quelle date préférez-vous ?|Pourriez-vous m’indiquer la date qui vous convient le mieux ?
+Time & schedules|time-late|Are you running late?|Vous êtes en retard ?|Est-ce que vous êtes en retard ?|Êtes-vous en retard ?|Pourriez-vous me dire si vous êtes en retard ?
+Time & schedules|time-leave|What time do you have to leave?|Vous devez partir à quelle heure ?|À quelle heure est-ce que vous devez partir ?|À quelle heure devez-vous partir ?|Pourriez-vous me préciser à quelle heure vous devez partir ?
+Time & schedules|time-often|How often does it happen?|Ça arrive à quelle fréquence ?|À quelle fréquence est-ce que ça arrive ?|À quelle fréquence cela arrive-t-il ?|Pourriez-vous me dire à quelle fréquence cela se produit ?
+Time & schedules|time-move|Could we change the time?|On pourrait changer l’heure ?|Est-ce qu’on pourrait changer l’heure ?|Pourrions-nous changer l’heure ?|Serait-il possible de changer l’heure prévue ?
+Places & directions|place-near|Is there a pharmacy nearby?|Il y a une pharmacie près d’ici ?|Est-ce qu’il y a une pharmacie près d’ici ?|Y a-t-il une pharmacie près d’ici ?|Pourriez-vous me dire s’il y a une pharmacie près d’ici ?
+Places & directions|place-walk|Can I walk there?|Je peux y aller à pied ?|Est-ce que je peux y aller à pied ?|Puis-je y aller à pied ?|Serait-il possible de m’y rendre à pied ?
+Places & directions|place-map|Could you show me on the map?|Vous pouvez me montrer sur la carte ?|Est-ce que vous pouvez me montrer sur la carte ?|Pouvez-vous me montrer sur la carte ?|Pourriez-vous me montrer où c’est sur la carte ?
+Places & directions|place-right|Is it on the right?|C’est à droite ?|Est-ce que c’est à droite ?|Est-ce à droite ?|Pourriez-vous me confirmer si c’est à droite ?
+Transport & travel|transport-transfer|Do I need to transfer?|Je dois changer d’autobus ?|Est-ce que je dois changer d’autobus ?|Dois-je changer d’autobus ?|Pourriez-vous me dire si je dois changer d’autobus ?
+Transport & travel|transport-fare|How much is the fare?|Le trajet coûte combien ?|Combien est-ce que le trajet coûte ?|Combien le trajet coûte-t-il ?|Pourriez-vous me préciser le prix du trajet ?
+Transport & travel|transport-arrive|When will we arrive?|On va arriver quand ?|Quand est-ce qu’on va arriver ?|Quand allons-nous arriver ?|Pourriez-vous me préciser notre heure d’arrivée ?
+Transport & travel|transport-luggage|Can I take this bag?|Je peux prendre ce sac ?|Est-ce que je peux prendre ce sac ?|Puis-je prendre ce sac ?|Pourriez-vous me dire si je peux emporter ce sac ?
+Food & restaurants|food-recommend|What do you recommend?|Vous recommandez quoi ?|Qu’est-ce que vous recommandez ?|Que recommandez-vous ?|Quel plat me conseilleriez-vous ?
+Food & restaurants|food-vegetarian|Do you have a vegetarian dish?|Vous avez un plat végétarien ?|Est-ce que vous avez un plat végétarien ?|Avez-vous un plat végétarien ?|Pourriez-vous me dire si vous proposez un plat végétarien ?
+Food & restaurants|food-water|Could I have some water?|Je pourrais avoir de l’eau ?|Est-ce que je pourrais avoir de l’eau ?|Pourrais-je avoir de l’eau ?|Serait-il possible d’avoir un verre d’eau ?
+Food & restaurants|food-spicy|Is this dish spicy?|Ce plat est épicé ?|Est-ce que ce plat est épicé ?|Ce plat est-il épicé ?|Pourriez-vous me dire si ce plat est épicé ?
+Shopping & money|shop-discount|Is there a discount?|Il y a une réduction ?|Est-ce qu’il y a une réduction ?|Y a-t-il une réduction ?|Pourriez-vous me dire si une réduction est possible ?
+Shopping & money|shop-return|Can I return this?|Je peux retourner cet article ?|Est-ce que je peux retourner cet article ?|Puis-je retourner cet article ?|Pourriez-vous me préciser si je peux retourner cet article ?
+Shopping & money|shop-color|What other colours do you have?|Vous avez quelles autres couleurs ?|Quelles autres couleurs est-ce que vous avez ?|Quelles autres couleurs avez-vous ?|Pourriez-vous me dire quelles autres couleurs sont disponibles ?
+Shopping & money|shop-receipt|Could I have a receipt?|Je pourrais avoir un reçu ?|Est-ce que je pourrais avoir un reçu ?|Pourrais-je avoir un reçu ?|Serait-il possible d’obtenir un reçu ?
+Work & meetings|work-opinion|What do you think of this project?|Vous pensez quoi de ce projet ?|Qu’est-ce que vous pensez de ce projet ?|Que pensez-vous de ce projet ?|Pourriez-vous me donner votre avis sur ce projet ?
+Work & meetings|work-happened|What happened yesterday?|Il s’est passé quoi hier ?|Qu’est-ce qui s’est passé hier ?|Que s’est-il passé hier ?|Pourriez-vous m’expliquer ce qui s’est passé hier ?
+Work & meetings|work-explain|Could you explain this step?|Vous pouvez m’expliquer cette étape ?|Est-ce que vous pouvez m’expliquer cette étape ?|Pouvez-vous m’expliquer cette étape ?|Pourriez-vous m’expliquer cette étape plus en détail ?
+Work & meetings|work-finish|Have you finished your work?|Vous avez terminé votre travail ?|Est-ce que vous avez terminé votre travail ?|Avez-vous terminé votre travail ?|Pourriez-vous me confirmer si vous avez terminé votre travail ?
+Home & daily routine|home-cook|Who cooks at your home?|C’est qui qui cuisine chez vous ?|Qui est-ce qui cuisine chez vous ?|Qui cuisine chez vous ?|Pourriez-vous me dire qui cuisine chez vous ?
+Home & daily routine|home-evening|What do you do in the evening?|Vous faites quoi le soir ?|Qu’est-ce que vous faites le soir ?|Que faites-vous le soir ?|Pourriez-vous me dire ce que vous faites habituellement le soir ?
+Home & daily routine|home-exercise|How often do you exercise?|Vous faites du sport à quelle fréquence ?|À quelle fréquence est-ce que vous faites du sport ?|À quelle fréquence faites-vous du sport ?|Pourriez-vous me dire à quelle fréquence vous pratiquez une activité physique ?
+Home & daily routine|home-tomorrow|What will you do tomorrow?|Vous allez faire quoi demain ?|Qu’est-ce que vous allez faire demain ?|Qu’allez-vous faire demain ?|Pourriez-vous me dire ce que vous comptez faire demain ?
+School & learning|school-slow|Could you give an example?|Vous pouvez donner un exemple ?|Est-ce que vous pouvez donner un exemple ?|Pouvez-vous donner un exemple ?|Pourriez-vous me donner un exemple concret ?
+School & learning|school-homework|What is the homework?|On doit faire quoi comme devoir ?|Qu’est-ce qu’on doit faire comme devoir ?|Que devons-nous faire comme devoir ?|Pourriez-vous nous préciser ce que nous devons faire comme devoir ?
+School & learning|school-difficulty|Which part is difficult for you?|Vous trouvez quelle partie difficile ?|Quelle partie est-ce que vous trouvez difficile ?|Quelle partie trouvez-vous difficile ?|Pourriez-vous me préciser quelle partie vous pose problème ?
+School & learning|school-correction|Can you correct my sentence?|Vous pouvez corriger ma phrase ?|Est-ce que vous pouvez corriger ma phrase ?|Pouvez-vous corriger ma phrase ?|Pourriez-vous vérifier et corriger ma phrase ?
+Weather & seasons|weather-tomorrow|Will it be nice tomorrow?|Il va faire beau demain ?|Est-ce qu’il va faire beau demain ?|Va-t-il faire beau demain ?|Pourriez-vous me dire quel temps il fera demain ?
+Weather & seasons|weather-temperature|What is the temperature?|Il fait combien de degrés ?|Combien de degrés est-ce qu’il fait ?|Combien de degrés fait-il ?|Pourriez-vous me préciser la température actuelle ?
+Weather & seasons|weather-wind|Is it windy today?|Il y a du vent aujourd’hui ?|Est-ce qu’il y a du vent aujourd’hui ?|Y a-t-il du vent aujourd’hui ?|Pourriez-vous me dire s’il y aura du vent aujourd’hui ?
+Weather & seasons|weather-coat|Do I need a coat?|J’ai besoin d’un manteau ?|Est-ce que j’ai besoin d’un manteau ?|Ai-je besoin d’un manteau ?|Pensez-vous que j’ai besoin d’un manteau ?
+Health & appointments|health-since|How long have you felt this way?|Vous vous sentez comme ça depuis quand ?|Depuis quand est-ce que vous vous sentez comme ça ?|Depuis quand vous sentez-vous comme ça ?|Pourriez-vous me préciser depuis quand vous vous sentez ainsi ?
+Health & appointments|health-card|Do you have your health card?|Vous avez votre carte santé ?|Est-ce que vous avez votre carte santé ?|Avez-vous votre carte santé ?|Pourriez-vous me confirmer si vous avez votre carte santé ?
+Health & appointments|health-wait|How long should I wait?|Je dois attendre combien de temps ?|Combien de temps est-ce que je dois attendre ?|Combien de temps dois-je attendre ?|Pourriez-vous me préciser le temps d’attente ?
+Health & appointments|health-reschedule|Could I change my appointment?|Je pourrais déplacer mon rendez-vous ?|Est-ce que je pourrais déplacer mon rendez-vous ?|Pourrais-je déplacer mon rendez-vous ?|Serait-il possible de déplacer mon rendez-vous ?
+Phone & technology|tech-password|What is the password?|C’est quoi le mot de passe ?|Quel mot de passe est-ce qu’on doit utiliser ?|Quel mot de passe doit-on utiliser ?|Pourriez-vous me communiquer le mot de passe ?
+Phone & technology|tech-hear|Can you hear me?|Vous m’entendez ?|Est-ce que vous m’entendez ?|M’entendez-vous ?|Pourriez-vous me confirmer si vous m’entendez ?
+Phone & technology|tech-connect|How do I connect?|Je me connecte comment ?|Comment est-ce que je me connecte ?|Comment puis-je me connecter ?|Pourriez-vous m’expliquer comment me connecter ?
+Phone & technology|tech-broken|What is not working?|C’est quoi qui ne marche pas ?|Qu’est-ce qui ne marche pas ?|Qu’est-ce qui ne fonctionne pas ?|Pourriez-vous me préciser ce qui ne fonctionne pas ?
+Friends & leisure|leisure-music|What kind of music do you like?|Vous aimez quel genre de musique ?|Quel genre de musique est-ce que vous aimez ?|Quel genre de musique aimez-vous ?|Pourriez-vous me parler du genre de musique que vous aimez ?
+Friends & leisure|leisure-last|What did you do last weekend?|Vous avez fait quoi la fin de semaine dernière ?|Qu’est-ce que vous avez fait la fin de semaine dernière ?|Qu’avez-vous fait la fin de semaine dernière ?|Pourriez-vous me raconter ce que vous avez fait la fin de semaine dernière ?
+Friends & leisure|leisure-together|Would you like to come with us?|Vous aimeriez venir avec nous ?|Est-ce que vous aimeriez venir avec nous ?|Aimeriez-vous venir avec nous ?|Cela vous intéresserait-il de venir avec nous ?
+Friends & leisure|leisure-time|Do you have free time?|Vous avez du temps libre ?|Est-ce que vous avez du temps libre ?|Avez-vous du temps libre ?|Pourriez-vous me dire si vous avez du temps libre ?
+Help & services|service-open|What time do you open?|Vous ouvrez à quelle heure ?|À quelle heure est-ce que vous ouvrez ?|À quelle heure ouvrez-vous ?|Pourriez-vous me préciser votre heure d’ouverture ?
+Help & services|service-form|Can you show me how to fill out the form?|Vous pouvez me montrer comment remplir le formulaire ?|Est-ce que vous pouvez me montrer comment remplir le formulaire ?|Pouvez-vous me montrer comment remplir le formulaire ?|Pourriez-vous m’indiquer comment remplir ce formulaire ?
+Help & services|service-documents|Which documents do I need?|J’ai besoin de quels documents ?|De quels documents est-ce que j’ai besoin ?|De quels documents ai-je besoin ?|Pourriez-vous me préciser les documents dont j’ai besoin ?
+Help & services|service-possible|Would it be possible to speak to someone?|Ce serait possible de parler à quelqu’un ?|Est-ce que ce serait possible de parler à quelqu’un ?|Serait-ce possible de parler à quelqu’un ?|Pourriez-vous me dire s’il serait possible de parler à quelqu’un ?`;
+for(const line of questionMore.split('\n')){
+ const [topic,id,en,spoken,standard,inversion,B1]=line.split('|');
+ QUESTION_INTENTS.push({id,topic,en,styles:{spoken,standard,inversion},legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1}});
+}
