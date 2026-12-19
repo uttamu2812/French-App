@@ -17,8 +17,8 @@ const doc={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>nu
 const recorder={active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['sample']))},abort:()=>{rec=false}};
 const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),render:()=>markup=lab.view(),stopAudio(){},toast(){},weak:{record:x=>weak.push(x)},isActive:()=>active,getLevel:()=>lv,mic:fn=>voiceCb=fn,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},recorder,doc,env:{URL:{createObjectURL:()=> 'blob:cq-test',revokeObjectURL(){}},addEventListener(){}},ai:async()=> 'Claude feedback'};
 lab=installQuestions(opts);markup=lab.view();
-const click=async a=>await events.click[0]({target:{closest:()=>({dataset:{cq:a}})}});
-const input=(id,value)=>events.input[0]({target:{id,value}});const change=(id,value)=>events.change[0]({target:{id,value}}); 
+const click=async a=>{for(const h of events.click)await h({target:{closest:s=>s==='[data-cq]'?({dataset:{cq:a}}):null}})};
+const input=(id,value)=>events.input.forEach(h=>h({target:{id,value}}));const change=(id,value)=>events.change.forEach(h=>h({target:{id,value}})); 
 assert.match(markup,/80 question intents/);assert.match(markup,/Tu t’appelles comment/);assert.doesNotMatch(markup,/Pourriez-vous me dire comment vous vous appelez/);
 await click('compare');assert.match(markup,/Pourriez-vous me dire comment vous vous appelez/);
 await click('slow:name:B1');assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,first.forms.B1);spoken.at(-1).end();assert.equal(lab.stats().heard,0);
