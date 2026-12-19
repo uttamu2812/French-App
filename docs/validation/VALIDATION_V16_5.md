@@ -1,0 +1,21 @@
+# Parlons V16.5 — Question Formation Lab
+
+## Implemented
+- Questions → Formation lab, no new main menu; existing 80 everyday intents and 320 question forms intact. The top global A0–B1 selector governs practice.
+- 30 curated patterns with English examples, rules and two model forms. Including do/are/have, have done, can, want, know, need, must, what, where, when, why, how, who (subject vs object), which, quantity, duration, polite and indirect questions.
+- Controlled template builder: 28 core verbs, curated compatible objects/actions/destinations, 9 subject forms, all 6 tense references, and 3 structures (spoken, est-ce que, inversion). Generate English meaning offline, individual normal/slow audio, compare styles, subject forms and tenses. Inversion with je is excluded rather than generating exceptional forms incorrectly. Gender and vous count can be selected for compound past with être.
+- Word-order exercises, listen-first English choices, independent speaking/typing, curated alternative matching, actual browser recording/replay/delete (session only), model answers concealed until check or reveal, optional Claude feedback. Other valid French alternatives cannot be comprehensively scored by templates; an unmatched free answer is not automatically recorded as incorrect. Repeat-later and Weak Areas integration distinguish self-rating, typed checks and recognized transcript matching.
+- Reuse the existing Claude-only speaking partner for question-led practice. No extra provider, no paid dependency, no Worker changes. No acoustic pronunciation inference from transcripts.
+- New isolated local progress key `parlons-question-formation-v1`; all existing progress keys preserved. Formation history is browser-local, separate from existing JSON exports.
+
+## Automated verification
+- `npm run build && npm test` passed (canonical and standalone consistency, all existing automated tests).
+- 121,680 supported parameter cases across pronouns, tenses, styles, compatible complements and agreement options yielded 30,960 distinct French question strings (not 30,960 manually authored questions; the cases include duplicate forms for agreement options that do not affect output).
+- 2,772 distinct orthographic French tokens in all generated questions, base statements and guide examples resolved offline without unresolved variants. Added three dictionary keys (10,172 total) and one vocabulary expression (4,366 total); compositional lookup handles elided inversion like qu’aime-t-il. No existing dictionary entry changed.
+- Validated specific conjugations, vowel elision, inversion liaison, direct-object participle agreement, English glosses, subject/tense switching, compatible complements, 30 guide examples, answer concealment, word order, listening playback gate, stale callbacks, recording mock, transcript vs self-rating, review, persistence, and partner prompt. Runtime DOM stub verifies Formation Lab nested inside Questions with the single global selector. Prior 64 level/module navigation renders and other regression checks passed. Corrected the readiness dictionary test to exclude the literal English source word « cat » in one French classroom prompt; no French content or existing gloss was changed.
+- All 78 lessons, 44 reading passages, 128 Basics entries, prior 320 everyday question forms, and existing vocabulary retained.
+
+## Remaining checks and limitations
+- Actual desktop/mobile layout rendering, installed Canadian French voice, microphone hardware and permissions, playback quality, deployed offline reload and authenticated Claude Artifact conversation remain manual. Browser package is present but the Chromium binary is absent from this environment.
+- French level groupings are learning suggestions, not certified CEFR criteria. Builder deliberately limits the combinations it offers; not a general-purpose parser. English questions are natural model meanings, not all possible contextual readings. Transcript matching does not score acoustic pronunciation. Actual generated forms were exhaustively syntax/coverage checked, with targeted grammar assertions, not human-reviewed individually.
+- Existing site deployment occurs independently of PR review and merge.

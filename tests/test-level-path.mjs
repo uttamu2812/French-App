@@ -8,7 +8,8 @@ import {makeDictionaryResolver} from '../modules/dictionary.js';
 const c=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
 const U=c.lessons.map(l=>({id:l.id,n:l.title,lv:l.level,c:l.cards.map(r=>({id:r.id,f:r.fr,e:r.en})),b:l.sentenceExercises.map(r=>[r.fr,r.en])}));
 const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
-const missing=new Set();for(const l of PATH_LEVELS){for(let i=0;i<4;i++){const a=makePathAssessment(U,l);assert.equal(a.length,24);assert.equal(new Set(a.map(x=>x.id)).size,24);for(const s of PATH_SKILLS)assert.equal(a.filter(x=>x.skill===s).length,4);for(const q of a){assert.ok(q.answer);if(q.options)assert.ok(q.options.includes(q.answer));for(const str of [q.fr,q.skill==='Reading'?q.display:null].filter(Boolean))for(const w of str.match(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)||[])if(!resolve(w)?.item)missing.add(w)}}}
+// The classroom prompt quotes the English source word « cat »; it is not French vocabulary.
+const missing=new Set();for(const l of PATH_LEVELS){for(let i=0;i<4;i++){const a=makePathAssessment(U,l);assert.equal(a.length,24);assert.equal(new Set(a.map(x=>x.id)).size,24);for(const s of PATH_SKILLS)assert.equal(a.filter(x=>x.skill===s).length,4);for(const q of a){assert.ok(q.answer);if(q.options)assert.ok(q.options.includes(q.answer));for(const str of [q.fr,q.skill==='Reading'?q.display:null].filter(Boolean))for(const w of str.replace(/« cat »/g,'').match(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)||[])if(!resolve(w)?.item)missing.add(w)}}}
 assert.deepEqual([...missing],[]);console.log('New readiness passage dictionary coverage: no unmapped tokens in sampled tasks.'); 
 const events={};globalThis.document={addEventListener:(n,f)=>(events[n]??=[]).push(f)};const storage={};globalThis.localStorage={getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v};
 let lv='A0',view='',micDone;const weak=[];
