@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V16.9 — Question & Conversation Mastery (Claude-only)**
+**Current learning release: V17.0 — Learning Academy: structured lessons and A0 foundations (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,11 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Learning Academy — Lessons (V17.0)
+Open **My learning → Lessons**. All 78 original lesson IDs are preserved and grouped by level and learning topic in a new ordered roadmap; the global level is still the only level selector. A compact lesson workspace separates Learn (rules, exceptions), Examples (French/English, normal/slow audio, existing flashcards and maps), Practice (new rule checks plus existing listening, speaking, sentence construction), Assessment (local lesson scores plus the original quiz and grammar drills), and Reference (number tables and archived class notes). Cross-references point to related topics and the existing Foundations tense comparison, without adding main navigation. Resume restores the last lesson stage. New lesson assessment records are separate from historical card/evidence scores and are included in the existing progress file format as an optional field.
+
+V17.0 expands 24 lessons: all 10 A0 lessons, plus priority articles/partitives, noun gender/plural, prepositions, subject pronouns, possessives, adjectives, question words/formation/groups, negation, core verbs, -ER spelling changes and -IR/-RE/irregular comparison. The other 54 use the original guide and examples in the redesigned layout and are explicitly labeled as pending expansion. Imported notes are preserved separately as an unreviewed archive; the new guides use clean English/French examples. Further A1–B1 enrichment remains planned rather than claiming completion.
 
 ### Start today’s learning
 
@@ -32,7 +37,7 @@ The top Study level control is the only A0–B1 selector. The independent scope 
 
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,366 vocabulary entries, 10,176 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,370 vocabulary entries, 10,253 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 

@@ -1,3 +1,4 @@
+import {installAcademy,academyCourse} from "./modules/academy.js";
 import {installQuestions} from "./modules/questions.js";
 import {installBasics} from "./modules/basics.js";
 import {installReading} from "./modules/reading.js";
@@ -99,20 +100,12 @@ function cancelPartnerMic(){cur=null;buf="";try{if(D&&D.active())D.stop();else i
 
 /* views */
 function home(){
-  if(S.pt)return ptV();
-  if(S.sn)return sndV();
-  const selectedCards=U.filter(u=>u.lv===S.learnLevel).flatMap(u=>u.c),tot=selectedCards.length,kn=selectedCards.filter(c=>K.has(c.id)).length;
-  const placement=`<section class="placement" aria-label="Placement check"><div><h2>Find your starting point</h2><p class="mut">A 14-question check can recommend the right first lesson.</p></div><button class="pri" data-a="pt">Start check</button></section>`;
-  
-  const lessons=U.map((u,i)=>u.lv===S.learnLevel?{u,i}:null).filter(Boolean);
-  const cards=lessons.map(({u,i})=>{
-    const k=u.c.filter(c=>K.has(c.id)).length;
-    return `<button class="unit" data-a="open:${i}" aria-label="Lesson ${i+1}: ${esc(u.n)}"><h2><span class="mut" style="font-size:12px;text-transform:uppercase;letter-spacing:.06em">Lesson ${i+1}</span><br>${u.n}</h2><span class="mut">${u.d}</span><div class="bar" aria-label="${k} of ${u.c.length} phrases learned"><i style="width:${k/u.c.length*100}%"></i></div></button>`;
-  }).join("");
-  return `<section class="hero"><h1>Bonjour.</h1><p>Hear each phrase, practise it, and get a helpful correction.</p><p class="mut">${kn} of ${tot} phrases learned</p></section>${placement}<section class="level-section"><div class="level-heading"><h2>${LVN[S.learnLevel]}</h2><span class="mut">${lessons.length} lessons</span></div>${S.learnLevel==="A0"?sndEntry():""}<div class="lesson-grid">${cards}</div></section>`;
+ if(S.pt)return ptV();
+ if(S.sn)return sndV();
+ const placement=`<details class="card"><summary>Find your starting point</summary><p>A 14-question check can recommend where to begin.</p><button class="pri" data-a="pt">Start check</button></details>`;
+ return academy.catalog(S.learnLevel,placement)+(S.learnLevel==="A0"?'<div class="card"><button data-a="tab:pronunciation">Open sound chart and pronunciation lab</button></div>':"");
 }
 
-function guideV(u){const g=u.guide;if(!g)return '';return `<section class="card v14guide"><p class="mut">${esc(u.lv)} · Learn → understand → practise</p><h2>Learning goal</h2><p>Understand ${esc(u.n.toLowerCase())} and use the examples independently.</p><h2>Rule</h2><p>${esc(g.rule)}</p><h2>Exceptions & contrasts</h2><p>${esc(g.exception)}</p><h2>Model sentences</h2>${g.examples.map(([f,e])=>`<div class="row"><div class="grow"><b>${esc(f)}</b><br>${esc(e)}</div><button class="audio-icon audio-play" aria-label="Listen" data-a="noteaudio:${encodeURIComponent(f)}"></button></div>`).join('')}<div class="row"><button data-a="mode:map">Sentence map</button><button data-a="lessonTutor">Teach me with Claude</button></div></section>`}
 const mapVerbs=[['allé','au travail','went to work'],['arrivé','au bureau','arrived at the office'],['parti','à huit heures','left at eight'],['venu','au Canada','came to Canada'],['sorti','avec des amis','went out with friends'],['rentré','à la maison','returned home'],['resté','à la maison','stayed home'],['tombé','dans la rue','fell in the street'],['entré','dans la salle','entered the room'],['monté','au deuxième étage','went upstairs'],['descendu','au sous-sol','went downstairs'],['retourné','au bureau','returned to the office'],['né','au Canada','was born in Canada'],['mort','en France','died in France']];
 const mapSubjects=[['je','suis','','I (masculine)'],['je','suis','e','I (feminine)'],['tu','es','','you (masculine)'],['tu','es','e','you (feminine)'],['il','est','','he'],['elle','est','e','she'],['nous','sommes','s','we (mixed/masculine)'],['nous','sommes','es','we (feminine)'],['vous','êtes','s','you (plural mixed)'],['vous','êtes','es','you (plural feminine)'],['ils','sont','s','they (mixed/masculine)'],['elles','sont','es','they (feminine)']];
 let mapState={subject:0,verb:0,time:0,negative:false,question:false};
@@ -122,8 +115,14 @@ S.mapV=u=>{if(u.id==='a2-past-what-i-did'){const opts=(a,k)=>a.map((x,i)=>`<opti
 document.addEventListener('change',e=>{const k=e.target.dataset.map;if(k){mapState[k]=e.target.type==='checkbox'?e.target.checked:Number(e.target.value);render()}});
 
 function unitV(){
-  const u=U[S.u],groups=[['Learn',[...(u.notes?['notes']:[]),'map']],['Examples',['cards']],['Practice',['listen','speak',...(u.b.length?['build']:[])]],['Test',['quiz',...(u.g.length?['drill']:[])]]],labels={notes:'Rules',map:'Sentence map',cards:'Cards',listen:'Listen',speak:'Speak',build:'Build',quiz:'Quiz',drill:'Drill'},current=groups.find(g=>g[1].includes(S.m))||groups[0],tabs=`<div class="lesson-stage">${groups.map(([t,ms])=>`<button class="${current[0]===t?'on':''}" data-a="mode:${ms[0]}">${t}</button>`).join('')}</div>${current[1].length>1?`<div class="tabs">${current[1].map(m=>`<button class="${S.m===m?'on':''}" data-a="mode:${m}">${labels[m]}</button>`).join('')}</div>`:''}`;
-  return `<div class="lesson-breadcrumb">Lessons / ${esc(u.lv)} / Lesson ${S.u+1} of ${U.length}</div><div class="lesson-header"><div><button class="back-button" data-a="back" aria-label="Back to lessons">← Lessons</button><h1 style="margin-top:14px">${u.n}</h1><p class="mut">${u.d}</p></div></div>${["a0-sounds-and-spelling","a0-alphabet-and-spelling"].includes(u.id)?`<button class="pri" data-sn="${u.id==="a0-sounds-and-spelling"?"patterns":"open"}">Interactive pronunciation lab ▶</button>`:""}${tabs}`+(S.m==="notes"?guideV(u):"")+(S[S.m+"V"]?S[S.m+"V"](u):"");
+ const u=U[S.u];let body='';
+ if(S.m==="notes")body=academy.learn(u);
+ else if(S.m==="examples")body=academy.examples(u);
+ else if(S.m==="lessoncheck"||S.m==="lessonassessment")body=academy.checkView(u,S.m);
+ else if(S.m==="reference")body=(u.id==="a0-numbers"||u.id==="a1-numbers-20-to-1000"?numberLab(u):"")+(u.notes?'<details class="card"><summary>Original class notes (unreviewed archive)</summary><p class="mut">These imported notes may contain imperfect formatting, obsolete material or approximations. Prefer the current teaching guide.</p>'+S.notesV(u)+'</details>':'<section class="card"><p>No imported notes for this lesson.</p></section>');
+ else body=S[S.m+"V"]?S[S.m+"V"](u):academy.learn(u);
+ const extra=["a0-sounds-and-spelling","a0-alphabet-and-spelling","a0-v14-liaison"].includes(u.id)?'<div class="row"><button data-a="tab:pronunciation">Open pronunciation lab</button></div>':(u.id==="a0-numbers"||u.id==="a1-numbers-20-to-1000")&&S.m!=="reference"?'<div class="row"><button data-a="mode:reference">Number tables and audio</button></div>':'';
+ return academy.view(u,S.m,body,extra);
 }
 function msPool(lv){
   const pool=[],seen=new Set();
@@ -168,7 +167,7 @@ function numberLab(u){
  return `<section class="card study"><h2>Number lab</h2><p>Listen to the French words, not the digits. Use the global audio speed control for slower playback. Start with 0–20, then work in groups of ten.</p>${u.id==='a0-numbers'?Array.from({length:6},(_,i)=>{const a=i*20,b=Math.min(a+19,100);return `<details ${i===0?'open':''}><summary>${a}–${b}</summary>${table(NUM_ROWS.slice(a,b+1))}</details>`}).join(''):NUM_GROUPS.map(([title,rows])=>`<details open><summary>${esc(title)}</summary>${table(rows)}</details>`).join('')}<details open><summary>Formation rules and exceptions</summary>${NUM_RULES.map(([title,rule,example])=>`<div class="row study-example"><div class="grow"><b>${esc(title)}</b><p>${esc(rule)}</p><span>${esc(example)}</span></div>${play(example)}</div>`).join('')}</details><p class="mut">Phone numbers can also be grouped in pairs; digit-by-digit is a safe beginner approach. Years normally use thousands; older years can also use hundreds. Postal codes use letter names and digits.</p><button class="pri" data-a="mode:listen">Listening practice</button> <button data-a="mode:speak">Speaking practice</button> <button data-a="mode:quiz">Quiz</button></section>`;
 }
 
-S.notesV=u=>{const n=u.notes; if(!n)return "";return (u.id==='a0-numbers'||u.id==='a1-numbers-20-to-1000'?numberLab(u):'')+`<section class="card study"><h2>Lesson summary</h2><p>${esc(n.summary)}</p>${n.extra.map(t=>`<p class="study-extra">${esc(t)}</p>`).join("")}<h2>Examples from this lesson</h2>${u.c.slice(0,4).map(c=>`<div class="row study-example"><div class="grow"><b>${esc(c.f)}</b><br><span class="mut">${esc(c.e)}</span>${c.p?`<br>${esc(c.p)}`:""}</div><button data-a="noteaudio:${esc(encodeURIComponent(c.f))}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button></div>`).join("")}<button class="pri" data-a="mode:cards">Start practice →</button></section><div class="study-kicker">Reference library</div><h2>Class notes & reference tables</h2><p class="mut">Search topics, open a reference, or hide answers to test your recall.</p><input class="srch ref-search" placeholder="Search notes and tables…" aria-label="Search references">${n.references.map(r=>`<details class="card study-ref"><summary>${esc(r.title==="Introduction"?r.source.replace(/\.docx$/i,"").replace(/[_-]/g," ").replace(/\(\d+\)/g,"").replace(/Bengali/gi,"").trim():r.title)}</summary><div class="ref-tools"><button type="button" class="ref-toggle" aria-pressed="false">Recall mode</button></div>${r.items.map(b=>b.kind==="table"?`<div class="study-table"><table>${b.rows.map((row,i)=>`<tr tabindex="0">${row.map((cell,j)=>`<${i?"td":"th"} class="${i&&j>0?"ref-answer":""}">${esc(cell).replace(/\n/g,"<br>")}${i&&j===0&&cell.trim()?`<button class="audio-icon audio-play ref-play" data-a="noteaudio:${esc(encodeURIComponent(cell))}" title="Read first column using French voice" aria-label="Listen"></button>`:""}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table></div>`:b.kind==="heading"?`<h3>${esc(b.text)}</h3>`:`<p>${esc(b.text)}</p>`).join("")}</details>`).join("")}<button class="pri" data-a="mode:cards">Continue to practice →</button>`};
+S.notesV=u=>{const n=u.notes;if(!n)return "";return `<h2>Class notes & reference tables</h2><p>${esc(n.summary||"")}</p>${(n.extra||[]).map(t=>`<p>${esc(t)}</p>`).join("")}<p class="mut">Search topics, open a reference, or hide answers to test your recall.</p><input class="srch ref-search" placeholder="Search notes and tables…" aria-label="Search references">${n.references.map(r=>`<details class="card study-ref"><summary>${esc(r.title==="Introduction"?r.source.replace(/\.docx$/i,"").replace(/[_-]/g," ").replace(/\(\d+\)/g,"").replace(/Bengali/gi,"").trim():r.title)}</summary><div class="ref-tools"><button type="button" class="ref-toggle" aria-pressed="false">Recall mode</button></div>${r.items.map(b=>b.kind==="table"?`<div class="study-table"><table>${b.rows.map((row,i)=>`<tr tabindex="0">${row.map((cell,j)=>`<${i?"td":"th"} class="${i&&j>0?"ref-answer":""}">${esc(cell).replace(/\n/g,"<br>")}${i&&j===0&&cell.trim()?`<button class="audio-icon audio-play ref-play" data-a="noteaudio:${esc(encodeURIComponent(cell))}" title="Read first column using French voice" aria-label="Listen"></button>`:""}</${i?"td":"th"}>`).join("")}</tr>`).join("")}</table></div>`:b.kind==="heading"?`<h3>${esc(b.text)}</h3>`:`<p>${esc(b.text)}</p>`).join("")}</details>`).join("")}`};
 
 S.cardsV=u=>{const c=u.c[S.i];return `<p class="mut">${S.i+1} of ${u.c.length}</p><div class="card" data-a="flip" tabindex="0" style="cursor:pointer">${S.cd==="ef"?`<div class="fr" style="font-size:24px">${c.e}</div>`:`<div class="fr">${c.f}</div>`}${S.flip?(S.cd==="ef"?`<div class="fr">${c.f}</div>`:"")+`<div class="pron">${c.p||""}</div>`+(S.cd==="ef"?"":`<p>${c.e}</p>`)+(c.n?`<p class="mut">${c.n}</p>`:""):`<p class="mut">Tap to reveal</p>`}</div><div class="row"><button data-a="say" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button><button data-a="slow" class="audio-icon audio-slow" title="Play slowly" aria-label="Play slowly"></button><button data-a="cdir">${S.cd==="ef"?"English first":"French first"}</button><span class="grow"></span><button data-a="again">Again</button><button class="pri" data-a="know">Got it</button></div>`};
 S.quizV=u=>{
@@ -307,10 +306,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
 
 const shellGroups=[['My learning',[['today','Today'],['learn','Lessons'],['vocab','Vocabulary'],['basic','Basics']]],['Practice lab',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['pronunciation','Pronunciation'],['workbook','Workbook'],['readiness','Readiness check']]],['AI coaching',[['chat','Camille AI'],['partner','Speaking partner'],['adaptive','Adaptive & Weak Areas']]],['My progress',[['prog','Level mastery']]]];
-let lastLesson=0,coachOpen=true;try{lastLesson=Number(localStorage.getItem('parlons-resume-v143'))||0;coachOpen=localStorage.getItem('parlons-coach-v143')!=='closed'}catch{};if(!U[lastLesson])lastLesson=0;
+let lastLesson=-1,coachOpen=true;try{const savedLesson=localStorage.getItem('parlons-resume-v143');lastLesson=savedLesson===null?-1:Number(savedLesson);coachOpen=localStorage.getItem('parlons-coach-v143')!=='closed'}catch{};if(!U[lastLesson])lastLesson=-1;
 const shellButton=(id,label)=>`<button data-a="tab:${id}" ${(S.tab===id||(id==='adaptive'&&S.tab==='weak')||(id==='today'&&S.tab==='studio')||(id==='vocab'&&S.tab==='wordbook'))?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
 let resumeByLevel={};try{resumeByLevel=JSON.parse(localStorage.getItem('parlons-resume-by-level-v154')||'{}')}catch{}
-function resumeIndex(){const i=resumeByLevel[studyLevel];return U[i]?.lv===studyLevel?i:U[lastLesson]?.lv===studyLevel?lastLesson:U.findIndex(u=>u.lv===studyLevel)}
+function resumeIndex(){const i=resumeByLevel[studyLevel];return U[i]?.lv===studyLevel?i:U[lastLesson]?.lv===studyLevel?lastLesson:(academyCourse(U,studyLevel)[0]?.lessons[0]?.i??U.findIndex(u=>u.lv===studyLevel))}
 function todayV(){const u=U[resumeIndex()];return `<h1>Bonjour !</h1>${guided.view()}<details class="card"><summary>Independent daily plan & level overview</summary>${levelPath.dashboard()}</details><section class="resume-card"><div class="page-kicker">CONTINUE LEARNING · ${esc(u.lv)}</div><h2>${esc(u.n)}</h2><p>${esc(u.d)}</p><button class="pri" data-a="resume143">Resume lesson</button></section><section class="card"><h2>Revision</h2><div class="row"><button data-a="tab:adaptive">Due review · ${adaptive.due(studyLevel)}</button><button data-a="tab:weak">Weak Areas · ${weak.count(studyLevel)}</button><button data-a="tab:wordbook">Saved words</button><button data-a="tab:basic">Basics · listen &amp; speak</button><button data-a="tab:reading">Reading &amp; Listening</button><button data-a="tab:questions">Everyday questions</button></div></section>`;}
 function reviewV(){return `<div class="tabs"><button data-a="tab:adaptive" class="${S.tab==='adaptive'?'on':''}">Adaptive practice</button><button data-a="tab:weak" class="${S.tab==='weak'?'on':''}">Weak areas</button></div>`+(S.tab==='weak'?weak.view():adaptive.view())}
 let fdCoachOpen=false;
@@ -324,7 +323,7 @@ function render(){
   if(lastRenderedTab==="basic"&&S.tab!=="basic")basics.leave();
   if(lastRenderedTab==="questions"&&S.tab!=="questions"){conversationQuestions.leave();cancelPartnerMic()}
   lastRenderedTab=S.tab;
-  app.innerHTML=`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div><details class="workspace-settings"><summary>Audio & text settings</summary>${speedBar()}<div class="vm-settings">${mastery.settings()}</div></details>`+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():S.tab==="partner"?(guided?.hasConversation()?'<section class="card"><b>Guided conversation · today’s lesson</b> <button data-a="tab:today">Return to today’s session</button></section>':'')+partner.view():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?levelPronunciation()+sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="chat"?chatV():S.tab==="vocab"?`<div class="lab-banner">LEARN WORDS · Explore, practise and revise</div>${mastery.vocab()}`:S.tab==="sentences"?`<div class="lab-banner">BUILD CONFIDENCE · Rules, construction and speaking</div>${sentenceLab.view()}`:S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+reading.progress(studyLevel)+conversationQuestions.progress()+(studyLevel==="A0"?basics.progress():"")+`<details class="card path-legacy"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
+  app.innerHTML=`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div><details class="workspace-settings"><summary>Audio & text settings</summary>${speedBar()}<div class="vm-settings">${mastery.settings()}</div></details>`+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():S.tab==="partner"?(guided?.hasConversation()?'<section class="card"><b>Guided conversation · today’s lesson</b> <button data-a="tab:today">Return to today’s session</button></section>':'')+partner.view():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?levelPronunciation()+sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="chat"?chatV():S.tab==="vocab"?`<div class="lab-banner">LEARN WORDS · Explore, practise and revise</div>${mastery.vocab()}`:S.tab==="sentences"?`<div class="lab-banner">BUILD CONFIDENCE · Rules, construction and speaking</div>${sentenceLab.view()}`:S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+reading.progress(studyLevel)+conversationQuestions.progress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+(studyLevel==="A0"?basics.progress():"")+`<details class="card path-legacy"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
   if(S.tab==="workbook")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();
 }
 
@@ -386,12 +385,14 @@ function changeStudyLevel(l,{initial=false,renderNow=true}={}){
 /* events */
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const[a,v]=b.dataset.a.split(/:(.*)/s),u=S.u!==null?U[S.u]:null,c=u&&u.c[(S.m==="speak"?S.sp:S.i)%u.c.length];
-  if(a==="pathlevel"){changeStudyLevel(v);return}
+  if(a==="pathlevel"){academy.resetQuiz();changeStudyLevel(v);return}
+  if(a.startsWith("academy")&&a!=="academylink"&&academy.handle(a,v))return;
+  if(a==="academylink"){const dest=U[Number(v)];if(!dest)return;if(dest.lv!==studyLevel&&!changeStudyLevel(dest.lv,{renderNow:false}))return;document.querySelector('#mobile-more').hidden=true;S.tab="learn";S.sn=null;S.pt=null;S.u=Number(v);lastLesson=S.u;resumeByLevel[dest.lv]=S.u;try{localStorage.setItem("parlons-resume-by-level-v154",JSON.stringify(resumeByLevel));localStorage.setItem("parlons-resume-v143",String(lastLesson))}catch{}S.m="notes";S.i=0;S.sp=0;S.flip=false;S.q=S.ls=S.bd=S.dr=null;S.score=null;S.fb="";academy.resetQuiz();render();return}
   if(a==="micpartner"){partner.listen();return}
   if(a==="mapverb"){mapState.verb=Number(v);render();return}
   if(a==="lessonTutor"){if(S.busy)return;S.lessonContext=u;S.lvl=u.lv;S.vw="";S.tab="chat";S.sc="Teach current lesson";S.draft="";openChat(["Bonjour ! On va pratiquer.","(Hello! We are going to practise "+u.n+".)"]);return}
   if(a==="noteaudio"||a==="pathslowaudio"){say(decodeURIComponent(v),a==="pathslowaudio"?.55:undefined);return}
-  if(a==="resume143"){S.tab="learn";document.querySelector('#mobile-more').hidden=true;document.querySelector(`[data-a="open:${lastLesson}"]`)?.blur();S.u=resumeIndex();S.m=U[S.u].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.ls=S.bd=S.dr=null;render();return}
+  if(a==="resume143"){S.tab="learn";document.querySelector('#mobile-more').hidden=true;document.querySelector(`[data-a="open:${lastLesson}"]`)?.blur();S.u=resumeIndex();S.m=academy.restore(U[S.u]);academy.resetQuiz();S.i=0;S.flip=false;S.q=null;S.sp=0;S.ls=S.bd=S.dr=null;render();return}
   if(a==="coach143"&&u){S.lessonContext=u;S.lvl=u.lv;S.tab="chat";S.sc="Teach current lesson";S.draft=v;openChat(["Bonjour !", "Let's practise "+u.n]);if(SM)send(v);return}
   if(a==="qrpractice"){S.tab="sentences";S.u=null;sentenceLab.openPractice();}
   else if(a==="qrreview"){S.tab="sentences";S.u=null;sentenceLab.openReview();}
@@ -422,7 +423,7 @@ document.addEventListener("click",e=>{
   else if(a==="msmic"){mic(t=>msCheck(t))}
   else if(a==="msans"){const s=S.ms,pool=msPool(s.lv),c=pool[s.i%pool.length];if(s.p===null){s.p=+v;if(s.options[+v]===c.e){act("lis");s.feedback="Correct meaning."}}}
   else if(a==="msnext"){msNext();render();if(S.ms.mode==="listen"){const c=msPool(S.ms.lv)[S.ms.i%msPool(S.ms.lv).length];if(c)say(c.f)}return}
-  else if(a==="open"){S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;lastLesson=S.u;resumeByLevel[U[S.u].lv]=S.u;try{localStorage.setItem("parlons-resume-by-level-v154",JSON.stringify(resumeByLevel));localStorage.setItem("parlons-resume-v143",String(lastLesson))}catch{};S.m=U[S.u].notes?"notes":"cards";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
+  else if(a==="open"){if(!U[+v])return;if(U[+v].lv!==studyLevel&&!changeStudyLevel(U[+v].lv,{renderNow:false}))return;S.tab="learn";S.sn=null;academy.resetQuiz();S.pt=null;S.ls=S.bd=S.dr=null;S.u=+v;lastLesson=S.u;resumeByLevel[U[S.u].lv]=S.u;try{localStorage.setItem("parlons-resume-by-level-v154",JSON.stringify(resumeByLevel));localStorage.setItem("parlons-resume-v143",String(lastLesson))}catch{};S.m="notes";S.i=0;S.flip=false;S.q=null;S.sp=0;S.score=null;S.fb=""}
   else if(a==="pt"){const ix=[...new Set(Array.from({length:14},(_,k)=>1+Math.round(k*(U.length-2)/13)))],L=ix.map(k=>{const c=shuf(U[k].c)[0];return{c,u:k,ok:false,o:shuf([c.e,...shuf(ALL.filter(x=>x.e!==c.e)).slice(0,3).map(x=>x.e)])}});S.pt={L,i:0,s:0,p:null}}
   else if(a==="pta"){const p=S.pt,it=p.L[p.i];if(p.p===null){p.p=+v;if(it.o[+v]===it.c.e){p.s++;it.ok=true}}}
   else if(a==="ptn"){S.pt.i++;S.pt.p=null}
@@ -482,8 +483,8 @@ document.addEventListener("click",e=>{
   else if(a==="mic3"){mic(t=>{const i=$("#dtyped");if(i&&S.dr&&S.dr.r===null){dAns(U[S.u],t);render()}});return}
   else if(a==="dsay"){const[s,a2]=u.g[S.dr.i%u.g.length];say(s.replace("____",a2).replace(/\(.*?\)/g,""));return}
   else if(a==="dnext"){S.dr.i++;S.dr.r=null;S.dr.o=null;S.dr.pk=null}
-  else if(a==="back")S.u=null;
-  else if(a==="mode"){S.m=v;S.q=null;S.score=null;S.fb="";S.flip=false;S.ls=S.bd=S.dr=null;if(v==="listen"){render();say(S.ls.L[0].c.f);return}}
+  else if(a==="back"){academy.resetQuiz();S.u=null;}
+  else if(a==="mode"){academy.resetQuiz();S.m=v;S.q=null;S.score=null;S.fb="";S.flip=false;S.ls=S.bd=S.dr=null;if(v==="listen"){render();say(S.ls.L[0].c.f);return}}
   else if(a==="flip")S.flip=!S.flip;
   else if(a==="cdir"){S.cd=S.cd==="ef"?"fe":"ef";S.flip=false}
   else if(a==="smode"){S.sm=S.sm==="recall"?"repeat":"recall";S.score=null;S.fb="";S.heard=""}
@@ -515,7 +516,7 @@ const FSTYPES=[{description:"Parlons progress",accept:{"application/json":[".jso
 const fsStamp=()=>{try{return localStorage.getItem("parlons_ts")||""}catch(e){return ""}};
 const fsStampNow=()=>{try{localStorage.setItem("parlons_ts",new Date().toISOString())}catch(e){}};
 const hasLocal=()=>K.size>0||Object.keys(P.srs).length>0||Object.keys(P.log).length>0||P.tests.length>0;
-const fsData=()=>JSON.stringify({app:"parlons",version:1,saved:fsStamp()||new Date().toISOString(),known:[...K],progress:P},null,2);
+const fsData=()=>JSON.stringify({app:"parlons",version:1,saved:fsStamp()||new Date().toISOString(),known:[...K],progress:P,academy:academy.exportData()},null,2);
 const idbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open("parlons-fs",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbDo(mode,fn){try{const d=await idbOpen();return await new Promise((res,rej)=>{const t=d.transaction("h",mode),r=fn(t.objectStore("h"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}catch(e){return null}}
 function fsDirty(){if(FS.quiet)return;fsStampNow();if(!FS.h||FS.st!=="ready")return;FS.pend=true;clearTimeout(FS.t);FS.t=setTimeout(fsWrite,1500)}
@@ -525,10 +526,10 @@ function fsParse(txt){
   if(!d||d.app!=="parlons"||!Array.isArray(d.known)||!d.progress||typeof d.progress!=="object")throw new Error("bad file");
   const o=Object.assign({srs:{},log:{},tests:[],dlg:{}},d.progress),isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
   if(!isO(o.srs))o.srs={};if(!isO(o.log))o.log={};if(!isO(o.dlg))o.dlg={};if(!Array.isArray(o.tests))o.tests=[];
-  return{saved:typeof d.saved==="string"?d.saved:"",K:new Set(d.known.filter(x=>typeof x==="string")),P:o};
+  return{saved:typeof d.saved==="string"?d.saved:"",K:new Set(d.known.filter(x=>typeof x==="string")),P:o,academy:d.academy};
 }
 function fsApply(d){
-  FS.quiet=true;K=d.K;P=d.P;save();savep();FS.quiet=false;
+  FS.quiet=true;K=d.K;P=d.P;if(d.academy)academy.importData(d.academy);save();savep();FS.quiet=false;
   try{localStorage.setItem("parlons_ts",d.saved||new Date().toISOString())}catch(e){}
   render();
 }
@@ -678,6 +679,7 @@ if("speechSynthesis" in window)speechSynthesis.getVoices();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const weak=installWeak({esc,say,render,toast,getLevel:()=>studyLevel,onEvidence:r=>levelPath?.record(r)});
 window.addEventListener("message",e=>{if(e.origin===location.origin&&e.source===practiceFrame.contentWindow&&e.data?.type==="parlons-weak")weak.record({...e.data.item,level:"A1"})});
+const academy=installAcademy({U,esc,getKnown:()=>K,storage:localStorage,weak,act,toast,render,getUnit:()=>S.u==null?null:U[S.u],getMode:()=>S.m,isActive:()=>S.tab==="learn"&&S.u!==null,onSave:fsDirty});
 const adaptive=installAdaptive({U,S,esc,say,render,norm,P,CM,VOC,weak,onLevelChange:changeStudyLevel});
 CONTENT.queueWord=adaptive.queueWord;
 const sentenceLab=installSentenceLab({U,esc,say,render,toast,weak,act,mic,legacy:msV,lessonDrills:()=>mastery.questions(),ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error("Open an AI-enabled Claude Artifact and grant access");const r=await SM("Study level "+studyLevel+". Use appropriate difficulty and English guidance. "+prompt,{modelTier:"quick",cache:false});if(typeof r?.text!=="string"||!r.text.trim())throw Error("Empty Claude response");return r.text;}});
