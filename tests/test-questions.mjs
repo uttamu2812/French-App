@@ -27,6 +27,7 @@ const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error
 lab=installQuestions(opts);markup=lab.view();
 const click=async a=>{for(const h of events.click)await h({target:{closest:s=>s==='[data-cq]'?({dataset:{cq:a}}):null}})};
 const input=(id,value)=>events.input.forEach(h=>h({target:{id,value}}));const change=(id,value)=>events.change.forEach(h=>h({target:{id,value}})); 
+assert.match(markup,/Daily question workout/);await click('mode:bank');
 assert.match(markup,/160 question intents/);assert.match(markup,/Same meaning, different question styles \(3\)/);assert.match(markup,/Vous vous appelez comment/);assert.match(markup,/Comment est-ce que vous vous appelez/);assert.match(markup,/Comment vous appelez-vous/);assert.doesNotMatch(markup,/Tu t’appelles comment/);
 await click('slow:name:inversion');assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,first.styles.inversion);spoken.at(-1).end();assert.equal(lab.stats().heard,0);
 await click('display:legacy');assert.match(markup,/Tu t’appelles comment/);

@@ -70,4 +70,11 @@ if(parent===window){
  const button=document.createElement('button');button.id='dictionary-toggle';button.textContent='Dictionary';button.setAttribute('aria-pressed','false');document.querySelector('.toolbar').append(button);
  installDictionary({dictionary:await r.json(),say:(text,rate)=>speak(text,rate===.55),toast:message=>{document.getElementById('stats').textContent=message}});
  }}
+</script><script>
+if(parent!==window){
+ document.body.classList.add('workbook-embedded');
+ const report=()=>{const footer=document.querySelector('main');if(!footer)return;const height=Math.ceil(footer.getBoundingClientRect().bottom+window.scrollY+18);parent.postMessage({type:'parlons-workbook-height',height},'*')};
+ if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(report);ro.observe(document.querySelector('main'));ro.observe(document.querySelector('header'))}
+ window.addEventListener('load',report);window.addEventListener('resize',report);report();
+}
 </script></body></html>

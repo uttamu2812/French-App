@@ -1,3 +1,4 @@
+import {enrichCognateVocabulary} from "./modules/cognate-data.js";
 import {installAcademy,academyCourse} from "./modules/academy.js";
 import {installQuestions} from "./modules/questions.js";
 import {installBasics} from "./modules/basics.js";
@@ -34,6 +35,7 @@ async function startApp(){
   }catch(error){console.warn("Unable to load A1+ exercises",error)}
 try{const r=await fetch("data/dictionary.json");if(r.ok)CONTENT.dictionary=await r.json()}catch(e){console.warn("Dictionary unavailable",e)}
 let READING_DATA=null;try{const readingResponse=await fetch("data/reading.json");if(readingResponse.ok)READING_DATA=await readingResponse.json()}catch{}
+const cognateMetadata=enrichCognateVocabulary(CONTENT);
 const LVN=CONTENT.levels;
 const U=CONTENT.lessons.map(lesson=>({
   guide:lesson.guide,notes:lesson.studyNotes,id:lesson.id,n:lesson.title,d:lesson.description,lv:lesson.level,
@@ -62,7 +64,7 @@ function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length,d=Array.from({
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 
 const TY=CONTENT.vocabularyTypes;
-const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type,p:word.pronunciation||""}));
+const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type,p:word.pronunciation||"",cognate:cognateMetadata.get(word.id)}));
 const CM=new Map();ALL.forEach(card=>CM.set(card.id,card));VOC.forEach(word=>CM.set(word.id,{id:word.id,f:word.fr,e:word.en}));
 let P={srs:{},log:{},tests:[],dlg:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("parlons2")||"{}"))}catch(e){}
 const savep=()=>{try{localStorage.setItem("parlons2",JSON.stringify(P))}catch(e){}fsDirty()};
@@ -297,23 +299,24 @@ function qsReset(){
   S.qs.picked=null;S.qs.answer="";S.qs.pickedWords=[];S.qs.result=null;S.qs.match=null;
 }
 function chatV(){
-  if(!S.sc)return `<h1>AI Tutor · Camille</h1><p class="mut">Claude only · Teaching, text and voice practice. Open inside a Claude AI-enabled Artifact and grant AI access. Microphone transcripts are not pronunciation scores.</p><p role="status">${SM?"Claude AI available":"Claude AI not connected — local lessons remain available"}</p><button data-a="aiconnect">Connect Claude AI</button><button data-a="tab:partner">Open virtual speaking partner</button>`+SC.map(s=>`<button class="unit" data-a="sc:${esc(s)}"><h2>${s}</h2></button>`).join("");
-  return `<div class="row"><button data-a="leave" ${S.busy?"disabled":""}>Change situation</button><span class="mut">${esc(S.sc)}</span></div><label><input type="checkbox" id="tutor-auto" ${S.autoSpeak!==false?"checked":""}> Read French replies aloud</label><p class="mut">Review microphone text before sending.</p><div id="log"></div><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2" ${S.busy?"disabled":""} class="audio-icon audio-mic" title="Speak" aria-label="Speak"></button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div>`;
+  if(!S.sc)return `<h1>AI Tutor · Camille</h1><p class="mut">Claude only · Teaching, text and voice practice. Open inside a Claude AI-enabled Artifact and grant AI access. Microphone transcripts are not pronunciation scores.</p><p role="status">${SM?"Claude AI available":"Claude AI not connected — local lessons remain available"}</p><div class="row tutor-connect"><button class="pri" data-a="aiconnect">Connect Claude AI</button><button data-a="tab:partner">Open virtual speaking partner</button></div><section class="card tutor-scenarios"><h2>Choose a situation</h2><div class="tutor-grid">${SC.filter(t=>!['TEF information request','TCF expressing an opinion','Grammar and vocabulary lesson','Sentence correction','Listening practice','Assessment','Practise weak areas','Build sentences','Teach current lesson'].includes(t)).map(t=>`<button data-a="sc:${esc(t)}">${esc(t)}</button>`).join('')}</div><details data-ui-section="tutor-advanced"><summary>Teaching, correction &amp; exam preparation</summary><div class="tutor-grid">${SC.filter(t=>['TEF information request','TCF expressing an opinion','Grammar and vocabulary lesson','Sentence correction','Listening practice','Assessment','Practise weak areas','Build sentences','Teach current lesson'].includes(t)).map(t=>`<button data-a="sc:${esc(t)}">${esc(t)}</button>`).join('')}</div></details></section>`;
+  return `<div class="row"><button data-a="leave" ${S.busy?"disabled":""}>Change situation</button><span class="mut">${esc(S.sc)}</span></div><label><input type="checkbox" id="tutor-auto" ${S.autoSpeak!==false?"checked":""}> Read French replies aloud</label><p class="mut">Review microphone text before sending.</p><div id="log" role="log" aria-label="Camille conversation history"></div><section class="card tutor-reply"><textarea id="inp" rows="2" placeholder="Reply in French, or in English if you are stuck">${esc(S.draft)}</textarea><div class="row" style="margin-top:8px"><button data-a="mic2" ${S.busy?"disabled":""} class="audio-icon audio-mic" title="Speak" aria-label="Speak"></button><span class="grow"></span><button class="pri" data-a="send" ${S.busy?"disabled":""}>Send</button></div></section>`;
 }
 function log(){const l=$("#log");if(!l)return;l.innerHTML=S.msgs.map((m,i)=>m.h?"":`<div class="msg ${m.r}">${m.t.split("\n").filter(x=>x.trim()).map(x=>`<p class="${/^correction/i.test(x)?"cor":/^\(/.test(x)?"tr":""}">${esc(x)}</p>`).join("")}${m.r==="a"?`<button data-a="sayi:${i}" class="audio-icon audio-play" title="Listen" aria-label="Listen"></button>`:""}</div>`).join("")+(S.busy&&!S.msgs.at(-1)?.t?'<p class="mut">Thinking…</p>':"")}
 document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return;const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.study-ref').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(q&&!d.hidden)d.open=true;d.querySelectorAll('tr').forEach((r,i)=>r.hidden=!!q&&i>0&&!r.textContent.toLowerCase().includes(q)&&!d.querySelector('summary').textContent.toLowerCase().includes(q));});});
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
+window.addEventListener('message',e=>{if(e.source===practiceFrame.contentWindow&&e.data?.type==='parlons-workbook-height'&&Number.isFinite(e.data.height)){const h=Math.ceil(e.data.height);if(h>=120&&h<=200000)practiceFrame.style.height=h+'px'}});
 
 // V17.3: one navigation model for desktop, mobile and route aliases.
 const shellGroups=[
  ['today','Today',[['today','Today']]],
- ['learn','Learn',[['basic','Basics'],['learn','Lessons'],['vocab','Vocabulary']]],
- ['practice','Practice lab',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['pronunciation','Pronunciation'],['workbook','Workbook']]],
- ['ai','AI coaching',[['chat','Camille AI']]],
- ['progress','My progress',[['prog','Level mastery'],['adaptive','Review & Weak Areas'],['readiness','Readiness check']]]
+ ['learn','Learn',[['basic','Basics'],['learn','Lessons'],['vocab','Vocabulary'],['pronunciation','Pronunciation']]],
+ ['practice','Practice',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['workbook','Workbook']]],
+ ['ai','Camille AI',[['chat','Camille AI']]],
+ ['progress','My Progress',[['prog','My Progress']]]
 ];
-const shellAlias=t=>({studio:'today',wordbook:'vocab',partner:'chat',weak:'adaptive','foundations-verbs':'foundations'}[t]||t);
+const shellAlias=t=>({studio:'today',wordbook:'vocab',partner:'chat',weak:'prog',adaptive:'prog',readiness:'prog','foundations-verbs':'foundations'}[t]||t);
 const shellCategory=t=>shellGroups.find(g=>g[2].some(([id])=>id===shellAlias(t)))?.[0]||'today';
 const shellButton=(id,label)=>`<button type="button" data-a="tab:${id}" ${shellAlias(S.tab)===id?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
 let lastLesson=-1;try{const savedLesson=localStorage.getItem('parlons-resume-v143');lastLesson=savedLesson===null?-1:Number(savedLesson)}catch{};if(!U[lastLesson])lastLesson=-1;
@@ -322,17 +325,22 @@ function resumeIndex(){const i=resumeByLevel[studyLevel];return U[i]?.lv===study
 function todayV(){
  const u=U[resumeIndex()],due=adaptive.due(studyLevel),mistakes=weak.count(studyLevel);
  const shortcuts=[['tab:basic','Basics','Listen and repeat essentials'],['tab:reading','Listen & read','Passages and comprehension'],['qrpractice','Sentence recall','Speak, record and compare'],['tab:questions','Questions','Ask and answer everyday French'],['tab:foundations','Foundations','Recall verbs and grammar'],['tab:vocab','Vocabulary','Explore and practise words']];
- return `<header class="today-heading"><div><h1>Bonjour !</h1><p class="mut">Your daily French learning plan · ${studyLevel}</p></div><button data-a="tab:prog">View level progress <span aria-hidden="true">→</span></button></header>
+ return `<header class="today-heading"><div><h1>Bonjour !</h1><p class="mut">Your daily French practice</p></div><button class="subtle-link" data-a="tab:prog">View progress →</button></header>
  <div class="today-layout"><div class="today-session">${guided.view()}</div><div class="today-next">
- <section class="card today-resume"><div class="today-label">Continue your lessons</div><h2>${esc(u.n)}</h2><p class="mut">${esc(u.d)}</p><button class="pri" data-a="resume143">Resume lesson <span aria-hidden="true">→</span></button></section>
- <section class="card today-review"><h2>Review & strengthen</h2><button data-a="tab:adaptive"><span>Due for revision</span><strong>${due}</strong></button><button data-a="tab:weak"><span>Weak areas</span><strong>${mistakes}</strong></button><button data-a="tab:wordbook"><span>Personal wordbook</span><span aria-hidden="true">→</span></button></section></div></div>
- <section class="today-quick"><h2>Quick practice</h2><div class="today-shortcuts">${shortcuts.map(([action,title,desc])=>`<button data-a="${action}"><strong>${esc(title)}</strong><small>${esc(desc)}</small><span aria-hidden="true">→</span></button>`).join('')}</div></section>
- <details class="card today-extra"><summary>Independent daily plan &amp; level overview</summary>${levelPath.dashboard()}</details>`;
+ <section class="card today-resume"><h2>Continue a lesson</h2><strong>${esc(u.n)}</strong><p class="mut">${esc(u.d)}</p><button data-a="resume143">Resume lesson →</button></section>
+ <section class="card today-review"><h2>Review &amp; strengthen</h2><button data-a="tab:adaptive"><span>Due for revision</span><strong>${due}</strong></button><button data-a="tab:weak"><span>Weak areas</span><strong>${mistakes}</strong></button><button data-a="tab:wordbook"><span>Personal wordbook</span><span aria-hidden="true">→</span></button></section></div></div>
+ <details class="card today-quick" data-ui-section="today-independent"><summary>Choose an independent practice activity</summary><div class="today-shortcuts">${shortcuts.map(([action,title,desc])=>`<button data-a="${action}"><strong>${esc(title)}</strong><small>${esc(desc)}</small><span aria-hidden="true">→</span></button>`).join('')}</div></details>
+ <details class="card today-extra" data-ui-section="today-plan"><summary>Independent daily plan &amp; level overview</summary>${levelPath.dashboard()}</details>`;
+
 }
-function reviewV(){return `<div class="workspace-modebar" role="group" aria-label="Review tools"><button data-a="tab:adaptive" class="${S.tab==='adaptive'?'on':''}" aria-pressed="${S.tab==='adaptive'}">Adaptive practice</button><button data-a="tab:weak" class="${S.tab==='weak'?'on':''}" aria-pressed="${S.tab==='weak'}">Weak areas</button></div>`+(S.tab==='weak'?weak.view():adaptive.view())}
+function progressNav(){return '<div class="workspace-modebar progress-nav" role="navigation" aria-label="Progress workspace">'+[['prog','Overview'],['adaptive','Smart revision'],['weak','Weak areas'],['readiness','Readiness check']].map(([id,label])=>`<button data-a="tab:${id}" class="${S.tab===id?'on':''}" aria-current="${S.tab===id?'page':'false'}">${label}</button>`).join('')+'</div>'}
+function reviewV(){return S.tab==='weak'?weak.view():adaptive.view()}
 function aiWorkspace(){return `<div class="workspace-modebar" role="group" aria-label="Camille AI mode"><button data-a="tab:chat" class="${S.tab==='chat'?'on':''}" aria-pressed="${S.tab==='chat'}">AI tutor</button><button data-a="tab:partner" class="${S.tab==='partner'?'on':''}" aria-pressed="${S.tab==='partner'}">Speaking partner</button></div>`+(S.tab==='partner'?(guided?.hasConversation()?'<section class="card"><b>Guided conversation · today’s lesson</b> <button data-a="tab:today">Return to today’s session</button></section>':'')+partner.view():chatV())}
 let shellCoachOpen=false,shellSettingsOpen=false,mobileCategory=null;
-const shellCollapsed=new Set();
+const shellCollapsed=new Set(['learn','practice']);
+// Presentation-only, session-scoped disclosure state. Never write to study progress.
+const uiDisclosure=new Map();
+function restoreUIDisclosures(){document.querySelectorAll('details[data-ui-section]').forEach(d=>{const key=d.dataset.uiSection;if(uiDisclosure.has(key)&&d.open!==uiDisclosure.get(key))d.open=uiDisclosure.get(key)})}
 function shellPanels(){
  const c=$('#coach'),settings=$('#shell-settings');
  c.hidden=!shellCoachOpen;settings.hidden=!shellSettingsOpen;
@@ -357,20 +365,20 @@ function shellRender(){
  document.body.classList.toggle('lesson-workspace',lessonActive);
  document.body.classList.remove('foundations-active','coach-mobile-open');
  document.body.classList.add('unified-workspace');
- $('#desktop-nav').innerHTML=shellGroups.map(([id,label,items])=>id==='today'?'<div class="nav-today">'+shellButton('today','Today')+'</div>':`<details class="nav-group" data-shell-group="${id}" ${!shellCollapsed.has(id)||category===id?'open':''}><summary>${esc(label)}</summary><div class="nav-group-items">${items.map(([key,t])=>shellButton(key,t)).join('')}</div></details>`).join('');
+ $('#desktop-nav').innerHTML=shellGroups.map(([id,label,items])=>['today','ai','progress'].includes(id)?'<div class="nav-top-link">'+shellButton(items[0][0],items[0][1])+'</div>':`<details class="nav-group" data-shell-group="${id}" ${!shellCollapsed.has(id)||category===id?'open':''}><summary>${esc(label)}</summary><div class="nav-group-items">${items.map(([key,t])=>shellButton(key,t)).join('')}</div></details>`).join('');
  const u=lessonActive&&S.u!==null?U[S.u]:null,c=$('#coach');
  c.innerHTML=`<div class="shell-panel-title"><h2>Camille AI</h2><button id="coach-close" aria-label="Close Camille panel">×</button></div><p class="mut">${studyLevel} · ${u?esc(u.n):'Your French tutor'}</p>${u?['Explain simply','More examples','Common mistakes','Quiz me'].map(t=>`<button data-a="coach143:${t}">${t}</button>`).join(''):''}<button data-a="tab:chat">Open AI tutor</button><button data-a="tab:partner">Start conversation</button><hr><button data-a="tab:weak">Review weak areas</button>`;
  $('#coach-close').onclick=()=>{shellCoachOpen=false;shellPanels();$('#shell-coach').focus()};
  $('#shell-settings-content').innerHTML=speedBar()+'<div class="vm-settings">'+mastery.settings()+'</div>';
  shellPanels();
- document.querySelectorAll('#mobile-nav button').forEach(b=>{const current=b.dataset.category===category||(category==='today'&&b.dataset.a==='tab:today')||(category==='ai'&&b.dataset.a==='tab:chat');b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('#mobile-nav button').forEach(b=>{const current=b.dataset.category===category||(category==='today'&&b.dataset.a==='tab:today')||(category==='ai'&&b.dataset.a==='tab:chat')||(category==='progress'&&b.dataset.a==='tab:prog');b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 $('#shell-coach').onclick=()=>{shellCoachOpen=!shellCoachOpen;shellSettingsOpen=false;shellCloseMobile();shellPanels()};
 $('#shell-settings-toggle').onclick=()=>{shellSettingsOpen=!shellSettingsOpen;shellCoachOpen=false;shellCloseMobile();shellPanels()};
 $('#settings-close').onclick=()=>{shellSettingsOpen=false;shellPanels();$('#shell-settings-toggle').focus()};
 $('#shell-theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('parlons-theme-v143',r.dataset.theme)}catch{}};
 try{const t=localStorage.getItem('parlons-theme-v143');if(t)document.documentElement.dataset.theme=t}catch{};
-document.addEventListener('toggle',e=>{const g=e.target.dataset?.shellGroup;if(g){if(e.target.open)shellCollapsed.delete(g);else shellCollapsed.add(g)}},true);
+document.addEventListener('toggle',e=>{const key=e.target.dataset?.uiSection;if(key&&e.target.isConnected!==false)uiDisclosure.set(key,e.target.open);const g=e.target.dataset?.shellGroup;if(g){if(e.target.open)shellCollapsed.delete(g);else shellCollapsed.add(g)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shellCoachOpen){shellCoachOpen=false;shellPanels();$('#shell-coach').focus()}else if(shellSettingsOpen){shellSettingsOpen=false;shellPanels();$('#shell-settings-toggle').focus()}else if(mobileCategory){const key=mobileCategory;shellCloseMobile();document.querySelector('#mobile-nav [data-category="'+key+'"]')?.focus()}}});
 
 function render(){
@@ -382,8 +390,8 @@ function render(){
   if(lastRenderedTab==="basic"&&S.tab!=="basic")basics.leave();
   if(lastRenderedTab==="questions"&&S.tab!=="questions"){conversationQuestions.leave();cancelPartnerMic()}
   lastRenderedTab=S.tab;
-  app.innerHTML=(S.tab==="learn"?'<div class="academy-toolbar">':"")+(S.tab==="basic"?'<div class="path-topbar"><span><b>Shared Basics</b> · Independent of study level</span></div>':`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+(S.tab==="learn"?"</div>":"")+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():(S.tab==="partner"||S.tab==="chat")?aiWorkspace():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?levelPronunciation()+sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+reading.progress(studyLevel)+conversationQuestions.progress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`<details class="card path-legacy"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
-  if(S.tab==="workbook")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();
+  app.innerHTML=(S.tab==="learn"?'<div class="academy-toolbar">':"")+(S.tab==="basic"?'<div class="path-topbar"><span><b>Shared Basics</b> · Independent of study level</span></div>':`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+(S.tab==="learn"?"</div>":"")+(["prog","adaptive","weak","readiness"].includes(S.tab)?progressNav():"")+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():(S.tab==="partner"||S.tab==="chat")?aiWorkspace():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?'<h1>Pronunciation</h1>'+levelPronunciation()+'<details class="card sound-reference" data-ui-section="sound-reference" open><summary>Sound &amp; spelling reference and practice</summary>'+sndV()+'</details>':S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+`<details class="card progress-detail" data-ui-section="progress-modules"><summary>Progress by learning module</summary>`+reading.progress(studyLevel)+conversationQuestions.progress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`</details><details class="card path-legacy" data-ui-section="progress-backups"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
+  if(S.tab==="workbook")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();restoreUIDisclosures();
 }
 
 /* AI actions */

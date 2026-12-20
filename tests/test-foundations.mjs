@@ -46,6 +46,8 @@ const click=async(a,t)=>{await events.click[0]({target:{closest:()=>({dataset:{f
 const change=(id,value)=>events.change[0]({target:{id,value}});
 const input=value=>events.input[0]({target:{id:'fd-answer',value}});
 const submit=()=>events.submit[0]({target:{id:'fd-answer-form'},preventDefault(){}});
+assert.match(markup,/Active recall/);
+await click('learn');
 assert.match(markup,/Compare verb tenses/);
 assert.equal((markup.match(/<th scope="col">/g)||[]).length,7);
 assert.equal((markup.match(/<th scope="row">/g)||[]).length,9);
@@ -69,7 +71,7 @@ await click('practice');change('fd-person','elle');assert.match(markup,/Conjugat
 await click('retry');input('elle a allé');submit();assert.equal(weak.at(-1).ok,false);assert.equal(lab.stats().due,1);
 await click('review');assert.match(markup,/Due revision/);input('elle est allée');submit();assert.equal(lab.stats().due,0);
 for(const k of Object.keys(cats)){
- await click('cat:'+k);assert.match(markup,new RegExp(cats[k].title));
+ await click('cat:'+k);await click('learn');assert.match(markup,new RegExp(cats[k].title));
  const refRows=markup.match(/<article class="fd-ref-row">[^]*?<\/article>/g);
  assert.equal(refRows.length,cats[k].items.length);
  const batches=[...markup.matchAll(/data-fd="audio-batch" data-fd-text="([^"]*)"/g)].map(m=>JSON.parse(m[1].replaceAll('&quot;','"').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&#39;',"'")));
@@ -83,7 +85,7 @@ for(const k of Object.keys(cats)){
  for(let j=0;j<refRows.length;j++)assert.equal((refRows[j].match(/data-fd="audio"/g)||[]).length,cats[k].items[j].fr.split(/\s+\/\s+/).length+1);
  await click('practice');assert.match(markup,/Complete the sentence/);await click('skip');assert.equal(weak.at(-1).ok,false)
 }
-await click('cat:phrases');assert.match(markup,/113 of 113 phrases/);change('fd-phrase-topic','Shopping & dining');const shop=cats.phrases.items.filter(x=>x.topic==='Shopping & dining').length;assert.equal((markup.match(/class="fd-ref-row"/g)||[]).length,shop);
+await click('cat:phrases');await click('learn');assert.match(markup,/113 of 113 phrases/);change('fd-phrase-topic','Shopping & dining');const shop=cats.phrases.items.filter(x=>x.topic==='Shopping & dining').length;assert.equal((markup.match(/class="fd-ref-row"/g)||[]).length,shop);
 events.input[0]({target:{id:'fd-phrase-search',value:'sugar',selectionStart:5}});assert.match(markup,/1 of 113 phrases/);await click('clear-phrase-filter');
 await click('cat:verbs');await click('practice');change('fd-mode','choice');assert.match(markup,/fd-choices/);assert.match(markup,/fd-choice-row/);
 change('fd-mode','listen');assert.match(markup,/Dictation/);assert.ok(!markup.includes('fd-cue'));
