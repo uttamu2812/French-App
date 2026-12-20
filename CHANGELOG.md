@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.4 — Guided-first, Responsive Learning & English–French Cognates
+
+- Prioritize the daily guided session and focused listening/speaking activities. Keep full reference libraries, sentence tools and optional coaching controls available on demand.
+- Consolidate review, weak areas, readiness and module evidence inside My Progress; maintain existing routes and backups. Group Learn and Practice on desktop and mobile; keep one level selector, except shared Basics.
+- Improve compact bilingual reading, vocabulary and question layout, touch targets, overflow and pronunciation/reference navigation. Embed workbook with content-driven height, retain standalone view.
+- Add 392 classified English–French word entries in Vocabulary: 322 true and 70 false/partial friends, visible English-friendly sound hints, 115 bilingual examples, filters in Explore and Practice, and offline dictionary support. Reuse 232 existing vocabulary IDs; append 160 missing typed/phrase entries.
+- Preserve all existing canonical data files, 78 lesson IDs, original engines and local progress schema; add no AI provider. Add automated responsive Chromium checks (with screenshots as CI artifacts), and rebuild standalone HTML. [Validation](docs/validation/VALIDATION_V17_4.md).
+
 ## V17.3 — Unified Learning Experience
 
 - Full-width shared learning canvas, compact grouped/collapsible desktop navigation, five mobile categories with scoped menus, and one Camille entry with Tutor / Speaking partner modes.

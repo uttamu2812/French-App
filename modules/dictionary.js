@@ -98,13 +98,13 @@ export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,
  let active=false,dialog=null,context='',term='',generation=0;
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const button=document.querySelector('#dictionary-toggle');
- function setMode(on){active=!!on;button?.setAttribute('aria-pressed',String(active));button?.classList.toggle('on',active);document.body.classList.toggle('dictionary-mode',active);if(practiceFrame)practiceFrame.contentWindow?.postMessage({type:'parlons-dictionary-mode',active},'*');if(active)toast('Dictionary mode: click a French word. Turn it off to answer exercises.')}
+ function setMode(on){active=!!on;button?.setAttribute('aria-pressed',String(active));button?.classList.toggle('on',active);document.body.classList.toggle('dictionary-mode',active);if(practiceFrame)practiceFrame.contentWindow?.postMessage({type:'parlons-dictionary-mode',active},'*');if(active)toast('Dictionary mode: tap or click a French word. Turn it off to answer exercises.')}
  if(button){button.addEventListener('click',()=>{setMode(!active);if(active)show('','')});button.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey){e.preventDefault();show('','')}})}
  practiceFrame?.addEventListener('load',()=>practiceFrame.contentWindow?.postMessage({type:'parlons-dictionary-mode',active},'*'));
  function ensure(){
   if(dialog)return dialog;
   dialog=document.createElement('dialog');dialog.id='studio-dictionary';dialog.setAttribute('aria-labelledby','dictionary-heading');
-  dialog.innerHTML='<div class="dict-head"><h2 id="dictionary-heading">French dictionary</h2><button type="button" data-dict-close aria-label="Close dictionary">×</button></div><form id="dict-search"><label for="dict-query" class="mut">French word or phrase</label><div class="row"><input id="dict-query" type="search" maxlength="150" autocomplete="off" spellcheck="false"><button type="submit">Look up</button></div></form><section id="dict-result" aria-live="polite"></section><p class="mut dict-tip">Double-click text or enable Dictionary mode to look up words inside questions.</p>';
+  dialog.innerHTML='<div class="dict-head"><h2 id="dictionary-heading">French dictionary</h2><button type="button" data-dict-close aria-label="Close dictionary">×</button></div><form id="dict-search"><label for="dict-query" class="mut">French word or phrase</label><div class="row"><input id="dict-query" type="search" maxlength="150" autocomplete="off" spellcheck="false"><button type="submit">Look up</button></div></form><section id="dict-result" aria-live="polite"></section><p class="mut dict-tip">On a phone, enable Dictionary mode and tap a French word. On a computer, double-click it. Turn Dictionary mode off before answering exercises.</p>';
   document.body.append(dialog);dialog.querySelector('[data-dict-close]').onclick=()=>dialog.close();
   dialog.querySelector('form').onsubmit=e=>{e.preventDefault();show(dialog.querySelector('input').value,'')};
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
@@ -132,6 +132,7 @@ export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,
    const near=visiblePhrases(key,context);
    result.innerHTML='<div class="dict-word"><strong>'+escape(found.kind==='variant'?item.fr:key)+'</strong><button class="audio-icon audio-play" data-dict-play aria-label="Play French pronunciation" title="Listen"></button><button data-dict-slow title="Slow pronunciation">Slow</button></div>'+
     '<p class="dict-meaning">'+escape(item.en)+'</p>'+
+    (item.cognateLookalike?'<p class="mut"><strong>False / partial friend:</strong> '+escape(item.cognateLookalike)+' → '+escape(item.cognateMeaning||item.en)+(item.cognateNote?' · '+escape(item.cognateNote):'')+'</p>':'')+
     (item.base&&item.base!==key?'<p class="mut">Base form: '+escape(item.base)+'</p>':'')+
     (item.pron||item.ipa?'<p class="mut">'+escape(item.pron||'')+(item.ipa?' · IPA '+escape(item.ipa):'')+'</p>':'')+
     (found.kind==='variant'?'<p class="mut">Closest accented spelling; verify the intended word.</p>':found.kind==='parts'?'<p class="mut">Component meanings, not a literal sentence translation.</p>':found.kind==='ai'?'<p class="mut">Claude suggestion · cached on this device; verify if uncertain.</p>':'<p class="mut">'+escape(item.source||'Offline French dictionary')+'</p>')+

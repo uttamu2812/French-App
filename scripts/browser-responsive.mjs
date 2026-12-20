@@ -1,0 +1,111 @@
+/** Actual Chromium smoke checks. Run after installing Playwright and Chromium.
+ * Uses a fresh local browser context only; never requests a mic or Claude.
+ */
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+import assert from 'node:assert/strict';
+const root = resolve(import.meta.dirname, '..');
+const out = resolve(root, 'test-results/responsive');
+await mkdir(out, { recursive: true });
+const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webmanifest':'application/manifest+json', '.png':'image/png', '.svg':'image/svg+xml' };
+const server = createServer(async (req, res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+    if (!file.startsWith(root + sep)) throw Error('Invalid path');
+    const data = await readFile(file);
+    res.writeHead(200, {'Content-Type':types[extname(file)] || 'application/octet-stream'}).end(data);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+const url = 'http://127.0.0.1:' + server.address().port;
+const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
+const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', workbook:'practice', chat:null, prog:null };
+const failures = [], results = [];
+let browser;
+try {
+  browser = await chromium.launch({headless:true});
+  for (const [width,height] of sizes) {
+    const context = await browser.newContext({viewport:{width,height},hasTouch:width <= 900,serviceWorkers:'block'});
+    const page = await context.newPage();
+    page.setDefaultTimeout(5000);
+    page.on('pageerror', e => failures.push(width + ' JS: ' + e.message));
+    await page.goto(url);
+    await page.locator('#app h1').first().waitFor();
+    const navigate = async route => {
+      const group=routes[route];
+      const sel = '[data-a="tab:'+route+'"]';
+      if (width<=900) {
+        if (group) {
+          await page.locator('#mobile-nav [data-category="'+group+'"]').click();
+          await page.locator('#mobile-more '+sel).click();
+        } else await page.locator('#mobile-nav '+sel).click();
+      } else {
+        const item = page.locator('#desktop-nav '+sel);
+        if (!await item.isVisible()) await page.locator('#desktop-nav [data-shell-group="'+group+'"] > summary').click();
+        await item.click();
+      }
+      await page.locator('#app h1').first().waitFor({state:'visible'});
+    };
+    const inspect = async (label, screenshot=false) => {
+      const metrics=await page.evaluate(()=>({width:document.documentElement.clientWidth, scroll:document.documentElement.scrollWidth, title:document.querySelector('#app h1')?.textContent, mainWidth:document.querySelector('#app').getBoundingClientRect().width}));
+      results.push({viewport:width+'x'+height,view:label,...metrics});
+      if (metrics.scroll>metrics.width+2) failures.push(width+' '+label+': page horizontal overflow '+(metrics.scroll-metrics.width)+'px');
+      if (screenshot) await page.screenshot({path:resolve(out,width+'-'+label+'.png'),animations:'disabled'});
+    };
+    for (const route of Object.keys(routes)) {
+      try {
+        await navigate(route);
+        await inspect(route, [390,1440].includes(width));
+        if (route==='vocab') {
+          for (const kind of ['True friends','False friends']) {
+            await page.locator('#app [data-master="cognate:'+kind+'"]').click();
+            await page.locator('#app .vm-pron-hint').first().waitFor({state:'visible'});
+            await inspect(kind==='True friends'?'vocab-true-friends':'vocab-false-friends',[390,1440].includes(width));
+          }
+          await page.locator('#app [data-master="cognate:All"]').click();
+        }
+        if (route==='foundations') {
+          const compare=page.locator('#app [data-fd="learn"]');
+          if (await compare.count()) { await compare.click(); await inspect('foundations-compare', [390,1440].includes(width)); }
+        }
+        if (route==='learn') {
+          const lesson=page.locator('#app button[data-a^="open:"]').first();
+          if (await lesson.isVisible()) { await lesson.click(); await inspect('lesson', [390,1440].includes(width)); }
+        }
+        if (route==='prog') {
+          for (const sub of ['adaptive','weak','readiness']) {
+            await page.locator('.progress-nav [data-a="tab:'+sub+'"]').click();
+            await inspect(sub);
+          }
+        }
+        if (route==='chat') {
+          await page.locator('.workspace-modebar [data-a="tab:partner"]').click();
+          await inspect('partner', [390,1440].includes(width));
+        }
+      } catch (error) { failures.push(width+' '+route+': '+error.message.split('\n')[0]); }
+    }
+    try {
+      await navigate('today');
+      await page.locator('#shell-settings-toggle').click();
+      await page.locator('#shell-theme').click();
+      await page.locator('#settings-close').click();
+      await inspect('today-theme-alternate', [390,1440].includes(width));
+      await page.locator('#shell-coach').click();
+      await page.locator('#coach-close').click();
+      assert.equal(await page.locator('#coach').isVisible(),false);
+      await page.reload();
+      await page.locator('#app h1').first().waitFor();
+      await inspect('reload');
+    } catch (error) { failures.push(width+' settings/theme: '+error.message.split('\n')[0]); }
+    await context.close();
+  }
+} finally {
+  await browser?.close();
+  await new Promise(ok=>server.close(ok));
+  await writeFile(resolve(out,'results.json'),JSON.stringify({results,failures},null,2));
+}
+console.log(JSON.stringify({viewChecks:results.length, failures},null,2));
+assert.deepEqual(failures, [], 'Responsive/browser smoke checks failed; see test-results/responsive');

@@ -53,3 +53,9 @@ The key `parlons-basic-v1` is retained. Its version-2 object migrates the old ca
 ## V17.3 workspace consolidation
 
 Presentation only: existing route aliases (including partner, weak, wordbook and studio) continue to resolve. All storage keys, progress evidence, guided-plan dates and recording retention are unchanged. The former persisted coach-open preference is retained in storage but is no longer read; panels start closed without reserving layout space. Settings still use the existing global audio rate, vocabulary font and theme keys. Backup shortcuts point to existing module exports; there is no new unified backup schema.
+
+## V17.4
+
+Presentation consolidation and additive cognate metadata: no existing content IDs, canonical data files, storage keys, stored learning evidence, recording retention or export/import schemas are migrated. Temporary disclosure state is in memory. Progress subviews continue to read the original stores; independent module backups remain independent. No AI provider or audio upload configuration is added.
+
+392 cognate records reuse 232 old vocabulary IDs and append 160 deterministic new IDs at startup. The recommendation level is used by cognate practice, not by historical evidence or original vocabulary browsing. Existing `parlons-v142` records and favorites remain keyed by the same IDs; an existing French form remains accepted as a practice answer. The base dictionary keys/meanings/IPA are retained; 376 additional exact entries and supporting example forms are available in memory, offline. No new storage schema or AI dependency.

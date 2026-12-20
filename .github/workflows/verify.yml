@@ -19,3 +19,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm test
+  responsive-browser:
+    # Keep the OS compatible with the pinned browser-test runtime.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser-responsive.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parlons-responsive-validation
+          path: test-results/responsive/
+          if-no-files-found: warn

@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.3 — Unified Learning Experience (Claude-only)**
+**Current learning release: V17.4 — Guided-first, Responsive Learning (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,20 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Guided-first, responsive learning (V17.4)
+
+- **Today:** one clear 30-minute guided-session entry or resume, followed by the current lesson, review counts and optional independent learning.
+- **Learn:** shared Basics begins with one focused audio item and an eight-entry playback batch; the complete category and full playback remain available. Lessons retain all five stages. Vocabulary uses a compact bilingual layout with details on demand.
+- **Practice:** Foundations starts with active recall; compare six tenses or browse any foundation reference at any time. Sentences offers Quick Review and Recall first; advanced tools stay under More sentence learning tools. Questions begins with the daily workout; question bank, conversation and formation remain accessible. Reading, Pronunciation and the embedded workbook retain their exercises and media controls.
+- **Camille and Progress:** the AI-only conversation engine remains unchanged, with options on demand. My Progress unifies the original overview, revision, weak areas and readiness views; module-specific backups remain available in the overview.
+- **Mobile:** five bottom destinations, category-specific menus, touch-sized controls, wrap-safe bilingual content, horizontally scrollable tense comparisons, stacked question styles, sticky reading controls and support for safe areas. All learning content, stable IDs, schemas and audio/AI engines are retained.
+
+See [V17.4 validation](docs/validation/VALIDATION_V17_4.md) for automated checks and remaining manual verification. Responsive Chromium smoke tests and screenshots run in the PR's GitHub Actions workflow.
+
+### English–French cognates — Vocabulary Mastery (V17.4)
+
+Open **Learn → Vocabulary**, then choose **All words**, **True friends**, or **False friends**. True friends share a recognisable form and meaning; false/partial friends need caution because their English lookalike has a different or narrower meaning. The 392 curated records (322 true, 70 false/partial) include English-friendly pronunciation hints, connected normal/slow French audio, and 115 bilingual examples. All 70 false/partial friends include a contrast and a contextual example. Search French, the correct English meaning, or a misleading English lookalike. Use the same filters in Practice, and keep existing favorites, Wordbook, collections and Weak Areas. Cognate filters use recommended A0–B1 learning difficulty; original vocabulary records and level/ID remain intact. At A0 there are 96 true and 19 false/partial friends. The hints are approximate: read ü as French u, eu as a rounded vowel, zh like the sound in vision; nasal vowels do not have a separate pronounced n. Always listen to the fr-CA model. Other vocabulary still uses its existing pronunciation/IPA where available.
 
 ### Unified learning workspace (V17.3)
 
