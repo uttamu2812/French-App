@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v17-4-guided-cognates";
+const CACHE_VERSION = "v17-5-basics-academy";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
@@ -10,6 +10,7 @@ const APP_FILES = [
   "./modules/guided.js",
   "./modules/reading.js",
   "./modules/basics-data.js",
+  "./modules/basics-expansion.js",
   "./modules/basics.js",
   "./modules/question-data.js",
   "./modules/question-conversation-data.js",

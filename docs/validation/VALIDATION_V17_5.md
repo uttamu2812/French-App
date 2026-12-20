@@ -1,0 +1,14 @@
+# V17.5 — Basics Academy validation
+
+## Coverage
+- 1,246 entries in 14 categories: alphabet/sounds 59, numbers/dates/time 173, greetings 45, verbs 101, nouns 307, adjectives 79, colours 20, pronouns/articles 58, questions 104, common phrases 149, simple conversations 43, prepositions/directions 32, adverbs/connectors 40, sentence patterns 36.
+- All 347 prior IDs retained; original data unchanged except revised spelling of the ü example (aiguë → aigüe). New entries de-duplicated within their category without deleting any old IDs. Shared expressions across different teaching contexts remain intentional.
+- Complete 0–100 sequence in ordered number filter; 101 verbs with present-tense comparison (eight pronoun forms for 100 verbs, one impersonal form for falloir). Full six-tense practice remains in Foundations. 675 items have separately playable examples, including all nouns.
+- 200 new offline dictionary keys (10,269 → 10,469); no old dictionary values changed. Automated resolver checks cover 6,820 French token occurrences including displayed examples, speech cues and present forms. This is exact/component lookup coverage, not a guarantee of every contextual sense in arbitrary French.
+- 813 entries have approximate pronunciation cues, including all verbs, nouns, adjectives, colours and 0–100 numbers. Remaining phrases, dialogues, and some sound/date/article entries rely on native browser French reference audio rather than misleading invented connected-speech respellings. Canadian French voice preferred, availability depends on device.
+
+## Functional validation
+- `npm run build` and `npm test` passed (syntax, artifact freshness, existing dictionary, workbook content, 78 lesson stages, all navigation, original modules, progress backup, optional worker tests).
+- Targeted Basics tests verify all old IDs and legacy migration, numeric sequence, pronoun forms, dictionary mapping, normal/slow models and examples, queue cancellation, recording/replay mock, listening answer gate, explicit browsing position, hidden-answer recall and role-play, one rating per recall, due date scheduling, batch size, filter behavior, progress persistence and no writes to CEFR level evidence.
+- Responsive Chromium CI script exercises all existing views at six viewport widths plus hidden/revealed role-play and numeric batch navigation. Local browser launch unavailable (system Chromium binary missing); CI is the real browser validation path; results should be checked on this PR before merging.
+- Manual checks still required: audible Canadian French voice quality, actual microphone playback on target devices, offline cache reload after deployment, authenticated Claude Artifact integration. No AI or Worker changes. The source and regenerated standalone artifact are included; no deployment or merge performed here.

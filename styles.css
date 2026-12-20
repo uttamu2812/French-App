@@ -1086,3 +1086,24 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .vm-word-text .vm-lookalike{font-size:.85rem;overflow-wrap:anywhere}
 .vm-cognate-note{border-left:3px solid var(--line);padding-left:9px}
 @media(max-width:600px){.vm-cognate-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.vm-cognate-filter button{min-width:0;min-height:44px;white-space:normal;font-size:.82rem;line-height:1.25;flex-direction:column;gap:1px;padding:5px 3px}.vm-cognate-guide{font-size:.82rem}}
+
+/* V17.5 compact Basics Academy */
+.basic-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
+.basic-metrics>div{display:grid;gap:5px;align-content:start;min-width:0}
+.basic-metrics small{color:var(--mut);font-size:.8rem}
+.basic-metrics b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.basic-metrics progress{width:100%;height:8px}
+.basic-metrics button{justify-self:start}
+.basic-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap;width:100%}
+.basic-controls label{display:grid;gap:4px;flex:1 1 125px;min-width:0;font-size:.8rem;color:var(--mut)}
+.basic-controls select{max-width:100%;width:100%;min-height:40px}
+.basic-search{display:flex;gap:6px;width:100%;flex-wrap:wrap}
+.basic-search input{flex:1 1 130px;min-width:0}
+.basic-focus-top p{margin:4px 0}
+.basic-pron{color:var(--mut);font-size:.9rem;margin:6px 0;overflow-wrap:anywhere}
+.basic-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:6px;margin:7px 0}
+.basic-form-grid>div{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:6px;min-width:0}
+.basic-form-grid b{flex:1;overflow-wrap:anywhere}
+.basic-forms{border:1px solid var(--line);border-radius:9px;padding:8px}
+.basic-focus-top>.row{flex-wrap:wrap}
+@media(max-width:540px){.basic-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.basic-metrics>div:last-child{grid-column:1/-1}.basic-focus-top>.row{width:100%;justify-content:space-between}.basic-focus-content h2{font-size:clamp(1.6rem,7vw,2.2rem)!important}.basic-toolbar .tabs{flex-wrap:wrap}.basic-controls label{flex:1 1 110px}.basic-word .reading-line-audio{max-width:120px}}

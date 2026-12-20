@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.5 — Complete Basics Academy
+- Expand the shared Basics library from 347 to 1,246 entries across 14 categories. Retain every existing stable ID; correct the ü example to revised French spelling aigüe. Add core article/elision, preposition, adverb and reusable sentence-pattern practice.
+- Include complete 0–100 number coverage and chronological filter, 101 verbs with audible present forms for every applicable pronoun, 307 everyday nouns, full examples for nouns, 104 daily questions, 149 phrases and 43 short conversations.
+- Separate browsing position from actual listening and self-rated speaking confidence. Show category/batch totals, configurable batches, search and topic filters, shuffled listening checks, hidden-answer oral recall and two-turn role-play with recording/replay. Local spaced-repetition schedule and due review; preserve original progress key and schema.
+- Expand exact offline dictionary glosses/conjugations (200 new keys) and approximate lexical sound hints. The model remains Canadian-French-preferred browser audio; no new provider or automatic assessment. [Validation](docs/validation/VALIDATION_V17_5.md).
+
 ## V17.4 — Guided-first, Responsive Learning & English–French Cognates
 
 - Prioritize the daily guided session and focused listening/speaking activities. Keep full reference libraries, sentence tools and optional coaching controls available on demand.
