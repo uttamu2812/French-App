@@ -76,7 +76,7 @@ await click('display:level');await click('all');assert.equal(spoken.at(-1).fr,fi
 console.log('PASS: 160 intents, 480 three-style examples, 640 level forms, 320 earlier forms accepted, 16 topics, '+tokens+' mapped token occurrences; level isolation, search/topic, 60-entry normal/30-entry slow three-style page queues, stop/error/page isolation, comparison, audio gate, stale callbacks, checked listening, alternate forms, real-clip mock, transcript and self-rating evidence, local restore.');
 
 // V16.9 full reply dataset, level-specific workout, guided conversations and richer practice.
-const {QUESTION_ANSWERS,QUESTION_SCENARIOS,QUESTION_MISTAKES,QUESTION_TRANSFORMS}=await import('../modules/question-conversation-data.js');
+const {QUESTION_ANSWERS,QUESTION_SCENARIOS,QUESTION_MISTAKES,QUESTION_TRANSFORMS,QUESTION_DIALOGUES,questionDialogueGroups,questionDialogueReply}=await import('../modules/question-conversation-data.js');
 assert.equal(Object.keys(QUESTION_ANSWERS).length,160);
 let replyTokens=0;
 for(const item of QUESTION_INTENTS){const a=QUESTION_ANSWERS[item.id];assert.ok(a,item.id);for(const m of [...Object.values(a.models),a.negative].filter(Boolean)){assert.ok(m.en&&m.fr);for(const w of m.fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){replyTokens++;const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped reply: '+w)}}}
@@ -84,7 +84,7 @@ assert.equal(QUESTION_SCENARIOS.length,16);
 for(const sc of QUESTION_SCENARIOS){for(const id of sc.ids)assert.ok(QUESTION_INTENTS.some(q=>q.id===id&&q.topic===sc.topic));}
 for(const t of [...QUESTION_TRANSFORMS.map(t=>t.statement),...QUESTION_MISTAKES.map(t=>t.correct)])for(const w of t.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped reference: '+w)}
 await click('mode:bank');change('cq-topic','Identity & greetings');input('cq-search','name');await click('display:answers');
-assert.match(markup,/A0 · Short/);assert.match(markup,/A1 · Full/);assert.match(markup,/A2\/B1 · Expanded/);assert.match(markup,/Related follow-up/);
+assert.match(markup,/A0 · Short/);assert.match(markup,/A1 · Full/);assert.match(markup,/A2\/B1 · Expanded/);assert.match(markup,/Reply · works with all three styles/);assert.doesNotMatch(markup,/Related follow-up/);
 await click('play:name:answer-A0');assert.equal(spoken.at(-1).fr,QUESTION_ANSWERS.name.models.A0.fr);spoken.at(-1).end();
 change('cq-player-style','qa');change('cq-player-repeat','2');change('cq-player-pause','5');
 const qaStart=spoken.length;await click('all');for(let n=0;n<4;n++){spoken.at(-1).end();if(n<3)tick()}
@@ -98,5 +98,40 @@ await click('mode:daily');assert.match(markup,/15 minutes/);assert.equal(lab.exp
 lv='B1';lab.setLevel();markup=lab.view();assert.match(markup,/0\/5 stages completed/);assert.equal(lab.stats().replied,0);assert.equal(lab.exportData().daily.A0.done.length,1);
 await click('mode:review');assert.match(markup,/Replies matched/);
 console.log('PASS: 160 curated answer sets, '+replyTokens+' mapped reply token occurrences, 16 guided scenario paths, 12 transformations, Q→A repeat queue, answer hide/reveal and match, dictation gate, daily and reply progress isolated by level.');
+
+
+// V17.6 reference dialogue: complete, non-circular ordered situations; preserve
+// both the original bank's order and the original progress/assessment IDs.
+lv='A0';lab.setLevel();markup=lab.view();
+const dialogueIds=QUESTION_DIALOGUES.flatMap(g=>g.ids);
+assert.equal(dialogueIds.length,160);
+for(const item of QUESTION_INTENTS){for(const lv of QUESTION_LEVELS){const reply=questionDialogueReply(item,lv);assert.ok(reply.fr&&reply.en);assert.doesNotMatch(reply.fr,/\?/);for(const w of reply.fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped dialogue reply: '+w)}}}
+assert.match(QUESTION_ANSWERS.name.models.B1.fr,/Et vous/);
+
+assert.deepEqual([...dialogueIds].sort(),QUESTION_INTENTS.map(x=>x.id).sort());
+for(const g of questionDialogueGroups(QUESTION_INTENTS))assert.ok(g.questions.every(x=>x.topic===g.topic),g.name);
+assert.deepEqual(dialogueIds.slice(0,3),['name','origin','canada-since']);
+await click('mode:bank');change('cq-topic','Identity & greetings');await click('display:answers');
+assert.deepEqual([...markup.matchAll(/data-cq-turn="([^"]+)"/g)].map(m=>m[1]),dialogueIds.slice(0,10));
+assert.match(markup,/Next question/);
+assert.match(markup,/Everyday speech/);assert.match(markup,/Est-ce que/);assert.match(markup,/Inversion/);
+assert.match(markup,/A0 · Short · Your level/);
+assert.ok(markup.indexOf(first.styles.spoken)<markup.indexOf(QUESTION_ANSWERS.name.models.A1.fr));
+assert.ok(markup.indexOf(QUESTION_ANSWERS.name.models.A1.fr)<markup.indexOf(QUESTION_INTENTS.find(q=>q.id==='origin').styles.spoken));
+const topicDialogue=questionDialogueGroups(QUESTION_INTENTS.filter(x=>x.topic==='Identity & greetings')).flatMap(g=>g.questions);
+change('cq-player-repeat','1');change('cq-player-pause','1.5');change('cq-player-style','all');
+const expectedPairs=topicDialogue.flatMap(x=>QUESTION_STYLES.flatMap(([key])=>[x.styles[key],QUESTION_ANSWERS[x.id].models.A0.fr]));
+const playFrom=spoken.length;await click('all-slow');for(let n=0;n<expectedPairs.length;n++){const u=spoken.at(-1);assert.equal(u.fr,expectedPairs[n]);assert.equal(u.speed,.55);assert.match(markup,/cq-speaking/);u.end();if(n<expectedPairs.length-1)tick()}
+assert.deepEqual(spoken.slice(playFrom).map(x=>x.fr),expectedPairs);assert.equal(timers.size,0);
+const oneScene=questionDialogueGroups(topicDialogue)[0].questions;
+const sequence=oneScene.flatMap(x=>[x.forms.A0,QUESTION_ANSWERS[x.id].models.A0.fr]);
+const sceneStart=spoken.length;await click('scene:0');for(let n=0;n<sequence.length;n++){assert.equal(spoken.at(-1).fr,sequence[n]);spoken.at(-1).end();if(n<sequence.length-1)tick()}
+assert.deepEqual(spoken.slice(sceneStart).map(x=>x.fr),sequence);
+await click('dialogue-play:qa');assert.equal(spoken.at(-1).fr,first.forms.A0);spoken.at(-1).end();tick();assert.equal(spoken.at(-1).fr,QUESTION_ANSWERS.name.models.A0.fr);await click('stop');assert.equal(timers.size,0);
+await click('english');assert.doesNotMatch(markup,/What is your name\?/);assert.doesNotMatch(markup,/My name is Alex\./);await click('english');
+input('cq-search','name');assert.equal([...markup.matchAll(/data-cq-turn=/g)].length,1);await click('exchange-slow:name');assert.equal(spoken.at(-1).fr,first.forms.A0);spoken.at(-1).end();tick();assert.equal(spoken.at(-1).fr,QUESTION_ANSWERS.name.models.A0.fr);spoken.at(-1).end();
+lv='B1';lab.setLevel();markup=lab.view();change('cq-topic','Identity & greetings');assert.match(markup,/B1 · Polite wording/);assert.match(markup,/A2\/B1 · Expanded · Your level/);await click('scene:0');assert.equal(spoken.at(-1).fr,first.forms.B1);spoken.at(-1).end();tick();assert.equal(spoken.at(-1).fr,questionDialogueReply(first,'B1').fr);await click('stop');
+lv='A0';lab.setLevel();markup=lab.view();
+console.log('PASS: all 160 dialogue intents once, scene order, all 3 question→reply versions, scene and continuous playback, per-exchange audio, active answer level, English toggle, search, B1 and stop.');
 
 const restored=installQuestions(opts);assert.equal(restored.stats('A0').checked,1);assert.equal(restored.stats('A0').replied,1);

@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6 — Conversation Question Bank
+- Reorganize Questions & answers into 40 ordered situations, with all 160 stable intents and 480 existing question styles. Next questions follow replies; no duplicate follow-up column.
+- Preserve model answers at A0/A1/A2/B1 and optional negative alternatives. Highlight the active study level; show B1 current wording when applicable. Nine expanded reference-only replies replace question tails with statements; existing practice models are not removed.
+- Play an exchange, a scene or page with normal/slow audio, all-style question→reply or continuous current-level conversation, adjustable pauses and repeats. Keep English visibility, search, asking/answering practice, weak areas, and all existing progress keys. [Validation](docs/validation/VALIDATION_V17_6.md).
+
 ## V17.5.1 — Basics question-style tooltip
 - Add a compact keyboard/touch-friendly three-style info disclosure to all 104 Basics everyday questions, on the focused question and browse cards. Everyday speech, est-ce que and inversion are curated, with normal/slow audio for each. Notes explain natural contextual exceptions.
 - Hidden during listening and speaking recall until response is submitted or revealed. Existing question IDs, totals and progress remain unchanged; style playback is reference-only. The separate Questions module is unchanged. [Validation](docs/validation/VALIDATION_V17_5_1.md).

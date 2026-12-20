@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.5.1 — Basics Academy (Claude-only)**
+**Current learning release: V17.6 — Conversation Question Bank (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Conversation Question Bank (V17.6)
+
+Open **Practice → Questions → Question bank → Questions & answers**. All 160 existing intents appear in 40 short situations across the original 16 topics. Each exchange shows everyday speech, est-ce que and inversion (or natural direct wording), plus shared short, full and expanded replies and a negative alternative where available. Read the next related question directly below, rather than a repeated follow-up column. The global level highlights the appropriate reply and also shows B1 polite wording when selected. Each question and reply has normal/slow audio. Play a single exchange, one situation, or a page; choose continuous conversation for question → pause → level-matched reply → next exchange, or all three styles with a reply after each. English visibility, search, repeat, pause, weak-area marking and individual speaking/asking practice remain. Nine expanded reply tails have reference-only statement alternatives for smoother turn-taking; original practice answers remain accepted. These are curated example situations, not dynamic AI conversations or personal facts. Canadian French playback depends on the available browser voice.
 
 ### Guided-first, responsive learning (V17.4)
 

@@ -93,6 +93,29 @@ try {
           assert.equal(await page.locator('.basic-question-styles').count(),0);
           await page.locator('[data-basic="repeat"]').click();
         }
+        if (route==='questions') {
+          await page.locator('[data-cq="mode:bank"]').click();
+          await page.locator('[data-cq="display:answers"]').click();
+          const turns=page.locator('.cq-dialogue-turn');
+          assert.equal(await turns.count(),20);
+          assert.equal(await turns.nth(0).getAttribute('data-cq-turn'),'name');
+          assert.equal(await turns.nth(1).getAttribute('data-cq-turn'),'origin');
+          assert.equal(await turns.nth(2).getAttribute('data-cq-turn'),'canada-since');
+          assert.equal(await turns.first().locator('.cq-dialogue-questions .cq-style-cell').count(),3);
+          assert.equal(await turns.first().locator('.cq-dialogue-questions button:visible').count(),6);
+          assert.equal(await turns.first().locator('.cq-current-reply').count(),1);
+          await inspect('question-dialogues',[390,1440].includes(width));
+          await page.locator('[data-cq="english"]').click();
+          assert.equal(await turns.first().locator('.cq-turn-meaning').count(),0);
+          await inspect('question-dialogues-french-only');
+          await page.locator('[data-cq="english"]').click();
+          await page.locator('[data-cq="practice-reply:name"]').click();
+          assert.equal(await page.locator('.cq-reveal').count(),0);
+          await inspect('question-dialogue-reply-hidden');
+          await page.locator('[data-cq="reveal"]').click();
+          await page.locator('.cq-reveal').waitFor();
+          await inspect('question-dialogue-reply-revealed');
+        }
         if (route==='vocab') {
           for (const kind of ['True friends','False friends']) {
             await page.locator('#app [data-master="cognate:'+kind+'"]').click();
