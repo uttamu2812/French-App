@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.5 — Basics Academy (Claude-only)**
+**Current learning release: V17.5.1 — Basics Academy (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -48,6 +48,8 @@ Open **Practice lab → Reading & Listening**. The existing study-level selector
 Open **Learn → Basics** (also from Today). This shared starter/refresher has 1,246 entries in 14 categories, including all original 347 stable IDs. The global study level remains hidden in this one shared module. Topics include all 0–100 numbers, larger numbers, dates, prices and time; 101 core verbs with audible present-tense forms (falloir is impersonal; full tense comparison remains in Foundations), 307 nouns, adjectives and colours, articles and pronouns, prepositions and directions, adverbs and connectors, sentence patterns, 104 everyday questions, 149 phrases and 43 two-turn conversations.
 
 Choose a topic or search in French/English; choose batches of 5, 8, 10, 15 or 20. Default is 15. Use Listen & repeat, Listening check (randomized choices), Speaking recall (English prompt, hidden French, record, reveal, compare, rate), and Role-play for conversations (hear the question, answer aloud, reveal the model reply). Normal/slow audio, full-category and example queues, original voice record/replay and slow playback remain. English-friendly sound hints are approximate; they cover the lexical entries in verbs/nouns/adjectives/colours, numbers 0–100 and selected other entries. Full phrases use French model audio; a respelling is not a phonetic guarantee. The pronunciation lab remains the detailed reference.
+
+In **Basics → Everyday questions**, tap **ⓘ 3 question styles** on the current question or its browse card. Compare everyday speech, est-ce que and inversion with individual normal/slow audio, preserving vous for polite questions and tu for the original informal questions. The reference appears only in study mode or after revealing/submitting a recall/check answer. All 104 entries retain their original progress IDs; style playback is a reference, not new mastery evidence. Some short/idiomatic questions need natural contextual variants, explained in the panel. See [V17.5.1 validation](docs/validation/VALIDATION_V17_5_1.md).
 
 Progress separates browsing position from unique listened entries, self-rated can-say entries, listening accuracy, recording counts and due reviews. Batch/category counts are explicitly labeled. Successful speaking recall schedules the next review in 1, 3, 7, 14 or 30 days; repeat-later remains due immediately. Confidence is not an acoustic or official level score. Existing version-2 storage and backups are compatible; new review fields are optional. Recordings remain session-only. No AI or paid service is required. See [V17.5 validation](docs/validation/VALIDATION_V17_5.md).
 

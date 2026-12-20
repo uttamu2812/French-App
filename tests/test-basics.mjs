@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {BASIC_ITEMS,BASIC_CATEGORIES,BASIC_LEGACY_ITEMS,basicTopic,basicNumberValue,basicExample} from '../modules/basics-data.js';
+import {BASIC_QUESTION_STYLES,BASIC_QUESTION_STYLE_LABELS} from '../modules/basics-question-styles.js';
 import {basicPresentForms} from '../modules/basics-expansion.js';
 import {installBasics,normalizeBasicProgress,basicPronHint} from '../modules/basics.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
@@ -20,6 +21,16 @@ assert.ok(BASIC_ITEMS.filter(x=>x.category==='Verbs').every(x=>basicPresentForms
 for(const old of BASIC_LEGACY_ITEMS){const x=BASIC_ITEMS.find(x=>x.id===old.id);assert.ok(x);for(const k of ['fr','en','example','exampleEn'])assert.equal(x[k],old[k]);}
 const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
 let words=0;for(const x of BASIC_ITEMS)for(const text of [x.fr,basicExample(x)?.fr||'',x.audio||'',...(x.category==='Verbs'?basicPresentForms(x.fr):[])])for(const w of text.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){words++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Missing '+w)}
+// Every Basics question has three distinct reviewed forms; no new progress IDs.
+const basicQuestions=BASIC_ITEMS.filter(x=>x.category==='Everyday questions');
+assert.equal(basicQuestions.length,104);
+assert.deepEqual(Object.keys(BASIC_QUESTION_STYLES).sort(),basicQuestions.map(q=>q.id).sort());
+let styleTokens=0;
+for(const q of basicQuestions){
+ const st=BASIC_QUESTION_STYLES[q.id],forms=BASIC_QUESTION_STYLE_LABELS.map(([k])=>st[k]);
+ assert.equal(new Set(forms).size,3,q.id);
+ for(const fr of forms){assert.ok(fr.endsWith('?'),q.id);for(const w of fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){styleTokens++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Unmapped question style '+w)}}
+}
 const key='parlons-basic-v1';
 const old={category:'Common phrases',index:25,items:{'basic-0-0':{heard:2,confidence:'ready',checks:2,correct:1},'basic-3-25':{heard:1,confidence:'again',checks:1,correct:0}}};
 const migrated=normalizeBasicProgress(old);
@@ -60,6 +71,21 @@ cat('Verbs');click('recall');assert.doesNotMatch(markup,/lang="fr-CA">être/);cl
 click('ready');const rate=lab.exportData().items['basic-0-0'];assert.equal(rate.recalls,1);assert.ok(rate.dueAt>Date.now());click('ready');assert.equal(lab.exportData().items['basic-0-0'].recalls,1);
 events.change[0]({target:{id:'basic-size',value:'20'}});assert.equal(lab.exportData().batchSize,20);
 click('repeat');cat('Numbers, dates & time');events.change[0]({target:{id:'basic-topic',value:'0–100'}});assert.match(markup,/item 1 of 101/);click('next-batch');assert.match(markup,/item 21 of 101/);assert.match(markup,/lang="fr-CA">vingt/);
+// Basics-only reference disclosure and per-style audio; no scoring side effects.
+cat('Everyday questions');
+const q=basicQuestions.find(x=>x.fr==='Vous parlez français ?');
+click('select:'+basicQuestions.indexOf(q));
+assert.match(markup,/3 question styles/);
+assert.match(markup,/Est-ce que vous parlez français/);assert.match(markup,/Parlez-vous français/);
+const heardBeforeStyles=lab.stats().heard;
+for(const [key] of BASIC_QUESTION_STYLE_LABELS){click('qstyle:'+q.id+':'+key);assert.equal(spoken.at(-1).fr,BASIC_QUESTION_STYLES[q.id][key]);spoken.at(-1).end();click('qstyle-slow:'+q.id+':'+key);assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end()}
+assert.equal(lab.stats().heard,heardBeforeStyles);
+click('recall');assert.doesNotMatch(markup,/basic-question-styles|Parlez-vous français/);const beforeHidden=spoken.length;click('qstyle:'+q.id+':inversion');assert.equal(spoken.length,beforeHidden);
+click('reveal');assert.match(markup,/3 question styles/);
+click('listen');assert.doesNotMatch(markup,/basic-question-styles|Parlez-vous français/);click('qstyle:'+q.id+':inversion');assert.equal(spoken.length,beforeHidden);
+click('play');spoken.at(-1).end();click('answer:'+q.id);assert.match(markup,/3 question styles/);
+click('repeat');cat('Verbs');assert.doesNotMatch(markup,/basic-question-styles/);
+console.log('PASS: 104 Basics questions × 3 distinct styles, '+styleTokens+' mapped tokens, all audio variants, hidden answers and no progress inflation.');
 assert.equal(levelEvents,0);assert.ok(saves>0);assert.match(lab.progress(),/shared progress/);assert.ok(lab.hasProgress());
 const backup=lab.exportData();lab.leave();const restored=installBasics(opts);assert.deepEqual(restored.stats(),lab.stats());assert.equal(restored.exportData().itemId,backup.itemId);assert.equal(restored.importData({bad:true}),false);assert.equal(restored.importData(old),true);assert.equal(restored.stats().ready,1);
 console.log('PASS: 1246 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
