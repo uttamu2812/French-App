@@ -129,4 +129,246 @@ noir|black
 orange|orange
 rose|pink`
 };
-export const BASIC_ITEMS=Object.entries(starterGroups).flatMap(([category,raw],g)=>raw.split('\n').map((line,i)=>{let [fr,en,example='',exampleEn='']=line.split('|');return {id:'basic-'+g+'-'+i,category,fr,en,example,exampleEn}}));
+// Preserve the original 128 item IDs and their old resume positions. Categories
+// are reorganized without changing any saved item-level evidence.
+export const BASIC_LEGACY_ITEMS=Object.entries(starterGroups).flatMap(([category,raw],g)=>raw.split('\n').map((line,i)=>{let [fr,en,example='',exampleEn='']=line.split('|');return {id:'basic-'+g+'-'+i,category,fr,en,example,exampleEn}}));
+const categoryFor=(x)=>{
+ if(x.category==='Common phrases'){
+  const i=Number(x.id.split('-').at(-1));
+  if([11,14,23,25,26].includes(i))return 'Everyday questions';
+  if([0,1,2,3,4,5,12,13,15,16,28,29,30].includes(i))return 'Greetings & introductions';
+ }
+ if(x.category==='Numbers & colours')return Number(x.id.split('-').at(-1))<12?'Numbers, dates & time':'Colours';
+ return x.category;
+};
+const legacy=BASIC_LEGACY_ITEMS.map(x=>({...x,category:categoryFor(x)}));
+const basicsExtras={
+ 'Alphabet & sounds':`A|letter A|||lettre A
+B|letter B|||lettre B
+C|letter C|||lettre C
+D|letter D|||lettre D
+E|letter E|||lettre E
+F|letter F|||lettre F
+G|letter G|||lettre G
+H|letter H|||lettre H
+I|letter I|||lettre I
+J|letter J|||lettre J
+K|letter K|||lettre K
+L|letter L|||lettre L
+M|letter M|||lettre M
+N|letter N|||lettre N
+O|letter O|||lettre O
+P|letter P|||lettre P
+Q|letter Q|||lettre Q
+R|letter R|||lettre R
+S|letter S|||lettre S
+T|letter T|||lettre T
+U|letter U|||lettre U
+V|letter V|||lettre V
+W|letter W|||lettre W
+X|letter X|||lettre X
+Y|letter Y|||lettre Y
+Z|letter Z|||lettre Z
+é|E with acute accent|été|summer|e accent aigu
+è|E with grave accent|père|father|e accent grave
+ê|E with circumflex|tête|head|e accent circonflexe
+à|A with grave accent|à Paris|in Paris|a accent grave
+â|A with circumflex|âge|age|a accent circonflexe
+î|I with circumflex|île|island|i accent circonflexe
+ô|O with circumflex|hôtel|hotel|o accent circonflexe
+û|U with circumflex|sûr|sure|u accent circonflexe
+ù|U with grave accent|où|where|u accent grave
+ç|C with cedilla|garçon|boy|c cédille
+ë|E with diaeresis|Noël|Christmas|e tréma
+ï|I with diaeresis|maïs|corn|i tréma
+ü|U with diaeresis|aiguë|high-pitched (feminine)|u tréma
+ou|ou sound|roue|wheel|roue
+oi|oi sound|moi|me|moi
+ch|ch sound|chat|cat|chat
+gn|gn sound|montagne|mountain|montagne
+on|on nasal sound|bon|good|bon
+an|an nasal sound|maman|mom|maman
+in|in nasal sound|matin|morning|matin`,
+ 'Numbers, dates & time':`zéro|zero
+treize|thirteen
+quatorze|fourteen
+quinze|fifteen
+seize|sixteen
+dix-sept|seventeen
+dix-huit|eighteen
+dix-neuf|nineteen
+vingt|twenty
+trente|thirty
+quarante|forty
+cinquante|fifty
+soixante|sixty
+soixante-dix|seventy
+quatre-vingts|eighty
+quatre-vingt-dix|ninety
+cent|one hundred
+mille|one thousand
+lundi|Monday
+mardi|Tuesday
+mercredi|Wednesday
+jeudi|Thursday
+vendredi|Friday
+samedi|Saturday
+dimanche|Sunday
+janvier|January
+février|February
+mars|March
+avril|April
+mai|May
+juin|June
+juillet|July
+août|August
+septembre|September
+octobre|October
+novembre|November
+décembre|December
+aujourd'hui|today
+demain|tomorrow
+hier|yesterday
+le matin|in the morning
+l'après-midi|in the afternoon
+le soir|in the evening
+midi|noon
+minuit|midnight
+Il est une heure.|It is one o'clock.
+Il est deux heures.|It is two o'clock.
+Il est trois heures et demie.|It is half past three.
+Nous sommes lundi.|It is Monday.
+Nous sommes le premier mai.|It is May first.`,
+ 'Greetings & introductions':`Comment allez-vous ?|How are you? (polite)
+Et vous ?|And you? (polite)
+Je vais bien, merci.|I'm well, thank you.
+Ravi de vous rencontrer.|Pleased to meet you (male speaker).
+Ravie de vous rencontrer.|Pleased to meet you (female speaker).
+Je viens de l'Inde.|I'm from India.
+J'habite au Canada.|I live in Canada.
+Bienvenue au Canada !|Welcome to Canada!
+Bonne soirée !|Have a good evening!`,
+ 'Verbs':`habiter|to live (reside)|J'habite au Canada.|I live in Canada.
+travailler|to work|Je travaille ici.|I work here.
+étudier|to study|J'étudie le français.|I study French.
+acheter|to buy|J'achète du pain.|I buy bread.
+payer|to pay|Je paie par carte.|I pay by card.
+attendre|to wait|J'attends le bus.|I wait for the bus.
+demander|to ask|Je demande de l'aide.|I ask for help.
+donner|to give|Je donne un livre.|I give a book.
+mettre|to put|Je mets mon manteau.|I put on my coat.
+savoir|to know (a fact or how to)|Je sais lire.|I know how to read.
+devoir|must / to have to|Je dois partir.|I have to leave.
+apprendre|to learn|J'apprends le français.|I'm learning French.
+chercher|to look for|Je cherche mes clés.|I'm looking for my keys.`,
+ 'Nouns':`un manteau|a coat
+des chaussures|shoes
+un téléphone|a telephone
+des clés|keys
+une tasse|a cup
+un verre|a glass
+une bouteille|a bottle
+un repas|a meal
+un magasin|a store
+une épicerie|a grocery store
+un bureau|an office
+un collègue|a colleague (male)
+une collègue|a colleague (female)
+un billet|a ticket
+une rue|a street
+un hôpital|a hospital
+une pharmacie|a pharmacy
+une bibliothèque|a library
+une station|a station
+une journée|a day`,
+ 'Adjectives':`rapide|fast|Le train est rapide.|The train is fast.
+lent / lente|slow|Le bus est lent.|The bus is slow.
+propre|clean|La table est propre.|The table is clean.
+sale|dirty|Le verre est sale.|The glass is dirty.
+ouvert / ouverte|open|La porte est ouverte.|The door is open.
+fermé / fermée|closed|La fenêtre est fermée.|The window is closed.
+prêt / prête|ready|Je suis prêt.|I'm ready.
+occupé / occupée|busy|Elle est occupée.|She is busy.
+gentil / gentille|kind|Il est gentil.|He is kind.`,
+ 'Pronouns & articles':`je|I|Je parle français.|I speak French.
+tu|you (singular, familiar)|Tu parles français.|You speak French (familiar).
+il|he|Il parle français.|He speaks French.
+elle|she|Elle parle français.|She speaks French.
+on|we (common in speech); one|On mange ensemble.|We eat together.
+nous|we|Nous habitons ici.|We live here.
+vous|you (polite or plural)|Vous travaillez ici.|You work here.
+ils|they (masculine or mixed)|Ils jouent au parc.|They play in the park.
+elles|they (feminine)|Elles jouent au parc.|They play in the park.
+le livre|the book (masculine)
+la table|the table (feminine)
+l'école|the school (before vowel sound)
+les livres|the books (plural)
+un livre|a book (masculine)
+une table|a table (feminine)
+des livres|some books (plural)
+du pain|some bread (partitive)
+de la soupe|some soup (partitive)
+de l'eau|some water (partitive)
+pas d'eau|no water`,
+ 'Everyday questions':`Qui êtes-vous ?|Who are you?
+Qu'est-ce que c'est ?|What is it?
+Qu'est-ce que vous faites ?|What are you doing?
+Où habitez-vous ?|Where do you live?
+Où allez-vous ?|Where are you going?
+Quand partez-vous ?|When are you leaving?
+Pourquoi ?|Why?
+Comment vous appelez-vous ?|What's your name? (polite)
+Comment ça marche ?|How does it work?
+Quelle heure est-il ?|What time is it?
+Quel jour sommes-nous ?|What day is it?
+Quelle est la date ?|What's the date?
+Vous avez un stylo ?|Do you have a pen?
+Vous voulez du café ?|Do you want some coffee?
+Pouvez-vous répéter ?|Can you repeat? (polite)
+Parlez-vous anglais ?|Do you speak English?
+Vous comprenez ?|Do you understand?
+Est-ce que vous êtes prêt ?|Are you ready? (male)
+Où est la gare ?|Where is the train station?`,
+ 'Common phrases':`Oui.|Yes.
+Non.|No.
+D'accord.|Okay.
+Pas de problème.|No problem.
+Un instant, s'il vous plaît.|One moment, please.
+Je suis désolé.|I'm sorry (male speaker).
+Je suis désolée.|I'm sorry (female speaker).
+J'ai besoin d'aide.|I need help.
+Je suis prêt.|I'm ready (male speaker).
+Je suis prête.|I'm ready (female speaker).
+Je suis en retard.|I'm late.
+Je suis à la maison.|I'm at home.
+J'apprends le français.|I'm learning French.
+Je parle un peu français.|I speak a little French.
+Je ne parle pas bien français.|I don't speak French well.
+Je voudrais payer.|I'd like to pay.
+C'est bon.|It's good.
+C'est trop cher.|It's too expensive.
+Ça me fait plaisir.|My pleasure.
+Bonne chance !|Good luck!`,
+ 'Simple conversations':`Bonjour ! Comment allez-vous ? — Très bien, merci.|Hello! How are you? — Very well, thank you.
+Comment vous appelez-vous ? — Je m'appelle Alex.|What's your name? — My name is Alex.
+Vous habitez où ? — J'habite au Canada.|Where do you live? — I live in Canada.
+Vous parlez français ? — Un peu.|Do you speak French? — A little.
+Vous voulez du café ? — Oui, s'il vous plaît.|Would you like coffee? — Yes, please.
+Vous avez faim ? — Oui, un peu.|Are you hungry? — Yes, a little.
+Combien ça coûte ? — Dix dollars.|How much does it cost? — Ten dollars.
+Vous payez par carte ? — Oui, merci.|Are you paying by card? — Yes, thank you.
+Où est la gare ? — Tout droit.|Where is the station? — Straight ahead.
+Quelle heure est-il ? — Il est midi.|What time is it? — It's noon.
+Pouvez-vous répéter ? — Bien sûr.|Can you repeat? — Of course.
+Vous êtes prêt ? — Oui, allons-y !|Are you ready? — Yes, let's go!
+À demain ! — Bonne soirée !|See you tomorrow! — Have a good evening!`,
+};
+export const BASIC_CATEGORIES=['Alphabet & sounds','Numbers, dates & time','Greetings & introductions','Verbs','Nouns','Adjectives','Colours','Pronouns & articles','Everyday questions','Common phrases','Simple conversations'];
+const keys={'Alphabet & sounds':'sounds','Numbers, dates & time':'time','Greetings & introductions':'greeting','Verbs':'verbs','Nouns':'nouns','Adjectives':'adjectives','Pronouns & articles':'pronouns','Everyday questions':'questions','Common phrases':'phrases','Simple conversations':'dialogue'};
+const additions=Object.entries(basicsExtras).flatMap(([category,raw])=>raw.split('\n').map((line,i)=>{const [fr,en,example='',exampleEn='',audio='']=line.split('|');return {id:'basic-v171-'+keys[category]+'-'+i,category,fr,en,example,exampleEn,audio}}));
+export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
+ const group=[...legacy,...additions].filter(i=>i.category===category);
+ // Zero comes before the original 1–12 entries; all original IDs remain intact.
+ if(category==='Numbers, dates & time'){const zero=group.findIndex(x=>x.fr==='zéro');group.unshift(...group.splice(zero,1));}
+ return group;
+});

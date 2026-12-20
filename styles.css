@@ -646,3 +646,13 @@ body.foundations-active .workspace-settings{margin:0 0 5px;padding:4px 8px;font-
 .academy-table-scroll th,.academy-table-scroll td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .academy-table-scroll thead th{background:var(--soft);font-weight:650}
 .academy-table-scroll tbody th{font-weight:550}
+
+/* Shared Basics: no level picker; compact category progress and audio grid. */
+.basic-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:7px}
+.basic-cats button{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;white-space:normal;min-height:44px;padding:9px 10px}
+.basic-cats small{white-space:nowrap;font-variant-numeric:tabular-nums}
+.basic-counts{margin:10px 0 4px;font-size:.86rem}
+.basic-focus-content small.mut{display:block;margin:0 0 10px}
+.basic-word .reading-line-audio{flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:700px){.basic-cats{grid-template-columns:repeat(2,minmax(0,1fr))}.basic-cats button{padding:8px;font-size:13px}.basic-cats small{font-size:10px}.basic-list-head .row{gap:5px}.basic-word .reading-line-audio{max-width:139px}}
+@media(max-width:330px){.basic-cats{grid-template-columns:1fr}}

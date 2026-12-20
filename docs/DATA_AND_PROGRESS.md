@@ -25,7 +25,7 @@ Changing canonical JSON requires rebuilding the standalone Artifact. Historical 
 | `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
 | `parlons-question-formation-v1` | Per-level formation exercise history: checked word/model matches, recognized spoken matches, checked listening, self-ratings, review state and custom builder prompt parameters. Voice clips are session-only; no automatic upload. |
 | `parlons-conversation-questions-v1` | Separate question intent activity by level: completed model audio, checked listening, curated model matches, and self-rated review confidence. Voice recordings are session-only. |
-| `parlons-basic-v1` | A0 starter category, item index, completed playback, self-rated confidence, and checked listening counts. |
+| `parlons-basic-v1` | Shared Basics category, stable item ID/index, completed playback, self-rated confidence, checked listening counts, last listening result and recording attempt count. |
 | `parlons-reading-intros-v1` | Optional local four-level introduction override; not included in reading progress export. |
 | `parlons-reading-v1` | Separate level-scoped passage resume, completed playback, self-practice and latest comprehension results; optional locally saved personal text. Audio clips are session-only. Export includes the saved personal text. |
 | `parlons-guided-v16` | Guided sessions, level-specific history, spaced-review schedule and lesson coverage. Separate export/import, no recordings. |
@@ -44,3 +44,7 @@ V16.7 question bank keeps the 80 original intent IDs and prior model wording as 
 ## V17.0 Academy lesson tracking
 
 parlons-academy-v1 stores a versioned object keyed by stable source lesson ID, with last stage, best new lesson-assessment fraction and completed assessment count. It does not replace historical card/lesson/Weak Areas records. The original level-scoped lesson-resume indices are retained because source order is unchanged; the visible roadmap sorts by stable ID. The existing progress JSON format version stays at 1; a new optional academy field is included and validated on restore. Loading an old backup without the field leaves current Academy data unchanged. New checked examples feed the established Weak Areas/skill evidence path. Scores are lesson checks, not formal CEFR or pronunciation scores.
+
+## V17.1 Shared Basics
+
+The key `parlons-basic-v1` is retained. Its version-2 object migrates the old category/index via the 128 original items to their stable IDs and new categories, preserving heard/confidence/checks/correct counts. The 219 new IDs are distinct. Recording counts and the last checked listening result are new fields; no last-result inference is made from older totals. Completed audio, confidence ratings, listening responses and recording attempt counts stay in Basics (no newly asserted CEFR evidence or level Weak Areas writes). Historical A0 activity and Weak Areas are left unchanged. Progress is shared at all levels and has an optional `basics` field in the main local progress file; older files with no field leave Basics untouched. Recordings remain session-only, never in the backup.

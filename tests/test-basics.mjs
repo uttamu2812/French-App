@@ -1,22 +1,43 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {BASIC_ITEMS} from '../modules/basics-data.js';
-import {installBasics} from '../modules/basics.js';
+import {BASIC_ITEMS,BASIC_CATEGORIES,BASIC_LEGACY_ITEMS} from '../modules/basics-data.js';
+import {installBasics,normalizeBasicProgress} from '../modules/basics.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
-assert.equal(BASIC_ITEMS.length,128);assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,128);
+assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,347);
+assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,347);
+assert.equal(BASIC_CATEGORIES.length,11);
+for(const old of BASIC_LEGACY_ITEMS){const x=BASIC_ITEMS.find(x=>x.id===old.id);assert.ok(x);for(const k of ['fr','en','example','exampleEn'])assert.equal(x[k],old[k]);}
 const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
-let words=0;for(const x of BASIC_ITEMS)for(const text of [x.fr,x.example])for(const w of text.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){words++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Missing '+w)}
-const events={},stored={},spoken=[],weak=[];let markup='',rec=false,cb,active=true,lab;
+let words=0;for(const x of BASIC_ITEMS)for(const text of [x.fr,x.example,x.audio||''])for(const w of text.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){words++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Missing '+w)}
+const key='parlons-basic-v1';
+const old={category:'Common phrases',index:25,items:{'basic-0-0':{heard:2,confidence:'ready',checks:2,correct:1},'basic-3-25':{heard:1,confidence:'again',checks:1,correct:0}}};
+const migrated=normalizeBasicProgress(old);
+assert.equal(migrated.version,2);assert.equal(migrated.category,'Everyday questions');assert.equal(migrated.itemId,'basic-3-25');assert.equal(migrated.items['basic-0-0'].correct,1);
+assert.equal(normalizeBasicProgress({category:'Numbers & colours',index:12,items:{}}).category,'Colours');
+assert.equal(normalizeBasicProgress({version:99,items:{}}),null);
+const events={},stored={[key]:JSON.stringify(old)},spoken=[];let markup='',rec=false,cb,active=true,lab,saves=0,levelEvents=0;
 const doc={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null};
 const recorder={active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['audio']))},abort:()=>{rec=false}};
-const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),render:()=>markup=lab.view(),stopAudio(){},toast(){},weak:{record:x=>weak.push(x)},isActive:()=>active,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},recorder,doc,env:{URL:{createObjectURL:()=> 'blob:basic-clip',revokeObjectURL(){}},addEventListener(){}}};
+const opts={esc:String,say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),render:()=>markup=lab.view(),stopAudio(){},toast(){},weak:{record:()=>levelEvents++},act:()=>levelEvents++,onSave:()=>saves++,isActive:()=>active,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},recorder,doc,env:{URL:{createObjectURL:()=> 'blob:basic-clip',revokeObjectURL(){}},addEventListener(){}},delay:0};
 lab=installBasics(opts);markup=lab.view();
 const click=a=>events.click[0]({target:{closest:()=>({dataset:{basic:a}})}});
-assert.match(markup,/A0 starter/);assert.match(markup,/être/);
-click('slow');assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();assert.equal(lab.stats().heard,1);
-click('example');assert.equal(spoken.at(-1).fr,'Je suis ici.');click('stop');spoken.at(-1).end();assert.equal(lab.stats().heard,1);
-click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);click('filter');assert.equal(lab.stats().again,1);click('ready');assert.equal(lab.stats().ready,1);assert.match(markup,/No words marked/);click('filter');
-click('record');assert.match(markup,/Stop recording/);click('record');assert.match(markup,/blob:basic-clip/);click('delete');assert.doesNotMatch(markup,/blob:basic-clip/);
-click('listen');assert.doesNotMatch(markup,/être/);assert.match(markup,/unlock the choices/);click('answer:basic-0-0');assert.equal(weak.length,1);click('play');spoken.at(-1).end();assert.match(markup,/to be/);click('answer:basic-0-0');assert.equal(weak.at(-1).kind,'checked');assert.equal(weak.at(-1).ok,true);
-click('cat:1');assert.match(markup,/Listen. What did you hear/);click('repeat');assert.match(markup,/un chat/);lab.leave();const restored=installBasics(opts);assert.equal(restored.stats().ready,1);
-console.log('PASS: 128 basic entries, '+words+' mapped French token occurrences; normal/slow audio callbacks, stale cancellation, local recording, confidence and listening checks, review filter, persistence.');
+const cat=c=>click('cat:'+BASIC_CATEGORIES.indexOf(c));
+assert.match(markup,/Shared essentials/);assert.match(markup,/Où sont les toilettes/);assert.equal(lab.stats().ready,1);assert.equal(lab.stats().again,1);
+for(const c of BASIC_CATEGORIES){cat(c);assert.match(markup,/Play all/);assert.match(markup,/Record my voice/);}
+cat('Alphabet & sounds');click('play');assert.equal(spoken.at(-1).fr,'lettre A');spoken.at(-1).end();
+click('select:26');click('slow');assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,'e accent aigu');spoken.at(-1).end();
+click('select:39');click('play');assert.equal(spoken.at(-1).fr,'roue');spoken.at(-1).end();
+cat('Verbs');assert.match(markup,/être/);const before=lab.stats().heard;
+click('slow');assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();assert.equal(lab.stats().heard,before);
+click('example');assert.equal(spoken.at(-1).fr,'Je suis ici.');click('stop');spoken.at(-1).end();assert.equal(lab.stats().heard,before);
+click('all-examples');assert.equal(spoken.at(-1).fr,'Je suis ici.');spoken.at(-1).end();await new Promise(r=>setTimeout(r,10));assert.equal(spoken.at(-1).fr,"J'ai un livre.");click('stop');const n=spoken.length;spoken.at(-1).end();await new Promise(r=>setTimeout(r,10));assert.equal(spoken.length,n);
+click('all-examples-slow');assert.equal(spoken.at(-1).speed,.55);click('stop');
+click('again');assert.equal(lab.stats().again,2);click('filter');click('ready');assert.equal(lab.stats().ready,1);assert.match(markup,/No entries marked/);click('filter');
+click('record');assert.match(markup,/Stop recording/);click('record');assert.match(markup,/blob:basic-clip/);assert.equal(lab.stats().recordings,1);click('delete');assert.doesNotMatch(markup,/blob:basic-clip/);
+click('listen');assert.doesNotMatch(markup,/être/);assert.match(markup,/unlock the choices/);const checked=lab.stats().checks;click('answer:basic-0-0');assert.equal(lab.stats().checks,checked);click('play');spoken.at(-1).end();assert.match(markup,/to be/);click('answer:basic-0-0');assert.equal(lab.stats().correct,2);
+click('next');click('play');spoken.at(-1).end();const options=[...markup.matchAll(/data-basic="answer:([^"]+)"/g)].map(m=>m[1]);click('answer:'+options.find(id=>id!=='basic-0-1'));assert.equal(lab.exportData().items['basic-0-1'].lastCorrect,false);assert.equal(lab.stats().again,2);
+click('filter');click('play');spoken.at(-1).end();click('answer:basic-0-1');assert.match(markup,/Correct!/);assert.equal(lab.stats().again,1);click('repeat');assert.match(markup,/No entries marked/);click('filter');
+cat('Simple conversations');click('all');assert.match(spoken.at(-1).fr,/Bonjour ! Comment allez-vous/);spoken.at(-1).end();await new Promise(r=>setTimeout(r,10));assert.match(spoken.at(-1).fr,/Comment vous appelez-vous/);click('stop');
+assert.equal(levelEvents,0);assert.ok(saves>0);assert.match(lab.progress(),/shared progress/);assert.ok(lab.hasProgress());
+const backup=lab.exportData();lab.leave();const restored=installBasics(opts);assert.deepEqual(restored.stats(),lab.stats());assert.equal(restored.exportData().itemId,backup.itemId);assert.equal(restored.importData({bad:true}),false);assert.equal(restored.importData(old),true);assert.equal(restored.stats().ready,1);
+console.log('PASS: 347 shared basic entries, 128 original IDs, 11 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
