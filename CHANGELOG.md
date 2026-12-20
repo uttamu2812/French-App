@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.1 — Shared Basics
+
+- Hide the global level picker only in Basics; the chosen level for other modules stays unchanged. Expand 128 starter entries to 347 shared entries in 11 organized categories, with all original IDs and texts preserved.
+- Letter/accents names and model sound words, days/months/time, everyday words/adjectives, pronouns/articles, polite questions and short dialogues; normal/slow single-entry and full-category playback, plus complete example queues.
+- Category confidence progress, listening checks after completed audio, local recording/replay and difficult-item review. New Basics evidence is stored independently, not counted against A0–B1 readiness or level Weak Areas.
+- Migrate legacy Basics category and index to stable item ID, preserve history, include optional Basics data in the existing local progress backup. Keep previous A0 records unchanged.
+- Add 16 precise offline dictionary glosses and 6 vocabulary records. No new menu or provider. [Validation](docs/validation/VALIDATION_V17_1.md).
+
 ## V17.0 — Learning Academy (first curriculum release)
 
 - Rebuild the Lessons catalogue and all 78 layouts into an ordered course roadmap and distinct learning, bilingual examples, practice, assessment and reference stages. Source IDs, original learning activities and progress keys remain.
