@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v17-1-shared-basics";
+const CACHE_VERSION = "v17-2-focused-lessons";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [

@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.1 — Shared Basics: audio-first essentials (Claude-only)**
+**Current learning release: V17.2 — Focused Lessons: full-width learning workspace (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -11,8 +11,8 @@ A personal interactive French-learning application with Canadian French audio an
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
 
-### Learning Academy — Lessons (V17.0)
-Open **My learning → Lessons**. All 78 original lesson IDs are preserved and grouped by level and learning topic in a new ordered roadmap; the global level is still the only level selector. A compact lesson workspace separates Learn (rules, exceptions), Examples (French/English, normal/slow audio, existing flashcards and maps), Practice (new rule checks plus existing listening, speaking, sentence construction), Assessment (local lesson scores plus the original quiz and grammar drills), and Reference (number tables and archived class notes). Cross-references point to related topics and the existing Foundations tense comparison, without adding main navigation. Resume restores the last lesson stage. New lesson assessment records are separate from historical card/evidence scores and are included in the existing progress file format as an optional field.
+### Learning Academy — Lessons (V17.2)
+Open **My learning → Lessons**. The lesson catalogue uses responsive multi-column topic groups. While studying, use Browse lesson roadmap to open the course in place; no second sidebar permanently takes space. The existing Camille AI header button opens a floating lesson coach on demand, closed by default only in Lessons. All 78 original lesson IDs are preserved and grouped by level and learning topic; the global selector is still the only study-level control. The full-width workspace keeps the five stages: Learn (rules, exceptions, wide comparison tables), Examples (dense bilingual rows with normal/slow audio, existing flashcards and maps), Practice (rule checks and listening/speaking/sentence construction), Assessment (local lesson scores plus original quiz and grammar drills), and Reference (number tables and archived notes). Responsive grids use multiple columns when space allows, stacking controls and translations on smaller screens. Related learning and Camille shortcuts remain available in a collapsible section. Resume restores the last lesson stage. Lesson content, assessment data and progress are unchanged.
 
 V17.0 expands 24 lessons: all 10 A0 lessons, plus priority articles/partitives, noun gender/plural, prepositions, subject pronouns, possessives, adjectives, question words/formation/groups, negation, core verbs, -ER spelling changes and -IR/-RE/irregular comparison. The other 54 use the original guide and examples in the redesigned layout and are explicitly labeled as pending expansion. Imported notes are preserved separately as an unreviewed archive; the new guides use clean English/French examples. Further A1–B1 enrichment remains planned rather than claiming completion.
 

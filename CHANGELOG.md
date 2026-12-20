@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.2 — Focused Lessons
+
+- Use the available study canvas for all Lessons pages: narrower existing app navigation, no permanently reserved AI panel, context-sensitive floating Camille coach on demand. Other modules retain their existing coach behavior.
+- Replace the permanent course sidebar with a closed-by-default in-place lesson roadmap. Group the catalogue into responsive compact columns, combine level/audio controls and lesson header, and remove nested main/aside and fixed-bottom navigation styling conflicts.
+- Responsive rule/exception grids, wide comparison tables, compact bilingual model cards (normal/slow audio retained), flexible stage/assessment controls, and collapsible related learning. Small screens stack content and keep touch-size controls.
+- Preserve all 78 lesson IDs, source content and five stages, legacy exercises, progress, AI and existing navigation. No data migration. [Validation](docs/validation/VALIDATION_V17_2.md).
+
 ## V17.1 — Shared Basics
 
 - Hide the global level picker only in Basics; the chosen level for other modules stays unchanged. Expand 128 starter entries to 347 shared entries in 11 organized categories, with all original IDs and texts preserved.

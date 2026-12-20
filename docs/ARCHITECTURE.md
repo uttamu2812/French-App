@@ -21,7 +21,7 @@ flowchart TD
 
 | Area | Owner | Relevant checks |
 |---|---|---|
-| Learning Academy catalogue, stable-ID course ownership, expanded bilingual rules, practice and new lesson score/resume | modules/academy-data.js, modules/academy.js, app.js | test-academy.mjs, test-shell.mjs |
+| Learning Academy catalogue, focused lesson canvas/roadmap, stable-ID course ownership, expanded bilingual rules, practice and lesson score/resume | modules/academy-data.js, modules/academy.js, app.js | test-academy.mjs, test-shell.mjs |
 | Application shell, navigation, original lesson activities, sound chart, number tables, legacy study, core progress, Claude bridge | `app.js`, `index.html` | `test-shell.mjs`, `test-level-path.mjs` |
 | Shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
 | Vocabulary / Wordbook / original lesson drills | `modules/mastery.js` | Shell and level-path checks; add feature-specific tests |

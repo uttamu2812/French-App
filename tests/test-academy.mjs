@@ -21,7 +21,23 @@ for(const u of U){const q=academyQuestions(u,true);for(const item of q){assert.o
 let unit=U.find(u=>u.id==='a1-articles'),mode='lessonassessment',markup='',stored={},evidence=[],activity=0;
 const opts={U,esc:String,getKnown:()=>new Set(),storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},weak:{record:r=>evidence.push(r)},act:()=>activity++,toast(){},render:()=>markup=lab.checkView(unit,mode),getUnit:()=>unit,getMode:()=>mode,isActive:()=>true};
 const lab=installAcademy(opts);
-assert.match(lab.catalog('A0',''),/Alphabet and spelling/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
+const cat=lab.catalog('A0','<details>Placement check</details>');assert.match(cat,/Alphabet and spelling/);assert.match(cat,/academy-roadmap-grid/);assert.match(cat,/Placement check/);assert.equal((cat.match(/data-a="open:/g)||[]).length,10);assert.doesNotMatch(cat,/academy-sidebar/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
+for(const u of U){
+ const l=lab.learn(u),ex=lab.examples(u),m=academyMaterial(u);
+ assert.equal((l.match(/class="academy-rule"/g)||[]).length,m.rules.length,u.id);
+ assert.equal((l.match(/class="academy-exception"/g)||[]).length,m.exceptions.length,u.id);
+ assert.equal((ex.match(/class="academy-example"/g)||[]).length,m.examples.length,u.id);
+ assert.equal((ex.match(/data-a="noteaudio:/g)||[]).length,m.examples.length,u.id);
+ assert.equal((ex.match(/data-a="pathslowaudio:/g)||[]).length,m.examples.length,u.id);
+ const lesson=lab.view(u,'notes',l);
+ assert.match(lesson,/<article class="academy-layout">/);
+ assert.match(lesson,/<details class="academy-roadmap"><summary>/);
+ assert.match(lesson,/role="navigation" aria-label="Lesson stages"/);
+ assert.doesNotMatch(lesson,/<main|<aside|<nav\b/);
+ assert.match(lesson,/aria-current="page"/);
+ assert.match(lesson,/data-a="lessonTutor"/);
+}
+
 const questions=academyQuestions(unit,true);markup=lab.checkView(unit,mode);assert.doesNotMatch(markup,/role="status"/);
 lab.handle('academynext');assert.match(lab.checkView(unit,mode),/Question 1\//);
 for(let i=0;i<questions.length;i++){
