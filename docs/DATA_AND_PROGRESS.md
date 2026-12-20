@@ -48,3 +48,8 @@ parlons-academy-v1 stores a versioned object keyed by stable source lesson ID, w
 ## V17.1 Shared Basics
 
 The key `parlons-basic-v1` is retained. Its version-2 object migrates the old category/index via the 128 original items to their stable IDs and new categories, preserving heard/confidence/checks/correct counts. The 219 new IDs are distinct. Recording counts and the last checked listening result are new fields; no last-result inference is made from older totals. Completed audio, confidence ratings, listening responses and recording attempt counts stay in Basics (no newly asserted CEFR evidence or level Weak Areas writes). Historical A0 activity and Weak Areas are left unchanged. Progress is shared at all levels and has an optional `basics` field in the main local progress file; older files with no field leave Basics untouched. Recordings remain session-only, never in the backup.
+
+
+## V17.3 workspace consolidation
+
+Presentation only: existing route aliases (including partner, weak, wordbook and studio) continue to resolve. All storage keys, progress evidence, guided-plan dates and recording retention are unchanged. The former persisted coach-open preference is retained in storage but is no longer read; panels start closed without reserving layout space. Settings still use the existing global audio rate, vocabulary font and theme keys. Backup shortcuts point to existing module exports; there is no new unified backup schema.

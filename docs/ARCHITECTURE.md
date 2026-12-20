@@ -21,9 +21,9 @@ flowchart TD
 
 | Area | Owner | Relevant checks |
 |---|---|---|
-| Learning Academy catalogue, stable-ID course ownership, expanded bilingual rules, practice and new lesson score/resume | modules/academy-data.js, modules/academy.js, app.js | test-academy.mjs, test-shell.mjs |
-| Application shell, navigation, original lesson activities, sound chart, number tables, legacy study, core progress, Claude bridge | `app.js`, `index.html` | `test-shell.mjs`, `test-level-path.mjs` |
-| Shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
+| Learning Academy catalogue, focused lesson canvas/roadmap, stable-ID course ownership, expanded bilingual rules, practice and lesson score/resume | modules/academy-data.js, modules/academy.js, app.js | test-academy.mjs, test-shell.mjs |
+| Unified shell, desktop/mobile category navigation, global panels, original lesson activities, sound chart, number tables, legacy study, core progress, Claude bridge | `app.js`, `index.html` | `test-shell.mjs`, `test-level-path.mjs` |
+| Full-width shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
 | Vocabulary / Wordbook / original lesson drills | `modules/mastery.js` | Shell and level-path checks; add feature-specific tests |
 | Everyday question bank, curated three-style and legacy reference, question recall, listening and conversation reply | `modules/question-data.js`, `modules/questions.js` | `test-questions.mjs`, `test-shell.mjs` |
 | Question formation, reusable patterns, curated generation, filterable 3-style comparison, audio, practice & level history | `modules/question-formation-data.js`, `modules/question-formation.js` | `test-question-formation.mjs`, `test-shell.mjs` |
@@ -32,7 +32,7 @@ flowchart TD
 | Dictionary normalization, contextual lookup, double-click and Claude fallback | `modules/dictionary.js`, `data/dictionary.json` | `test-dictionary.mjs` |
 | Shared Basics, audio-first essentials, local confidence and listening checks | `modules/basics.js`, `modules/basics-data.js` | `test-basics.mjs`, `test-shell.mjs` |
 | Reading & Listening Lab, per-level passage playback, quiz, local recording and progress | `modules/reading.js`, `data/reading.json` | `test-reading.mjs`, `test-shell.mjs` |
-| Conversation-first guided Today session, sequence, revision, listening, local recording, partner context | `modules/guided.js`, `app.js` | `test-guided.mjs`, `test-shell.mjs` |
+| Today dashboard and conversation-first guided session, sequence, revision, listening, local recording, partner context | `modules/guided.js`, `app.js` | `test-guided.mjs`, `test-shell.mjs` |
 | Level selection, readiness, six-skill evidence and level progress | `modules/level-path.js` | `test-level-path.mjs`, `test-shell.mjs` |
 | Adaptive review and weak records | `modules/adaptive.js`, `modules/weak.js` | Level-path and shell checks |
 | Dynamic speaking partner, turn history, correction prompts | `modules/partner.js` | `test-partner.mjs`, `test-handsfree.mjs` |

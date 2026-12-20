@@ -305,25 +305,84 @@ document.addEventListener('input',e=>{if(!e.target.matches('.ref-search'))return
 document.addEventListener('click',e=>{const b=e.target.closest('.ref-toggle,.ref-expand');if(!b)return;const hidden=b.closest('.study-ref').classList.toggle('ref-hidden');b.setAttribute('aria-pressed',String(hidden));b.textContent=hidden?'Study mode':'Recall mode';});
 const practiceFrame=document.createElement('iframe');practiceFrame.className='practice-frame';practiceFrame.title='Saison 1 interactive exercises';practiceFrame.src="saison-practice.html";
 
-const shellGroups=[['My learning',[['today','Today'],['learn','Lessons'],['vocab','Vocabulary'],['basic','Basics']]],['Practice lab',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['pronunciation','Pronunciation'],['workbook','Workbook'],['readiness','Readiness check']]],['AI coaching',[['chat','Camille AI'],['partner','Speaking partner'],['adaptive','Adaptive & Weak Areas']]],['My progress',[['prog','Level mastery']]]];
-let lastLesson=-1,coachOpen=true;try{const savedLesson=localStorage.getItem('parlons-resume-v143');lastLesson=savedLesson===null?-1:Number(savedLesson);coachOpen=localStorage.getItem('parlons-coach-v143')!=='closed'}catch{};if(!U[lastLesson])lastLesson=-1;
-const shellButton=(id,label)=>`<button data-a="tab:${id}" ${(S.tab===id||(id==='adaptive'&&S.tab==='weak')||(id==='today'&&S.tab==='studio')||(id==='vocab'&&S.tab==='wordbook'))?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
+// V17.3: one navigation model for desktop, mobile and route aliases.
+const shellGroups=[
+ ['today','Today',[['today','Today']]],
+ ['learn','Learn',[['basic','Basics'],['learn','Lessons'],['vocab','Vocabulary']]],
+ ['practice','Practice lab',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['pronunciation','Pronunciation'],['workbook','Workbook']]],
+ ['ai','AI coaching',[['chat','Camille AI']]],
+ ['progress','My progress',[['prog','Level mastery'],['adaptive','Review & Weak Areas'],['readiness','Readiness check']]]
+];
+const shellAlias=t=>({studio:'today',wordbook:'vocab',partner:'chat',weak:'adaptive','foundations-verbs':'foundations'}[t]||t);
+const shellCategory=t=>shellGroups.find(g=>g[2].some(([id])=>id===shellAlias(t)))?.[0]||'today';
+const shellButton=(id,label)=>`<button type="button" data-a="tab:${id}" ${shellAlias(S.tab)===id?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
+let lastLesson=-1;try{const savedLesson=localStorage.getItem('parlons-resume-v143');lastLesson=savedLesson===null?-1:Number(savedLesson)}catch{};if(!U[lastLesson])lastLesson=-1;
 let resumeByLevel={};try{resumeByLevel=JSON.parse(localStorage.getItem('parlons-resume-by-level-v154')||'{}')}catch{}
 function resumeIndex(){const i=resumeByLevel[studyLevel];return U[i]?.lv===studyLevel?i:U[lastLesson]?.lv===studyLevel?lastLesson:(academyCourse(U,studyLevel)[0]?.lessons[0]?.i??U.findIndex(u=>u.lv===studyLevel))}
-function todayV(){const u=U[resumeIndex()];return `<h1>Bonjour !</h1>${guided.view()}<details class="card"><summary>Independent daily plan & level overview</summary>${levelPath.dashboard()}</details><section class="resume-card"><div class="page-kicker">CONTINUE LEARNING · ${esc(u.lv)}</div><h2>${esc(u.n)}</h2><p>${esc(u.d)}</p><button class="pri" data-a="resume143">Resume lesson</button></section><section class="card"><h2>Revision</h2><div class="row"><button data-a="tab:adaptive">Due review · ${adaptive.due(studyLevel)}</button><button data-a="tab:weak">Weak Areas · ${weak.count(studyLevel)}</button><button data-a="tab:wordbook">Saved words</button><button data-a="tab:basic">Basics · listen &amp; speak</button><button data-a="tab:reading">Reading &amp; Listening</button><button data-a="tab:questions">Everyday questions</button></div></section>`;}
-function reviewV(){return `<div class="tabs"><button data-a="tab:adaptive" class="${S.tab==='adaptive'?'on':''}">Adaptive practice</button><button data-a="tab:weak" class="${S.tab==='weak'?'on':''}">Weak areas</button></div>`+(S.tab==='weak'?weak.view():adaptive.view())}
-let fdCoachOpen=false;
-function shellRender(){const fdActive=S.tab==="foundations"||S.tab==="partner"||S.tab==="reading"||S.tab==="basic"||S.tab==="questions",coachVisible=fdActive?fdCoachOpen:coachOpen;document.body.classList.toggle("foundations-active",fdActive);const u=S.u!==null?U[S.u]:null;document.querySelector('#desktop-nav').innerHTML=shellGroups.map(([g,items])=>`<section><h2>${g}${['Practice lab','AI coaching'].includes(g)?' · '+studyLevel:''}</h2>${items.map(([id,t])=>shellButton(id,t)).join('')}</section>`).join('');const c=document.querySelector('#coach');c.hidden=!coachVisible;document.body.classList.toggle('coach-closed',!coachVisible);document.querySelector('#shell-coach').setAttribute('aria-expanded',String(coachVisible));c.innerHTML=`<div class="coach-label">YOUR AI COACH</div><h2>Camille</h2><p class="mut">${studyLevel} · ${u?esc(u.n):'Personal French tutor'}</p>${u?['Explain simply','More examples','Common mistakes','Quiz me'].map(t=>`<button data-a="coach143:${t}">${t}</button>`).join(''):'<button data-a="tab:chat">Open AI Tutor</button>'}<hr><h2>Daily goal</h2><p>30 minutes suggested</p><button data-a="tab:weak">Recommended review</button>`;document.querySelectorAll('#mobile-nav button').forEach(b=>b.classList.toggle('active',b.dataset.a==='tab:'+({studio:'today',wordbook:'learn',vocab:'learn',basic:'learn',foundations:'sentences',readiness:'sentences',questions:'sentences',reading:'sentences',pronunciation:'sentences',workbook:'sentences',partner:'chat',adaptive:'chat',weak:'chat'}[S.tab]||S.tab)||(b.id==='more-toggle'&&S.tab==='prog')));}
-document.querySelector('#shell-coach').onclick=()=>{if(S.tab==='foundations'||S.tab==='partner'||S.tab==='reading'||S.tab==='basic'||S.tab==='questions'){fdCoachOpen=!fdCoachOpen;shellRender();return}if(innerWidth<1200){coachOpen=true;document.body.classList.toggle("coach-mobile-open");shellRender();return}coachOpen=!coachOpen;try{localStorage.setItem('parlons-coach-v143',coachOpen?'open':'closed')}catch{}shellRender()};document.querySelector('#shell-theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('parlons-theme-v143',r.dataset.theme)}catch{}};try{const t=localStorage.getItem('parlons-theme-v143');if(t)document.documentElement.dataset.theme=t}catch{};
+function todayV(){
+ const u=U[resumeIndex()],due=adaptive.due(studyLevel),mistakes=weak.count(studyLevel);
+ const shortcuts=[['tab:basic','Basics','Listen and repeat essentials'],['tab:reading','Listen & read','Passages and comprehension'],['qrpractice','Sentence recall','Speak, record and compare'],['tab:questions','Questions','Ask and answer everyday French'],['tab:foundations','Foundations','Recall verbs and grammar'],['tab:vocab','Vocabulary','Explore and practise words']];
+ return `<header class="today-heading"><div><h1>Bonjour !</h1><p class="mut">Your daily French learning plan · ${studyLevel}</p></div><button data-a="tab:prog">View level progress <span aria-hidden="true">→</span></button></header>
+ <div class="today-layout"><div class="today-session">${guided.view()}</div><div class="today-next">
+ <section class="card today-resume"><div class="today-label">Continue your lessons</div><h2>${esc(u.n)}</h2><p class="mut">${esc(u.d)}</p><button class="pri" data-a="resume143">Resume lesson <span aria-hidden="true">→</span></button></section>
+ <section class="card today-review"><h2>Review & strengthen</h2><button data-a="tab:adaptive"><span>Due for revision</span><strong>${due}</strong></button><button data-a="tab:weak"><span>Weak areas</span><strong>${mistakes}</strong></button><button data-a="tab:wordbook"><span>Personal wordbook</span><span aria-hidden="true">→</span></button></section></div></div>
+ <section class="today-quick"><h2>Quick practice</h2><div class="today-shortcuts">${shortcuts.map(([action,title,desc])=>`<button data-a="${action}"><strong>${esc(title)}</strong><small>${esc(desc)}</small><span aria-hidden="true">→</span></button>`).join('')}</div></section>
+ <details class="card today-extra"><summary>Independent daily plan &amp; level overview</summary>${levelPath.dashboard()}</details>`;
+}
+function reviewV(){return `<div class="workspace-modebar" role="group" aria-label="Review tools"><button data-a="tab:adaptive" class="${S.tab==='adaptive'?'on':''}" aria-pressed="${S.tab==='adaptive'}">Adaptive practice</button><button data-a="tab:weak" class="${S.tab==='weak'?'on':''}" aria-pressed="${S.tab==='weak'}">Weak areas</button></div>`+(S.tab==='weak'?weak.view():adaptive.view())}
+function aiWorkspace(){return `<div class="workspace-modebar" role="group" aria-label="Camille AI mode"><button data-a="tab:chat" class="${S.tab==='chat'?'on':''}" aria-pressed="${S.tab==='chat'}">AI tutor</button><button data-a="tab:partner" class="${S.tab==='partner'?'on':''}" aria-pressed="${S.tab==='partner'}">Speaking partner</button></div>`+(S.tab==='partner'?(guided?.hasConversation()?'<section class="card"><b>Guided conversation · today’s lesson</b> <button data-a="tab:today">Return to today’s session</button></section>':'')+partner.view():chatV())}
+let shellCoachOpen=false,shellSettingsOpen=false,mobileCategory=null;
+const shellCollapsed=new Set();
+function shellPanels(){
+ const c=$('#coach'),settings=$('#shell-settings');
+ c.hidden=!shellCoachOpen;settings.hidden=!shellSettingsOpen;
+ $('#shell-coach').setAttribute('aria-expanded',String(shellCoachOpen));
+ $('#shell-settings-toggle').setAttribute('aria-expanded',String(shellSettingsOpen));
+}
+function shellCloseMobile(){
+ mobileCategory=null;$('#mobile-more').hidden=true;
+ document.querySelectorAll('#mobile-nav [data-category]').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+function shellMobileMenu(category){
+ const m=$('#mobile-more');
+ if(mobileCategory===category&&!m.hidden){shellCloseMobile();return}
+ const g=shellGroups.find(x=>x[0]===category);if(!g)return;
+ shellCoachOpen=shellSettingsOpen=false;shellPanels();mobileCategory=category;
+ m.innerHTML=`<div class="mobile-menu-heading"><strong>${esc(g[1])}</strong><button type="button" id="mobile-menu-close" aria-label="Close navigation">×</button></div>${g[2].map(([id,label])=>shellButton(id,label)).join('')}`;
+ m.hidden=false;$('#mobile-menu-close').onclick=()=>shellCloseMobile();
+ document.querySelectorAll('#mobile-nav [data-category]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.category===category)));
+}
+function shellRender(){
+ const category=shellCategory(S.tab),lessonActive=S.tab==='learn';
+ document.body.classList.toggle('lesson-workspace',lessonActive);
+ document.body.classList.remove('foundations-active','coach-mobile-open');
+ document.body.classList.add('unified-workspace');
+ $('#desktop-nav').innerHTML=shellGroups.map(([id,label,items])=>id==='today'?'<div class="nav-today">'+shellButton('today','Today')+'</div>':`<details class="nav-group" data-shell-group="${id}" ${!shellCollapsed.has(id)||category===id?'open':''}><summary>${esc(label)}</summary><div class="nav-group-items">${items.map(([key,t])=>shellButton(key,t)).join('')}</div></details>`).join('');
+ const u=lessonActive&&S.u!==null?U[S.u]:null,c=$('#coach');
+ c.innerHTML=`<div class="shell-panel-title"><h2>Camille AI</h2><button id="coach-close" aria-label="Close Camille panel">×</button></div><p class="mut">${studyLevel} · ${u?esc(u.n):'Your French tutor'}</p>${u?['Explain simply','More examples','Common mistakes','Quiz me'].map(t=>`<button data-a="coach143:${t}">${t}</button>`).join(''):''}<button data-a="tab:chat">Open AI tutor</button><button data-a="tab:partner">Start conversation</button><hr><button data-a="tab:weak">Review weak areas</button>`;
+ $('#coach-close').onclick=()=>{shellCoachOpen=false;shellPanels();$('#shell-coach').focus()};
+ $('#shell-settings-content').innerHTML=speedBar()+'<div class="vm-settings">'+mastery.settings()+'</div>';
+ shellPanels();
+ document.querySelectorAll('#mobile-nav button').forEach(b=>{const current=b.dataset.category===category||(category==='today'&&b.dataset.a==='tab:today')||(category==='ai'&&b.dataset.a==='tab:chat');b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+}
+$('#shell-coach').onclick=()=>{shellCoachOpen=!shellCoachOpen;shellSettingsOpen=false;shellCloseMobile();shellPanels()};
+$('#shell-settings-toggle').onclick=()=>{shellSettingsOpen=!shellSettingsOpen;shellCoachOpen=false;shellCloseMobile();shellPanels()};
+$('#settings-close').onclick=()=>{shellSettingsOpen=false;shellPanels();$('#shell-settings-toggle').focus()};
+$('#shell-theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('parlons-theme-v143',r.dataset.theme)}catch{}};
+try{const t=localStorage.getItem('parlons-theme-v143');if(t)document.documentElement.dataset.theme=t}catch{};
+document.addEventListener('toggle',e=>{const g=e.target.dataset?.shellGroup;if(g){if(e.target.open)shellCollapsed.delete(g);else shellCollapsed.add(g)}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shellCoachOpen){shellCoachOpen=false;shellPanels();$('#shell-coach').focus()}else if(shellSettingsOpen){shellSettingsOpen=false;shellPanels();$('#shell-settings-toggle').focus()}else if(mobileCategory){const key=mobileCategory;shellCloseMobile();document.querySelector('#mobile-nav [data-category="'+key+'"]')?.focus()}}});
 
 function render(){
+  const routeChanged=lastRenderedTab!==null&&lastRenderedTab!==S.tab;
+  if(routeChanged){shellCoachOpen=shellSettingsOpen=false;shellCloseMobile();window.speechSynthesis?.cancel();window.scrollTo?.({top:0,behavior:'instant'})}
   if(lastRenderedTab==="today"&&S.tab!=="today"&&!(S.tab==="partner"&&guided?.hasConversation()))guided?.leave();
   if(lastRenderedTab==="partner"&&S.tab!=="partner")guided?.returnFromPartner();
   if(lastRenderedTab==="reading"&&S.tab!=="reading")reading.leave();
   if(lastRenderedTab==="basic"&&S.tab!=="basic")basics.leave();
   if(lastRenderedTab==="questions"&&S.tab!=="questions"){conversationQuestions.leave();cancelPartnerMic()}
   lastRenderedTab=S.tab;
-  app.innerHTML=(S.tab==="basic"?"":`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+`<details class="workspace-settings"><summary>Audio & text settings</summary>${speedBar()}<div class="vm-settings">${mastery.settings()}</div></details>`+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():S.tab==="partner"?(guided?.hasConversation()?'<section class="card"><b>Guided conversation · today’s lesson</b> <button data-a="tab:today">Return to today’s session</button></section>':'')+partner.view():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?levelPronunciation()+sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="chat"?chatV():S.tab==="vocab"?`<div class="lab-banner">LEARN WORDS · Explore, practise and revise</div>${mastery.vocab()}`:S.tab==="sentences"?`<div class="lab-banner">BUILD CONFIDENCE · Rules, construction and speaking</div>${sentenceLab.view()}`:S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+reading.progress(studyLevel)+conversationQuestions.progress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`<details class="card path-legacy"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
+  app.innerHTML=(S.tab==="learn"?'<div class="academy-toolbar">':"")+(S.tab==="basic"?'<div class="path-topbar"><span><b>Shared Basics</b> · Independent of study level</span></div>':`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+(S.tab==="learn"?"</div>":"")+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():(S.tab==="partner"||S.tab==="chat")?aiWorkspace():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?levelPronunciation()+sndV():S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+reading.progress(studyLevel)+conversationQuestions.progress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`<details class="card path-legacy"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
   if(S.tab==="workbook")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();
 }
 
@@ -396,7 +455,7 @@ document.addEventListener("click",e=>{
   if(a==="coach143"&&u){S.lessonContext=u;S.lvl=u.lv;S.tab="chat";S.sc="Teach current lesson";S.draft=v;openChat(["Bonjour !", "Let's practise "+u.n]);if(SM)send(v);return}
   if(a==="qrpractice"){S.tab="sentences";S.u=null;sentenceLab.openPractice();}
   else if(a==="qrreview"){S.tab="sentences";S.u=null;sentenceLab.openReview();}
-  else if(a==="tab"){if(S.tab==="partner"&&v!=="partner")partner.leave();if(S.tab==="readiness"&&v!=="readiness"){levelPath.leave();cancelPartnerMic()}if(S.tab==="sentences"&&v!=="sentences")sentenceLab.leave();if(S.tab==="foundations"&&v!=="foundations")foundations.leave();S.tab=v==="studio"?"today":v==="wordbook"?"vocab":v==="foundations-verbs"?"foundations":v;if(v==="foundations-verbs")foundations.openVerbs();S.u=null;document.querySelector('#mobile-more').hidden=true;if(v==="prog")S.pg="home";if(v==="pronunciation")S.sn={sec:"letters",sel:null,q:null};else S.sn=null;if(v==="wordbook")mastery.selectVocab("Wordbook");}
+  else if(a==="tab"){shellCloseMobile();shellCoachOpen=shellSettingsOpen=false;if(S.tab==="partner"&&v!=="partner")partner.leave();if(S.tab==="readiness"&&v!=="readiness"){levelPath.leave();cancelPartnerMic()}if(S.tab==="sentences"&&v!=="sentences")sentenceLab.leave();if(S.tab==="foundations"&&v!=="foundations")foundations.leave();S.tab=v==="studio"?"today":v==="wordbook"?"vocab":v==="foundations-verbs"?"foundations":v;if(v==="foundations-verbs")foundations.openVerbs();S.u=null;document.querySelector('#mobile-more').hidden=true;if(v==="prog")S.pg="home";if(v==="pronunciation")S.sn={sec:"letters",sel:null,q:null};else S.sn=null;if(v==="wordbook")mastery.selectVocab("Wordbook");}
   else if(a==="qsunit"){S.qs.unit=v;S.qs.i=0;S.qs.readingIndex=0;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsmode"){S.qs.mode=v;S.qs.readingAnswer=0;S.qs.readingResult=null;S.qs.readingText="";qsReset()}
   else if(a==="qsans"){const unit=qsUnit(),q=unit.exercises[S.qs.i];if(S.qs.result===null){S.qs.picked=+v;S.qs.result=q.options[+v]===q.answer}}
@@ -707,7 +766,7 @@ levelPath=installLevelPath({U,esc,say,render,toast,mic,micIsOn:()=>micOn,cancelM
 guided=installGuided({U,esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,weak,adaptive,act,getLevel:()=>studyLevel,isToday:()=>S.tab==="today",mic,micIsOn:()=>micOn,cancelMic:cancelPartnerMic,openPartner:ctx=>{S.tab="partner";S.u=null;partner.prepareGuided(ctx);render()}});
 changeStudyLevel(levelPath.selected(),{initial:true,renderNow:false});
 
-document.querySelector("#more-toggle").onclick=()=>{const m=document.querySelector("#mobile-more");m.hidden=!m.hidden;m.innerHTML=shellGroups.flatMap(x=>x[1]).map(([id,t])=>shellButton(id,t)).join("")};
+document.querySelectorAll("#mobile-nav [data-category]").forEach(b=>{b.onclick=()=>shellMobileMenu(b.dataset.category)});
 render();
 fsInit();
 }
