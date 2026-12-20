@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {ACADEMY_CURATED,ACADEMY_GROUPS,ACADEMY_LINKS,ACADEMY_TABLES} from '../modules/academy-data.js';
+import {academyCourse,academyMaterial,academyQuestions,installAcademy} from '../modules/academy.js';
+import {makeDictionaryResolver} from '../modules/dictionary.js';
+const content=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
+const U=content.lessons.map(u=>({id:u.id,n:u.title,lv:u.level,d:u.description,c:u.cards.map(c=>({id:c.id,f:c.fr,e:c.en})),b:u.sentenceExercises.map(x=>[x.fr,x.en]),g:u.grammarDrills,guide:u.guide,notes:u.studyNotes}));
+const levels=['A0','A1','A2','B1'],ids=levels.flatMap(l=>academyCourse(U,l).flatMap(g=>g.lessons.map(x=>x.u.id)));
+assert.equal(ids.length,78);assert.equal(new Set(ids).size,78);assert.deepEqual(new Set(ids),new Set(U.map(u=>u.id)));
+assert.equal(ids[0],'a0-alphabet-and-spelling');
+for(const [id,links] of Object.entries(ACADEMY_LINKS)){assert.ok(U.some(u=>u.id===id));for(const link of links)assert.ok(link!==id&&U.some(u=>u.id===link))}
+for(const u of U){const m=academyMaterial(u);assert.ok(m.goal&&m.rules.length&&m.examples.length,u.id);assert.ok(m.examples.every(e=>e[0]&&e[1]),u.id);assert.equal(m.expanded,!!ACADEMY_CURATED[u.id]);}
+assert.ok(U.filter(u=>u.lv==='A0').every(u=>ACADEMY_CURATED[u.id]));
+assert.equal(Object.keys(ACADEMY_CURATED).length,24);
+assert.match(JSON.stringify(ACADEMY_TABLES['a1-articles']),/d’eau/);assert.match(JSON.stringify(ACADEMY_TABLES['a1-conjugation-er-verbs']),/nous commençons/);
+const resolver=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));let tokens=0;
+for(const l of Object.values(ACADEMY_CURATED)){assert.ok(l.rules.length>=3&&l.exceptions.length>=1&&l.examples.length>=10&&l.checks.length>=3);for(const [f] of l.examples)for(const w of f.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const r=resolver(w);assert.ok(r?.item&&r.kind!=='variant','Unmapped model '+w)}}
+for(const tables of Object.values(ACADEMY_TABLES))for(const t of tables)for(const r of t.rows)for(const i of t.audioColumns||[])for(const w of r[i].match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped comparison '+w)}
+for(const l of Object.values(ACADEMY_CURATED))for(const q of l.checks)if(!/^(?:No|Yes|Always|feminine|masculine|always plural)$/i.test(q.answer))for(const w of q.answer.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped correct rule form '+w)}
+for(const u of U){const q=academyQuestions(u,true);for(const item of q){assert.ok(item.options.includes(item.answer));assert.equal(new Set(item.options).size,item.options.length);assert.ok(item.options.length>=2&&item.explanation)}}
+let unit=U.find(u=>u.id==='a1-articles'),mode='lessonassessment',markup='',stored={},evidence=[],activity=0;
+const opts={U,esc:String,getKnown:()=>new Set(),storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},weak:{record:r=>evidence.push(r)},act:()=>activity++,toast(){},render:()=>markup=lab.checkView(unit,mode),getUnit:()=>unit,getMode:()=>mode,isActive:()=>true};
+const lab=installAcademy(opts);
+assert.match(lab.catalog('A0',''),/Alphabet and spelling/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
+const questions=academyQuestions(unit,true);markup=lab.checkView(unit,mode);assert.doesNotMatch(markup,/role="status"/);
+lab.handle('academynext');assert.match(lab.checkView(unit,mode),/Question 1\//);
+for(let i=0;i<questions.length;i++){
+ const q=questions[i];lab.handle('academyanswer',String(q.options.indexOf(q.answer)));assert.match(markup,/Correct!/);const n=activity;lab.handle('academyanswer','0');assert.equal(activity,n);lab.handle('academynext');
+}
+assert.match(markup,/Assessment complete/);assert.equal(lab.progress('A1'),1);assert.equal(lab.progress('A0'),0);assert.equal(lab.exportData().lessons[unit.id].best,1);assert.ok(evidence.length>0);
+lab.view(unit,'examples','');assert.equal(lab.restore(unit),'examples');
+const restored=installAcademy(opts);assert.equal(restored.restore(unit),'examples');assert.equal(restored.progress('A1'),1);
+assert.equal(restored.importData({version:1,lessons:{[unit.id]:{stage:'lessonassessment',best:.5,attempts:2},fake:{best:1}}}),true);assert.equal(restored.exportData().lessons[unit.id].best,.5);assert.equal(restored.exportData().lessons.fake,undefined);
+console.log('PASS: 78 stable IDs, course order, cross-links, 24 expanded guides, '+tokens+' mapped model token occurrences, comparison tables, hidden answers, single check evidence, level isolation, resume and backup restore.');

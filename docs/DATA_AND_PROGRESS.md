@@ -39,3 +39,8 @@ Storage is per browser profile and origin, not a cloud user account. Progress ex
 Never clear or rename these keys casually. For any schema evolution add a versioned migration that preserves original data and a test on old progress shapes. Historical unlabelled results must not be assigned a guessed level. Keep self-rated/AI evidence distinct from objectively checked evidence. Don't push personal records, voice or API credentials into the public repository.
 
 V16.7 question bank keeps the 80 original intent IDs and prior model wording as accepted reference alternatives. Sixteen new intents have new IDs; existing level evidence and storage keys are unchanged. The active level models prefer vous, and the reference style comparison does not change the selected level.
+
+
+## V17.0 Academy lesson tracking
+
+parlons-academy-v1 stores a versioned object keyed by stable source lesson ID, with last stage, best new lesson-assessment fraction and completed assessment count. It does not replace historical card/lesson/Weak Areas records. The original level-scoped lesson-resume indices are retained because source order is unchanged; the visible roadmap sorts by stable ID. The existing progress JSON format version stays at 1; a new optional academy field is included and validated on restore. Loading an old backup without the field leaves current Academy data unchanged. New checked examples feed the established Weak Areas/skill evidence path. Scores are lesson checks, not formal CEFR or pronunciation scores.

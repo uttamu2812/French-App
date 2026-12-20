@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.0 — Learning Academy (first curriculum release)
+
+- Rebuild the Lessons catalogue and all 78 layouts into an ordered course roadmap and distinct learning, bilingual examples, practice, assessment and reference stages. Source IDs, original learning activities and progress keys remain.
+- Expand all ten A0 lessons and 14 priority grammar lessons: 337 bilingual model entries, 106 rule checks, article/elision/quantity comparisons, -ER spelling changes, -IR/-RE present-tense comparison, and targeted cross-reference links. Other 54 lessons retain their original content and are explicitly marked for future expansion.
+- Add normal/slow model audio, contextual links, local lesson assessment/resume tracking, optional Academy backup field, and nine reviewed dictionary additions plus four vocabulary entries.
+- Original imported notes remain in a separate archival reference. No new AI provider, and no main-menu additions.
+- [Validation](docs/validation/VALIDATION_V17_0.md).
+
 ## V16.9 — Question & Conversation Mastery
 
 - Expand to 160 everyday intents and 480 styles, preserving all prior IDs; 160 sample reply sets, 63 negative alternatives, and related follow-ups. Prefer vous.

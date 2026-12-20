@@ -18,3 +18,18 @@ const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selec
 action('tab:questions');moduleAction('[data-cq]','cq','mode:formation');assert.match(el('#app').innerHTML,/Question Formation Lab/);moduleAction('[data-qf]','qf','tab:builder');assert.match(el('#app').innerHTML,/Compare six tenses/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
 action('tab:sentences');moduleAction('[data-sl]','sl','mode:Lesson drills');assert.match(el('#app').innerHTML,/Lesson drills/);assert.doesNotMatch(el('#app').innerHTML,/data-mf="ql"/);
 assert.equal(JSON.parse(storage['parlons-level-path-v1']).selected,'B1');console.log('PASS: embedded artifact startup and 64 level/module navigation renders in DOM stub.');
+const academyLessons=JSON.parse(payload['bundle-content']).lessons;
+for(const level of ['A0','A1','A2','B1']){
+ action('pathlevel:'+level);action('tab:learn');
+ for(const [i,u] of academyLessons.entries()){
+  if(u.level!==level)continue;
+  action('open:'+i);let h=el('#app').innerHTML;assert.match(h,/Learning objective/);assert.match(h,/academy-stages/);assert.doesNotMatch(h,/Class notes & reference tables/);
+  action('mode:examples');h=el('#app').innerHTML;assert.match(h,/French &amp; English examples/);assert.match(h,/audio-slow/);
+  action('mode:lessoncheck');assert.match(el('#app').innerHTML,/Rule & meaning practice|Original quiz/);
+  action('mode:lessonassessment');assert.match(el('#app').innerHTML,/Lesson assessment|Original quiz/);
+  action('mode:reference');assert.match(el('#app').innerHTML,/Original class notes|No imported notes/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
+  action('back');
+ }
+}
+action('pathlevel:A1');action('tab:learn');action('open:10');assert.match(el('#app').innerHTML,/Article comparison/);action('mode:lessonassessment');assert.match(el('#app').innerHTML,/Question 1\//);action('academyanswer:0');assert.match(el('#app').innerHTML,/role="status"/);action('academynext');assert.match(el('#app').innerHTML,/Question 2\//);
+action('mode:examples');action('tab:today');action('resume143');assert.match(el('#app').innerHTML,/French &amp; English examples/);console.log('PASS: all 78 lessons × 5 stages in standalone artifact, bilingual audio, article comparison, actual assessment handler and resume.');
