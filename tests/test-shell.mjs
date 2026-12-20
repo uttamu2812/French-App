@@ -5,8 +5,9 @@ const html=fs.readFileSync(new URL('../Parlons_Claude_Artifact.html',import.meta
 const payload={};for(const m of html.matchAll(/<script type="application\/json" id="(bundle-[^"]+)">([\s\S]*?)<\/script>/g))payload[m[1]]=m[2];
 const source=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
 const events={},els={},storage={};
-function el(key=''){if(els[key])return els[key];const classes=new Set();const obj={innerHTML:'',textContent:payload[key]||'',dataset:{},style:{},classList:{add(...a){for(const c of a)classes.add(c)},remove(...a){for(const c of a)classes.delete(c)},toggle(c,force){const on=force===undefined?!classes.has(c):force;if(on)classes.add(c);else classes.delete(c);return on},contains(c){return classes.has(c)}},addEventListener(){},setAttribute(){},append(){},appendChild(){},remove(){},querySelector(){return null},querySelectorAll(){return[]},blur(){},focus(){},contentWindow:{postMessage(){}}};return els[key]=obj}
-const doc={querySelector:s=>s.startsWith('#')?el(s):null,querySelectorAll:()=>[],getElementById:s=>el(s),createElement:t=>el('created-'+t),body:el('body'),documentElement:el('html'),addEventListener:(n,f)=>(events[n]??=[]).push(f)};
+function el(key=''){if(els[key])return els[key];const classes=new Set();const obj={innerHTML:'',textContent:payload[key]||'',dataset:{},style:{},classList:{add(...a){for(const c of a)classes.add(c)},remove(...a){for(const c of a)classes.delete(c)},toggle(c,force){const on=force===undefined?!classes.has(c):force;if(on)classes.add(c);else classes.delete(c);return on},contains(c){return classes.has(c)}},addEventListener(){},setAttribute(){},removeAttribute(){},append(){},appendChild(){},remove(){},querySelector(){return null},querySelectorAll(){return[]},blur(){},focus(){},contentWindow:{postMessage(){}}};return els[key]=obj}
+const mobileButtons=['learn','practice','progress'].map(category=>{const b=el('mobile-'+category);b.dataset.category=category;return b});
+const doc={querySelector:s=>s.startsWith('#')?el(s):null,querySelectorAll:s=>s==='#mobile-nav [data-category]'||s==='#mobile-nav button'?mobileButtons:[],getElementById:s=>el(s),createElement:t=>el('created-'+t),body:el('body'),documentElement:el('html'),addEventListener:(n,f)=>(events[n]??=[]).push(f)};
 const errors=[];const ctx={document:doc,localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},navigator:{},location:{protocol:'file:',origin:'null'},MutationObserver:class{observe(){}},console:{...console,error:(...x)=>errors.push(x)},setTimeout,clearTimeout,URL,Blob,AbortController,matchMedia:()=>({matches:false}),addEventListener(){},innerWidth:1440,window:null};
 ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(source,ctx,{filename:'artifact.js'});await new Promise(r=>setTimeout(r,100));
@@ -44,3 +45,53 @@ assert.equal(el('#coach').hidden,true);el('#shell-coach').onclick();assert.equal
 el('#shell-coach').onclick();assert.equal(el('#coach').hidden,true);
 assert.match(el('#app').innerHTML,/Article comparison/);action('mode:lessonassessment');assert.match(el('#app').innerHTML,/Question 1\//);action('academyanswer:0');assert.match(el('#app').innerHTML,/role="status"/);action('academynext');assert.match(el('#app').innerHTML,/Question 2\//);
 action('mode:examples');action('tab:today');action('resume143');assert.match(el('#app').innerHTML,/French &amp; English examples/);console.log('PASS: all 78 lessons × 5 stages in standalone artifact, bilingual audio, article comparison, actual assessment handler and resume.');
+
+// V17.3: unique navigation destinations; hidden legacy aliases remain callable.
+action('tab:today');
+assert.match(el('#app').innerHTML,/today-layout/);
+assert.match(el('#app').innerHTML,/Due for revision/);
+assert.match(el('#app').innerHTML,/data-a="resume143"/);
+assert.match(el('#app').innerHTML,/data-a="qrpractice"/);
+const nav=el('#desktop-nav').innerHTML;
+assert.equal((nav.match(/data-a="tab:[^"]+"/g)||[]).length,14);
+assert.doesNotMatch(nav,/data-a="tab:(partner|weak|wordbook|studio)"/);
+assert.match(nav,/Review &amp; Weak Areas/);
+assert.equal(el('#coach').hidden,true);
+assert.equal(el('#shell-settings').hidden,true);
+el('#shell-settings-toggle').onclick();
+assert.equal(el('#shell-settings').hidden,false);
+assert.match(el('#shell-settings-content').innerHTML,/id="spd"/);
+assert.match(el('#shell-settings-content').innerHTML,/data-mf="font"/);
+assert.doesNotMatch(el('#app').innerHTML,/id="spd"/);
+el('#shell-coach').onclick();
+assert.equal(el('#shell-settings').hidden,true);
+assert.equal(el('#coach').hidden,false);
+action('tab:partner');
+assert.equal(el('#coach').hidden,true);
+assert.match(el('#app').innerHTML,/aria-label="Camille AI mode"/);
+assert.match(el('#desktop-nav').innerHTML,/data-a="tab:chat" aria-current="page"/);
+action('tab:weak');
+assert.match(el('#desktop-nav').innerHTML,/data-a="tab:adaptive" aria-current="page"/);
+assert.match(el('#app').innerHTML,/Review tools/);
+el('mobile-practice').onclick();
+assert.equal(el('#mobile-more').hidden,false);
+assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,6);
+assert.doesNotMatch(el('#mobile-more').innerHTML,/tab:chat|tab:prog|tab:learn/);
+el('mobile-practice').onclick();
+assert.equal(el('#mobile-more').hidden,true);
+el('mobile-learn').onclick();
+assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,3);
+action('tab:basic');
+assert.equal(el('#mobile-more').hidden,true);
+action('tab:vocab');
+assert.match(el('#app').innerHTML,/vm-compact-word/);
+assert.match(el('#app').innerHTML,/vm-word-details/);
+assert.match(el('#app').innerHTML,/audio-slow/);
+assert.match(el('#app').innerHTML,/Add to collection/);
+action('tab:questions');
+moduleAction('[data-cq]','cq','mode:daily');
+assert.match(el('#app').innerHTML,/aria-label="Question practice modes"/);
+moduleAction('[data-cq]','cq','mode:bank');
+assert.match(el('#app').innerHTML,/Same meaning, different question styles/);
+assert.doesNotMatch(el('#app').innerHTML,/aria-label="Question practice modes"/);
+console.log('PASS: unified desktop routes, AI mode aliases, scoped mobile groups, shared settings/coach mutual exclusion, vocabulary audio and details, grouped question modes.');

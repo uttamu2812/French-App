@@ -2,6 +2,14 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.3 — Unified Learning Experience
+
+- Full-width shared learning canvas, compact grouped/collapsible desktop navigation, five mobile categories with scoped menus, and one Camille entry with Tutor / Speaking partner modes.
+- Today prioritizes the saved guided session, resume lesson, real due-review and weak-area counts, and six quick-practice destinations. Independent daily plan and studio retained.
+- Central header Settings (voice speed, text size, theme and progress/backup route); dismissible context-aware Camille overlay; one study-level chooser; mobile-safe controls, focus indicators and reduced-motion styling.
+- Vocabulary compact bilingual cards with expandable rich information and all original actions, Quick Review as the Sentence Lab entry, four Question workspace groups with daily practice submodes, and denser level progress grid.
+- All original routes, 78 lesson IDs, data files and progress storage retained. No provider or Worker changes. [Validation](docs/validation/VALIDATION_V17_3.md).
+
 ## V17.2 — Focused Lessons
 
 - Use the available study canvas for all Lessons pages: narrower existing app navigation, no permanently reserved AI panel, context-sensitive floating Camille coach on demand. Other modules retain their existing coach behavior.
