@@ -59,6 +59,40 @@ try {
       try {
         await navigate(route);
         await inspect(route, [390,1440].includes(width));
+        if (route==='basic') {
+          await page.locator('.basic-category-picker > summary').click();
+          await page.locator('.basic-cats button').filter({hasText:'Simple conversations'}).click();
+          await page.locator('[data-basic="dialogue"]').click();
+          assert.equal(await page.locator('.basic-focus-content').getByText('Très bien, merci.',{exact:true}).count(),0);
+          await inspect('basics-dialogue-hidden',[390,1440].includes(width));
+          await page.locator('[data-basic="reveal"]').click();
+          await page.locator('.basic-focus-content').getByText('Très bien, merci.',{exact:true}).waitFor();
+          await page.locator('[data-basic="ready"]').click();
+          await inspect('basics-dialogue-rated',[390,1440].includes(width));
+          await page.locator('[data-basic="repeat"]').click();
+          const picker=page.locator('.basic-category-picker');if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();
+          await page.locator('.basic-cats button').filter({hasText:'Numbers, dates & time'}).click();
+          await page.locator('#basic-topic').selectOption('0–100');
+          await page.locator('#basic-size').selectOption('20');
+          await page.locator('.basic-focus-top [data-basic="next-batch"]').click();
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 21 of 101/);
+          await inspect('basics-number-batch');
+          if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();
+          await page.locator('.basic-cats button').filter({hasText:'Everyday questions'}).click();
+          const styles=page.locator('.basic-focus .basic-question-styles');
+          await styles.locator('summary').click();
+          assert.equal(await styles.locator('.basic-question-style:visible').count(),3);
+          assert.equal(await styles.locator('button:visible').count(),6);
+          await inspect('basics-question-styles',[390,1440].includes(width));
+          await page.locator('[data-basic="recall"]').click();
+          assert.equal(await page.locator('.basic-question-styles').count(),0);
+          await page.locator('[data-basic="reveal"]').click();
+          assert.equal(await styles.count(),1);
+          await inspect('basics-question-styles-revealed');
+          await page.locator('[data-basic="listen"]').click();
+          assert.equal(await page.locator('.basic-question-styles').count(),0);
+          await page.locator('[data-basic="repeat"]').click();
+        }
         if (route==='vocab') {
           for (const kind of ['True friends','False friends']) {
             await page.locator('#app [data-master="cognate:'+kind+'"]').click();

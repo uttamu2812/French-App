@@ -1,3 +1,4 @@
+import {BASIC_EXPANSION} from './basics-expansion.js';
 // Stable starter entries. Keep IDs unchanged when extending the collection.
 const starterGroups={
  Verbs:`être|to be|Je suis ici.|I am here.
@@ -363,12 +364,34 @@ Pouvez-vous répéter ? — Bien sûr.|Can you repeat? — Of course.
 Vous êtes prêt ? — Oui, allons-y !|Are you ready? — Yes, let's go!
 À demain ! — Bonne soirée !|See you tomorrow! — Have a good evening!`,
 };
-export const BASIC_CATEGORIES=['Alphabet & sounds','Numbers, dates & time','Greetings & introductions','Verbs','Nouns','Adjectives','Colours','Pronouns & articles','Everyday questions','Common phrases','Simple conversations'];
+export const BASIC_CATEGORIES=['Alphabet & sounds','Numbers, dates & time','Greetings & introductions','Verbs','Nouns','Adjectives','Colours','Pronouns & articles','Everyday questions','Common phrases','Simple conversations','Prepositions & directions','Adverbs & connectors','Essential sentence patterns'];
 const keys={'Alphabet & sounds':'sounds','Numbers, dates & time':'time','Greetings & introductions':'greeting','Verbs':'verbs','Nouns':'nouns','Adjectives':'adjectives','Pronouns & articles':'pronouns','Everyday questions':'questions','Common phrases':'phrases','Simple conversations':'dialogue'};
 const additions=Object.entries(basicsExtras).flatMap(([category,raw])=>raw.split('\n').map((line,i)=>{const [fr,en,example='',exampleEn='',audio='']=line.split('|');return {id:'basic-v171-'+keys[category]+'-'+i,category,fr,en,example,exampleEn,audio}}));
+const basicKey=s=>s.normalize('NFC').toLowerCase().replace(/’/g,"'").replace(/[.!?\s]+$/g,'');
 export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
  const group=[...legacy,...additions].filter(i=>i.category===category);
+ const seen=new Set(group.map(x=>basicKey(x.fr)));
+ for(const x of BASIC_EXPANSION.filter(i=>i.category===category)){const k=basicKey(x.fr);if(seen.has(k))continue;seen.add(k);group.push(x)}
+ // Keep all old IDs and positions, but teach the correct revised spelling for ü.
+ const umlaut=group.find(x=>x.fr==='ü');if(umlaut)umlaut.example='aigüe';
+
  // Zero comes before the original 1–12 entries; all original IDs remain intact.
  if(category==='Numbers, dates & time'){const zero=group.findIndex(x=>x.fr==='zéro');group.unshift(...group.splice(zero,1));}
  return group;
 });
+
+// Old entries remain in their saved order. Topic filters can present the numeric series in order.
+const basicNumericNames=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'];
+export function basicTopic(x){
+ if(x.topic)return x.topic;
+ if(x.category==='Numbers, dates & time')return basicNumericNames.includes(x.en)?'0–100':x.fr==='mille'?'Large numbers, money & dates':'Days, months & time';
+ if(x.category==='Alphabet & sounds')return x.fr.length===1?'Letters & accents':'Sound contrasts';
+ return 'Starter essentials';
+}
+export function basicNumberValue(x){const i=basicNumericNames.indexOf(x.en);return i<0?Number(x.en):i<20?i:i===28?100:(i-18)*10}
+export function basicExample(x){
+ if(x.example)return {fr:x.example,en:x.exampleEn};
+ if(x.category!=='Nouns')return null;
+ const plural=/^des |^les /.test(x.fr)||['pants','jeans'].includes(x.en);
+ return {fr:'Voici '+x.fr+'.',en:(plural?'Here are ':'Here is ')+x.en.replace(/ \(.*?\)/g,'')+'.'};
+}

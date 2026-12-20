@@ -30,7 +30,7 @@ flowchart TD
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
 | Core verbs, six tense table, forms, Foundations practice | `modules/foundations.js`, `modules/foundations-data.js` | `test-foundations.mjs` |
 | Dictionary normalization, contextual lookup, double-click and Claude fallback | `modules/dictionary.js`, `data/dictionary.json` | `test-dictionary.mjs` |
-| Shared Basics, audio-first essentials, local confidence and listening checks | `modules/basics.js`, `modules/basics-data.js` | `test-basics.mjs`, `test-shell.mjs` |
+| Shared Basics Academy, audio-first content, configurable batches, recall, role-play and local review | `modules/basics.js`, `modules/basics-data.js`, `modules/basics-expansion.js`, `modules/basics-question-styles.js` | `test-basics.mjs`, `test-shell.mjs` |
 | Reading & Listening Lab, per-level passage playback, quiz, local recording and progress | `modules/reading.js`, `data/reading.json` | `test-reading.mjs`, `test-shell.mjs` |
 | Today dashboard and conversation-first guided session, sequence, revision, listening, local recording, partner context | `modules/guided.js`, `app.js` | `test-guided.mjs`, `test-shell.mjs` |
 | Level selection, readiness, six-skill evidence and level progress | `modules/level-path.js` | `test-level-path.mjs`, `test-shell.mjs` |

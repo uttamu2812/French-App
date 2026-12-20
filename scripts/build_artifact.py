@@ -15,7 +15,7 @@ MODULES = [
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/cognate-data.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",
-    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-data.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
+    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-expansion.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
 ]
 
 def read(path):

@@ -20,8 +20,8 @@ const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selec
 action('tab:basic');const pathBefore=storage['parlons-level-path-v1'];
 moduleAction('[data-basic]','basic','ready');
 assert.equal(storage['parlons-level-path-v1'],pathBefore);
-assert.match(el('#app').innerHTML,/1\/347/);
-action('tab:today');action('pathlevel:A0');action('tab:basic');assert.match(el('#app').innerHTML,/1\/347/);
+assert.match(el('#app').innerHTML,/1\/1246/);
+action('tab:today');action('pathlevel:A0');action('tab:basic');assert.match(el('#app').innerHTML,/1\/1246/);
 assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,0);
 action('tab:today');action('pathlevel:B1');
 action('tab:questions');moduleAction('[data-cq]','cq','mode:formation');assert.match(el('#app').innerHTML,/Question Formation Lab/);moduleAction('[data-qf]','qf','tab:builder');assert.match(el('#app').innerHTML,/Compare six tenses/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
@@ -104,5 +104,5 @@ action('tab:prog');assert.match(el('#app').innerHTML,/Progress workspace/);asser
 action('tab:readiness');assert.match(el('#app').innerHTML,/Progress workspace/);
 action('tab:partner');assert.match(el('#app').innerHTML,/Voice, translation &amp; recording options/);
 action('tab:today');assert.match(el('#app').innerHTML,/today-independent/);
-console.log('PASS: guided-first entry, reference modes, eight-item Basics batch, single progress workspace, AI options, compact daily dashboard.');
+console.log('PASS: guided-first entry, reference modes, configurable Basics batch, single progress workspace, AI options, compact daily dashboard.');
 console.log('PASS: unified desktop routes, AI mode aliases, scoped mobile groups, shared settings/coach mutual exclusion, vocabulary audio and details, grouped question modes.');

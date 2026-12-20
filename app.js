@@ -766,7 +766,7 @@ partner=installPartner({onTurn:t=>guided?.partnerTurn(t),micDiagnostic,getWeak:l
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
 let readingStorage=null;try{readingStorage=localStorage}catch{}
 const reading=installReading({data:READING_DATA,esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,weak,act,getLevel:()=>studyLevel,isActive:()=>S.tab==="reading",micIsOn:()=>micOn,storage:readingStorage});
-const basics=installBasics({esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,onSave:fsDirty,isActive:()=>S.tab==="basic",micIsOn:()=>micOn,storage:readingStorage});
+const basics=installBasics({esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,onSave:fsDirty,isActive:()=>S.tab==="basic",micIsOn:()=>micOn,storage:readingStorage,dictionary:CONTENT.dictionary||{}});
 const conversationQuestions=installQuestions({esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,weak,act,getLevel:()=>studyLevel,isActive:()=>S.tab==="questions",mic,micIsOn:()=>micOn,cancelMic:cancelPartnerMic,storage:readingStorage,openPartner:ctx=>{S.tab="partner";S.u=null;partner.prepareGuided(ctx);render()},ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error("Claude unavailable");const r=await SM("Study level "+studyLevel+". "+prompt,{modelTier:"quick",cache:false});return r.text}});
 const dictionaryUI=installDictionary({dictionary:CONTENT.dictionary||{},say,queueWord:adaptive.queueWord,practiceFrame,toast,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error('Claude unavailable');const r=await SM("Study level "+studyLevel+". Use appropriate difficulty and English guidance. "+prompt,{modelTier:'quick',cache:false});return r.text;}});
 
