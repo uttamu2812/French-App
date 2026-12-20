@@ -187,6 +187,79 @@ export const QUESTION_SCENARIOS=[
  ['Making plans','Friends & leisure',['hobby','leisure-time','plans','leisure-together','meet-when','meet']],
  ['Asking for help','Help & services',['help','problem','need-why','service-form','service-documents','information']]
 ].map(([name,topic,ids])=>({name,topic,ids}));
+// Reference-only dialogue order: each original intent appears exactly once.
+// Separate situations rather than making unrelated prompts into circular follow-ups.
+// Within a situation, read each exchange before moving to the next one.
+export const QUESTION_DIALOGUES=[
+ ['Getting acquainted',['name','origin','canada-since','reason-canada','languages','french-speak','age']],
+ ['Meeting someone new',['feeling','new-here','introduce']],
+ ['Talking about family',['family-size','live-with','spouse','children','child-age','siblings','parents','family-visit']],
+ ['People and gifts',['who','family-for']],
+ ['Checking the calendar',['day','date','month','date-tomorrow','date-holiday']],
+ ['Choosing a date',['birthday','date-next','appointment-date']],
+ ['Planning a stay',['date-until','return-date']],
+ ['Arranging a meeting',['available','start-time','end-time','time-move']],
+ ['Checking the time',['time','time-late','time-left']],
+ ['Planning departure',['time-leave']],
+ ['Discussing a regular task',['duration','time-often']],
+ ['Finding the station',['station','far','place-walk','place-map']],
+ ['Getting to the library',['way','turn']],
+ ['Finding a pharmacy',['place-near','place-right']],
+ ['Finding the washroom',['bathroom']],
+ ['On your way out',['go-place']],
+ ['Taking the bus',['bus','stop','transport-transfer','transport-fare','transport-arrive']],
+ ['Getting to the airport',['airport','ticket','departure','transport-luggage']],
+ ['Talking about your commute',['travel-how']],
+ ['Ordering at a restaurant',['menu','food-recommend','ingredients','food-spicy','food-vegetarian','order','drink','food-water','bill']],
+ ['Talking about a favourite dish',['food-why']],
+ ['Buying a coat',['open','buy-what','size','shop-color','try','price','shop-discount','card','shop-receipt','shop-return']],
+ ['Meeting a colleague',['job','work-place','work-who','work-opinion']],
+ ['Working on a task',['work-happened','help-task','work-explain','deadline','meeting','work-finish']],
+ ['A typical day',['live','wake','morning-why','breakfast','home-time','home-cook','home-evening','home-exercise','weekend','home-tomorrow']],
+ ['Learning French',['learn-why','learn','school-difficulty','understand','repeat','school-slow','meaning','spell','school-correction','school-homework']],
+ ['Getting ready to go out',['weather','weather-temperature','weather-wind','cold','weather-coat','weather-tomorrow','rain','snow']],
+ ['Favourite season',['season']],
+ ['Talking about summer',['weather-why']],
+ ['Speaking with reception',['doctor','appointment','health-card','health-wait']],
+ ['Speaking with a clinician',['pain-where','health-since','feel']],
+ ['Changing an appointment',['health-reschedule']],
+ ['Cancelling an appointment',['cancel']],
+ ['Finding a pharmacy',['pharmacy']],
+ ['Connecting to a service',['wifi','tech-password','tech-connect','tech-broken','tech-hear','send']],
+ ['Getting in touch',['number','email','call','call-who']],
+ ['Finding shared interests',['hobby','leisure-music','leisure-last','leisure-time']],
+ ['Making plans together',['coffee','movie','leisure-together','meet-when','meet','plans']],
+ ['Getting help with a form',['help','problem','need-why','slowly','service-form','service-documents']],
+ ['At reception',['information','service-open','permission','service-possible']]
+].map(([name,ids])=>({name,ids}));
+export function questionDialogueGroups(items){
+ const byId=new Map(items.map(q=>[q.id,q]));
+ return QUESTION_DIALOGUES.flatMap(({name,ids})=>{
+  const questions=ids.map(id=>byId.get(id)).filter(Boolean);
+  return questions.length?[{name,topic:questions[0].topic,questions}]:[];
+ });
+}
+// In the reference dialogue, replace only nine reciprocal-question tails with
+// statements so the next displayed question can take its intended turn.
+// Original expanded replies remain available and accepted in speaking practice.
+const dialogueDetails={
+ name:['Enchanté de faire votre connaissance.','Nice to meet you.'],
+ age:['Je vais avoir trente-neuf ans cette année.','I will turn thirty-nine this year.'],
+ feeling:['Je passe une bonne journée.','I am having a good day.'],
+ 'food-water':['Elle est bien fraîche.','It is nice and cool.'],
+ understand:['J’ai besoin d’un peu plus de temps.','I need a little more time.'],
+ appointment:['Nous avons des disponibilités le matin.','We have openings in the morning.'],
+ 'health-reschedule':['Nous avons des disponibilités cette semaine.','We have openings this week.'],
+ 'leisure-together':['Je suis libre samedi.','I am free on Saturday.'],
+ help:['Prenez votre temps.','Take your time.']
+};
+export function questionDialogueReply(item,lv){
+ const base=QUESTION_ANSWERS[item.id]?.models[lv];
+ const detail=dialogueDetails[item.id];
+ if(!base||!detail||!['A2','B1'].includes(lv))return base||null;
+ const full=QUESTION_ANSWERS[item.id].models.A1;
+ return {fr:full.fr+' '+detail[0],en:full.en+' '+detail[1]};
+}
 export function questionAnswerModels(item,lv){return QUESTION_ANSWERS[item.id]?.models[lv]||null}
 export function questionFollowUp(item,intents){const scenario=QUESTION_SCENARIOS.find(s=>s.topic===item.topic),all=intents.filter(q=>q.topic===item.topic),ids=scenario?.ids||all.map(q=>q.id),i=ids.indexOf(item.id),next=ids[(i+1)%ids.length];return intents.find(q=>q.id===next&&q.id!==item.id)||all.find(q=>q.id!==item.id)}
 // A deliberate, limited set of phrase-formation examples. Learners can practise all

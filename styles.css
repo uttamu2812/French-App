@@ -1128,3 +1128,35 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .basic-question-row>.basic-question-styles{flex:1 1 100%;margin:0 4px 4px}
 .basic-question-row>.basic-question-styles>summary{min-height:36px;font-size:.78rem}
 @media(max-width:540px){.basic-question-styles>summary,.basic-question-row>.basic-question-styles>summary{min-height:44px}.basic-question-style{align-items:center}.basic-question-style-panel{padding:5px 8px}}
+
+/* Q&A reference: stacked exchanges, three alternate question forms and shared replies. */
+.cq-dialogue-group{min-width:0;margin-block:14px}
+.cq-dialogue-group>h3{background:var(--soft);border-radius:8px;padding:9px 12px;margin:0;font-size:.95rem}
+.cq-dialogue-group>h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cq-scene-title{min-width:0;overflow-wrap:anywhere}
+.cq-scene-title>span{font-weight:500;color:var(--mut)}
+.cq-scene-audio{display:flex;gap:5px;flex-shrink:0}
+.cq-dialogue-turn{min-width:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.cq-dialogue-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.cq-dialogue-heading>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.cq-turn-meaning{overflow-wrap:anywhere}
+.cq-turn-actions,.cq-turn-actions .cq-row-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.cq-turn-actions .cq-row-actions{margin:0}
+.cq-dialogue-reply{margin-top:8px;background:var(--soft);padding:8px;border-radius:8px;min-width:0}
+.cq-dialogue-reply>strong{display:block;font-size:.8rem;color:var(--mut);margin-bottom:4px}
+.cq-dialogue-models{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cq-dialogue-models>.cq-style-cell:nth-child(4){grid-column:1/-1}
+.cq-current-reply{border:1px solid var(--blue);border-radius:5px}
+.cq-current-reply>small{color:var(--blue)}
+.cq-b1-wording{margin-top:4px}
+.cq-dialogue-toolbar{display:grid;gap:6px;margin-block:10px}
+.cq-dialogue-toolbar p{margin:0}
+.cq-dialogue-toolbar [aria-pressed="true"]{border-color:var(--blue)}
+@media(max-width:900px){
+ .cq-dialogue-models,.cq-dialogue-questions{grid-template-columns:1fr}
+ .cq-dialogue-models>.cq-style-cell:nth-child(4){grid-column:auto}
+ .cq-dialogue-models .cq-current-reply{padding:8px}
+ .cq-turn-actions{max-width:100%}
+ .cq-turn-actions button{min-height:44px}
+ .cq-turn-actions button.audio-icon{min-width:44px}
+}
