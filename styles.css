@@ -1204,3 +1204,18 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .vm-homophone-note{font-size:.88rem;margin:9px 0}
 .vm-homophone-count{font-weight:600;margin:12px 0 7px}
 @media(max-width:600px){.vm-cognate-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-homophone-group{padding:10px}.vm-homophone-actions button{min-width:40px;min-height:40px}.vm-homophone-example{gap:4px}.vm-homophone-sound small{display:block}}
+
+
+/* Unfiltered lesson curriculum: collapse sections, not level-filter content. */
+.academy-level-section{min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 10px}
+.academy-level-section>summary{cursor:pointer;min-height:44px;padding:11px 14px;overflow-wrap:anywhere}
+.academy-level-section>summary span{font-weight:650}
+.academy-level-section>summary small{float:right;color:var(--mut);font-size:.82rem;font-weight:400;margin-left:8px}
+.academy-level-section>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.academy-level-section[open]>summary{border-bottom:1px solid var(--line)}
+.academy-level-section>.academy-roadmap-grid{padding:10px 10px 0;margin:0}
+.academy-full-roadmap{margin-top:10px}
+.academy-full-roadmap .academy-level-section{margin-bottom:8px}
+.academy-resume{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:0}
+.academy-resume small{max-width:220px;overflow-wrap:anywhere}
+@media(max-width:600px){.academy-level-section>summary{padding:10px}.academy-level-section>summary small{float:none;display:block;margin-left:16px;margin-top:3px}.academy-resume{align-items:flex-start;text-align:left}.academy-level-section>.academy-roadmap-grid{padding:8px 8px 0}}

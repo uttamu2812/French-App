@@ -63,3 +63,11 @@ The shared shell renders direct Today, Camille and Progress routes and two colla
 ### V17.6.5 homophones
 
 `modules/homophone-data.js` contains reviewed groups with stable canonical vocabulary IDs, spelling-specific meanings, examples, group-level difficulty and approximate phonetic cues. Mastery renders a group-preserving search, cumulative scope and contextual listening cloze; it does not infer homophones from IPA or merge unrelated vocabulary progress. The module is included in the static cache and flattened Claude build. 
+
+### V17.6.6 similar sounds
+
+`modules/similar-sound-data.js` holds individually pronounced, curated French sound contrasts. The shared Mastery group renderer supports separate, mutually exclusive Homophones and Similar sounds filters, cumulative level scope, search that retains full groups, and contextual practice. The service worker and standalone build include the new module. No new network or AI dependency.
+
+### V17.6.7 curriculum navigation
+
+The Academy catalogue renders all four stable curriculum sections independent of the global study-level preference. `openLessonIndex` in app.js centralises lesson opening and resume, avoiding global level changes. Lesson activity is attributed using the active lesson's original level; Academy and all other module data stores retain their existing IDs. Other level-scoped views retain their top-level selector.

@@ -13,10 +13,10 @@ ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(source,ctx,{filename:'artifact.js'});await new Promise(r=>setTimeout(r,100));
 assert.equal(errors.length,0,JSON.stringify(errors.map(x=>x.map(String))));assert.match(el('#app').innerHTML,/Your next 30 minutes/);
 const action=a=>{const target={closest:sel=>sel==='[data-a]'?{dataset:{a}}:null};for(const fn of events.click||[])fn({target})};
-for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','vocab','basic','foundations','sentences','questions','reading','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,tab==="basic"?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="(?:level|ql)"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/160 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/academy-toolbar/);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 16 views:',level)}
+for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','vocab','basic','foundations','sentences','questions','reading','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,["basic","learn"].includes(tab)?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="(?:level|ql)"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/160 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/Full learning roadmap/);assert.equal((h.match(/data-a="open:/g)||[]).length,78);assert.equal((h.match(/data-academy-level=/g)||[]).length,4);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 16 views:',level)}
 action('qrpractice');assert.match(el('#app').innerHTML,/Sentence recall practice/);assert.match(el('#app').innerHTML,/Sentence Mastery Lab/);
 const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selector?{dataset:{[key]:value}}:null};for(const fn of events.click||[])fn({target})};
-// Basics is a shared library, not level evidence. Its selector is hidden only here.
+// Basics is a shared library, not level evidence. Lessons also have no selector.
 action('tab:basic');const pathBefore=storage['parlons-level-path-v1'];
 moduleAction('[data-basic]','basic','ready');
 assert.equal(storage['parlons-level-path-v1'],pathBefore);
@@ -29,18 +29,32 @@ action('tab:sentences');moduleAction('[data-sl]','sl','mode:Lesson drills');asse
 assert.equal(JSON.parse(storage['parlons-level-path-v1']).selected,'B1');console.log('PASS: embedded artifact startup and 64 level/module navigation renders in DOM stub.');
 const academyLessons=JSON.parse(payload['bundle-content']).lessons;
 for(const level of ['A0','A1','A2','B1']){
- action('pathlevel:'+level);action('tab:learn');
+ action('tab:today');action('pathlevel:'+level);action('tab:learn');
  for(const [i,u] of academyLessons.entries()){
   if(u.level!==level)continue;
   action('open:'+i);let h=el('#app').innerHTML;assert.match(h,/Learning objective/);assert.match(h,/academy-stages/);assert.match(h,/academy-rule-grid/);assert.match(h,/<details class="academy-roadmap"><summary>/);assert.doesNotMatch(h,/<main|<aside|<nav\b|Class notes & reference tables/);
   action('mode:examples');h=el('#app').innerHTML;assert.match(h,/French &amp; English examples/);assert.match(h,/academy-example-grid/);assert.match(h,/audio-slow/);
   action('mode:lessoncheck');assert.match(el('#app').innerHTML,/Rule & meaning practice|Original quiz/);
   action('mode:lessonassessment');assert.match(el('#app').innerHTML,/Lesson assessment|Original quiz/);
-  action('mode:reference');assert.match(el('#app').innerHTML,/Original class notes|No imported notes/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
+  action('mode:reference');assert.match(el('#app').innerHTML,/Original class notes|No imported notes/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,0);
   action('back');
  }
 }
-action('pathlevel:A1');action('tab:learn');action('open:10');
+// A reference visit to B1 must not alter the user's A0 study level or misfile activity.
+action('tab:today');action('pathlevel:A0');action('tab:learn');
+const b1Index=academyLessons.findIndex(u=>u.level==='B1');
+const levelState=()=>JSON.parse(storage['parlons-level-path-v1']);
+const totalLearn=l=>Object.values(levelState().levels[l]?.activity||{}).reduce((a,d)=>a+d.learn,0);
+const a0Before=totalLearn('A0'),b1Before=totalLearn('B1');
+action('open:'+b1Index);assert.equal(levelState().selected,'A0');
+assert.match(el('#app').innerHTML,/B1 · Lesson/);
+action('mode:lessoncheck');action('academyanswer:0');
+assert.equal(totalLearn('A0'),a0Before);assert.equal(totalLearn('B1'),b1Before+1);
+action('mode:examples');action('back');action('resume143:all');
+assert.match(el('#app').innerHTML,/B1 · Lesson/);assert.match(el('#app').innerHTML,/French &amp; English examples/);
+action('tab:vocab');assert.match(el('#app').innerHTML,/<b>A0<\/b>/);assert.equal(levelState().selected,'A0');
+action('tab:today');action('resume143');assert.match(el('#app').innerHTML,/A0 · Lesson/);
+action('tab:today');action('pathlevel:A1');action('tab:learn');action('open:10');
 assert.equal(el('#coach').hidden,true);el('#shell-coach').onclick();assert.equal(el('#coach').hidden,false);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.match(el('#coach').innerHTML,/Explain simply/);
 el('#shell-coach').onclick();assert.equal(el('#coach').hidden,true);
 assert.match(el('#app').innerHTML,/Article comparison/);action('mode:lessonassessment');assert.match(el('#app').innerHTML,/Question 1\//);action('academyanswer:0');assert.match(el('#app').innerHTML,/role="status"/);action('academynext');assert.match(el('#app').innerHTML,/Question 2\//);

@@ -2,6 +2,18 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.7 — Full Learning Roadmap
+
+- Remove the global A0–B1 picker from the Lessons catalogue and lesson pages; show all 78 lessons in four collapsible curriculum sections, with full-roadmap browsing and cross-section next/previous navigation.
+- Preserve the independently selected study level across reference visits, record lesson practice at the lesson's original level, and retain level-specific Today resume alongside most-recent catalogue resume.
+- Preserve all content, stable IDs, previous learning tools and shared Basics; other level-based tabs keep their current selector.
+
+## V17.6.6 — Similar French sounds
+
+- Add a separate Vocabulary quick filter for 40 close-sounding groups (90 forms), with individual pronunciation cues, bilingual examples, contrasting sound notes, normal/slow audio and contextual practice.
+- Reuse 74 stable canonical IDs; add 16 missing vocabulary entries and 10 dictionary entries without rewriting existing records.
+- Preserve the Homophones filter, all previous lessons, progress stores, backup formats, Claude-only coaching and static/Artifact deployment.
+
 ## V17.6.5 — French homophones
 - Add the Vocabulary Homophones quick filter: 39 groups, 95 forms, contextual examples, approximate IPA/English pronunciation, normal/slow audio, search retaining whole groups, group-level recommended difficulty and close-sound labeling.
 - Reuse 62 vocabulary IDs, add 33 missing forms and 35 offline dictionary glosses. Preserve original meanings, levels, IDs and independent learning stores. Contextual listening cloze, exact spelling, recognition and existing favorites/revision; keep ordinary speaking practice outside this filter.
