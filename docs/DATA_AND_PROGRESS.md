@@ -70,3 +70,8 @@ All 347 existing Basics IDs remain valid; new IDs use the `basic-v175-` prefix a
 ## V17.6.4 Basics everyday replies
 
 The build derives `modules/basics-replies.js` from canonical Vocabulary reply records. Match normalized French to existing Basics rows, preserving their IDs and original topic/category; 45 unmatched records receive stable `basic-reply-<vocabulary-id>` IDs. The secondary focus references the same existing rows, not copies. The version-2 Basics backup accepts optional `replyFocus: true` to restore the last selected reply inside Common phrases; absence preserves existing migration behavior. Vocabulary and Basics retain their independent existing progress stores.
+
+
+## V17.6.5 French homophones
+
+39 groups reference 95 stable canonical vocabulary IDs. Existing 62 records are left intact; 33 missing forms use `homophone-v1765-<group>-<ordinal>` IDs. Group records are overlays (specific meaning, spelling, usage and recommended level), not a second progress store. The `parlons-v142` favorites and skills stay keyed to original IDs; homophone practice records contextual spelling/listening checks. The group filter and its selected group are transient. Three groups are marked as close sounds rather than guaranteed identical in Canadian French.

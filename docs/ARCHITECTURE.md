@@ -58,3 +58,8 @@ The shared shell renders direct Today, Camille and Progress routes and two colla
 
 ### Cognate vocabulary
 `modules/cognate-data.js` owns curated cognate records, approximate pronunciation hints and supporting example glosses. `enrichCognateVocabulary` runs at startup (including the generated Artifact), reuses existing typed or generic vocabulary IDs by normalized lemma and type, and appends missing entries with deterministic IDs. The original canonical vocabulary rows and dictionary English meanings/IPA remain unchanged. The Mastery view overlays curated meanings and forms for its cards; the cognate filter uses recommended difficulty, scopes practice, and does not add a main menu. Its audio sends the French word, not the English respelling. Existing dictionary lookup gains exact local glosses and false-friend usage notes.
+
+
+### V17.6.5 homophones
+
+`modules/homophone-data.js` contains reviewed groups with stable canonical vocabulary IDs, spelling-specific meanings, examples, group-level difficulty and approximate phonetic cues. Mastery renders a group-preserving search, cumulative scope and contextual listening cloze; it does not infer homophones from IPA or merge unrelated vocabulary progress. The module is included in the static cache and flattened Claude build. 

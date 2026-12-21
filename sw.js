@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v17-6-4-basic-replies";
+const CACHE_VERSION = "v17-6-5-homophones";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
@@ -30,6 +30,7 @@ const APP_FILES = [
   "./modules/sentence-lab.js",
   "./modules/mastery.js",
   "./modules/cognate-data.js",
+  "./modules/homophone-data.js",
   "./app.js",
   "./studio.js",
   "./styles.css",
