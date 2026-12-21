@@ -14,7 +14,7 @@ assert.equal(COGNATE_ROWS.filter(w=>w.kind==='false').length,70);
 assert.equal(meta.size,COGNATE_ROWS.length);
 assert.equal(new Set(COGNATE_ROWS.map(w=>w.type+':'+cognateKey(w.fr,w.type))).size,COGNATE_ROWS.length);
 assert.deepEqual(content.vocabulary.slice(0,originalVocabulary.length),originalVocabulary,'Existing vocabulary identity/level/source must be unchanged');
-assert.equal(content.vocabulary.length,4536);
+assert.equal(content.vocabulary.length,originalVocabulary.length+160);
 assert.equal(new Set(content.vocabulary.map(w=>w.id)).size,content.vocabulary.length);
 for(const [k,old] of Object.entries(originalDictionary)){assert.equal(content.dictionary[k].en,old.en,k);assert.equal(content.dictionary[k].ipa,old.ipa,k)}
 for(const lv of ['A0','A1','A2','B1'])for(const kind of ['true','false'])assert.ok(COGNATE_ROWS.some(w=>w.level===lv&&w.kind===kind));

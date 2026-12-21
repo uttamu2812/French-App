@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.2 — Colour Agreement (Claude-only)**
+**Current learning release: V17.6.3 — Everyday Replies (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Everyday replies (V17.6.3)
+
+In **Learn → Vocabulary → Everyday replies**, find 77 short everyday responses (35 at A0, 42 at A1): greetings, acknowledgment, clarification, agreement, polite refusals and workplace responses. Includes 49 new entries and 28 existing ones without duplicate IDs. English search aliases, approximate pronunciation hints, normal/slow French audio, contextual usage and the existing Practice/Wordbook/revision functions are available. The global Study level remains the only level selector. Notice the distinction between “Je n’ai pas de questions” (I have no questions) and “Pas question !” (No way!).
 
 ### Colour agreement (V17.6.2)
 
@@ -75,7 +79,7 @@ The top Study level control is the only A0–B1 selector for level-based modules
 
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,376 vocabulary entries, 10,269 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,425 canonical vocabulary entries, 10,520 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 

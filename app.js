@@ -64,7 +64,7 @@ function sim(a,b){a=norm(a);b=norm(b);const m=a.length,n=b.length,d=Array.from({
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 
 const TY=CONTENT.vocabularyTypes;
-const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type,p:word.pronunciation||"",cognate:cognateMetadata.get(word.id)}));
+const VOC=CONTENT.vocabulary.map((word,index)=>({i:index,id:word.id,fr:word.fr,en:word.en,lv:word.level,tp:word.topic,ty:word.type,p:word.pronunciation||"",everydayReply:word.everydayReply===true,replyHint:word.replyHint,replyNote:word.replyNote,replyAliases:word.replyAliases,replyOrder:word.replyOrder,cognate:cognateMetadata.get(word.id)}));
 const CM=new Map();ALL.forEach(card=>CM.set(card.id,card));VOC.forEach(word=>CM.set(word.id,{id:word.id,f:word.fr,e:word.en}));
 let P={srs:{},log:{},tests:[],dlg:{}};try{Object.assign(P,JSON.parse(localStorage.getItem("parlons2")||"{}"))}catch(e){}
 const savep=()=>{try{localStorage.setItem("parlons2",JSON.stringify(P))}catch(e){}fsDirty()};

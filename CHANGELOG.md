@@ -2,6 +2,9 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.3 — Everyday replies in Vocabulary
+- Add 49 new conversational replies; group with 28 existing entries (35 A0, 42 A1). Quick topic filter, English search aliases, English-friendly sound hints, usage notes and normal/slow audio. Preserve all existing IDs, meanings, levels and topics. Extend the local glossary and use existing practice and Wordbook history. [Validation](docs/validation/VALIDATION_V17_6_3.md).
+
 ## V17.6.2 — Colour agreement
 - A0 Colors: add 15 rows of masculine/feminine singular forms, 30 bilingual example phrases, individual normal/slow audio for forms and phrases, plural and invariable rules, and four extra rule checks. Existing content IDs and progress are unchanged. [Validation](docs/validation/VALIDATION_V17_6_2.md).
 

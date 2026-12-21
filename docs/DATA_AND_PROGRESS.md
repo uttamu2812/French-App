@@ -9,6 +9,8 @@
 - `data/reading.json`: Level-tagged bilingual passages and comprehension options, stable passage IDs and evidence line indices.
 - `modules/sentence-lab.js`: curated generation rules, review sentences and recall workflows.
 
+V17.6.3 adds optional reply metadata (everydayReply, replyHint, replyNote, replyAliases, replyOrder) to vocabulary records; the secondary Everyday replies topic does not change existing primary topics, stable IDs or progress.
+
 Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
 
 ## Local storage (current keys)

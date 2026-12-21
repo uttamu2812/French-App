@@ -123,6 +123,21 @@ try {
             await inspect(kind==='True friends'?'vocab-true-friends':'vocab-false-friends',[390,1440].includes(width));
           }
           await page.locator('#app [data-master="cognate:All"]').click();
+          const replies=page.locator('#app [data-master="replytopic"]');
+          await replies.click();
+          assert.match(await page.locator('#app').innerText(),/35 matching entries/);
+          assert.match(await page.locator('#app').innerText(),/Je vais bien/);
+          assert.equal(await page.locator('#app .vm-word-audio button.audio-play:visible').count(),12);
+          assert.equal(await page.locator('#app .vm-word-audio button.audio-slow:visible').count(),12);
+          await inspect('vocab-everyday-replies',[390,1440].includes(width));
+          const replySearch=page.locator('#app input[data-mf="query"]');
+          await replySearch.fill('no question');
+          await replySearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/2 matching entries/);
+          assert.match(await page.locator('#app').innerText(),/Je n'ai pas de questions/);
+          await inspect('vocab-reply-search');
+          await replies.click();
+
         }
         if (route==='foundations') {
           const compare=page.locator('#app [data-fd="learn"]');
