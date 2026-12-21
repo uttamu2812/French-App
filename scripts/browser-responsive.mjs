@@ -131,6 +131,21 @@ try {
         if (route==='learn') {
           const lesson=page.locator('#app button[data-a^="open:"]').first();
           if (await lesson.isVisible()) { await lesson.click(); await inspect('lesson', [390,1440].includes(width)); }
+          const openColors=page.locator('.academy-roadmap button[data-a^="open:"]').filter({hasText:'Colors'});
+          const colorsRoadmap=page.locator('details.academy-roadmap');
+          if(!await colorsRoadmap.evaluate(e=>e.open))await colorsRoadmap.locator(':scope > summary').click();
+          const colorGroup=colorsRoadmap.locator("details.academy-group").filter({hasText:"Everyday building blocks"});
+          if(!await colorGroup.evaluate(e=>e.open))await colorGroup.locator(":scope > summary").click();
+          await openColors.click();
+          const colours=page.getByRole('region',{name:'Colour comparison · masculine and feminine'});
+          await colours.waitFor();
+          assert.equal(await colours.locator('tbody tr').count(),15);
+          assert.equal(await colours.locator('.academy-article-example').count(),30);
+          assert.equal(await colours.locator('button.audio-play:visible').count(),60);
+          assert.equal(await colours.locator('button.audio-slow:visible').count(),60);
+          assert.equal(await colours.locator('.academy-article-label:visible').count(),width<=760?30:0);
+          await colours.scrollIntoViewIfNeeded();
+          await inspect('colour-comparison',[390,1440].includes(width));
           await page.locator('#app [data-a="pathlevel:A1"]').click();
           await page.locator('#app [data-a="open:10"]').click();
           const articles=page.locator('.academy-article-table');

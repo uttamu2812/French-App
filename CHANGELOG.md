@@ -2,6 +2,9 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.2 — Colour agreement
+- A0 Colors: add 15 rows of masculine/feminine singular forms, 30 bilingual example phrases, individual normal/slow audio for forms and phrases, plural and invariable rules, and four extra rule checks. Existing content IDs and progress are unchanged. [Validation](docs/validation/VALIDATION_V17_6_2.md).
+
 ## V17.6.1 — Article comparison examples
 - Embed 30 bilingual examples with normal/slow French audio in the existing seven-row Articles comparison table. Distinguish shared forms by context, including plural food nouns, negation and quantity.
 - Stack comparison rows into compact, labeled two-column groups on phones; existing tables, lesson assessments, IDs and progress remain unchanged. [Validation](docs/validation/VALIDATION_V17_6_1.md).

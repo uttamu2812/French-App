@@ -56,6 +56,24 @@ assert.match(articleRegion,/Je viens du parc/);
 assert.match(articleRegion,/Je ne bois pas d’eau/);
 assert.match(articleRegion,/Un verre d’eau/);
 assert.match(articleRegion,/I do not drink water/);
+// Colour comparison: all gender forms and examples resolve and have real audio actions.
+const colours=ACADEMY_TABLES['a0-colors'][0], colourUnit=U.find(u=>u.id==='a0-colors');
+assert.equal(colours.rows.length,15);
+assert.equal(colours.cellExamples.length,15);
+const colourMarkup=lab.learn(colourUnit).split('class="academy-table-scroll academy-article-table"')[1].split('</table>')[0];
+assert.equal((colourMarkup.match(/class="academy-article-example"/g)||[]).length,30);
+assert.equal((colourMarkup.match(/data-a="noteaudio:/g)||[]).length,60);
+assert.equal((colourMarkup.match(/data-a="pathslowaudio:/g)||[]).length,60);
+for(const [i,row] of colours.rows.entries())for(const col of [1,2]){
+ const form=row[col],[[fr,en]]=colours.cellExamples[i][col];assert.ok(en&&fr.endsWith(form));
+ for(const f of [form,fr]){
+  assert.ok(colourMarkup.includes('noteaudio:'+encodeURIComponent(f)),f);
+  assert.ok(colourMarkup.includes('pathslowaudio:'+encodeURIComponent(f)),f);
+  for(const w of f.match(/[\p{L}\p{M}]+/gu)||[]){const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped colour model '+w);tokens++}
+ }
+}
+for(const [en,m,f] of [['Blue','bleu','bleue'],['White','blanc','blanche'],['Purple','violet','violette'],['Orange','orange','orange'],['Brown (marron)','marron','marron']])assert.deepEqual(colours.rows.find(r=>r[0]===en),[en,m,f]);
+assert.ok(academyQuestions(colourUnit).some(q=>q.answer==='des robes bleues'));
 for(const u of U){
  const l=lab.learn(u),ex=lab.examples(u),m=academyMaterial(u);
  assert.equal((l.match(/class="academy-rule"/g)||[]).length,m.rules.length,u.id);

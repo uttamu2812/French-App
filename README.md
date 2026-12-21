@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.1 — Article Comparison Examples (Claude-only)**
+**Current learning release: V17.6.2 — Colour Agreement (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Colour agreement (V17.6.2)
+
+Open **Learn → Lessons → A0 → Colors → Learn**. Compare 15 everyday colour entries in masculine and feminine singular, with 30 bilingual noun phrases and normal/slow audio for each form and phrase. Rule checks include feminine and plural agreement; common invariable and compound colours are explained. Existing flashcards, content IDs and progress are preserved. See [validation](docs/validation/VALIDATION_V17_6_2.md).
 
 ### Article comparison examples (V17.6.1)
 

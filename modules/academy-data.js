@@ -175,10 +175,12 @@ P|Which means “on Mondays” as a regular activity?|le lundi|en lundi;le premi
 @a0-colors
 G|Name common colours, understand basic agreement and describe objects.
 R|Colour vocabulary|Start with rouge, bleu, vert, jaune, noir, blanc, gris and other everyday colours.
-R|Agreement|Most colour adjectives agree with the noun in gender and number: bleu, bleue, bleus, bleues. Full adjective rules are in A1.
+R|Agreement|Choose masculine or feminine according to the noun: un sac bleu, une robe bleue. Most colours also agree in number: des sacs bleus, des robes bleues. Full adjective rules are in A1.
 R|Position|Colour adjectives usually follow the noun: une robe bleue.
 X|orange / marron|These common nouns used as colour adjectives normally do not change for gender or number.
-X|blanc / blanche|The feminine changes the spelling; learn both forms.
+X|blanc / blanche; violet / violette|Some feminine forms change more than just adding e.
+X|Same spelling|Rouge, jaune, rose, beige and mauve do not change for gender, but normally add s in the plural.
+X|Compound colours|Bleu clair and vert foncé normally stay unchanged for gender and number.
 E|rouge|red
 E|bleu|blue
 E|vert|green
@@ -192,9 +194,20 @@ E|une robe bleue|a blue dress
 E|un sac noir|a black bag
 E|des chaussures marron|brown shoes
 E|une voiture blanche|a white car
+E|un chandail vert|a green sweater
+E|une chemise verte|a green shirt
+E|un sac gris|a grey bag
+E|une jupe grise|a grey skirt
+E|des sacs bleus|blue bags
+E|des robes bleues|blue dresses
+E|des robes roses|pink dresses
 P|Choose a blue dress.|une robe bleue|une robe bleu;un robe bleue|Robe is feminine; add e to bleu.
 P|Choose brown shoes.|des chaussures marron|des chaussures marronnes;des chaussure marron|Marron is normally invariable.
 P|What is the feminine form of blanc?|blanche|blance;blanc|Blanc changes to blanche.
+P|Choose a green shirt.|une chemise verte|une chemise vert;un chemise verte|Chemise is feminine.
+P|Choose a grey skirt.|une jupe grise|une jupe gris;un jupe grise|Gris becomes grise.
+P|Choose blue dresses.|des robes bleues|des robes bleu;des robes bleus|Robes is feminine plural.
+P|Choose pink dresses.|des robes roses|des robes rose;des robes rouges|Rose agrees in number although it stays the same in masculine and feminine singular.
 
 @a0-family
 G|Name close family members and introduce them in short sentences.
@@ -668,6 +681,27 @@ export const ACADEMY_LINKS={"a0-alphabet-and-spelling":["a0-sounds-and-spelling"
 
 // Compact formation comparisons. Optional cellExamples provide contextual bilingual audio.
 export const ACADEMY_TABLES={
+ 'a0-colors':[
+  {title:'Colour comparison · masculine and feminine',headers:['English colour','Masculine singular (m.)','Feminine singular (f.)'],audioColumns:[1,2],rows:[
+   ['Red','rouge','rouge'],['Blue','bleu','bleue'],['Green','vert','verte'],['Yellow','jaune','jaune'],['Black','noir','noire'],['White','blanc','blanche'],['Pink','rose','rose'],['Grey','gris','grise'],['Brown (brun)','brun','brune'],['Brown (marron)','marron','marron'],['Orange','orange','orange'],['Purple','violet','violette'],['Beige','beige','beige'],['Mauve','mauve','mauve'],['Turquoise','turquoise','turquoise']
+  ],cellExamples:[
+   [null,[['un sac rouge','a red bag']],[['une robe rouge','a red dress']]],
+   [null,[['un sac bleu','a blue bag']],[['une robe bleue','a blue dress']]],
+   [null,[['un chandail vert','a green sweater']],[['une chemise verte','a green shirt']]],
+   [null,[['un sac jaune','a yellow bag']],[['une robe jaune','a yellow dress']]],
+   [null,[['un sac noir','a black bag']],[['une robe noire','a black dress']]],
+   [null,[['un sac blanc','a white bag']],[['une voiture blanche','a white car']]],
+   [null,[['un chandail rose','a pink sweater']],[['une robe rose','a pink dress']]],
+   [null,[['un sac gris','a grey bag']],[['une jupe grise','a grey skirt']]],
+   [null,[['un manteau brun','a brown coat']],[['une veste brune','a brown jacket']]],
+   [null,[['un sac marron','a brown bag']],[['une veste marron','a brown jacket']]],
+   [null,[['un sac orange','an orange bag']],[['une robe orange','an orange dress']]],
+   [null,[['un chandail violet','a purple sweater']],[['une robe violette','a purple dress']]],
+   [null,[['un sac beige','a beige bag']],[['une veste beige','a beige jacket']]],
+   [null,[['un sac mauve','a mauve bag']],[['une robe mauve','a mauve dress']]],
+   [null,[['un sac turquoise','a turquoise bag']],[['une robe turquoise','a turquoise dress']]]
+  ],note:'Listen to each colour alone or in a phrase. The noun determines gender, not the person wearing or owning it. Most colour adjectives take s in the plural (bleus, bleues, rouges); marron, orange and turquoise normally do not change. Compound colours (bleu clair, vert foncé) are generally invariable.'}
+ ],
  'a1-articles':[
   {title:'Article comparison',headers:['Type / English meaning','Masculine','Feminine','Vowel / silent h','Plural'],rows:[
  ['Definite · the','le','la','l’','les'],['Indefinite · a/an/some','un','une','un / une','des'],['Partitive · some','du','de la','de l’','des'],['À + definite · to/at the','au','à la','à l’','aux'],['De + definite · of/from the','du','de la','de l’','des'],['Ordinary negative indefinite/partitive','de','de','d’','de'],['After a measured quantity','de','de','d’','de']
