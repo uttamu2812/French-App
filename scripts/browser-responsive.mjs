@@ -26,7 +26,7 @@ const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronun
 const failures = [], results = [];
 let browser;
 try {
-  browser = await chromium.launch({headless:true});
+  browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{})});
   for (const [width,height] of sizes) {
     const context = await browser.newContext({viewport:{width,height},hasTouch:width <= 900,serviceWorkers:'block'});
     const page = await context.newPage();
@@ -173,6 +173,24 @@ try {
           await page.locator('[data-master="check"]').click();
           assert.match(await page.locator('#app').innerText(),/Correct!/);
           await page.locator('[data-master="vm:Explore"]').click();
+          await page.locator('[data-master="similar-sounds"]').click();
+          assert.match(await page.locator('#app').innerText(),/17 matching groups/);
+          const similarGroup=page.locator('[data-similar-sound-group="mari"]');
+          assert.equal(await similarGroup.locator('.vm-homophone-row').count(),3);
+          assert.equal(await similarGroup.locator('.audio-play:visible').count(),6);
+          assert.equal(await similarGroup.locator('.audio-slow:visible').count(),6);
+          await inspect('vocab-similar-sounds',[390,1440].includes(width));
+          await replySearch.fill('marié');
+          await replySearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/1 matching groups · 3 forms/);
+          await inspect('vocab-similar-search');
+          await page.locator('[data-master="homophone-practice:mari"]').click();
+          assert.match(await page.locator('#app').innerText(),/Mon ____ travaille/);
+          await page.locator('#vm-answer').fill('mari');
+          await page.locator('[data-master="check"]').click();
+          assert.match(await page.locator('#app').innerText(),/Correct!/);
+          await inspect('vocab-similar-dictation',[390,1440].includes(width));
+          await page.locator('[data-master="vm:Explore"]').click();
           await page.locator('[data-master="cognate:All"]').click();
 
         }
@@ -181,6 +199,11 @@ try {
           if (await compare.count()) { await compare.click(); await inspect('foundations-compare', [390,1440].includes(width)); }
         }
         if (route==='learn') {
+          assert.equal(await page.locator('#app [data-a^="pathlevel:"]').count(),0);
+          assert.equal(await page.locator('#app .academy-catalog [data-a^="open:"]').count(),78);
+          assert.equal(await page.locator('#app [data-academy-level]').count(),4);
+          const firstLevel=page.locator('#app [data-academy-level="A0"]');
+          if(!await firstLevel.evaluate(e=>e.open))await firstLevel.locator(':scope > summary').click();
           const lesson=page.locator('#app button[data-a^="open:"]').first();
           if (await lesson.isVisible()) { await lesson.click(); await inspect('lesson', [390,1440].includes(width)); }
           const openColors=page.locator('.academy-roadmap button[data-a^="open:"]').filter({hasText:'Colors'});
@@ -198,8 +221,13 @@ try {
           assert.equal(await colours.locator('.academy-article-label:visible').count(),width<=760?30:0);
           await colours.scrollIntoViewIfNeeded();
           await inspect('colour-comparison',[390,1440].includes(width));
-          await page.locator('#app [data-a="pathlevel:A1"]').click();
-          await page.locator('#app [data-a="open:10"]').click();
+          await page.locator('#app [data-a="back"]').click();
+          const a1=page.locator('#app [data-academy-level="A1"]');
+          if(!await a1.evaluate(e=>e.open))await a1.locator(':scope > summary').click();
+          await inspect('full-curriculum-expanded',[390,1440].includes(width));
+          await a1.locator('[data-a="open:10"]').click();
+          assert.equal(await page.locator('#app [data-a^="pathlevel:"]').count(),0);
+          assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('parlons-level-path-v1')).selected),'A0');
           const articles=page.locator('.academy-article-table');
           await articles.waitFor();
           assert.equal(await articles.locator('.academy-article-example').count(),30);
@@ -209,7 +237,7 @@ try {
           assert.equal(await articles.locator('.academy-article-label:visible').count(),width<=760?28:0);
           await articles.scrollIntoViewIfNeeded();
           await inspect('article-comparison',[390,1440].includes(width));
-          await page.locator('#app [data-a="pathlevel:A0"]').click();
+          await page.locator('#app [data-a="back"]').click();
 
         }
         if (route==='prog') {

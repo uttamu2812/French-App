@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.5 — French Homophones (Claude-only)**
+**Current learning release: V17.6.7 — Full Learning Roadmap (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,14 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Full learning roadmap (V17.6.7)
+
+**Learn → Lessons** contains all 78 lessons at once, organised into four expandable curriculum sections. The study-level selector is removed from the lesson catalogue and individual lesson pages. Open any lesson, browse the full roadmap, or resume the last lesson from this catalogue without changing the selected level used in Vocabulary, Practice, AI coaching, Today and My Progress. Today still resumes the selected-level lesson. Lesson activities and checks remain attributed to the actual lesson's original level. Contextual lesson coaching explicitly uses that lesson's level. Basics remains shared and independent.
+
+### Similar-sounding French words (V17.6.6)
+
+Open **Learn → Vocabulary → Similar sounds** for 40 carefully grouped contrasts (90 forms), including mari / marié / mariage, tu / tout, poisson / poison and travail / travailler. This separate filter compares near-sounding words and grammatical forms, rather than requiring identical pronunciation. Each member provides an English meaning, broad IPA, approximate English-style pronunciation, bilingual example and normal/slow French audio. The group note identifies the sound difference. Search either language to retain whole groups, and select **Practice group** for example-based listening, spelling, recognition and contextual practice. The global learning level reveals groups cumulatively (17 at A0, all 40 at B1). These are curated learning contrasts, not an exhaustive list or acoustic pronunciation assessment; regional accents may change or merge some contrasts.
 
 ### French homophones (V17.6.5)
 

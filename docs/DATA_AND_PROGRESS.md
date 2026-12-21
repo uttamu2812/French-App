@@ -75,3 +75,11 @@ The build derives `modules/basics-replies.js` from canonical Vocabulary reply re
 ## V17.6.5 French homophones
 
 39 groups reference 95 stable canonical vocabulary IDs. Existing 62 records are left intact; 33 missing forms use `homophone-v1765-<group>-<ordinal>` IDs. Group records are overlays (specific meaning, spelling, usage and recommended level), not a second progress store. The `parlons-v142` favorites and skills stay keyed to original IDs; homophone practice records contextual spelling/listening checks. The group filter and its selected group are transient. Three groups are marked as close sounds rather than guaranteed identical in Canadian French.
+
+## V17.6.6 similar sounds
+
+40 groups reference 90 stable canonical IDs. 74 existing entries are reused without changing their source data; 16 new IDs use `similar-v1766-<group>-<ordinal>`. All previous vocabulary, dictionary and cognate IDs are retained. Group cards overlay specific meanings and phonetic cues; practice and favorites retain the existing `parlons-v142` storage key. Group selection is transient, and no progress migration is required.
+
+## V17.6.7 full curriculum
+
+No storage schema changes. The existing most-recent lesson and per-level resume keys remain compatible. A lesson may be visited without changing the stored study level. New lesson activity is filed against the lesson's original level, while earlier activity remains untouched. The catalogue resume uses the most recently opened lesson; Today uses the selected level.

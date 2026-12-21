@@ -41,7 +41,7 @@ for(const u of U){const q=academyQuestions(u,true);for(const item of q){assert.o
 let unit=U.find(u=>u.id==='a1-articles'),mode='lessonassessment',markup='',stored={},evidence=[],activity=0;
 const opts={U,esc:String,getKnown:()=>new Set(),storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},weak:{record:r=>evidence.push(r)},act:()=>activity++,toast(){},render:()=>markup=lab.checkView(unit,mode),getUnit:()=>unit,getMode:()=>mode,isActive:()=>true};
 const lab=installAcademy(opts);
-const cat=lab.catalog('A0','<details>Placement check</details>');assert.match(cat,/Alphabet and spelling/);assert.match(cat,/academy-roadmap-grid/);assert.match(cat,/Placement check/);assert.equal((cat.match(/data-a="open:/g)||[]).length,10);assert.doesNotMatch(cat,/academy-sidebar/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
+const cat=lab.catalog('A0','<details>Placement check</details>');assert.match(cat,/Alphabet and spelling/);assert.match(cat,/academy-roadmap-grid/);assert.match(cat,/Placement check/);assert.equal((cat.match(/data-a="open:/g)||[]).length,78);assert.equal((cat.match(/data-academy-level=/g)||[]).length,4);assert.match(cat,/data-a="resume143:all"/);assert.doesNotMatch(cat,/data-a="pathlevel:/);assert.doesNotMatch(cat,/academy-sidebar/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
 const articleMarkup=lab.learn(unit);
 const articleRegion=articleMarkup.split('class="academy-table-scroll academy-article-table"')[1].split('</table>')[0];
 assert.equal((articleRegion.match(/class="academy-article-example"/g)||[]).length,30);
@@ -83,7 +83,7 @@ for(const u of U){
  assert.equal((ex.match(/data-a="pathslowaudio:/g)||[]).length,m.examples.length,u.id);
  const lesson=lab.view(u,'notes',l);
  assert.match(lesson,/<article class="academy-layout">/);
- assert.match(lesson,/<details class="academy-roadmap"><summary>/);
+ assert.match(lesson,/<details class="academy-roadmap"><summary>Browse all lessons/);assert.equal((lesson.match(/data-academy-level=/g)||[]).length,4);
  assert.match(lesson,/role="navigation" aria-label="Lesson stages"/);
  assert.doesNotMatch(lesson,/<main|<aside|<nav\b/);
  assert.match(lesson,/aria-current="page"/);
