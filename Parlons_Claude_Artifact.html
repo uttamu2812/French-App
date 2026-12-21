@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parlons V17.6.3: Everyday Replies</title>
+<title>Parlons V17.6.4: Everyday Replies in Basics</title>
 <meta name="claude:search" content="A French learning app from complete beginner (A0) to B1 with 78 lessons, a searchable A0 to B1 vocabulary section, a daily spaced-repetition review, listening dialogues, dictation, daily goals and weekly progress checks: flashcards with audio, listening practice, short quizzes, sentence-building and grammar drills, speaking practice with AI correction, and a conversation tutor that role-plays everyday situations like ordering at a café. Similar to Duolingo or a phrasebook with a personal tutor.">
 
 
@@ -1205,7 +1205,7 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 
 </head>
 <body>
-<header class="shell-top"><a class="skip" href="#app">Skip to learning</a><button data-a="tab:today" class="brand">Parlons <small>17.6.3</small></button><span class="shell-locale">Canadian French · English guidance</span><button id="dictionary-toggle" aria-pressed="false" aria-label="Toggle dictionary lookup mode">Dictionary</button><button id="shell-settings-toggle" aria-controls="shell-settings" aria-expanded="false">Settings</button><button id="shell-coach" aria-controls="coach" aria-expanded="false">Ask Camille</button></header><div class="shell-grid"><aside id="desktop-nav" aria-label="Desktop navigation"></aside><main id="app" tabindex="-1"></main><aside id="coach" aria-label="Learning assistant" hidden></aside></div><aside id="shell-settings" aria-label="Application settings" hidden><div class="shell-panel-title"><h2>Settings</h2><button id="settings-close" aria-label="Close settings">×</button></div><div id="shell-settings-content"></div><button id="shell-theme" aria-label="Toggle color theme">Toggle light / dark theme</button><p class="mut">Canadian French is preferred; available voices depend on your device.</p><button data-a="tab:prog">Progress &amp; backup</button></aside><nav id="mobile-more" aria-label="Category navigation" hidden></nav>
+<header class="shell-top"><a class="skip" href="#app">Skip to learning</a><button data-a="tab:today" class="brand">Parlons <small>17.6.4</small></button><span class="shell-locale">Canadian French · English guidance</span><button id="dictionary-toggle" aria-pressed="false" aria-label="Toggle dictionary lookup mode">Dictionary</button><button id="shell-settings-toggle" aria-controls="shell-settings" aria-expanded="false">Settings</button><button id="shell-coach" aria-controls="coach" aria-expanded="false">Ask Camille</button></header><div class="shell-grid"><aside id="desktop-nav" aria-label="Desktop navigation"></aside><main id="app" tabindex="-1"></main><aside id="coach" aria-label="Learning assistant" hidden></aside></div><aside id="shell-settings" aria-label="Application settings" hidden><div class="shell-panel-title"><h2>Settings</h2><button id="settings-close" aria-label="Close settings">×</button></div><div id="shell-settings-content"></div><button id="shell-theme" aria-label="Toggle color theme">Toggle light / dark theme</button><p class="mut">Canadian French is preferred; available voices depend on your device.</p><button data-a="tab:prog">Progress &amp; backup</button></aside><nav id="mobile-more" aria-label="Category navigation" hidden></nav>
 <div id="toast" role="status"></div>
 <nav id="mobile-nav" aria-label="Mobile navigation"><button data-a="tab:today"><span class="nav-symbol" aria-hidden="true">⌂</span>Today</button><button data-category="learn" aria-controls="mobile-more" aria-expanded="false"><span class="nav-symbol" aria-hidden="true">▤</span>Learn</button><button data-category="practice" aria-controls="mobile-more" aria-expanded="false"><span class="nav-symbol" aria-hidden="true">◎</span>Practice</button><button data-a="tab:chat"><span class="nav-symbol" aria-hidden="true">◉</span>Camille</button><button data-a="tab:prog"><span class="nav-symbol" aria-hidden="true">▥</span>Progress</button></nav>
 <script type="application/json" id="bundle-content">
@@ -4122,6 +4122,680 @@ peut-être|puh-tehtr
 surtout|sür-too
 comme|kom`.split('\n').map(x=>x.split('|')));
 
+// Generated from data/content.json by scripts/build_artifact.py; do not edit.
+const BASIC_REPLY_ROWS = [
+  {
+    "id": "everyday-reply-v1763-01",
+    "fr": "Je vais bien.",
+    "en": "I'm good / I'm doing well.",
+    "replyHint": "zhuh veh byan",
+    "replyNote": "Answer to Comment allez-vous ?",
+    "replyAliases": "I am good; I am fine; I'm fine",
+    "replyOrder": 0
+  },
+  {
+    "id": "everyday-reply-v1763-02",
+    "fr": "Ça va bien, merci.",
+    "en": "I'm fine, thank you.",
+    "replyHint": "sa va byan mehr-see",
+    "replyNote": "A friendly answer to a greeting.",
+    "replyAliases": "I'm good; I am good; I'm doing well",
+    "replyOrder": 1
+  },
+  {
+    "id": "fd-v152-phrase-20",
+    "fr": "Ça va bien.",
+    "en": "I’m doing well.",
+    "replyHint": "sa va byan",
+    "replyNote": "Say this when asked how you are.",
+    "replyAliases": "I am good; I'm good; I am fine; I'm fine",
+    "replyOrder": 2
+  },
+  {
+    "id": "everyday-reply-v1763-15",
+    "fr": "Je n'ai pas de questions.",
+    "en": "I don't have any questions.",
+    "replyHint": "zhuh neh pa duh kehs-tyohn",
+    "replyNote": "A complete and polite answer to Avez-vous des questions ?",
+    "replyAliases": "no question; no questions; I have no questions",
+    "replyOrder": 3
+  },
+  {
+    "id": "everyday-reply-v1763-14",
+    "fr": "Pas de questions.",
+    "en": "No questions.",
+    "replyHint": "pa duh kehs-tyohn",
+    "replyNote": "Short reply when asked whether you have questions.",
+    "replyAliases": "no question; none",
+    "replyOrder": 4
+  },
+  {
+    "id": "everyday-reply-v1763-33",
+    "fr": "Aucune question.",
+    "en": "No questions at all.",
+    "replyHint": "oh-kün kehs-tyohn",
+    "replyNote": "Short reply in a classroom or meeting.",
+    "replyAliases": "no question; I have no questions",
+    "replyOrder": 5
+  },
+  {
+    "id": "fd-v152-phrase-13",
+    "fr": "Pas de problème.",
+    "en": "No problem",
+    "replyHint": "pa duh pro-blehm",
+    "replyNote": "Accept a request or reassure someone.",
+    "replyAliases": "no problem; no worries",
+    "replyOrder": 6
+  },
+  {
+    "id": "everyday-reply-v1763-12",
+    "fr": "Je comprends.",
+    "en": "I understand.",
+    "replyHint": "zhuh kohn-prahn",
+    "replyNote": "Say this when you understand an explanation.",
+    "replyAliases": "I get it",
+    "replyOrder": 7
+  },
+  {
+    "id": "fd-v152-phrase-5",
+    "fr": "Je ne comprends pas.",
+    "en": "I don’t understand",
+    "replyHint": "zhuh nuh kohn-prahn pa",
+    "replyNote": "Use when you cannot follow an explanation.",
+    "replyAliases": "I do not understand",
+    "replyOrder": 8
+  },
+  {
+    "id": "fd-v152-phrase-37",
+    "fr": "Je ne sais pas.",
+    "en": "I don’t know.",
+    "replyHint": "zhuh nuh seh pa",
+    "replyNote": "Use when you do not know the answer.",
+    "replyAliases": "I do not know",
+    "replyOrder": 9
+  },
+  {
+    "id": "fd-v152-phrase-38",
+    "fr": "Je vois.",
+    "en": "I see / I understand.",
+    "replyHint": "zhuh vwa",
+    "replyNote": "A short acknowledgment of an explanation.",
+    "replyAliases": "I understand",
+    "replyOrder": 10
+  },
+  {
+    "id": "dict-d'accord",
+    "fr": "d'accord",
+    "en": "okay; agreed",
+    "replyHint": "da-kor",
+    "replyNote": "A short acknowledgment or agreement.",
+    "replyAliases": "okay; all right; agreed",
+    "replyOrder": 11
+  },
+  {
+    "id": "everyday-reply-v1763-34",
+    "fr": "Pas question !",
+    "en": "No way! / Out of the question!",
+    "replyHint": "pa kehs-tyohn",
+    "replyNote": "A strong refusal, not a way to say you have no questions.",
+    "replyAliases": "out of the question",
+    "replyOrder": 12
+  },
+  {
+    "id": "everyday-reply-v1763-03",
+    "fr": "Ça va.",
+    "en": "I'm okay / I'm fine.",
+    "replyHint": "sa va",
+    "replyNote": "Also means How are things? if said with rising intonation.",
+    "replyAliases": "I am okay; I am good",
+    "replyOrder": 4478
+  },
+  {
+    "id": "everyday-reply-v1763-04",
+    "fr": "Très bien !",
+    "en": "Very well!",
+    "replyHint": "treh byan",
+    "replyNote": "Answer about how you are or how something went.",
+    "replyOrder": 4479
+  },
+  {
+    "id": "everyday-reply-v1763-05",
+    "fr": "Pas mal.",
+    "en": "Not bad.",
+    "replyHint": "pa mal",
+    "replyNote": "Neutral or positive reply about how you feel.",
+    "replyOrder": 4480
+  },
+  {
+    "id": "everyday-reply-v1763-06",
+    "fr": "Comme ci, comme ça.",
+    "en": "So-so.",
+    "replyHint": "kom see kom sa",
+    "replyNote": "When you feel neither very good nor very bad.",
+    "replyAliases": "so so",
+    "replyOrder": 4481
+  },
+  {
+    "id": "everyday-reply-v1763-07",
+    "fr": "Tout va bien.",
+    "en": "Everything is fine.",
+    "replyHint": "too va byan",
+    "replyNote": "Reassure someone that things are all right.",
+    "replyAliases": "all good",
+    "replyOrder": 4482
+  },
+  {
+    "id": "everyday-reply-v1763-08",
+    "fr": "Oui, bien sûr.",
+    "en": "Yes, of course.",
+    "replyHint": "wee byan sür",
+    "replyNote": "Accept or confirm a request.",
+    "replyAliases": "certainly",
+    "replyOrder": 4483
+  },
+  {
+    "id": "everyday-reply-v1763-09",
+    "fr": "Non, merci.",
+    "en": "No, thank you.",
+    "replyHint": "nohn mehr-see",
+    "replyNote": "Politely decline an offer.",
+    "replyAliases": "no thanks",
+    "replyOrder": 4484
+  },
+  {
+    "id": "everyday-reply-v1763-10",
+    "fr": "Oui, merci.",
+    "en": "Yes, thank you.",
+    "replyHint": "wee mehr-see",
+    "replyNote": "Politely accept an offer.",
+    "replyAliases": "yes thanks",
+    "replyOrder": 4485
+  },
+  {
+    "id": "everyday-reply-v1763-11",
+    "fr": "Avec plaisir !",
+    "en": "With pleasure! / Gladly!",
+    "replyHint": "a-vehk pleh-zeer",
+    "replyNote": "Accept a request or respond warmly to thanks.",
+    "replyOrder": 4486
+  },
+  {
+    "id": "everyday-reply-v1763-13",
+    "fr": "Je vous écoute.",
+    "en": "I'm listening.",
+    "replyHint": "zhuh voo-zay-koot",
+    "replyNote": "Invite someone to speak; vous is polite or plural.",
+    "replyAliases": "I am listening",
+    "replyOrder": 4488
+  },
+  {
+    "id": "everyday-reply-v1763-16",
+    "fr": "C'est clair.",
+    "en": "That's clear.",
+    "replyHint": "seh klehr",
+    "replyNote": "Confirm that an instruction or explanation is clear.",
+    "replyOrder": 4491
+  },
+  {
+    "id": "everyday-reply-v1763-17",
+    "fr": "J'ai compris.",
+    "en": "I understand / I got it.",
+    "replyHint": "zhay kohn-pree",
+    "replyNote": "Literally I have understood; use after receiving instructions.",
+    "replyOrder": 4492
+  },
+  {
+    "id": "everyday-reply-v1763-18",
+    "fr": "C'est parfait !",
+    "en": "That's perfect!",
+    "replyHint": "seh par-feh",
+    "replyNote": "Express satisfaction or accept an arrangement.",
+    "replyOrder": 4493
+  },
+  {
+    "id": "everyday-reply-v1763-19",
+    "fr": "C'est gentil.",
+    "en": "That's kind of you.",
+    "replyHint": "seh zhahn-tee",
+    "replyNote": "Thank someone for doing something kind.",
+    "replyOrder": 4494
+  },
+  {
+    "id": "everyday-reply-v1763-20",
+    "fr": "Pourquoi pas ?",
+    "en": "Why not?",
+    "replyHint": "poor-kwa pa",
+    "replyNote": "A positive or open response to a suggestion.",
+    "replyOrder": 4495
+  },
+  {
+    "id": "everyday-reply-v1763-21",
+    "fr": "Pas vraiment.",
+    "en": "Not really.",
+    "replyHint": "pa vreh-mahn",
+    "replyNote": "A polite, less direct negative answer.",
+    "replyOrder": 4496
+  },
+  {
+    "id": "everyday-reply-v1763-22",
+    "fr": "Moi aussi.",
+    "en": "Me too.",
+    "replyHint": "mwa oh-see",
+    "replyNote": "Agree with a positive statement about the speaker.",
+    "replyAliases": "same here",
+    "replyOrder": 4497
+  },
+  {
+    "id": "everyday-reply-v1763-23",
+    "fr": "Moi non plus.",
+    "en": "Me neither.",
+    "replyHint": "mwa nohn plü",
+    "replyNote": "Agree with a negative statement.",
+    "replyAliases": "neither do I",
+    "replyOrder": 4498
+  },
+  {
+    "id": "everyday-reply-v1763-24",
+    "fr": "C'est tout.",
+    "en": "That's all.",
+    "replyHint": "seh too",
+    "replyNote": "Finish a list or an order.",
+    "replyOrder": 4499
+  },
+  {
+    "id": "everyday-reply-v1763-25",
+    "fr": "Rien d'autre.",
+    "en": "Nothing else.",
+    "replyHint": "ryan doht-r",
+    "replyNote": "A reply when asked if you need anything else.",
+    "replyOrder": 4500
+  },
+  {
+    "id": "everyday-reply-v1763-26",
+    "fr": "Je ne peux pas.",
+    "en": "I can't.",
+    "replyHint": "zhuh nuh puh pa",
+    "replyNote": "Decline when you are unable to do something.",
+    "replyAliases": "I cannot",
+    "replyOrder": 4501
+  },
+  {
+    "id": "everyday-reply-v1763-27",
+    "fr": "Je veux bien.",
+    "en": "Sure, I'd like to.",
+    "replyHint": "zhuh vuh byan",
+    "replyNote": "Accept an offer willingly. Do not confuse with Je veux (I want).",
+    "replyOrder": 4502
+  },
+  {
+    "id": "everyday-reply-v1763-28",
+    "fr": "C'est mieux.",
+    "en": "That's better.",
+    "replyHint": "seh myuh",
+    "replyNote": "Confirm an improvement.",
+    "replyOrder": 4503
+  },
+  {
+    "id": "everyday-reply-v1763-29",
+    "fr": "Ça me va.",
+    "en": "That works for me.",
+    "replyHint": "sa muh va",
+    "replyNote": "Accept a proposed time or option.",
+    "replyAliases": "that's fine with me",
+    "replyOrder": 4504
+  },
+  {
+    "id": "everyday-reply-v1763-30",
+    "fr": "Pas maintenant.",
+    "en": "Not now.",
+    "replyHint": "pa man-tuh-nahn",
+    "replyNote": "Decline or postpone something.",
+    "replyOrder": 4505
+  },
+  {
+    "id": "everyday-reply-v1763-31",
+    "fr": "Un peu.",
+    "en": "A little.",
+    "replyHint": "uhn puh",
+    "replyNote": "A short answer about quantity or ability.",
+    "replyOrder": 4506
+  },
+  {
+    "id": "everyday-reply-v1763-35",
+    "fr": "Je n'ai pas compris.",
+    "en": "I didn't understand.",
+    "replyHint": "zhuh neh pa kohn-pree",
+    "replyNote": "Use if you missed an explanation or something someone said.",
+    "replyAliases": "I did not understand",
+    "replyOrder": 4509
+  },
+  {
+    "id": "everyday-reply-v1763-36",
+    "fr": "Je comprends mieux.",
+    "en": "I understand better.",
+    "replyHint": "zhuh kohn-prahn myuh",
+    "replyNote": "After someone explains again.",
+    "replyOrder": 4510
+  },
+  {
+    "id": "everyday-reply-v1763-37",
+    "fr": "Aucun problème.",
+    "en": "No problem.",
+    "replyHint": "oh-kuhn pro-blehm",
+    "replyNote": "Reassure someone or accept a request.",
+    "replyAliases": "no worries",
+    "replyOrder": 4511
+  },
+  {
+    "id": "everyday-reply-v1763-38",
+    "fr": "Je vais réfléchir.",
+    "en": "I'll think about it.",
+    "replyHint": "zhuh veh ray-flay-sheer",
+    "replyNote": "Politely take time before deciding.",
+    "replyAliases": "I will think about it",
+    "replyOrder": 4512
+  },
+  {
+    "id": "everyday-reply-v1763-39",
+    "fr": "Je vous remercie.",
+    "en": "Thank you.",
+    "replyHint": "zhuh voo ruh-mehr-see",
+    "replyNote": "Polite and slightly more formal thanks.",
+    "replyOrder": 4513
+  },
+  {
+    "id": "everyday-reply-v1763-40",
+    "fr": "Je suis disponible.",
+    "en": "I'm available.",
+    "replyHint": "zhuh swee dees-poh-neebl",
+    "replyNote": "Confirm that you have time.",
+    "replyAliases": "I am available",
+    "replyOrder": 4514
+  },
+  {
+    "id": "everyday-reply-v1763-41",
+    "fr": "Je suis occupé.",
+    "en": "I'm busy.",
+    "replyHint": "zhuh swee zoh-kü-pay",
+    "replyNote": "Use occupée if referring to a woman.",
+    "replyAliases": "I am busy",
+    "replyOrder": 4515
+  },
+  {
+    "id": "everyday-reply-v1763-42",
+    "fr": "Je n'en ai pas.",
+    "en": "I don't have any.",
+    "replyHint": "zhuh nahn neh pa",
+    "replyNote": "En refers back to the thing or quantity already mentioned.",
+    "replyAliases": "I have none",
+    "replyOrder": 4516
+  },
+  {
+    "id": "everyday-reply-v1763-43",
+    "fr": "Je n'ai rien à ajouter.",
+    "en": "I have nothing to add.",
+    "replyHint": "zhuh neh ryan ah ah-zhoo-tay",
+    "replyNote": "A common way to finish a meeting or discussion.",
+    "replyOrder": 4517
+  },
+  {
+    "id": "everyday-reply-v1763-44",
+    "fr": "Je suis en forme.",
+    "en": "I'm feeling good / I'm in good shape.",
+    "replyHint": "zhuh swee zahn form",
+    "replyNote": "Talk about your physical energy or condition.",
+    "replyAliases": "I am feeling good",
+    "replyOrder": 4518
+  },
+  {
+    "id": "everyday-reply-v1763-45",
+    "fr": "C'est exact.",
+    "en": "That's correct.",
+    "replyHint": "seh tehg-zakt",
+    "replyNote": "Confirm that a fact or an answer is accurate.",
+    "replyOrder": 4519
+  },
+  {
+    "id": "everyday-reply-v1763-46",
+    "fr": "Je confirme.",
+    "en": "I confirm.",
+    "replyHint": "zhuh kohn-feerm",
+    "replyNote": "Confirm information or an arrangement.",
+    "replyOrder": 4520
+  },
+  {
+    "id": "everyday-reply-v1763-47",
+    "fr": "Je préfère attendre.",
+    "en": "I'd rather wait.",
+    "replyHint": "zhuh pray-fehr ah-tahndr",
+    "replyNote": "A polite alternative to refusing immediately.",
+    "replyOrder": 4521
+  },
+  {
+    "id": "everyday-reply-v1763-48",
+    "fr": "Ça ne me dérange pas.",
+    "en": "I don't mind.",
+    "replyHint": "sa nuh muh day-rahnzh pa",
+    "replyNote": "Say an option or situation is acceptable.",
+    "replyAliases": "I do not mind",
+    "replyOrder": 4522
+  },
+  {
+    "id": "everyday-reply-v1763-49",
+    "fr": "Je vais y penser.",
+    "en": "I'll think about it.",
+    "replyHint": "zhuh veh zee pahn-say",
+    "replyNote": "A natural response to a proposal.",
+    "replyAliases": "I will think about it",
+    "replyOrder": 4523
+  },
+  {
+    "id": "everyday-reply-v1763-50",
+    "fr": "Je vous tiens au courant.",
+    "en": "I'll keep you updated.",
+    "replyHint": "zhuh voo tyan oh koo-rahn",
+    "replyNote": "Use in a workplace or when an outcome is pending.",
+    "replyAliases": "keep you posted",
+    "replyOrder": 4524
+  },
+  {
+    "id": "v151",
+    "fr": "oui",
+    "en": "yes",
+    "replyHint": "wee",
+    "replyNote": "A simple affirmative reply.",
+    "replyAliases": "yeah",
+    "replyOrder": 10151
+  },
+  {
+    "id": "v152",
+    "fr": "non",
+    "en": "no",
+    "replyHint": "nohn",
+    "replyNote": "A simple negative reply.",
+    "replyAliases": "nope",
+    "replyOrder": 10152
+  },
+  {
+    "id": "v156",
+    "fr": "merci",
+    "en": "thank you",
+    "replyHint": "mehr-see",
+    "replyNote": "Thank someone.",
+    "replyOrder": 10156
+  },
+  {
+    "id": "v160",
+    "fr": "de rien",
+    "en": "you’re welcome",
+    "replyHint": "duh ryan",
+    "replyNote": "An ordinary reply to merci.",
+    "replyAliases": "you are welcome",
+    "replyOrder": 10160
+  },
+  {
+    "id": "v283",
+    "fr": "c’est bon",
+    "en": "it’s good",
+    "replyHint": "seh bohn",
+    "replyNote": "Can also mean That's fine or That's enough, depending on context.",
+    "replyAliases": "that's fine; it's good",
+    "replyOrder": 10283
+  },
+  {
+    "id": "v289",
+    "fr": "pas de souci",
+    "en": "no worries",
+    "replyHint": "pa duh soo-see",
+    "replyNote": "Reassure someone; common informal expression.",
+    "replyAliases": "no problem",
+    "replyOrder": 10289
+  },
+  {
+    "id": "v290",
+    "fr": "ça marche",
+    "en": "that works",
+    "replyHint": "sa marsh",
+    "replyNote": "Agree to a proposed plan.",
+    "replyAliases": "okay; sounds good",
+    "replyOrder": 10290
+  },
+  {
+    "id": "v291",
+    "fr": "je suis sûr",
+    "en": "I’m sure",
+    "replyHint": "zhuh swee sür",
+    "replyNote": "Use sûre (same sound) for a woman.",
+    "replyAliases": "I am sure",
+    "replyOrder": 10291
+  },
+  {
+    "id": "v292",
+    "fr": "je suis désolé",
+    "en": "I’m sorry",
+    "replyHint": "zhuh swee day-zoh-lay",
+    "replyNote": "Use désolée (same sound) for a woman.",
+    "replyAliases": "I am sorry",
+    "replyOrder": 10292
+  },
+  {
+    "id": "v478",
+    "fr": "beaucoup",
+    "en": "a lot",
+    "replyHint": "boh-koo",
+    "replyNote": "A short answer about quantity or degree.",
+    "replyOrder": 10478
+  },
+  {
+    "id": "v513",
+    "fr": "bien sûr",
+    "en": "of course",
+    "replyHint": "byan sür",
+    "replyNote": "Affirm something confidently or grant a request.",
+    "replyAliases": "of course; certainly",
+    "replyOrder": 10513
+  },
+  {
+    "id": "dict-tout à fait",
+    "fr": "tout à fait",
+    "en": "absolutely; exactly",
+    "replyHint": "too tah feh",
+    "replyNote": "Strong agreement.",
+    "replyAliases": "absolutely; exactly",
+    "replyOrder": 13964
+  },
+  {
+    "id": "dict-pas du tout",
+    "fr": "pas du tout",
+    "en": "not at all",
+    "replyHint": "pa dü too",
+    "replyNote": "A strong negative answer.",
+    "replyAliases": "not at all",
+    "replyOrder": 13994
+  },
+  {
+    "id": "dict-pas encore",
+    "fr": "pas encore",
+    "en": "not yet",
+    "replyHint": "pa zahn-kor",
+    "replyNote": "Something has not happened yet.",
+    "replyAliases": "not yet",
+    "replyOrder": 13995
+  },
+  {
+    "id": "fd-v152-phrase-16",
+    "fr": "C’est correct.",
+    "en": "It’s okay / that’s fine (Québec)",
+    "replyHint": "seh kor-rehkt",
+    "replyNote": "Natural in Québec to mean That's fine or It's okay.",
+    "replyAliases": "okay; all right",
+    "replyOrder": 14051
+  },
+  {
+    "id": "fd-v152-phrase-21",
+    "fr": "Et vous ?",
+    "en": "And you? (formal)",
+    "replyHint": "ay voo",
+    "replyNote": "Return a question politely.",
+    "replyAliases": "and you",
+    "replyOrder": 14054
+  },
+  {
+    "id": "fd-v152-phrase-31",
+    "fr": "Ce n’est pas grave.",
+    "en": "It’s no big deal.",
+    "replyHint": "suh neh pa grav",
+    "replyNote": "Reassurance after a mistake.",
+    "replyAliases": "no big deal",
+    "replyOrder": 14061
+  },
+  {
+    "id": "fd-v152-phrase-48",
+    "fr": "Ça dépend.",
+    "en": "It depends.",
+    "replyHint": "sa day-pahn",
+    "replyNote": "Reply when the answer depends on circumstances.",
+    "replyAliases": "it depends",
+    "replyOrder": 14075
+  },
+  {
+    "id": "fd-v152-phrase-82",
+    "fr": "Ça me convient.",
+    "en": "That works for me.",
+    "replyHint": "sa muh kohn-vyan",
+    "replyNote": "Accept a proposal or appointment time.",
+    "replyAliases": "that works for me",
+    "replyOrder": 14108
+  },
+  {
+    "id": "fd-v152-phrase-92",
+    "fr": "Je suis d’accord.",
+    "en": "I agree.",
+    "replyHint": "zhuh swee da-kor",
+    "replyNote": "Express agreement.",
+    "replyAliases": "I agree",
+    "replyOrder": 14118
+  },
+  {
+    "id": "fd-v152-phrase-93",
+    "fr": "Je ne suis pas d’accord.",
+    "en": "I disagree.",
+    "replyHint": "zhuh nuh swee pa da-kor",
+    "replyNote": "Politely disagree.",
+    "replyAliases": "I disagree",
+    "replyOrder": 14119
+  },
+  {
+    "id": "fd-v152-phrase-112",
+    "fr": "Je ne pense pas.",
+    "en": "I don’t think so.",
+    "replyHint": "zhuh nuh pahnss pa",
+    "replyNote": "Say you don't think so.",
+    "replyAliases": "I do not think so",
+    "replyOrder": 14137
+  }
+];
+
 // Stable starter entries. Keep IDs unchanged when extending the collection.
 const starterGroups={
  Verbs:`être|to be|Je suis ici.|I am here.
@@ -4491,7 +5165,7 @@ const BASIC_CATEGORIES=['Alphabet & sounds','Numbers, dates & time','Greetings &
 const keys={'Alphabet & sounds':'sounds','Numbers, dates & time':'time','Greetings & introductions':'greeting','Verbs':'verbs','Nouns':'nouns','Adjectives':'adjectives','Pronouns & articles':'pronouns','Everyday questions':'questions','Common phrases':'phrases','Simple conversations':'dialogue'};
 const additions=Object.entries(basicsExtras).flatMap(([category,raw])=>raw.split('\n').map((line,i)=>{const [fr,en,example='',exampleEn='',audio='']=line.split('|');return {id:'basic-v171-'+keys[category]+'-'+i,category,fr,en,example,exampleEn,audio}}));
 const basicKey=s=>s.normalize('NFC').toLowerCase().replace(/’/g,"'").replace(/[.!?\s]+$/g,'');
-const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
+const basicOriginalItems=BASIC_CATEGORIES.flatMap(category=>{
  const group=[...legacy,...additions].filter(i=>i.category===category);
  const seen=new Set(group.map(x=>basicKey(x.fr)));
  for(const x of BASIC_EXPANSION.filter(i=>i.category===category)){const k=basicKey(x.fr);if(seen.has(k))continue;seen.add(k);group.push(x)}
@@ -4502,6 +5176,24 @@ const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
  if(category==='Numbers, dates & time'){const zero=group.findIndex(x=>x.fr==='zéro');group.unshift(...group.splice(zero,1));}
  return group;
 });
+
+// Secondary focus: keep all pre-existing IDs, categories, meanings and order.
+ // Existing phrases in other categories are referenced, never copied.
+const basicReplyMatches=new Map();
+const basicReplyNew=[];
+for(const reply of BASIC_REPLY_ROWS){
+ const key=basicKey(reply.fr);
+ const candidates=basicOriginalItems.filter(x=>basicKey(x.fr)===key);
+ const existing=candidates.find(x=>x.category==='Common phrases')||candidates[0];
+ const metadata={everydayReply:true,replyOrder:reply.replyOrder,replyAliases:reply.replyAliases||'',replyMeaning:reply.en,replyNote:reply.replyNote,hint:reply.replyHint,replySourceId:reply.id};
+ if(existing)basicReplyMatches.set(existing.id,metadata);
+ else basicReplyNew.push({id:'basic-reply-'+reply.id,category:'Common phrases',topic:'Everyday replies & requests',fr:reply.fr,en:reply.en,example:'',exampleEn:'',...metadata});
+}
+const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>[
+ ...basicOriginalItems.filter(x=>x.category===category).map(x=>({...x,...basicReplyMatches.get(x.id)})),
+ ...basicReplyNew.filter(x=>x.category===category)
+]);
+const BASIC_EVERYDAY_REPLIES=BASIC_ITEMS.filter(x=>x.everydayReply).sort((a,b)=>a.replyOrder-b.replyOrder);
 
 // Old entries remain in their saved order. Topic filters can present the numeric series in order.
 const basicNumericNames=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'];
@@ -4699,6 +5391,7 @@ function normalizeBasicProgress(s){
  const oldItems=BASIC_LEGACY_ITEMS.filter(x=>x.category===s.category);
  const possibleId=s.version===2?s.itemId:oldItems[Math.min(basicNumber(s.index),Math.max(0,oldItems.length-1))]?.id;
  const item=BASIC_ITEMS.find(x=>x.id===possibleId);
+ if(s.version===2&&s.replyFocus===true&&item?.everydayReply){db.category='Common phrases';db.replyFocus=true;db.index=BASIC_EVERYDAY_REPLIES.indexOf(item);db.itemId=item.id;db.batchSize=basicBatchSizes.includes(s.batchSize)?s.batchSize:15;return db;}
  db.category=item?.category||(BASIC_CATEGORIES.includes(s.category)?s.category:db.category);
  const group=BASIC_ITEMS.filter(x=>x.category===db.category);
  db.index=item?group.indexOf(item):Math.min(basicNumber(s.index),group.length-1);
@@ -4709,20 +5402,24 @@ function normalizeBasicProgress(s){
 function installBasics({esc,say,stopAudio=()=>{},render,toast,isActive,micIsOn=()=>false,storage,onSave=()=>{},recorder=createGuideRecorder(),doc=globalThis.document,env=globalThis,delay=1800,dictionary={},now=()=>Date.now(),random=Math.random}){
  const cats=BASIC_CATEGORIES;
  let state=basicEmpty();try{state=normalizeBasicProgress(JSON.parse(storage?.getItem(BASIC_KEY)||'null'))||state}catch{}
- let mode='repeat',filter='all',playing='',epoch=0,timer,clip='',recEpoch=0,notice='',heard=false,answer=null,choices=[],showEnglish=true,checkedId='',revealed=false,rated=false,topic='',search='';
+ let mode='repeat',filter='all',playing='',epoch=0,timer,clip='',recEpoch=0,notice='',heard=false,answer=null,choices=[],showEnglish=true,checkedId='',revealed=false,rated=false,topic=state.replyFocus?'Everyday replies':'',search='';
  const needsReview=x=>state.items[x.id]?.confidence==='again'||state.items[x.id]?.lastCorrect===false;
  const due=x=>{const r=state.items[x.id];return !!r&&(needsReview(x)||r.confidence==='ready'&&(!r.dueAt||r.dueAt<=now()))};
  const catItems=()=>BASIC_ITEMS.filter(x=>x.category===state.category);
- const pool=()=>{let list=catItems().filter(x=>(!topic||basicTopic(x)===topic)&&(!search||basicFold(x.fr+' '+x.en).includes(basicFold(search)))&&(filter==='all'||(filter==='again'?needsReview(x):due(x))||answer!==null&&x.id===checkedId));if(topic==='0–100')list=list.sort((a,b)=>basicNumberValue(a)-basicNumberValue(b));return list};
+ const replyFocus=()=>state.category==='Common phrases'&&topic==='Everyday replies';
+ const focusItems=()=>replyFocus()?BASIC_EVERYDAY_REPLIES:catItems();
+ const pool=()=>{let list=focusItems().filter(x=>(replyFocus()||!topic||basicTopic(x)===topic)&&(!search||basicFold(x.fr+' '+x.en+' '+(x.replyMeaning||'')+' '+(x.replyAliases||'')).includes(basicFold(search)))&&(filter==='all'||(filter==='again'?needsReview(x):due(x))||answer!==null&&x.id===checkedId));if(topic==='0–100')list=list.sort((a,b)=>basicNumberValue(a)-basicNumberValue(b));return list};
  const current=()=>{const list=pool();return list[Math.max(0,Math.min(state.index,list.length-1))]};
  const stats=(items=BASIC_ITEMS)=>({total:items.length,heard:items.filter(x=>state.items[x.id]?.heard).length,ready:items.filter(x=>state.items[x.id]?.confidence==='ready').length,again:items.filter(needsReview).length,due:items.filter(due).length,checks:items.reduce((sum,x)=>sum+(state.items[x.id]?.checks||0),0),correct:items.reduce((sum,x)=>sum+(state.items[x.id]?.correct||0),0),recordings:items.reduce((sum,x)=>sum+(state.items[x.id]?.recordings||0),0),recalls:items.reduce((sum,x)=>sum+(state.items[x.id]?.recalls||0),0)});
- const save=()=>{state.itemId=current()?.id||state.itemId;try{storage?.setItem(BASIC_KEY,JSON.stringify(state));onSave()}catch{toast('Basics progress could not be saved.')}};
+ const save=()=>{state.itemId=current()?.id||state.itemId;if(replyFocus())state.replyFocus=true;else delete state.replyFocus;try{storage?.setItem(BASIC_KEY,JSON.stringify(state));onSave()}catch{toast('Basics progress could not be saved.')}};
  const refresh=()=>{if(isActive())render()};
  const entry=x=>state.items[x.id]??={heard:0,confidence:'new',checks:0,correct:0,recordings:0};
  function release(){doc.querySelector('#basic-own')?.pause?.();if(clip){env.URL.revokeObjectURL(clip);clip=''}}
  function stop(){epoch++;clearTimeout(timer);playing='';stopAudio()}
  function leave(){stop();recEpoch++;recorder.abort();release();notice='';heard=false;answer=null;checkedId='';choices=[];revealed=false;rated=false}
- function choose(){const x=current();if(!x)return;const options=[...new Map(catItems().filter(y=>y.en!==x.en).map(y=>[y.en,y])).values()];const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};choices=shuffle([x,...shuffle(options).slice(0,2)]);}
+ function choose(){const x=current();if(!x)return;const keys=y=>new Set([y.en,y.replyMeaning,y.replyAliases].filter(Boolean).flatMap(v=>v.split(/[;/]/)).map(v=>basicFold(v).replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ')));
+ const expected=keys(x);
+ const options=[...new Map(focusItems().filter(y=>y.en!==x.en&&(!x.everydayReply||![...keys(y)].some(k=>expected.has(k)))).map(y=>[y.en,y])).values()];const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};choices=shuffle([x,...shuffle(options).slice(0,2)]);}
  function select(idx){const wanted=pool()[idx]?.id;leave();const newIndex=pool().findIndex(x=>x.id===wanted);state.index=Math.max(0,Math.min(newIndex>=0?newIndex:idx,pool().length-1));choose();save();refresh()}
  function reset(){leave();state.index=0;choose();save();refresh()}
  const exampleOf=x=>basicExample(x);
@@ -4743,21 +5440,22 @@ function installBasics({esc,say,stopAudio=()=>{},render,toast,isActive,micIsOn=(
  const progressBar=(n,t)=>`<progress value="${n}" max="${Math.max(1,t)}"></progress>`;
  function progress(){const t=stats();return `<section class="card"><h2>Basics · shared progress</h2><p>${t.heard}/${t.total} listened · ${t.ready}/${t.total} can say (self-rated) · ${t.due} due for review</p><p class="mut">${t.correct}/${t.checks} correct listening checks · ${t.recordings} recorded practice attempts · ${t.recalls} rated recall attempts. Independent of your current study level.</p>${progressBar(t.ready,t.total)} <button data-a="tab:basic">Open Basics</button></section>`}
  function view(){
-  const x=current(),items=pool(),t=stats(),ct=stats(catItems()),size=state.batchSize,idx=x?items.indexOf(x):0,start=Math.floor(idx/size)*size,batch=items.slice(start,start+size),bt=stats(batch);
+  const x=current(),items=pool(),t=stats(),ct=stats(focusItems()),size=state.batchSize,idx=x?items.indexOf(x):0,start=Math.floor(idx/size)*size,batch=items.slice(start,start+size),bt=stats(batch);
   if(!choices.length&&x)choose();
-  const topics=[...new Set(catItems().map(basicTopic))],dialogue=mode==='dialogue',recall=mode==='recall',hidden=mode==='listen'||(recall||dialogue)&&!revealed,ex=x&&exampleOf(x),forms=x?.category==='Verbs'?basicPresentForms(x.fr):[],parts=x?.fr.split(/\s+—\s+/)||[],engParts=x?.en.split(/\s+—\s+/)||[],hint=x&&basicPronHint(x,dictionary);
+  const topics=[...new Set([...(state.category==='Common phrases'?['Everyday replies']:[]),...catItems().map(basicTopic)])],dialogue=mode==='dialogue',recall=mode==='recall',hidden=mode==='listen'||(recall||dialogue)&&!revealed,ex=x&&exampleOf(x),forms=x?.category==='Verbs'?basicPresentForms(x.fr):[],parts=x?.fr.split(/\s+—\s+/)||[],engParts=x?.en.split(/\s+—\s+/)||[],hint=x&&basicPronHint(x,dictionary);
   const metrics=(label,n,total)=>`<div><small>${label}</small><b>${n}/${total}</b>${progressBar(n,total)}</div>`;
   return `<section class="basic-lab"><div class="reading-heading"><div><h1>Basics</h1><p class="mut">Listen, repeat and memorize · Shared essentials for everyday French.</p></div></div>
   <div class="basic-metrics card">${metrics('Listened (all Basics)',t.heard,t.total)}${metrics('Can say (self-rated)',t.ready,t.total)}<div><small>Due for review</small><b>${t.due}</b><small>${t.correct}/${t.checks} listening checks correct · ${t.recordings} recordings</small>${btn('review-all','Review due items')}</div></div>
-  <details class="basic-category-picker" data-ui-section="basic-categories"><summary>Topic: ${esc(state.category)} · ${ct.ready}/${ct.total} can say</summary><div class="basic-cats">${cats.map((c,i)=>{const cat=stats(BASIC_ITEMS.filter(x=>x.category===c));return btn('cat:'+i,`${esc(c)} <small>${cat.ready}/${cat.total}</small>`,`class="${state.category===c?'on':''}" aria-pressed="${state.category===c}" aria-label="${esc(c)}: ${cat.ready} of ${cat.total} can say"`)}).join('')}</div></details>
+  <details class="basic-category-picker" data-ui-section="basic-categories"><summary>Topic: ${esc(state.category)} · ${stats(catItems()).ready}/${stats(catItems()).total} can say</summary><div class="basic-cats">${cats.map((c,i)=>{const cat=stats(BASIC_ITEMS.filter(x=>x.category===c));return btn('cat:'+i,`${esc(c)} <small>${cat.ready}/${cat.total}</small>`,`class="${state.category===c?'on':''}" aria-pressed="${state.category===c}" aria-label="${esc(c)}: ${cat.ready} of ${cat.total} can say"`)}).join('')}</div></details>
   <div class="card basic-toolbar"><div class="tabs">${btn('repeat','Listen &amp; repeat',mode==='repeat'?'class="on"':'')}${btn('listen','Listening check',mode==='listen'?'class="on"':'')}${btn('recall','Speaking recall',recall?'class="on"':'')}${state.category==='Simple conversations'?btn('dialogue','Role-play',dialogue?'class="on"':''):''}</div>
   <div class="basic-controls"><label>Focus <select id="basic-topic" aria-label="Topic filter"><option value="">All topics</option>${topics.map(v=>`<option value="${esc(v)}" ${topic===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Daily batch <select id="basic-size">${basicBatchSizes.map(v=>`<option value="${v}" ${size===v?'selected':''}>${v} entries</option>`).join('')}</select></label><label>Review <select id="basic-review"><option value="all" ${filter==='all'?'selected':''}>All entries</option><option value="again" ${filter==='again'?'selected':''}>Difficult (${ct.again})</option><option value="due" ${filter==='due'?'selected':''}>Due (${ct.due})</option></select></label>${mode==='repeat'?btn('english',showEnglish?'Hide English':'Show English'):''}</div>
   <form class="basic-search" data-basic-search><input id="basic-search" aria-label="Search French or English" placeholder="Search French or English" value="${esc(search)}"><button type="submit">Search</button>${search?btn('clear-search','Clear','type="button"'):''}</form></div>
-  ${!x?`<div class="card"><p>${search?'No matching entries.':'No entries marked for review in this category.'}</p>${btn('filter','Show all entries')}</div>`:`<section class="card basic-focus"><div class="basic-focus-top"><div><b>${esc(state.category)}</b><p class="mut">Browsing position: item ${idx+1} of ${items.length} · Batch ${Math.floor(idx/size)+1} of ${Math.ceil(items.length/size)}</p><p class="mut">This batch: ${bt.heard}/${bt.total} listened · ${bt.ready}/${bt.total} can say</p></div><div class="row">${btn('prev-batch','« Batch','aria-label="Previous batch" '+(start===0?'disabled':''))}${btn('prev','←','aria-label="Previous entry" '+(idx===0?'disabled':''))}${btn('next','→','aria-label="Next entry" '+(idx===items.length-1?'disabled':''))}${btn('next-batch','Batch »','aria-label="Next batch" '+(start+size>=items.length?'disabled':''))}</div></div>
+  ${!x?`<div class="card"><p>${search?'No matching entries.':'No entries marked for review in this category.'}</p>${btn('filter','Show all entries')}</div>`:`<section class="card basic-focus"><div class="basic-focus-top"><div><b>${esc(replyFocus()?'Everyday replies':state.category)}</b><p class="mut">Browsing position: item ${idx+1} of ${items.length} · Batch ${Math.floor(idx/size)+1} of ${Math.ceil(items.length/size)}</p><p class="mut">This batch: ${bt.heard}/${bt.total} listened · ${bt.ready}/${bt.total} can say</p></div><div class="row">${btn('prev-batch','« Batch','aria-label="Previous batch" '+(start===0?'disabled':''))}${btn('prev','←','aria-label="Previous entry" '+(idx===0?'disabled':''))}${btn('next','→','aria-label="Next entry" '+(idx===items.length-1?'disabled':''))}${btn('next-batch','Batch »','aria-label="Next batch" '+(start+size>=items.length?'disabled':''))}</div></div>
   <div class="basic-focus-content">${mode==='repeat'? `<div><h2 lang="fr-CA">${esc(x.fr)}</h2>${showEnglish?`<p class="basic-meaning">${esc(x.en)}</p>`:''}${hint?`<p class="basic-pron"><b>Sound hint (approx.):</b> ${esc(hint)} <small>· ü = rounded French u; nasal vowels are best learned by listening.</small></p>`:''}${x.audio&&x.category==='Alphabet & sounds'?'<small class="mut">Listen to the letter name, accent name or sample word.</small>':''}<div class="row">${btn('play','▶ Listen','class="pri"')}${btn('slow','▶ Slow')}${btn('stop','■ Stop',playing?'':'disabled')}</div>${btn('batch-play','Listen to this batch ('+batch.length+')')}</div>${ex?`<div class="basic-example"><p lang="fr-CA">${esc(ex.fr)}</p>${showEnglish?`<p class="mut">${esc(ex.en)}</p>`:''}<div class="row">${audio('example','Play example')}${audio('example-slow','Slow example',true)}</div></div>`:''}`:
  mode==='listen'?`<div><h2>Listen. What did you hear?</h2><div class="row">${btn('play','▶ Listen','class="pri"')}${btn('slow','▶ Slow')}${btn('stop','■ Stop',playing?'':'disabled')}</div></div>`:
  `<div><small class="mut">${dialogue?'Camille asks — answer aloud':'Say this in French before revealing'}</small><h2 ${dialogue?'lang="fr-CA"':''}>${esc(dialogue?parts[0]:x.en)}</h2>${dialogue?`<p class="mut">${esc(engParts[0])}</p><div class="row">${btn('prompt','▶ Hear question','class="pri"')}${btn('prompt-slow','▶ Slow question')}</div>`:''}${revealed?`<div class="basic-example"><p lang="fr-CA">${esc(dialogue?parts[1]||x.fr:x.fr)}</p>${dialogue?`<p class="mut">${esc(engParts[1]||x.en)}</p>`:hint?`<p class="basic-pron">${esc(hint)}</p>`:''}<div class="row">${btn('play','▶ Reference','class="pri"')}${btn('slow','▶ Slow')}</div></div>`:''}</div>`}</div>
   ${mode==='repeat'||mode==='recall'&&revealed||mode==='listen'&&answer!==null?questionStyles(x):''}
+  ${x.replyNote&&showEnglish&&(mode==='repeat'||mode==='recall'&&revealed||mode==='listen'&&answer!==null)?`<p class="mut"><b>Usage:</b> ${esc(x.replyNote)}</p>`:''}
   ${mode==='repeat'&&forms.length?`<details class="basic-forms" data-ui-section="basic-forms"><summary>${x.fr==='falloir'?'Impersonal verb · il faut':'Present tense · compare pronouns'}</summary><div class="basic-form-grid">${forms.map((f,i)=>`<div lang="fr-CA"><b>${esc(f)}</b>${audio('form:'+i,'Play '+f)}${audio('form-slow:'+i,'Slow '+f,true)}</div>`).join('')}</div><p class="mut">For six-tense comparison and conjugation practice, open Foundations Mastery.</p><button data-a="tab:foundations">Open Foundations</button></details>`:''}
   <p role="status" class="mut">${playing?'Playing…':esc(notice)}</p>
   ${mode==='listen'?`<div class="basic-check">${heard?choices.map(y=>btn('answer:'+y.id,esc(y.en),'class="opt" '+(answer!==null?'disabled':''))).join(''):'<p>Play the word first to unlock the choices.</p>'}</div>${answer!==null?`<p role="status"><strong>${answer?'Correct!':'Try again next time.'}</strong> <span lang="fr-CA">${esc(x.fr)}</span> — ${esc(x.en)}</p>`:''}`:
@@ -4798,7 +5496,7 @@ function installBasics({esc,say,stopAudio=()=>{},render,toast,isActive,micIsOn=(
  doc.addEventListener('play',e=>{if(isActive()&&e.target.id==='basic-own'&&playing)stop()},true);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&isActive()){leave();refresh()}});
  env.addEventListener?.('pagehide',leave);
- return {view,leave,stats,progress,hasProgress:()=>Object.values(state.items).some(x=>x.heard||x.confidence!=='new'||x.checks||x.recordings),exportData:()=>JSON.parse(JSON.stringify(state)),importData:data=>{const next=normalizeBasicProgress(data);if(!next)return false;leave();state=next;filter='all';topic='';search='';mode='repeat';save();return true}};
+ return {view,leave,stats,progress,hasProgress:()=>Object.values(state.items).some(x=>x.heard||x.confidence!=='new'||x.checks||x.recordings),exportData:()=>JSON.parse(JSON.stringify(state)),importData:data=>{const next=normalizeBasicProgress(data);if(!next)return false;leave();state=next;filter='all';topic=state.replyFocus?'Everyday replies':'';search='';mode='repeat';save();return true}};
 }
 
 // Stable conversation intents. Each row gives the same communicative goal at A0, A1, A2 and B1.

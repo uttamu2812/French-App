@@ -15,7 +15,7 @@ MODULES = [
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/cognate-data.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",
-    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-expansion.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
+    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-expansion.js", "modules/basics-replies.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
 ]
 
 def read(path):
@@ -57,7 +57,14 @@ def build():
     for key, value in data.items():
         payload = json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         payloads.append(f'<script type="application/json" id="bundle-{key}">\n{payload}\n</script>')
-    js = "\n".join(flatten(read(name)) for name in MODULES)
+    # Keep the Basics reply focus in sync with the canonical vocabulary, offline.
+    reply_fields = ("id", "fr", "en", "replyHint", "replyNote", "replyAliases", "replyOrder")
+    replies = [{k: v[k] for k in reply_fields if k in v}
+               for v in data["content"]["vocabulary"] if v.get("everydayReply")]
+    replies.sort(key=lambda v: v["replyOrder"])
+    reply_path = "modules/basics-replies.js"
+    reply_module = "// Generated from data/content.json by scripts/build_artifact.py; do not edit.\nexport const BASIC_REPLY_ROWS = " + json.dumps(replies, ensure_ascii=False, indent=2) + ";\n"
+    js = "\n".join(flatten(reply_module if name == reply_path else read(name)) for name in MODULES)
     app = strip_imports(read("app.js"))
     app = sub_once(r'const response=await fetch\("data/content.json"\);.*?CONTENT=await response.json\(\);', 'CONTENT=JSON.parse(document.getElementById("bundle-content").textContent);', app)
     app = sub_once(r'const exerciseResponse=await fetch\("data/a1plus_exercises.json"\);\s*if\(exerciseResponse.ok\)EX=await exerciseResponse.json\(\);', 'EX=JSON.parse(document.getElementById("bundle-exercises").textContent);', app)
@@ -69,7 +76,7 @@ def build():
     if re.search(r"^\s*(?:import\s|export\s)", js, re.M):
         raise ValueError("Unsupported module syntax in standalone bundle. Update flattening.")
     html = replace_once(html, '<script type="module" src="app.js"></script>', "\n".join(payloads) + '\n<script type="module">\n' + js + "\n</script>")
-    return {"parlons.html": shell, "Parlons_Claude_Artifact.html": html}
+    return {reply_path: reply_module, "parlons.html": shell, "Parlons_Claude_Artifact.html": html}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

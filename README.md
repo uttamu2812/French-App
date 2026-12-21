@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.3 — Everyday Replies (Claude-only)**
+**Current learning release: V17.6.4 — Everyday Replies in Basics (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Everyday replies in Basics (V17.6.4)
+
+Open **Learn → Basics → Common phrases → Focus → Everyday replies** for all 77 vocabulary replies in the shared audio-first practice. 45 missing phrases were added; 32 were linked to existing Basics IDs, including entries in other topics. Listen, slow down, record and compare, recall with hidden French, or play the daily batch. English-friendly sound hints, usage notes and search aliases come from Vocabulary. No duplicate practice IDs or additional study level. The selected reply focus resumes with its last saved item.
 
 ### Everyday replies (V17.6.3)
 
@@ -61,7 +65,7 @@ The Today dashboard now offers a saved, level-specific five-stage guided session
 Open **Practice lab → Reading & Listening**. The existing study-level selector filters the 44 passage library: A0 (11), A1 (16), A2 (11), B1 (6). Use the full-text player (normal or slow), individual line audio, optional English translations, keyword/topic filters, and 93 comprehension questions. Listen-first mode conceals the passage and requires complete playback before questions unlock. Read aloud, record a short clip locally (up to 30 seconds), replay and self-check; this is not acoustic scoring. Each level has separate resume and checked comprehension progress; missed answers enter Weak Areas. Paste personal texts into the local-only editor rather than adding personal details to a published source. Use the compact passage selector and expandable library; the full-width workspace shows bilingual columns or continuous French text. The four level-specific introductions use Arjun, a fictional name, with the supplied background; advanced levels add more detail and natural connectors. All earlier passages remain. A private introduction pack can override these examples on your device. V16.1 multi-AI remains parked; Claude is the only AI provider.
 
 ### Basics — shared audio-first academy (V17.5)
-Open **Learn → Basics** (also from Today). This shared starter/refresher has 1,246 entries in 14 categories, including all original 347 stable IDs. The global study level remains hidden in this one shared module. Topics include all 0–100 numbers, larger numbers, dates, prices and time; 101 core verbs with audible present-tense forms (falloir is impersonal; full tense comparison remains in Foundations), 307 nouns, adjectives and colours, articles and pronouns, prepositions and directions, adverbs and connectors, sentence patterns, 104 everyday questions, 149 phrases and 43 two-turn conversations.
+Open **Learn → Basics** (also from Today). This shared starter/refresher has 1,291 entries in 14 categories, including all original 347 stable IDs. The global study level remains hidden in this one shared module. Topics include all 0–100 numbers, larger numbers, dates, prices and time; 101 core verbs with audible present-tense forms (falloir is impersonal; full tense comparison remains in Foundations), 307 nouns, adjectives and colours, articles and pronouns, prepositions and directions, adverbs and connectors, sentence patterns, 104 everyday questions, 194 phrases and 43 two-turn conversations.
 
 Choose a topic or search in French/English; choose batches of 5, 8, 10, 15 or 20. Default is 15. Use Listen & repeat, Listening check (randomized choices), Speaking recall (English prompt, hidden French, record, reveal, compare, rate), and Role-play for conversations (hear the question, answer aloud, reveal the model reply). Normal/slow audio, full-category and example queues, original voice record/replay and slow playback remain. English-friendly sound hints are approximate; they cover the lexical entries in verbs/nouns/adjectives/colours, numbers 0–100 and selected other entries. Full phrases use French model audio; a respelling is not a phonetic guarantee. The pronunciation lab remains the detailed reference.
 

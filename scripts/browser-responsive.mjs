@@ -92,6 +92,20 @@ try {
           await page.locator('[data-basic="listen"]').click();
           assert.equal(await page.locator('.basic-question-styles').count(),0);
           await page.locator('[data-basic="repeat"]').click();
+          if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();
+          await page.locator('.basic-cats button').filter({hasText:'Common phrases'}).click();
+          await page.locator('#basic-topic').selectOption('Everyday replies');
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 77/);
+          await page.locator('.basic-focus-content').getByText('Je vais bien.',{exact:true}).waitFor();
+          await inspect('basics-everyday-replies',[390,1440].includes(width));
+          await page.locator('#basic-search').fill('no question');
+          await page.locator('[data-basic-search] button[type="submit"]').click();
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 3/);
+          await page.locator('[data-basic="recall"]').click();
+          assert.equal(await page.locator('.basic-focus-content [lang="fr-CA"]').count(),0);
+          await page.locator('[data-basic="reveal"]').click();
+          await page.locator('.basic-focus-content').getByText("Je n'ai pas de questions.",{exact:true}).waitFor();
+          await inspect('basics-everyday-replies-recall');
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:bank"]').click();
