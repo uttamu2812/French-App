@@ -1,4 +1,5 @@
 import {BASIC_EXPANSION} from './basics-expansion.js';
+import {BASIC_REPLY_ROWS} from './basics-replies.js';
 // Stable starter entries. Keep IDs unchanged when extending the collection.
 const starterGroups={
  Verbs:`être|to be|Je suis ici.|I am here.
@@ -368,7 +369,7 @@ export const BASIC_CATEGORIES=['Alphabet & sounds','Numbers, dates & time','Gree
 const keys={'Alphabet & sounds':'sounds','Numbers, dates & time':'time','Greetings & introductions':'greeting','Verbs':'verbs','Nouns':'nouns','Adjectives':'adjectives','Pronouns & articles':'pronouns','Everyday questions':'questions','Common phrases':'phrases','Simple conversations':'dialogue'};
 const additions=Object.entries(basicsExtras).flatMap(([category,raw])=>raw.split('\n').map((line,i)=>{const [fr,en,example='',exampleEn='',audio='']=line.split('|');return {id:'basic-v171-'+keys[category]+'-'+i,category,fr,en,example,exampleEn,audio}}));
 const basicKey=s=>s.normalize('NFC').toLowerCase().replace(/’/g,"'").replace(/[.!?\s]+$/g,'');
-export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
+const basicOriginalItems=BASIC_CATEGORIES.flatMap(category=>{
  const group=[...legacy,...additions].filter(i=>i.category===category);
  const seen=new Set(group.map(x=>basicKey(x.fr)));
  for(const x of BASIC_EXPANSION.filter(i=>i.category===category)){const k=basicKey(x.fr);if(seen.has(k))continue;seen.add(k);group.push(x)}
@@ -379,6 +380,24 @@ export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>{
  if(category==='Numbers, dates & time'){const zero=group.findIndex(x=>x.fr==='zéro');group.unshift(...group.splice(zero,1));}
  return group;
 });
+
+// Secondary focus: keep all pre-existing IDs, categories, meanings and order.
+ // Existing phrases in other categories are referenced, never copied.
+const basicReplyMatches=new Map();
+const basicReplyNew=[];
+for(const reply of BASIC_REPLY_ROWS){
+ const key=basicKey(reply.fr);
+ const candidates=basicOriginalItems.filter(x=>basicKey(x.fr)===key);
+ const existing=candidates.find(x=>x.category==='Common phrases')||candidates[0];
+ const metadata={everydayReply:true,replyOrder:reply.replyOrder,replyAliases:reply.replyAliases||'',replyMeaning:reply.en,replyNote:reply.replyNote,hint:reply.replyHint,replySourceId:reply.id};
+ if(existing)basicReplyMatches.set(existing.id,metadata);
+ else basicReplyNew.push({id:'basic-reply-'+reply.id,category:'Common phrases',topic:'Everyday replies & requests',fr:reply.fr,en:reply.en,example:'',exampleEn:'',...metadata});
+}
+export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>[
+ ...basicOriginalItems.filter(x=>x.category===category).map(x=>({...x,...basicReplyMatches.get(x.id)})),
+ ...basicReplyNew.filter(x=>x.category===category)
+]);
+export const BASIC_EVERYDAY_REPLIES=BASIC_ITEMS.filter(x=>x.everydayReply).sort((a,b)=>a.replyOrder-b.replyOrder);
 
 // Old entries remain in their saved order. Topic filters can present the numeric series in order.
 const basicNumericNames=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'];

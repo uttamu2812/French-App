@@ -117,7 +117,7 @@ export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,
   for(let i=0;i<words.length;i++)for(let n=2;n<=Math.min(5,words.length-i);n++){
    const p=words.slice(i,i+n).join(' ');
    if(!words.slice(i,i+n).includes(word)||!dictOwn(dictionary,p))continue;
-   const item=dictionary[p];if(item.source==='V14.9 phrase glossary'||item.source==='V14.5 phrase'||item.source==='Existing generator phrase translation'||item.source==='V14.9 number variant')matches.push(item);
+   const item=dictionary[p];if(item.source==='V14.9 phrase glossary'||item.source==='V14.5 phrase'||item.source==='Existing generator phrase translation'||item.source==='V14.9 number variant'||item.source==='V17.6.3 everyday reply glossary')matches.push(item);
   }
   return [...new Map(matches.sort((a,b)=>b.fr.length-a.fr.length).map(x=>[x.fr,x])).values()].slice(0,3);
  }

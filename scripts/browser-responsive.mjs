@@ -92,6 +92,20 @@ try {
           await page.locator('[data-basic="listen"]').click();
           assert.equal(await page.locator('.basic-question-styles').count(),0);
           await page.locator('[data-basic="repeat"]').click();
+          if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();
+          await page.locator('.basic-cats button').filter({hasText:'Common phrases'}).click();
+          await page.locator('#basic-topic').selectOption('Everyday replies');
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 77/);
+          await page.locator('.basic-focus-content').getByText('Je vais bien.',{exact:true}).waitFor();
+          await inspect('basics-everyday-replies',[390,1440].includes(width));
+          await page.locator('#basic-search').fill('no question');
+          await page.locator('[data-basic-search] button[type="submit"]').click();
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 3/);
+          await page.locator('[data-basic="recall"]').click();
+          assert.equal(await page.locator('.basic-focus-content [lang="fr-CA"]').count(),0);
+          await page.locator('[data-basic="reveal"]').click();
+          await page.locator('.basic-focus-content').getByText("Je n'ai pas de questions.",{exact:true}).waitFor();
+          await inspect('basics-everyday-replies-recall');
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:bank"]').click();
@@ -123,6 +137,21 @@ try {
             await inspect(kind==='True friends'?'vocab-true-friends':'vocab-false-friends',[390,1440].includes(width));
           }
           await page.locator('#app [data-master="cognate:All"]').click();
+          const replies=page.locator('#app [data-master="replytopic"]');
+          await replies.click();
+          assert.match(await page.locator('#app').innerText(),/35 matching entries/);
+          assert.match(await page.locator('#app').innerText(),/Je vais bien/);
+          assert.equal(await page.locator('#app .vm-word-audio button.audio-play:visible').count(),12);
+          assert.equal(await page.locator('#app .vm-word-audio button.audio-slow:visible').count(),12);
+          await inspect('vocab-everyday-replies',[390,1440].includes(width));
+          const replySearch=page.locator('#app input[data-mf="query"]');
+          await replySearch.fill('no question');
+          await replySearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/2 matching entries/);
+          assert.match(await page.locator('#app').innerText(),/Je n'ai pas de questions/);
+          await inspect('vocab-reply-search');
+          await replies.click();
+
         }
         if (route==='foundations') {
           const compare=page.locator('#app [data-fd="learn"]');
@@ -131,6 +160,21 @@ try {
         if (route==='learn') {
           const lesson=page.locator('#app button[data-a^="open:"]').first();
           if (await lesson.isVisible()) { await lesson.click(); await inspect('lesson', [390,1440].includes(width)); }
+          const openColors=page.locator('.academy-roadmap button[data-a^="open:"]').filter({hasText:'Colors'});
+          const colorsRoadmap=page.locator('details.academy-roadmap');
+          if(!await colorsRoadmap.evaluate(e=>e.open))await colorsRoadmap.locator(':scope > summary').click();
+          const colorGroup=colorsRoadmap.locator("details.academy-group").filter({hasText:"Everyday building blocks"});
+          if(!await colorGroup.evaluate(e=>e.open))await colorGroup.locator(":scope > summary").click();
+          await openColors.click();
+          const colours=page.getByRole('region',{name:'Colour comparison · masculine and feminine'});
+          await colours.waitFor();
+          assert.equal(await colours.locator('tbody tr').count(),15);
+          assert.equal(await colours.locator('.academy-article-example').count(),30);
+          assert.equal(await colours.locator('button.audio-play:visible').count(),60);
+          assert.equal(await colours.locator('button.audio-slow:visible').count(),60);
+          assert.equal(await colours.locator('.academy-article-label:visible').count(),width<=760?30:0);
+          await colours.scrollIntoViewIfNeeded();
+          await inspect('colour-comparison',[390,1440].includes(width));
           await page.locator('#app [data-a="pathlevel:A1"]').click();
           await page.locator('#app [data-a="open:10"]').click();
           const articles=page.locator('.academy-article-table');

@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {installMastery} from '../modules/mastery.js';
+import {makeDictionaryResolver,normalizeDictionary} from '../modules/dictionary.js';
+const c=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
+c.dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
+const replies=c.vocabulary.filter(w=>w.everydayReply),resolve=makeDictionaryResolver(c.dictionary);
+assert.equal(replies.length,77);
+assert.equal(replies.filter(w=>w.id.startsWith('everyday-reply-v1763-')).length,49);
+assert.equal(replies.filter(w=>w.level==='A0').length,35);
+assert.equal(replies.filter(w=>w.level==='A1').length,42);
+assert.equal(new Set(replies.map(w=>normalizeDictionary(w.fr))).size,77);
+assert.equal(new Set(c.vocabulary.map(w=>w.id)).size,c.vocabulary.length);
+for(const w of replies){
+ assert.ok(w.replyNote&&w.replyHint&&Number.isInteger(w.replyOrder),w.fr);
+ assert.ok(resolve(w.fr)?.item,'Missing exact reply '+w.fr);
+ for(const t of w.fr.match(/[\p{L}\p{M}]+(?:[’'\-][\p{L}\p{M}]+)*/gu)||[]){
+  const r=resolve(t);assert.ok(r?.item&&r.kind!=='variant','Unmapped token '+t);
+ }
+}
+assert.match(resolve("je n'ai pas de questions").item.en,/don't have any questions/i);
+assert.match(resolve('pas question').item.en,/No way/i);
+assert.ok(replies.some(w=>w.id==='fd-v152-phrase-13'&&w.topic==='Politeness & help'&&w.level==='A1'));
+const events={},spoken=[],evidence=[],oldFavorite='fd-v152-phrase-13';
+const store={'parlons-v142':JSON.stringify({words:{[oldFavorite]:{skills:{Listening:{ok:1,total:2}},streak:1,due:0}},custom:[],favorites:[oldFavorite],collections:{},questions:{},font:'normal'})};
+let markup='',answer='',lab;
+globalThis.localStorage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+globalThis.document={documentElement:{dataset:{}},addEventListener:(n,fn)=>(events[n]??=[]).push(fn),querySelector:id=>id==='#vm-answer'?{value:answer}:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const VOC=c.vocabulary.map((w,i)=>({i,id:w.id,fr:w.fr,en:w.en,lv:w.level,tp:w.topic,ty:w.type,p:w.pronunciation||'',everydayReply:w.everydayReply,replyHint:w.replyHint,replyNote:w.replyNote,replyAliases:w.replyAliases,replyOrder:w.replyOrder}));
+lab=installMastery({VOC,U:[],CONTENT:c,S:{},esc,say:(fr,rate)=>spoken.push([fr,rate]),render:()=>markup=lab.vocab(),act(){},weak:{record:r=>evidence.push(r)},mic(){},ai:async()=>'',legacy:()=>'',sentenceLab:{practice(){return ''}}});
+const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>s==='[data-master]'?{dataset:{master:a}}:null}})};
+const change=(mf,value)=>{for(const fn of events.change)fn({target:{dataset:{mf},value}})};
+lab.setLevel('A0');markup=lab.vocab();
+assert.match(markup,/Everyday replies <small>35/);
+await click('replytopic');assert.match(markup,/35 matching entries/);
+assert.match(markup,/Je vais bien/);assert.match(markup,/Je n&#39;ai pas de questions/);
+assert.match(markup,/zhuh veh byan/);assert.match(markup,/A complete and polite answer/);
+await click('audio:Je vais bien.');await click('slow:Je vais bien.');
+assert.deepEqual(spoken,[['Je vais bien.',undefined],['Je vais bien.',.65]]);
+change('query','i am good');assert.match(markup,/Je vais bien/);assert.match(markup,/3 matching entries/);
+change('query','no question');assert.match(markup,/Pas de questions/);assert.match(markup,/Je n&#39;ai pas de questions/);assert.doesNotMatch(markup,/Pas question !/);
+change('query','fine, thank you');await click('vm:Practice');await click('skill:Listening');
+assert.doesNotMatch(markup,/Ça va bien, merci\.<\/strong>/);
+answer='Ça va bien merci';await click('check');assert.match(markup,/Correct!/);assert.equal(evidence.at(-1).ok,true);
+await click('skill:Recognition');answer='I am good';await click('check');assert.match(markup,/Correct!/);
+await click('vm:Explore');lab.setLevel('A1');markup=lab.vocab();await click('replytopic');
+assert.match(markup,/42 matching entries/);assert.match(markup,/Pas de problème/);assert.match(markup,/Aucune question/);
+assert.match(markup,/aria-pressed="true">★/);
+change('query','no way');assert.match(markup,/Pas question !/);assert.doesNotMatch(markup,/Aucune question/);
+const unchanged=JSON.parse(store['parlons-v142']);assert.equal(unchanged.words[oldFavorite].skills.Listening.total,2);assert.ok(unchanged.favorites.includes(oldFavorite));
+await click('cognate:All');assert.doesNotMatch(markup,/Filters · Everyday replies/);
+lab.setLevel('B1');assert.doesNotMatch(lab.vocab(),/data-master="replytopic"/);
+console.log('PASS: 77 everyday replies, 49 new unique vocabulary IDs, A0/A1 topic/search, dictionary coverage, normal/slow audio, punctuation-tolerant model practice, level and legacy progress isolation.');

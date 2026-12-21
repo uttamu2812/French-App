@@ -9,6 +9,8 @@
 - `data/reading.json`: Level-tagged bilingual passages and comprehension options, stable passage IDs and evidence line indices.
 - `modules/sentence-lab.js`: curated generation rules, review sentences and recall workflows.
 
+V17.6.3 adds optional reply metadata (everydayReply, replyHint, replyNote, replyAliases, replyOrder) to vocabulary records; the secondary Everyday replies topic does not change existing primary topics, stable IDs or progress.
+
 Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
 
 ## Local storage (current keys)
@@ -63,3 +65,8 @@ Presentation consolidation and additive cognate metadata: no existing content ID
 ## V17.5 Basics Academy
 
 All 347 existing Basics IDs remain valid; new IDs use the `basic-v175-` prefix and section/index or numeric value. The `parlons-basic-v1` version-2 object accepts optional `batchSize` (5, 8, 10, 15, 20; default 15) and optional item `dueAt` (epoch milliseconds), `streak` (successful self-rated recall sequence), `recalls` (rated recall attempts). Old ready items without a review date are eligible for review; old listening/recording/confidence values stay unchanged. The category/itemId resume is preserved across filtering; topic/search/mode are session controls. The library grows without resetting the user's prior numerator. Browsing position is not learning evidence. Shared practice still does not modify level-scoped readiness or Weak Areas. Audio recordings are session-only and never exported. The 1–30-day schedule uses local time-independent epoch dates and remains self-rated.
+
+
+## V17.6.4 Basics everyday replies
+
+The build derives `modules/basics-replies.js` from canonical Vocabulary reply records. Match normalized French to existing Basics rows, preserving their IDs and original topic/category; 45 unmatched records receive stable `basic-reply-<vocabulary-id>` IDs. The secondary focus references the same existing rows, not copies. The version-2 Basics backup accepts optional `replyFocus: true` to restore the last selected reply inside Common phrases; absence preserves existing migration behavior. Vocabulary and Basics retain their independent existing progress stores.

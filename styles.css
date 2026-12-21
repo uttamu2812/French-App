@@ -1179,3 +1179,10 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
  .academy-article-table td{min-width:0;padding:9px;border-bottom:0}
  .academy-article-label{display:block;font-size:.78rem;color:var(--mut);font-weight:600;margin-bottom:4px}
 }
+
+/* Compact colour comparison: space for both singular forms, even on phones. */
+.academy-article-table[aria-label="Colour comparison · masculine and feminine"] table{min-width:0}
+.academy-article-table[aria-label="Colour comparison · masculine and feminine"] td > .academy-audio{display:flex;justify-content:flex-start;margin:0 0 6px}
+
+/* Make four quick vocabulary filters a compact 2 × 2 layout on phones. */
+@media(max-width:600px){.vm-cognate-filter.has-replies{grid-template-columns:repeat(2,minmax(0,1fr))}}
