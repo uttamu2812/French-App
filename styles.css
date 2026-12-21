@@ -1160,3 +1160,22 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
  .cq-turn-actions button{min-height:44px}
  .cq-turn-actions button.audio-icon{min-width:44px}
 }
+
+/* Articles: keep the grammar matrix, with bilingual audio models inside each cell. */
+.academy-article-table table{table-layout:fixed;min-width:640px}
+.academy-article-table th:first-child{width:19%}
+.academy-article-form{display:block;color:var(--blue);font-size:1.06rem;line-height:1.3;margin-bottom:5px;overflow-wrap:anywhere}
+.academy-article-example{display:grid;gap:3px;min-width:0;line-height:1.35}
+.academy-article-example+.academy-article-example{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.academy-article-example [lang="en"]{font-size:.84rem}
+.academy-article-table .academy-article-example .academy-audio{display:flex;justify-content:flex-start;margin-left:0}
+.academy-article-label{display:none}
+.academy-table-note{margin:6px 0 15px;font-size:.86rem}
+@media(max-width:760px){
+ .academy-article-table table,.academy-article-table tbody{display:block;min-width:0;width:100%}
+ .academy-article-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .academy-article-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+ .academy-article-table tbody th:first-child{grid-column:1/-1;width:auto;background:var(--soft);padding:9px;font-weight:650}
+ .academy-article-table td{min-width:0;padding:9px;border-bottom:0}
+ .academy-article-label{display:block;font-size:.78rem;color:var(--mut);font-weight:600;margin-bottom:4px}
+}

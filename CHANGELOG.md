@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.1 — Article comparison examples
+- Embed 30 bilingual examples with normal/slow French audio in the existing seven-row Articles comparison table. Distinguish shared forms by context, including plural food nouns, negation and quantity.
+- Stack comparison rows into compact, labeled two-column groups on phones; existing tables, lesson assessments, IDs and progress remain unchanged. [Validation](docs/validation/VALIDATION_V17_6_1.md).
+
 ## V17.6 — Conversation Question Bank
 - Reorganize Questions & answers into 40 ordered situations, with all 160 stable intents and 480 existing question styles. Next questions follow replies; no duplicate follow-up column.
 - Preserve model answers at A0/A1/A2/B1 and optional negative alternatives. Highlight the active study level; show B1 current wording when applicable. Nine expanded reference-only replies replace question tails with statements; existing practice models are not removed.

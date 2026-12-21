@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6 — Conversation Question Bank (Claude-only)**
+**Current learning release: V17.6.1 — Article Comparison Examples (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Article comparison examples (V17.6.1)
+
+Open **Learn → Lessons → A1 → Articles → Learn**. The existing comparison table includes 30 French examples and English meanings, with normal and slow audio in the corresponding masculine, feminine, vowel/silent-h and plural cells. Compare definite, indefinite, partitive, à/de + definite, ordinary negation and measured quantities. The table stacks into two-column groups on phones; the original contextual l’, de l’ and d’ table and lesson exercises remain unchanged. All model words resolve in the offline dictionary.
 
 ### Conversation Question Bank (V17.6)
 

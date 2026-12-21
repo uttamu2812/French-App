@@ -16,12 +16,46 @@ assert.match(JSON.stringify(ACADEMY_TABLES['a1-articles']),/d’eau/);assert.mat
 const resolver=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));let tokens=0;
 for(const l of Object.values(ACADEMY_CURATED)){assert.ok(l.rules.length>=3&&l.exceptions.length>=1&&l.examples.length>=10&&l.checks.length>=3);for(const [f] of l.examples)for(const w of f.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const r=resolver(w);assert.ok(r?.item&&r.kind!=='variant','Unmapped model '+w)}}
 for(const tables of Object.values(ACADEMY_TABLES))for(const t of tables)for(const r of t.rows)for(const i of t.audioColumns||[])for(const w of r[i].match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped comparison '+w)}
+// Every article form now has a bilingual, dictionary-mapped model in its own cell.
+const articleTable=ACADEMY_TABLES['a1-articles'][0];
+assert.equal(articleTable.rows.length,7);
+assert.equal(articleTable.cellExamples.length,articleTable.rows.length);
+const articleModels=[];
+for(const [ri,r] of articleTable.cellExamples.entries()){
+ assert.equal(r.length,articleTable.headers.length);
+ assert.equal(r[0],null);
+ for(const entries of r.slice(1)){
+  assert.ok(entries.length,'Article cell has no example: row '+ri);
+  for(const [fr,en] of entries){
+   assert.ok(fr&&en);
+   articleModels.push(fr);
+   for(const w of fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){
+    const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped article model '+w);tokens++;
+   }
+  }
+ }
+}
+assert.equal(articleModels.length,30);
 for(const l of Object.values(ACADEMY_CURATED))for(const q of l.checks)if(!/^(?:No|Yes|Always|feminine|masculine|always plural)$/i.test(q.answer))for(const w of q.answer.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const d=resolver(w);assert.ok(d?.item&&d.kind!=='variant','Unmapped correct rule form '+w)}
 for(const u of U){const q=academyQuestions(u,true);for(const item of q){assert.ok(item.options.includes(item.answer));assert.equal(new Set(item.options).size,item.options.length);assert.ok(item.options.length>=2&&item.explanation)}}
 let unit=U.find(u=>u.id==='a1-articles'),mode='lessonassessment',markup='',stored={},evidence=[],activity=0;
 const opts={U,esc:String,getKnown:()=>new Set(),storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},weak:{record:r=>evidence.push(r)},act:()=>activity++,toast(){},render:()=>markup=lab.checkView(unit,mode),getUnit:()=>unit,getMode:()=>mode,isActive:()=>true};
 const lab=installAcademy(opts);
 const cat=lab.catalog('A0','<details>Placement check</details>');assert.match(cat,/Alphabet and spelling/);assert.match(cat,/academy-roadmap-grid/);assert.match(cat,/Placement check/);assert.equal((cat.match(/data-a="open:/g)||[]).length,10);assert.doesNotMatch(cat,/academy-sidebar/);assert.match(lab.learn(unit),/Article comparison/);assert.match(lab.learn(unit),/d’eau/);assert.match(lab.examples(unit),/audio-slow/);
+const articleMarkup=lab.learn(unit);
+const articleRegion=articleMarkup.split('class="academy-table-scroll academy-article-table"')[1].split('</table>')[0];
+assert.equal((articleRegion.match(/class="academy-article-example"/g)||[]).length,30);
+assert.equal((articleRegion.match(/data-a="noteaudio:/g)||[]).length,30);
+assert.equal((articleRegion.match(/data-a="pathslowaudio:/g)||[]).length,30);
+for(const fr of articleModels){
+ assert.ok(articleRegion.includes('noteaudio:'+encodeURIComponent(fr)),fr);
+ assert.ok(articleRegion.includes('pathslowaudio:'+encodeURIComponent(fr)),fr);
+}
+assert.match(articleRegion,/Je vais au parc/);
+assert.match(articleRegion,/Je viens du parc/);
+assert.match(articleRegion,/Je ne bois pas d’eau/);
+assert.match(articleRegion,/Un verre d’eau/);
+assert.match(articleRegion,/I do not drink water/);
 for(const u of U){
  const l=lab.learn(u),ex=lab.examples(u),m=academyMaterial(u);
  assert.equal((l.match(/class="academy-rule"/g)||[]).length,m.rules.length,u.id);
