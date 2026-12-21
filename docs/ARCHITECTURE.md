@@ -71,3 +71,11 @@ The shared shell renders direct Today, Camille and Progress routes and two colla
 ### V17.6.7 curriculum navigation
 
 The Academy catalogue renders all four stable curriculum sections independent of the global study-level preference. `openLessonIndex` in app.js centralises lesson opening and resume, avoiding global level changes. Lesson activity is attributed using the active lesson's original level; Academy and all other module data stores retain their existing IDs. Other level-scoped views retain their top-level selector.
+
+### V17.6.8 similar expressions
+
+`modules/expression-data.js` is the curated phrase-intent map; Mastery extends the existing mutually exclusive group filter with expression-specific cards, meaning-based recall and exact listening. The canonical vocabulary IDs are reused, the existing favorite and skill storage are retained, and recall credits the matched alternative rather than the currently displayed member. Unlisted semantic alternatives are ungraded. New data is included in the service worker and standalone build.
+
+### V17.6.9 Basics expression practice
+
+`basics-data.js` derives its expression-group references from the same curated `EXPRESSION_GROUPS` module used in Vocabulary. Existing Basics entries are matched by normalized French spelling and kept unchanged. Only missing entries are appended. `basics.js` resolves the selected group to those canonical Basics rows, overlays curated meanings/usage, and reuses the existing audio, recall and progress machinery. The virtual group focus adds no new navigation route or external dependency.

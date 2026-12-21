@@ -1,0 +1,9 @@
+# V17.6.8 — Similar expressions
+
+- 34 everyday communicative groups, 120 distinct French utterances. Cumulative A0/A1/A2/B1 group counts: 22/30/33/34. The first group contrasts six natural farewells with explicit timing notes, including à bientôt and à tout à l’heure. These are shared conversational purposes, not universally substitutable synonyms.
+- All entries include precise English meanings, usage notes, audio controls, favorites and grouped search. Every member and every token in the 120 expressions resolves offline; added 55 dictionary entries (10,620 total).
+- Reused 53 canonical IDs; 67 new records (4,541 canonical vocabulary entries). Baseline comparison verified all 78 lessons and all older content fields, 4,474 vocabulary rows and 10,565 dictionary entries unchanged. Runtime cognate IDs preserved.
+- New practice: any listed expression can be recalled for a broad group intent, actual matched ID receives progress; unlisted expressions may be valid and are not marked wrong. Listening grades the exact heard phrase rather than a synonym. Recognition accepts listed model glosses, and other English translations are not automatically penalized. Answer hidden before attempting or moving on.
+- `npm run build` and `npm test` passed. Expression tests cover data, cumulative filter, search, pagination, audio dispatch, favorites, exact listening and alternate recall, separate filters, and existing progress. Existing suite still validates all modules.
+- Six-viewport Chromium workflow extended with expression group, audio counts, search and recall. Local browser executable unavailable; live browser and actual audible quality remain unverified for this release until CI. Claude integration unchanged.
+- Built modular and single-file Artifact variants; PWA cache updated. No progress schema changes. Local changes prepared, not published.

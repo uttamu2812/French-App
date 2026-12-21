@@ -2,6 +2,18 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.9 — Basics expression practice
+
+- Add a discoverable Basics shortcut and Common phrases focus for the same 34 Vocabulary groups (120 expressions). Compare complete groups with usage, bilingual meanings and normal/slow individual or group playback.
+- Integrate the existing listening, speaking recall, actual local voice playback and spaced review controls. Keep related alternatives out of listening distractors, and hide model answers during checks.
+- Reuse 59 existing Basics IDs; add 61 missing entries (1,352 total). Preserve all existing items and progress, with optional group resume metadata; all groups remain independent of the selected study level.
+
+## V17.6.8 — Similar expressions
+
+- Add a compact Vocabulary quick filter for 34 common conversational intents and 120 expressions; English meaning, usage/register notes, normal/slow audio, favorites and whole-group bilingual search.
+- Add offline recall accepting any taught expression for the selected broad intent, exact listening dictation and recognition. An unlisted synonym is not automatically a mistake.
+- Reuse 53 stable vocabulary IDs, add 67 new entries and 55 exact dictionary entries; preserve all previous content, progress and filters.
+
 ## V17.6.7 — Full Learning Roadmap
 
 - Remove the global A0–B1 picker from the Lessons catalogue and lesson pages; show all 78 lessons in four collapsible curriculum sections, with full-roadmap browsing and cross-section next/previous navigation.

@@ -20,8 +20,8 @@ const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selec
 action('tab:basic');const pathBefore=storage['parlons-level-path-v1'];
 moduleAction('[data-basic]','basic','ready');
 assert.equal(storage['parlons-level-path-v1'],pathBefore);
-assert.match(el('#app').innerHTML,/1\/1291/);
-action('tab:today');action('pathlevel:A0');action('tab:basic');assert.match(el('#app').innerHTML,/1\/1291/);
+assert.match(el('#app').innerHTML,/1\/1352/);
+action('tab:today');action('pathlevel:A0');action('tab:basic');assert.match(el('#app').innerHTML,/1\/1352/);
 assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,0);
 action('tab:today');action('pathlevel:B1');
 action('tab:questions');moduleAction('[data-cq]','cq','mode:formation');assert.match(el('#app').innerHTML,/Question Formation Lab/);moduleAction('[data-qf]','qf','tab:builder');assert.match(el('#app').innerHTML,/Compare six tenses/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);

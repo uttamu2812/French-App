@@ -1219,3 +1219,7 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .academy-resume{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;min-width:0}
 .academy-resume small{max-width:220px;overflow-wrap:anywhere}
 @media(max-width:600px){.academy-level-section>summary{padding:10px}.academy-level-section>summary small{float:none;display:block;margin-left:16px;margin-top:3px}.academy-resume{align-items:flex-start;text-align:left}.academy-level-section>.academy-roadmap-grid{padding:8px 8px 0}}
+
+/* Short expressions are displayed as natural utterances with precise usage cues. */
+.vm-expression-group .vm-homophone-term small{font-size:.84rem;line-height:1.4}
+.vm-expression-group .vm-homophone-row{padding:9px 0}

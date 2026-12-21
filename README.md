@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.7 — Full Learning Roadmap (Claude-only)**
+**Current learning release: V17.6.9 — Basics Expression Practice (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,14 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### Similar expressions in Basics (V17.6.9)
+
+Open **Learn → Basics → Similar expressions** (or **Common phrases → Focus → Similar expressions**). Select from all 34 expression groups, independent of the global study level. Compare the complete group with English meanings, situation-specific usage, normal/slow audio, and group playback. Use the existing listen-and-repeat, listening check, speaking recall, microphone recording/playback, self-rating and due-review tools. French model answers and the group reference stay hidden until recall is revealed or listening is answered. Similar meanings can have multiple valid spoken alternatives. The 59 already-present phrases use their existing Basics IDs; 61 new entries bring Basics to 1,352 shared entries. The group and current entry are saved alongside existing Basics progress. Vocabulary and Basics have separate established progress stores; no cross-module score migration is performed.
+
+### Similar expressions (V17.6.8)
+
+Open **Learn → Vocabulary → Similar expressions** to compare 120 common French expressions grouped by 34 communicative purposes. For example, compare *à bientôt*, *à tout à l’heure*, *à plus tard*, *à la prochaine*, *à tout de suite* and *à demain*. Each entry has an English meaning, a precise usage or register note, normal/slow French audio, and the usual favorite control. The group note clarifies when expressions are not interchangeable. Search French, English or the situation; the full matching group stays together. Cumulative level recommendations: A0 22 groups, A1 30, A2 33, B1 34. Practice recalls any listed alternative appropriate to the broad purpose, or transcribes the exact expression heard. Unlisted alternatives are not automatically declared wrong or added to Weak Areas. Existing Homophones, Similar sounds and other vocabulary filters remain separate.
 
 ### Full learning roadmap (V17.6.7)
 
