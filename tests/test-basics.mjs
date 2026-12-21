@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {BASIC_ITEMS,BASIC_CATEGORIES,BASIC_LEGACY_ITEMS,BASIC_EVERYDAY_REPLIES,basicTopic,basicNumberValue,basicExample} from '../modules/basics-data.js';
+import {BASIC_ITEMS,BASIC_CATEGORIES,BASIC_LEGACY_ITEMS,BASIC_EVERYDAY_REPLIES,BASIC_EXPRESSION_GROUPS,basicTopic,basicNumberValue,basicExample} from '../modules/basics-data.js';
 import {BASIC_QUESTION_STYLES,BASIC_QUESTION_STYLE_LABELS} from '../modules/basics-question-styles.js';
+import {EXPRESSION_GROUPS} from '../modules/expression-data.js';
 import {basicPresentForms} from '../modules/basics-expansion.js';
 import {installBasics,normalizeBasicProgress,basicPronHint} from '../modules/basics.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
-assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1291);
-assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1291);
+assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1352);
+assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1352);
 assert.equal(BASIC_CATEGORIES.length,14);
 const priorIds=JSON.parse(fs.readFileSync(new URL('basics-v174-ids.json',import.meta.url)));
 assert.equal(priorIds.length,347);for(const id of priorIds)assert.ok(BASIC_ITEMS.some(x=>x.id===id),'Missing old ID '+id);
@@ -38,7 +39,7 @@ assert.deepEqual(new Set(BASIC_EVERYDAY_REPLIES.map(x=>x.replySourceId)),new Set
 assert.ok(BASIC_EVERYDAY_REPLIES.every(x=>x.hint&&x.replyNote));
 assert.equal(BASIC_EVERYDAY_REPLIES.find(x=>x.fr==='Ça va bien.').id,'basic-3-12');
 assert.equal(BASIC_EVERYDAY_REPLIES.find(x=>x.fr==='Pas de problème.').id,'basic-v171-phrases-3');
-assert.equal(BASIC_ITEMS.filter(x=>x.category==='Common phrases').length,194);
+assert.equal(BASIC_ITEMS.filter(x=>x.category==='Common phrases').length,255);
 const key='parlons-basic-v1';
 const old={category:'Common phrases',index:25,items:{'basic-0-0':{heard:2,confidence:'ready',checks:2,correct:1},'basic-3-25':{heard:1,confidence:'again',checks:1,correct:0}}};
 const migrated=normalizeBasicProgress(old);
@@ -115,7 +116,59 @@ click('clear-search');cat('Greetings & introductions');assert.ok(!lab.exportData
 assert.equal(lab.exportData().items['basic-3-12'].confidence,'ready');
 assert.ok(lab.importData(replySaved));markup=lab.view();assert.match(markup,/item 3 of 77/);
 console.log('PASS: 77 replies, 45 missing entries, 32 reused IDs, search aliases, normal/slow audio, hidden answers, shared Basics progress and reply-focus resume.');
+// Vocabulary and Basics share the same 34 curated groups, with exactly one
+// Basics ID per expression and no duplicate listening or confidence record.
+assert.equal(BASIC_EXPRESSION_GROUPS.length,34);
+assert.equal(new Set(BASIC_EXPRESSION_GROUPS.flatMap(g=>g.items.map(x=>x.id))).size,120);
+assert.equal(BASIC_ITEMS.filter(x=>x.id.startsWith('basic-expression-')).length,61);
+const normalizePhrase=s=>s.normalize('NFC').replace(/’/g,"'").toLowerCase().trim().replace(/[.!?\s]+$/g,'').replace(/\s+/g,' ');
+for(const [i,g] of BASIC_EXPRESSION_GROUPS.entries()){
+ assert.equal(g.members,EXPRESSION_GROUPS[i].members);
+ for(const [k,m] of g.members.entries()){
+  assert.equal(normalizePhrase(g.items[k].fr),normalizePhrase(m.fr));
+  assert.equal(BASIC_ITEMS.find(x=>x.id===g.items[k].id),g.items[k]);
+ }
+}
+cat('Verbs');click('expressions');
+assert.match(markup,/Similar expressions/);assert.match(markup,/item 1 of 6/);
+assert.match(markup,/Compare expressions &amp; play group/);assert.match(markup,/À tout à l’heure/);
+assert.match(markup,/Choose according to when/);assert.match(markup,/Neutral; no specific time/);
+const farewell=BASIC_EXPRESSION_GROUPS[0];
+click('all-slow');
+for(const m of farewell.members){
+ assert.equal(spoken.at(-1).fr,m.fr);assert.equal(spoken.at(-1).speed,.55);
+ spoken.at(-1).end();await new Promise(r=>setTimeout(r,5));
+}
+click('stop');
+for(const g of BASIC_EXPRESSION_GROUPS){
+ events.change[0]({target:{id:'basic-expression-group',value:g.id}});
+ assert.match(markup,new RegExp('item 1 of '+g.members.length));
+ for(const [i,m] of g.members.entries()){
+  assert.ok(markup.includes(m.fr),m.fr);assert.ok(markup.includes(m.en),m.en);
+  click('item:'+i);assert.equal(spoken.at(-1).fr,m.fr);spoken.at(-1).end();
+  click('item-slow:'+i);assert.equal(spoken.at(-1).fr,m.fr);assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();
+ }
+}
+events.change[0]({target:{id:'basic-expression-group',value:'farewell'}});
+const reused=farewell.items.find(x=>!x.id.startsWith('basic-expression-'));
+click('select:'+farewell.items.indexOf(reused));click('ready');
+assert.equal(lab.exportData().items[reused.id].confidence,'ready');
+const expressionSaved=lab.exportData();assert.equal(expressionSaved.expressionFocus,'farewell');
+assert.equal(normalizeBasicProgress(expressionSaved).itemId,reused.id);
+click('recall');assert.doesNotMatch(markup,/lang="fr-CA"|Compare expressions &amp; play group/);
+click('record');click('record');assert.match(markup,/blob:basic-clip/);click('delete');
+click('reveal');assert.ok(markup.includes(farewell.members[farewell.items.indexOf(reused)].fr));click('ready');
+click('listen');assert.doesNotMatch(markup,/lang="fr-CA"|Compare expressions &amp; play group/);
+click('play');spoken.at(-1).end();
+const expressionAnswers=[...markup.matchAll(/data-basic="answer:([^"]+)"/g)].map(m=>m[1]);
+assert.equal(expressionAnswers.length,3);
+assert.equal(expressionAnswers.filter(id=>farewell.items.some(x=>x.id===id)).length,1);
+click('answer:'+reused.id);assert.match(markup,/Correct!/);
+click('repeat');click('english');assert.doesNotMatch(markup,/Neutral; no specific time/);click('english');
+cat(reused.category);assert.equal(lab.exportData().items[reused.id].confidence,'ready');assert.ok(!lab.exportData().expressionFocus);
+assert.ok(lab.importData(expressionSaved));markup=lab.view();assert.match(markup,/See you soon \/ later/);
+console.log('PASS: 34 shared expression groups, 120 unique entries, 59 reused IDs and 61 additions. All normal/slow audio, group queue, recall, recording, listening distractors, English toggle, progress and resume.');
 assert.equal(levelEvents,0);assert.ok(saves>0);assert.match(lab.progress(),/shared progress/);assert.ok(lab.hasProgress());
 const backup=lab.exportData();lab.leave();const restored=installBasics(opts);assert.deepEqual(restored.stats(),lab.stats());assert.equal(restored.exportData().itemId,backup.itemId);assert.equal(restored.importData({bad:true}),false);assert.equal(restored.importData(old),true);assert.equal(restored.stats().ready,1);
-console.log('PASS: 1291 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
+console.log('PASS: 1352 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
 

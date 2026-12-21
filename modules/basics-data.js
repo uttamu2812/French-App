@@ -1,3 +1,4 @@
+import {EXPRESSION_GROUPS} from './expression-data.js';
 import {BASIC_EXPANSION} from './basics-expansion.js';
 import {BASIC_REPLY_ROWS} from './basics-replies.js';
 // Stable starter entries. Keep IDs unchanged when extending the collection.
@@ -393,10 +394,27 @@ for(const reply of BASIC_REPLY_ROWS){
  if(existing)basicReplyMatches.set(existing.id,metadata);
  else basicReplyNew.push({id:'basic-reply-'+reply.id,category:'Common phrases',topic:'Everyday replies & requests',fr:reply.fr,en:reply.en,example:'',exampleEn:'',...metadata});
 }
-export const BASIC_ITEMS=BASIC_CATEGORIES.flatMap(category=>[
+const basicReplyItems=BASIC_CATEGORIES.flatMap(category=>[
  ...basicOriginalItems.filter(x=>x.category===category).map(x=>({...x,...basicReplyMatches.get(x.id)})),
  ...basicReplyNew.filter(x=>x.category===category)
 ]);
+// A second reference focus shares the exact curated Vocabulary groups. Only
+// absent French phrases receive new Basics IDs; existing categories stay intact.
+const basicExpressionKey=s=>basicKey(s.trim()).replace(/\s+/g,' ');
+const basicExpressionNew=[];
+const basicExpressionLinks=new Map();
+for(const group of EXPRESSION_GROUPS)for(const member of group.members){
+ const key=basicExpressionKey(member.fr);
+ const candidates=[...basicReplyItems,...basicExpressionNew].filter(x=>basicExpressionKey(x.fr)===key);
+ let row=candidates.find(x=>x.category==='Common phrases')||candidates[0];
+ if(!row){
+  row={id:'basic-expression-'+member.id,category:'Common phrases',topic:'Starter essentials',fr:member.fr,en:member.en,example:'',exampleEn:''};
+  basicExpressionNew.push(row);
+ }
+ basicExpressionLinks.set(member.id,row);
+}
+export const BASIC_ITEMS=basicReplyItems.concat(basicExpressionNew);
+export const BASIC_EXPRESSION_GROUPS=EXPRESSION_GROUPS.map(group=>({...group,items:group.members.map(m=>basicExpressionLinks.get(m.id))}));
 export const BASIC_EVERYDAY_REPLIES=BASIC_ITEMS.filter(x=>x.everydayReply).sort((a,b)=>a.replyOrder-b.replyOrder);
 
 // Old entries remain in their saved order. Topic filters can present the numeric series in order.

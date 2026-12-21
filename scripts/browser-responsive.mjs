@@ -106,6 +106,20 @@ try {
           await page.locator('[data-basic="reveal"]').click();
           await page.locator('.basic-focus-content').getByText("Je n'ai pas de questions.",{exact:true}).waitFor();
           await inspect('basics-everyday-replies-recall');
+          await page.locator('[data-basic="expressions"]').click();
+          assert.equal(await page.locator('#basic-expression-group option').count(),34);
+          assert.equal(await page.locator('[data-ui-section="basic-expression-list"] .basic-word:visible').count(),6);
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 6/);
+          await inspect('basics-similar-expressions',[390,1440].includes(width));
+          await page.locator('#basic-expression-group').selectOption('thanks');
+          assert.equal(await page.locator('[data-ui-section="basic-expression-list"] .basic-word:visible').count(),4);
+          await page.locator('[data-basic="recall"]').click();
+          assert.equal(await page.locator('.basic-focus-content [lang="fr-CA"]').count(),0);
+          assert.equal(await page.locator('[data-ui-section="basic-expression-list"]').count(),0);
+          await page.locator('[data-basic="reveal"]').click();
+          assert.equal(await page.locator('.basic-focus-content [lang="fr-CA"]').count(),1);
+          await inspect('basics-similar-expressions-recall');
+
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:bank"]').click();
@@ -190,6 +204,23 @@ try {
           await page.locator('[data-master="check"]').click();
           assert.match(await page.locator('#app').innerText(),/Correct!/);
           await inspect('vocab-similar-dictation',[390,1440].includes(width));
+          await page.locator('[data-master="vm:Explore"]').click();
+          await page.locator('[data-master="similar-expressions"]').click();
+          assert.match(await page.locator('#app').innerText(),/22 matching groups/);
+          const farewell=page.locator('[data-expression-group="farewell"]');
+          assert.equal(await farewell.locator('.vm-homophone-row').count(),6);
+          assert.equal(await farewell.locator('.audio-play:visible').count(),6);
+          assert.equal(await farewell.locator('.audio-slow:visible').count(),6);
+          await inspect('vocab-expressions',[390,1440].includes(width));
+          await replySearch.fill('see you soon');
+          await replySearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/1 matching groups · 6 expressions/);
+          await page.locator('[data-master="homophone-practice:farewell"]').click();
+          assert.doesNotMatch(await page.locator('#app').innerText(),/À bientôt !/);
+          await page.locator('#vm-answer').fill('À tout à l’heure');
+          await page.locator('[data-master="check"]').click();
+          assert.match(await page.locator('#app').innerText(),/Correct!/);
+          await inspect('vocab-expression-recall',[390,1440].includes(width));
           await page.locator('[data-master="vm:Explore"]').click();
           await page.locator('[data-master="cognate:All"]').click();
 

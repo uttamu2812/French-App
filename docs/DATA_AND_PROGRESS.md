@@ -83,3 +83,11 @@ The build derives `modules/basics-replies.js` from canonical Vocabulary reply re
 ## V17.6.7 full curriculum
 
 No storage schema changes. The existing most-recent lesson and per-level resume keys remain compatible. A lesson may be visited without changing the stored study level. New lesson activity is filed against the lesson's original level, while earlier activity remains untouched. The catalogue resume uses the most recently opened lesson; Today uses the selected level.
+
+## V17.6.8 expression alternatives
+
+120 phrase members reuse 53 canonical vocabulary IDs and add 67 new `expression-v1768-<group>-<ordinal>` IDs. 55 missing exact dictionary/phrase entries were added without modifying old entries. Recall uses the canonical ID of the expression actually recalled. Listening is exact spelling (punctuation and casing ignored; accents retained). Unlisted recall/English alternatives are not recorded as errors; known correct recall uses existing vocabulary spelling progress and correct recognition the existing recognition skill. No new storage key or migration.
+
+## V17.6.9 Basics expression focus
+
+The existing `parlons-basic-v1` version-2 progress format gains an optional `expressionFocus` group ID for resuming a group. All 1,291 prior Basics entries and IDs remain unchanged; 61 new `basic-expression-<vocabulary-id>` rows extend the inventory to 1,352. The 34 groups reference 120 distinct Basics IDs. Listening, confidence and scheduling data are written to their usual per-item records, not duplicated into a group store. Old backups remain valid; other level-specific and Vocabulary progress are untouched.
