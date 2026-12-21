@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.6.5 — French homophones
+- Add the Vocabulary Homophones quick filter: 39 groups, 95 forms, contextual examples, approximate IPA/English pronunciation, normal/slow audio, search retaining whole groups, group-level recommended difficulty and close-sound labeling.
+- Reuse 62 vocabulary IDs, add 33 missing forms and 35 offline dictionary glosses. Preserve original meanings, levels, IDs and independent learning stores. Contextual listening cloze, exact spelling, recognition and existing favorites/revision; keep ordinary speaking practice outside this filter.
+
 ## V17.6.4 — Everyday replies in Basics
 - Add 45 missing replies and reuse 32 original Basics IDs. All 77 are accessible under Common phrases → Everyday replies; 1,291 shared entries, 14 categories. Preserve original categories, order and progress.
 - Generate the reply metadata from canonical vocabulary during build. Add aliases, approximate pronunciation, context, normal/slow playback, recall, batch review and saved focus. Avoid equivalent English distractors for replies. Add offline cache asset and validation.

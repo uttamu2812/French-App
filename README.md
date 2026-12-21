@@ -1,6 +1,6 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.4 — Everyday Replies in Basics (Claude-only)**
+**Current learning release: V17.6.5 — French Homophones (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
 
@@ -10,6 +10,10 @@ A personal interactive French-learning application with Canadian French audio an
 - **Claude:** upload [Parlons_Claude_Artifact.html](Parlons_Claude_Artifact.html) to Claude and request an AI-enabled Artifact. The file includes embedded lessons, dictionary, CSS and workbook; host microphone and AI capabilities depend on Claude.
 - **Local development:** run `python3 -m http.server 8000` from the root, then open http://localhost:8000/. Direct file opening is not a reliable way to test the modular app.
 - **Progress:** local to the current browser/origin. Use existing backup/export features before switching devices or deployments.
+
+### French homophones (V17.6.5)
+
+Open **Learn → Vocabulary → Homophones**. 39 curated sound groups (95 distinct forms) contrast similar-sounding French words and grammar: ou/où, a/à/as, marché/marcher, son/sont, on/ont, mer/mère/maire and more. The global level makes earlier groups available cumulatively; A0 has 12 groups. Search one spelling or English meaning to retain the complete matching group. Each group includes shared approximate IPA/English sound guidance, normal/slow word and example audio, bilingual sentences, a usage rule and favorites. Three close contrasts are explicitly marked because pronunciation may differ across Québec/other French accents. Practice group uses a sentence-level listening cloze, not isolated homophone dictation; spelling must distinguish accents and forms. Ordinary vocabulary speaking remains available outside this filter. 62 existing IDs are reused and 33 absent forms added; local progress and all other filters remain. The list is curated, not an exhaustive phonetic dictionary.
 
 ### Everyday replies in Basics (V17.6.4)
 
@@ -83,7 +87,7 @@ The top Study level control is the only A0–B1 selector for level-based modules
 
 ### What is included
 
-78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,425 canonical vocabulary entries, 10,520 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
+78 lessons (A0: 10, A1: 47, A2: 12, B1: 9), 4,458 canonical vocabulary entries, 10,555 offline dictionary entries, 68 Foundations verbs with six core tenses, question and sentence mastery, pronunciation, numbers, workbook, daily sentence recall, adaptive review, Weak Areas, separate level mastery and readiness checks, Claude tutor and speaking partner.
 
 Readiness results are learning indicators, not official CEFR/TEF/TCF scores. Speech-to-text is not acoustic pronunciation assessment.
 

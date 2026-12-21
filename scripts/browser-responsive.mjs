@@ -151,6 +151,29 @@ try {
           assert.match(await page.locator('#app').innerText(),/Je n'ai pas de questions/);
           await inspect('vocab-reply-search');
           await replies.click();
+          await page.locator('#app [data-master="homophones"]').click();
+          assert.match(await page.locator('#app').innerText(),/12 matching groups/);
+          const soundGroup=page.locator('[data-homophone-group="ou"]');
+          assert.equal(await soundGroup.locator('.vm-homophone-row').count(),2);
+          assert.equal(await soundGroup.locator('.audio-play:visible').count(),4);
+          assert.equal(await soundGroup.locator('.audio-slow:visible').count(),4);
+          await inspect('vocab-homophones',[390,1440].includes(width));
+          await replySearch.fill('où');
+          await replySearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/1 matching groups · 2 forms/);
+          await inspect('vocab-homophone-search');
+          await replySearch.fill('market');
+          await replySearch.dispatchEvent('change');
+          await page.locator('[data-master="homophone-practice:marche"]').click();
+          assert.match(await page.locator('#app').innerText(),/Je vais au ____/);
+          assert.equal(await page.locator('[data-master="homophone-listen"]').count(),1);
+          assert.equal(await page.locator('[data-master="homophone-listen-slow"]').count(),1);
+          await inspect('vocab-homophone-dictation',[390,1440].includes(width));
+          await page.locator('#vm-answer').fill('marché');
+          await page.locator('[data-master="check"]').click();
+          assert.match(await page.locator('#app').innerText(),/Correct!/);
+          await page.locator('[data-master="vm:Explore"]').click();
+          await page.locator('[data-master="cognate:All"]').click();
 
         }
         if (route==='foundations') {
