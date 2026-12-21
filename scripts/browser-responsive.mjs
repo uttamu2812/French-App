@@ -131,6 +131,19 @@ try {
         if (route==='learn') {
           const lesson=page.locator('#app button[data-a^="open:"]').first();
           if (await lesson.isVisible()) { await lesson.click(); await inspect('lesson', [390,1440].includes(width)); }
+          await page.locator('#app [data-a="pathlevel:A1"]').click();
+          await page.locator('#app [data-a="open:10"]').click();
+          const articles=page.locator('.academy-article-table');
+          await articles.waitFor();
+          assert.equal(await articles.locator('.academy-article-example').count(),30);
+          assert.equal(await articles.locator('.academy-article-example button.audio-play:visible').count(),30);
+          assert.equal(await articles.locator('.academy-article-example button.audio-slow:visible').count(),30);
+          assert.equal(await articles.locator('tbody tr').count(),7);
+          assert.equal(await articles.locator('.academy-article-label:visible').count(),width<=760?28:0);
+          await articles.scrollIntoViewIfNeeded();
+          await inspect('article-comparison',[390,1440].includes(width));
+          await page.locator('#app [data-a="pathlevel:A0"]').click();
+
         }
         if (route==='prog') {
           for (const sub of ['adaptive','weak','readiness']) {
