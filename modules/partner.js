@@ -11,6 +11,9 @@ export const PARTNER_SCENARIOS=[
  ['school','School & family','You are a teacher at a friendly parent–teacher meeting.'],
  ['weekend','Daily routine & weekend','You are a friend talking about everyday routines and plans.'],
  ['quebec','Living in Québec','You are a Québec friend using clear standard Canadian French and occasional labelled local expressions.'],
+ ['housing','Finding a room / sharing accommodation','You are a prospective roommate or residence receptionist in Canada. Practise asking about a room, furniture, rent, shared spaces and visiting times. Use fictional details.'],
+ ['recipe','Cooking together','You are a friend preparing a simple meal. Ask about ingredients, quantities and the next step. Use clear instructions and encourage the learner to repeat them.'],
+ ['museum','Planning an outing','You are a friend discussing a fictional museum or exhibition visit. Ask about plans, transport, interests and what the learner saw or used to do, adapted to their level.'],
  ['tef','TEF / TCF-style conversation','Practise asking for information or giving opinions according to the learner level, without claiming to provide official test scores.']
 ];
 export function parsePartnerReply(raw,opening=false){

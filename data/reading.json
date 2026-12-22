@@ -2810,6 +2810,518 @@
           "evidence": 3
         }
       ]
+    },
+    {
+      "id": "curriculum-v177-new-student",
+      "level": "A0",
+      "topic": "Education",
+      "title": "Mon premier jour",
+      "enTitle": "My first day",
+      "sentences": [
+        {
+          "fr": "Je suis étudiant.",
+          "en": "I am a student."
+        },
+        {
+          "fr": "Aujourd'hui, c'est mon premier jour.",
+          "en": "Today is my first day."
+        },
+        {
+          "fr": "Le cours commence à neuf heures.",
+          "en": "Class starts at nine."
+        },
+        {
+          "fr": "Je rencontre une étudiante.",
+          "en": "I meet a female student."
+        },
+        {
+          "fr": "Nous parlons français.",
+          "en": "We speak French."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What does the narrator do?",
+          "options": [
+            "Teacher",
+            "Student",
+            "Driver"
+          ],
+          "answer": 1,
+          "evidence": 0
+        },
+        {
+          "prompt": "When does the class start?",
+          "options": [
+            "8 a.m.",
+            "10 a.m.",
+            "9 a.m."
+          ],
+          "answer": 2,
+          "evidence": 2
+        },
+        {
+          "prompt": "What language do they speak?",
+          "options": [
+            "French",
+            "English",
+            "Spanish"
+          ],
+          "answer": 0,
+          "evidence": 4
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-small-apartment",
+      "level": "A0",
+      "topic": "Home",
+      "title": "Mon petit appartement",
+      "enTitle": "My small apartment",
+      "sentences": [
+        {
+          "fr": "J'habite près du campus.",
+          "en": "I live near campus."
+        },
+        {
+          "fr": "Mon appartement est petit.",
+          "en": "My apartment is small."
+        },
+        {
+          "fr": "Il y a une table et deux chaises.",
+          "en": "There is a table and two chairs."
+        },
+        {
+          "fr": "La cuisine est à gauche.",
+          "en": "The kitchen is on the left."
+        },
+        {
+          "fr": "J'aime mon appartement.",
+          "en": "I like my apartment."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where does the narrator live?",
+          "options": [
+            "Near campus",
+            "Near the airport",
+            "In a hotel"
+          ],
+          "answer": 0,
+          "evidence": 0
+        },
+        {
+          "prompt": "How many chairs are there?",
+          "options": [
+            "Three",
+            "Two",
+            "Four"
+          ],
+          "answer": 1,
+          "evidence": 2
+        },
+        {
+          "prompt": "Where is the kitchen?",
+          "options": [
+            "On the right",
+            "Upstairs",
+            "On the left"
+          ],
+          "answer": 2,
+          "evidence": 3
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-job-interview",
+      "level": "A1",
+      "topic": "Work",
+      "title": "Un entretien simple",
+      "enTitle": "A simple interview",
+      "sentences": [
+        {
+          "fr": "Je suis ingénieure et je cherche un emploi.",
+          "en": "I am an engineer and I am looking for a job."
+        },
+        {
+          "fr": "J'ai un entretien mardi à dix heures.",
+          "en": "I have an interview Tuesday at ten."
+        },
+        {
+          "fr": "Je prépare mon CV.",
+          "en": "I prepare my résumé."
+        },
+        {
+          "fr": "Je parle de mes études et de mon travail.",
+          "en": "I talk about my studies and my work."
+        },
+        {
+          "fr": "Je pose deux questions sur le poste.",
+          "en": "I ask two questions about the position."
+        },
+        {
+          "fr": "À la fin, je remercie la personne.",
+          "en": "At the end, I thank the person."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the narrator's profession?",
+          "options": [
+            "Engineer",
+            "Nurse",
+            "Journalist"
+          ],
+          "answer": 0,
+          "evidence": 0
+        },
+        {
+          "prompt": "When is the interview?",
+          "options": [
+            "Tuesday at 10",
+            "Monday at 9",
+            "Friday at 2"
+          ],
+          "answer": 0,
+          "evidence": 1
+        },
+        {
+          "prompt": "How many questions does she ask?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1,
+          "evidence": 4
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-shared-housing",
+      "level": "A1",
+      "topic": "Home",
+      "title": "Une chambre à louer",
+      "enTitle": "A room for rent",
+      "sentences": [
+        {
+          "fr": "Je cherche une chambre près de mon école.",
+          "en": "I am looking for a room near my school."
+        },
+        {
+          "fr": "Cette chambre est lumineuse et meublée.",
+          "en": "This room is bright and furnished."
+        },
+        {
+          "fr": "La cuisine est commune.",
+          "en": "The kitchen is shared."
+        },
+        {
+          "fr": "Le loyer est de six cents dollars par mois.",
+          "en": "The rent is six hundred dollars per month."
+        },
+        {
+          "fr": "Je partage l'appartement avec une étudiante.",
+          "en": "I share the apartment with a female student."
+        },
+        {
+          "fr": "Je vais visiter la chambre demain.",
+          "en": "I am going to visit the room tomorrow."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is the room like?",
+          "options": [
+            "Bright and furnished",
+            "Dark and empty",
+            "Large and expensive"
+          ],
+          "answer": 0,
+          "evidence": 1
+        },
+        {
+          "prompt": "How much is the monthly rent?",
+          "options": [
+            "$500",
+            "$600",
+            "$900"
+          ],
+          "answer": 1,
+          "evidence": 3
+        },
+        {
+          "prompt": "When will the narrator visit?",
+          "options": [
+            "Today",
+            "Next month",
+            "Tomorrow"
+          ],
+          "answer": 2,
+          "evidence": 5
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-vegetable-soup",
+      "level": "A1",
+      "topic": "Food",
+      "title": "Une soupe de légumes",
+      "enTitle": "Vegetable soup",
+      "sentences": [
+        {
+          "fr": "Pour préparer une soupe, prenez deux carottes et trois pommes de terre.",
+          "en": "To make soup, take two carrots and three potatoes."
+        },
+        {
+          "fr": "Lavez et coupez les légumes.",
+          "en": "Wash and cut the vegetables."
+        },
+        {
+          "fr": "Mettez-les dans une casserole avec de l'eau.",
+          "en": "Put them in a saucepan with water."
+        },
+        {
+          "fr": "Ajoutez une pincée de sel.",
+          "en": "Add a pinch of salt."
+        },
+        {
+          "fr": "Laissez cuire à feu doux pendant vingt minutes.",
+          "en": "Let it cook over low heat for twenty minutes."
+        },
+        {
+          "fr": "Servez chaud avec du pain.",
+          "en": "Serve hot with bread."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "How many carrots do you need?",
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1,
+          "evidence": 0
+        },
+        {
+          "prompt": "What is added after the vegetables are in the saucepan?",
+          "options": [
+            "Sugar",
+            "Milk",
+            "Salt"
+          ],
+          "answer": 2,
+          "evidence": 3
+        },
+        {
+          "prompt": "How long does the soup cook?",
+          "options": [
+            "Twenty minutes",
+            "Ten minutes",
+            "One hour"
+          ],
+          "answer": 0,
+          "evidence": 4
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-museum-plan",
+      "level": "A1",
+      "topic": "Hobbies",
+      "title": "Une sortie au musée",
+      "enTitle": "A trip to the museum",
+      "sentences": [
+        {
+          "fr": "Samedi, nous allons visiter un musée.",
+          "en": "On Saturday, we are going to visit a museum."
+        },
+        {
+          "fr": "Nous allons prendre l'autobus à neuf heures.",
+          "en": "We are going to take the bus at nine."
+        },
+        {
+          "fr": "Il y a une exposition de photos.",
+          "en": "There is a photo exhibition."
+        },
+        {
+          "fr": "Mon amie préfère les tableaux.",
+          "en": "My friend prefers paintings."
+        },
+        {
+          "fr": "Après la visite, nous allons manger au restaurant.",
+          "en": "After the visit, we are going to eat at a restaurant."
+        },
+        {
+          "fr": "Nous allons rentrer avant le soir.",
+          "en": "We are going to return before evening."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What day is the visit?",
+          "options": [
+            "Sunday",
+            "Friday",
+            "Saturday"
+          ],
+          "answer": 2,
+          "evidence": 0
+        },
+        {
+          "prompt": "What is the exhibition about?",
+          "options": [
+            "Photos",
+            "Cars",
+            "Books"
+          ],
+          "answer": 0,
+          "evidence": 2
+        },
+        {
+          "prompt": "What will they do after the visit?",
+          "options": [
+            "Go to school",
+            "Eat at a restaurant",
+            "Take a flight"
+          ],
+          "answer": 1,
+          "evidence": 4
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-weekend-trip",
+      "level": "A2",
+      "topic": "Travel",
+      "title": "Un aller-retour à Ottawa",
+      "enTitle": "A round trip to Ottawa",
+      "sentences": [
+        {
+          "fr": "Le week-end dernier, nous avons pris le train pour Ottawa.",
+          "en": "Last weekend, we took the train to Ottawa."
+        },
+        {
+          "fr": "J'ai acheté deux billets aller-retour.",
+          "en": "I bought two round-trip tickets."
+        },
+        {
+          "fr": "Nous sommes arrivés à midi.",
+          "en": "We arrived at noon."
+        },
+        {
+          "fr": "Nous avons visité un musée et mangé au marché.",
+          "en": "We visited a museum and ate at the market."
+        },
+        {
+          "fr": "Il pleuvait, mais nous avons beaucoup marché.",
+          "en": "It was raining, but we walked a lot."
+        },
+        {
+          "fr": "Nous sommes rentrés dimanche soir.",
+          "en": "We returned Sunday evening."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Which city did they visit?",
+          "options": [
+            "Toronto",
+            "Ottawa",
+            "Montréal"
+          ],
+          "answer": 1,
+          "evidence": 0
+        },
+        {
+          "prompt": "How many return tickets did the narrator buy?",
+          "options": [
+            "One",
+            "Two",
+            "Four"
+          ],
+          "answer": 1,
+          "evidence": 1
+        },
+        {
+          "prompt": "When did they return?",
+          "options": [
+            "Saturday night",
+            "Monday morning",
+            "Sunday evening"
+          ],
+          "answer": 2,
+          "evidence": 5
+        }
+      ]
+    },
+    {
+      "id": "curriculum-v177-old-photo",
+      "level": "B1",
+      "topic": "Culture & memories",
+      "title": "Une vieille photo",
+      "enTitle": "An old photograph",
+      "sentences": [
+        {
+          "fr": "Quand ma grand-mère était jeune, elle habitait dans un petit village.",
+          "en": "When my grandmother was young, she lived in a small village."
+        },
+        {
+          "fr": "Elle travaillait à la bibliothèque et rentrait à pied tous les soirs.",
+          "en": "She worked at the library and walked home every evening."
+        },
+        {
+          "fr": "À cette époque, les habitants se connaissaient bien.",
+          "en": "At that time, the residents knew one another well."
+        },
+        {
+          "fr": "Hier, elle a retrouvé une vieille photo de sa classe.",
+          "en": "Yesterday, she found an old photo of her class again."
+        },
+        {
+          "fr": "Elle m'a raconté comment les gens vivaient autrefois.",
+          "en": "She told me how people used to live."
+        },
+        {
+          "fr": "Cette conversation m'a donné envie de découvrir l'histoire de ma ville.",
+          "en": "That conversation made me want to discover the history of my city."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where did her grandmother work?",
+          "options": [
+            "Library",
+            "Hospital",
+            "Factory"
+          ],
+          "answer": 0,
+          "evidence": 1
+        },
+        {
+          "prompt": "What did she find yesterday?",
+          "options": [
+            "A ticket",
+            "An old class photograph",
+            "A book"
+          ],
+          "answer": 1,
+          "evidence": 3
+        },
+        {
+          "prompt": "What did the conversation inspire the narrator to do?",
+          "options": [
+            "Change jobs",
+            "Buy a car",
+            "Learn the history of the city"
+          ],
+          "answer": 2,
+          "evidence": 5
+        }
+      ]
     }
   ]
 }

@@ -6,8 +6,8 @@ import {EXPRESSION_GROUPS} from '../modules/expression-data.js';
 import {basicPresentForms} from '../modules/basics-expansion.js';
 import {installBasics,normalizeBasicProgress,basicPronHint} from '../modules/basics.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
-assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1352);
-assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1352);
+assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1422);
+assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1422);
 assert.equal(BASIC_CATEGORIES.length,14);
 const priorIds=JSON.parse(fs.readFileSync(new URL('basics-v174-ids.json',import.meta.url)));
 assert.equal(priorIds.length,347);for(const id of priorIds)assert.ok(BASIC_ITEMS.some(x=>x.id===id),'Missing old ID '+id);
@@ -39,7 +39,7 @@ assert.deepEqual(new Set(BASIC_EVERYDAY_REPLIES.map(x=>x.replySourceId)),new Set
 assert.ok(BASIC_EVERYDAY_REPLIES.every(x=>x.hint&&x.replyNote));
 assert.equal(BASIC_EVERYDAY_REPLIES.find(x=>x.fr==='Ça va bien.').id,'basic-3-12');
 assert.equal(BASIC_EVERYDAY_REPLIES.find(x=>x.fr==='Pas de problème.').id,'basic-v171-phrases-3');
-assert.equal(BASIC_ITEMS.filter(x=>x.category==='Common phrases').length,255);
+assert.equal(BASIC_ITEMS.filter(x=>x.category==='Common phrases').length,270);
 const key='parlons-basic-v1';
 const old={category:'Common phrases',index:25,items:{'basic-0-0':{heard:2,confidence:'ready',checks:2,correct:1},'basic-3-25':{heard:1,confidence:'again',checks:1,correct:0}}};
 const migrated=normalizeBasicProgress(old);
@@ -170,5 +170,5 @@ assert.ok(lab.importData(expressionSaved));markup=lab.view();assert.match(markup
 console.log('PASS: 34 shared expression groups, 120 unique entries, 59 reused IDs and 61 additions. All normal/slow audio, group queue, recall, recording, listening distractors, English toggle, progress and resume.');
 assert.equal(levelEvents,0);assert.ok(saves>0);assert.match(lab.progress(),/shared progress/);assert.ok(lab.hasProgress());
 const backup=lab.exportData();lab.leave();const restored=installBasics(opts);assert.deepEqual(restored.stats(),lab.stats());assert.equal(restored.exportData().itemId,backup.itemId);assert.equal(restored.importData({bad:true}),false);assert.equal(restored.importData(old),true);assert.equal(restored.stats().ready,1);
-console.log('PASS: 1352 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
+console.log('PASS: 1422 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
 

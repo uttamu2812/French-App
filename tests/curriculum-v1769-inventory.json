@@ -1,0 +1,119 @@
+{
+  "lessons": "c23fab27d0992d8becf6fe0ea9892f6a15391c1fe94f5f066978a673af4eea16",
+  "vocabIds": "552215d6cec5cdfc8d6845358a6a47e8d6b4f57c02db328d32e3b126fcb86e3a",
+  "vocabCount": 4701,
+  "basic": "e1fe5cc5680c6718f25797f6bce1e180b502815bcedba85367614a228cbbb9e1",
+  "basicCount": 1352,
+  "foundations": {
+    "pronouns": [
+      19,
+      "3213d771add20868aa8313299deecd35897cbe0e4a1cea8d253c97457780fc38"
+    ],
+    "articles": [
+      15,
+      "70430c5ae467b32ed461a4dd5b3e376b2e05d0b03b7dfa539b0bc462c5fa625e"
+    ],
+    "prepositions": [
+      19,
+      "0a628faa0a4d5cd69c00a0b0ae550a451d55bee63a7b0d4a49e0b8f380cb2da0"
+    ],
+    "adjectives": [
+      15,
+      "38080e4c3c31bf154ef0ab311a5a7468e2a63c0693376852bd9fb262d56846ed"
+    ],
+    "adverbs": [
+      15,
+      "b5ad864a7d969620a944039806503ef88fc52f13ec0c63699f7aff162a005062"
+    ],
+    "connectors": [
+      12,
+      "893b2a5cb544140156de0dd02402b01f101060851b195517359f5632a8888e58"
+    ],
+    "phrases": [
+      113,
+      "f381aa8ccab1987b1828926fbce0e62bda9be7307801f1756440cb2ab50a42bb"
+    ],
+    "questions": [
+      13,
+      "3fc9ede4dabff822c007ad2fe9296fb40fe241ec8382d70b8de183ccb0287aca"
+    ]
+  },
+  "questions": "924d940be12a4474d12db52b17b670f4a227d746bdf211ed67332092c2355015",
+  "questionCount": 160,
+  "replies": "4e6eac6312a91c20026ef53155e97316b3ee315611c25b6dc0a667482cc11d49",
+  "reading": "de117427266fca41b59f75bc7558234d5697a6483ec6906938b6662d32f7c21e",
+  "readingCount": 44,
+  "workbook": [
+    [
+      "u0",
+      10,
+      "708d1d3ce7cee1a019e79df10c8250902a36dbfa90f00548b4959054f74ed6d5"
+    ],
+    [
+      "u1",
+      8,
+      "fa3f771a314301724abcee92d036986b1fe7d7b3ffd93c2e324bb1662f0883f6"
+    ],
+    [
+      "u2",
+      8,
+      "5fd56c0f26422c943942f86fe1ba4f0e4eb9fb97ce6f620aabe333ab2d3ec5ea"
+    ],
+    [
+      "u3",
+      8,
+      "a8bfab4fe869f222d28333ee9fd731163304651e44ece635b47c49c64fd00b07"
+    ],
+    [
+      "u4",
+      8,
+      "eed89bbf0083d61c00c287c0f0ca79469f11d09622b0285c6c71e0421af6d611"
+    ],
+    [
+      "u5",
+      8,
+      "105a03ea664a1deeed9d10cd5121d0e119903045e25ff861ac3641d2c84f7796"
+    ],
+    [
+      "u6",
+      8,
+      "fa062fb73837cb6a191b5033985fcd2163b0d075941d327e1bad9dc7ba63f3ac"
+    ],
+    [
+      "u7",
+      8,
+      "3013aa124c1eb53c24e0c4b99c9d4c23fefae282427e07532430ddb4141204fb"
+    ],
+    [
+      "u8",
+      8,
+      "b8d80c3c693c7076ea27994ea331421db2ca5897c2bd4899f20de4c3d59b5479"
+    ],
+    [
+      "u9",
+      8,
+      "19003f2fa236168284021ab238ae6154e98bcd632410dbe9c1b73ba0ef82f879"
+    ]
+  ],
+  "qf": "f896ef926da6284d8fab171055a3ecbaaad10c29224768bb957133408dec2c12",
+  "qfCount": 28,
+  "partner": "b53fbe2c4dbcfc590c30a2cbefe7a692f6fcf72d7e2b8cb593d6c2e7ecab92b6",
+  "partnerIds": [
+    "free",
+    "intro",
+    "coffee",
+    "shopping",
+    "directions",
+    "work",
+    "appointment",
+    "phone",
+    "school",
+    "weekend",
+    "quebec",
+    "tef"
+  ],
+  "reviewRows": "606a7bd2b63dd67fac56d922ed8fe63b89adb9401e81247caf408fa26df68f1f",
+  "reviewCount": 259,
+  "dictCount": 10620,
+  "dict": "1276b8677f6d0446615fc78020d09a02f2c8a554025d4ada4436b84819f558cb"
+}

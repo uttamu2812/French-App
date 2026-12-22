@@ -11,7 +11,7 @@ assert.equal(ids[0],'a0-alphabet-and-spelling');
 for(const [id,links] of Object.entries(ACADEMY_LINKS)){assert.ok(U.some(u=>u.id===id));for(const link of links)assert.ok(link!==id&&U.some(u=>u.id===link))}
 for(const u of U){const m=academyMaterial(u);assert.ok(m.goal&&m.rules.length&&m.examples.length,u.id);assert.ok(m.examples.every(e=>e[0]&&e[1]),u.id);assert.equal(m.expanded,!!ACADEMY_CURATED[u.id]);}
 assert.ok(U.filter(u=>u.lv==='A0').every(u=>ACADEMY_CURATED[u.id]));
-assert.equal(Object.keys(ACADEMY_CURATED).length,24);
+assert.equal(Object.keys(ACADEMY_CURATED).length,33);
 assert.match(JSON.stringify(ACADEMY_TABLES['a1-articles']),/d’eau/);assert.match(JSON.stringify(ACADEMY_TABLES['a1-conjugation-er-verbs']),/nous commençons/);
 const resolver=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));let tokens=0;
 for(const l of Object.values(ACADEMY_CURATED)){assert.ok(l.rules.length>=3&&l.exceptions.length>=1&&l.examples.length>=10&&l.checks.length>=3);for(const [f] of l.examples)for(const w of f.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const r=resolver(w);assert.ok(r?.item&&r.kind!=='variant','Unmapped model '+w)}}
@@ -99,4 +99,4 @@ assert.match(markup,/Assessment complete/);assert.equal(lab.progress('A1'),1);as
 lab.view(unit,'examples','');assert.equal(lab.restore(unit),'examples');
 const restored=installAcademy(opts);assert.equal(restored.restore(unit),'examples');assert.equal(restored.progress('A1'),1);
 assert.equal(restored.importData({version:1,lessons:{[unit.id]:{stage:'lessonassessment',best:.5,attempts:2},fake:{best:1}}}),true);assert.equal(restored.exportData().lessons[unit.id].best,.5);assert.equal(restored.exportData().lessons.fake,undefined);
-console.log('PASS: 78 stable IDs, course order, cross-links, 24 expanded guides, '+tokens+' mapped model token occurrences, comparison tables, hidden answers, single check evidence, level isolation, resume and backup restore.');
+console.log('PASS: 78 stable IDs, course order, cross-links, 33 expanded guides, '+tokens+' mapped model token occurrences, comparison tables, hidden answers, single check evidence, level isolation, resume and backup restore.');

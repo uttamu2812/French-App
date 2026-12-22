@@ -413,13 +413,647 @@ for(const group of EXPRESSION_GROUPS)for(const member of group.members){
  }
  basicExpressionLinks.set(member.id,row);
 }
-export const BASIC_ITEMS=basicReplyItems.concat(basicExpressionNew);
+// Additional original curriculum essentials appended after all existing stable rows.
+const basicCurriculumNew=[
+ {
+  "id": "basic-v177-01",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "un colocataire",
+  "en": "roommate",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-02",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "une colocataire",
+  "en": "female roommate",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-03",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "une résidence universitaire",
+  "en": "student residence",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-04",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "un campus",
+  "en": "campus",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-05",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "un loyer",
+  "en": "rent",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-07",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "un évier",
+  "en": "kitchen sink",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-08",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "une étagère",
+  "en": "shelf",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-09",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "un couloir",
+  "en": "hallway",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-10",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "une buanderie",
+  "en": "laundry room",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-11",
+  "category": "Nouns",
+  "topic": "Campus & housing",
+  "fr": "une prise électrique",
+  "en": "electrical outlet",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-13",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une recette",
+  "en": "recipe",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-14",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "un ingrédient",
+  "en": "ingredient",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-15",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une casserole",
+  "en": "saucepan",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-16",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une poêle",
+  "en": "frying pan",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-17",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "un couvercle",
+  "en": "lid",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-18",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une passoire",
+  "en": "colander",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-19",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une cuillère à soupe",
+  "en": "tablespoon",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-20",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une cuillère à café",
+  "en": "teaspoon",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-21",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une pincée de sel",
+  "en": "a pinch of salt",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-22",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une gousse d'ail",
+  "en": "a clove of garlic",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-23",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "un feu doux",
+  "en": "low heat",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-25",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "un fouet",
+  "en": "whisk",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-26",
+  "category": "Nouns",
+  "topic": "Cooking & recipes",
+  "fr": "une louche",
+  "en": "ladle",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-27",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "un billet aller-retour",
+  "en": "round-trip ticket",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-28",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "un aller simple",
+  "en": "one-way trip",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-29",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "une correspondance",
+  "en": "connection / transfer",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-30",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "un quai",
+  "en": "platform / wharf",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-31",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "une auberge de jeunesse",
+  "en": "youth hostel",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-32",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "un office de tourisme",
+  "en": "tourist information office",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-33",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "une exposition",
+  "en": "exhibition",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-34",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "une visite guidée",
+  "en": "guided tour",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-35",
+  "category": "Nouns",
+  "topic": "Travel & outings",
+  "fr": "un monument",
+  "en": "monument",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-37",
+  "category": "Nouns",
+  "topic": "Work & study",
+  "fr": "une candidature",
+  "en": "application for a job or position",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-38",
+  "category": "Nouns",
+  "topic": "Work & study",
+  "fr": "une inscription",
+  "en": "registration",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-39",
+  "category": "Nouns",
+  "topic": "Work & study",
+  "fr": "un semestre",
+  "en": "semester",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-40",
+  "category": "Nouns",
+  "topic": "Work & study",
+  "fr": "un emploi du temps",
+  "en": "schedule / timetable",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-41",
+  "category": "Adjectives",
+  "topic": "Description",
+  "fr": "lumineux / lumineuse",
+  "en": "bright / well-lit",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-42",
+  "category": "Adjectives",
+  "topic": "Description",
+  "fr": "spacieux / spacieuse",
+  "en": "spacious",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-43",
+  "category": "Adjectives",
+  "topic": "Description",
+  "fr": "meublé / meublée",
+  "en": "furnished",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-45",
+  "category": "Adjectives",
+  "topic": "Description",
+  "fr": "pratique",
+  "en": "convenient / practical",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-46",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je partage un appartement.",
+  "en": "I share an apartment.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-47",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Le loyer est compris.",
+  "en": "Rent is included.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-48",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je cherche une chambre.",
+  "en": "I am looking for a room.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-49",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je prends le train à huit heures.",
+  "en": "I take the train at eight.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-50",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Lavez les légumes.",
+  "en": "Wash the vegetables.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-51",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Ajoutez un peu de sel.",
+  "en": "Add a little salt.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-52",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Laissez cuire à feu doux.",
+  "en": "Let it cook on low heat.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-53",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Servez chaud.",
+  "en": "Serve hot.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-54",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je voudrais un aller-retour.",
+  "en": "I would like a round-trip ticket.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-55",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Le billet est valable aujourd'hui.",
+  "en": "The ticket is valid today.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-56",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je n'ai rien oublié.",
+  "en": "I haven't forgotten anything.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-57",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je n'ai vu personne.",
+  "en": "I didn't see anyone.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-58",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je suis en première année.",
+  "en": "I am in my first year.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-59",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Je suis en deuxième année.",
+  "en": "I am in my second year.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-60",
+  "category": "Common phrases",
+  "topic": "Everyday situations",
+  "fr": "Il fait moins dix degrés.",
+  "en": "It is minus ten degrees.",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-66",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "sixième",
+  "en": "sixth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-67",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "septième",
+  "en": "seventh",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-68",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "huitième",
+  "en": "eighth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-69",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "neuvième",
+  "en": "ninth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-70",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "dixième",
+  "en": "tenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-71",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "onzième",
+  "en": "eleventh",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-72",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "douzième",
+  "en": "twelfth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-73",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "treizième",
+  "en": "thirteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-74",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "quatorzième",
+  "en": "fourteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-75",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "quinzième",
+  "en": "fifteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-76",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "seizième",
+  "en": "sixteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-77",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "dix-septième",
+  "en": "seventeenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-78",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "dix-huitième",
+  "en": "eighteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-79",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "dix-neuvième",
+  "en": "nineteenth",
+  "example": "",
+  "exampleEn": ""
+ },
+ {
+  "id": "basic-v177-80",
+  "category": "Numbers, dates & time",
+  "topic": "Ordinal numbers",
+  "fr": "vingtième",
+  "en": "twentieth",
+  "example": "",
+  "exampleEn": ""
+ }
+];
+export const BASIC_ITEMS=basicReplyItems.concat(basicExpressionNew,basicCurriculumNew);
 export const BASIC_EXPRESSION_GROUPS=EXPRESSION_GROUPS.map(group=>({...group,items:group.members.map(m=>basicExpressionLinks.get(m.id))}));
 export const BASIC_EVERYDAY_REPLIES=BASIC_ITEMS.filter(x=>x.everydayReply).sort((a,b)=>a.replyOrder-b.replyOrder);
 
 // Old entries remain in their saved order. Topic filters can present the numeric series in order.
 const basicNumericNames=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','one hundred'];
 export function basicTopic(x){
+ if(/^basic-v175-larger-(24|25|26|27|28)$/.test(x.id))return 'Ordinal numbers';
  if(x.topic)return x.topic;
  if(x.category==='Numbers, dates & time')return basicNumericNames.includes(x.en)?'0–100':x.fr==='mille'?'Large numbers, money & dates':'Days, months & time';
  if(x.category==='Alphabet & sounds')return x.fr.length===1?'Letters & accents':'Sound contrasts';

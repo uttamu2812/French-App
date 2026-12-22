@@ -11,6 +11,8 @@
 
 V17.6.3 adds optional reply metadata (everydayReply, replyHint, replyNote, replyAliases, replyOrder) to vocabulary records; the secondary Everyday replies topic does not change existing primary topics, stable IDs or progress.
 
+V17.7 adds original curriculum records with the `curriculum-v177-*` and `basic-v177-*` prefixes; supplemental workbook question IDs include the unit ID. Previous lesson records, Basics IDs, foundation row positions, Quick Review indices, question IDs, reading IDs, dictionary entries and vocabulary IDs (including generated cognates) are retained. Existing ordinal Basics entries are grouped under a new topic without changing their IDs. Explicit level tags on new foundation entries apply only to those entries. No new local storage key or schema migration is required.
+
 Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
 
 ## Local storage (current keys)

@@ -4,10 +4,10 @@ import {QUESTION_INTENTS,QUESTION_LEVELS,QUESTION_STYLES} from '../modules/quest
 import {installQuestions,questionMatches} from '../modules/questions.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
 
-assert.equal(QUESTION_INTENTS.length,160);
-assert.equal(new Set(QUESTION_INTENTS.map(x=>x.id)).size,160);
+assert.equal(QUESTION_INTENTS.length,169);
+assert.equal(new Set(QUESTION_INTENTS.map(x=>x.id)).size,169);
 assert.equal(new Set(QUESTION_INTENTS.map(x=>x.topic)).size,16);
-assert.equal(new Set(QUESTION_INTENTS.flatMap(x=>Object.values(x.forms))).size,640);
+assert.equal(new Set(QUESTION_INTENTS.flatMap(x=>Object.values(x.forms))).size,676);
 const dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
 const resolve=makeDictionaryResolver(dictionary);let tokens=0;
 for(const item of QUESTION_INTENTS){assert.deepEqual(Object.keys(item.forms),QUESTION_LEVELS);assert.equal(new Set(Object.values(item.forms)).size,4,item.id);assert.deepEqual(Object.keys(item.styles),QUESTION_STYLES.map(x=>x[0]));assert.equal(new Set(Object.values(item.styles)).size,3,item.id);assert.equal(item.forms.A0,item.styles.spoken);assert.equal(item.forms.A1,item.styles.standard);assert.equal(item.forms.A2,item.styles.inversion);assert.doesNotMatch(Object.values(item.forms).join(' '),/(?<!\p{L})(?:tu|ton|ta|tes|toi)(?!\p{L})/iu);for(const fr of [...Object.values(item.forms),...Object.values(item.legacyForms||{})]){assert.match(fr,/\?$/);for(const w of fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped: '+w)}}}
@@ -15,8 +15,8 @@ const first=QUESTION_INTENTS[0];assert.ok(questionMatches(first,first.forms.A0.t
 assert.ok(questionMatches(first,'Tu t’appelles comment ?'));
 assert.ok(questionMatches(first,first.styles.inversion));
 assert.equal(QUESTION_INTENTS.filter(x=>x.legacyForms).length,80);
-assert.equal(QUESTION_INTENTS.filter(x=>!x.legacyForms).length,80);
-for(const topic of new Set(QUESTION_INTENTS.map(x=>x.topic)))assert.equal(QUESTION_INTENTS.filter(x=>x.topic===topic).length,10);
+assert.equal(QUESTION_INTENTS.filter(x=>!x.legacyForms).length,89);
+for(const topic of new Set(QUESTION_INTENTS.map(x=>x.topic)))assert.equal(QUESTION_INTENTS.filter(x=>x.topic===topic).length,({"Home & daily routine":13,"School & learning":11,"Food & restaurants":12,"Transport & travel":12,"Friends & leisure":11}[topic] || 10));
 assert.equal(QUESTION_INTENTS.filter(x=>Object.hasOwn(x.styles,'standard')&&x.styles.standard.startsWith('Pourquoi')).length,6);
 assert.deepEqual(resolve('s’arrête-t-il').parts.map(p=>p.fr),["s'","arrête","t","il"]);
 const events={},stored={},spoken=[],weak=[],timers=new Map();let timerId=0;
@@ -28,7 +28,7 @@ lab=installQuestions(opts);markup=lab.view();
 const click=async a=>{for(const h of events.click)await h({target:{closest:s=>s==='[data-cq]'?({dataset:{cq:a}}):null}})};
 const input=(id,value)=>events.input.forEach(h=>h({target:{id,value}}));const change=(id,value)=>events.change.forEach(h=>h({target:{id,value}})); 
 assert.match(markup,/Daily question workout/);await click('mode:bank');
-assert.match(markup,/160 question intents/);assert.match(markup,/Same meaning, different question styles \(3\)/);assert.match(markup,/Vous vous appelez comment/);assert.match(markup,/Comment est-ce que vous vous appelez/);assert.match(markup,/Comment vous appelez-vous/);assert.doesNotMatch(markup,/Tu t’appelles comment/);
+assert.match(markup,/169 question intents/);assert.match(markup,/Same meaning, different question styles \(3\)/);assert.match(markup,/Vous vous appelez comment/);assert.match(markup,/Comment est-ce que vous vous appelez/);assert.match(markup,/Comment vous appelez-vous/);assert.doesNotMatch(markup,/Tu t’appelles comment/);
 await click('slow:name:inversion');assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,first.styles.inversion);spoken.at(-1).end();assert.equal(lab.stats().heard,0);
 await click('display:legacy');assert.match(markup,/Tu t’appelles comment/);
 await click('play:name:old-A0');assert.equal(spoken.at(-1).fr,first.legacyForms.A0);spoken.at(-1).end();assert.equal(lab.stats().heard,0);
@@ -73,11 +73,11 @@ await click('all');spoken.at(-1).end();assert.equal(timers.size,1);input('cq-sea
 await click('all');const errorUtterance=spoken.at(-1);errorUtterance.error();errorUtterance.end();assert.equal(timers.size,0);assert.doesNotMatch(markup,/cq-style-cell cq-speaking/);
 await click('display:level');await click('all');assert.equal(spoken.at(-1).fr,first.forms.A0);spoken.at(-1).end();assert.equal(timers.size,0);
 
-console.log('PASS: 160 intents, 480 three-style examples, 640 level forms, 320 earlier forms accepted, 16 topics, '+tokens+' mapped token occurrences; level isolation, search/topic, 60-entry normal/30-entry slow three-style page queues, stop/error/page isolation, comparison, audio gate, stale callbacks, checked listening, alternate forms, real-clip mock, transcript and self-rating evidence, local restore.');
+console.log('PASS: 169 intents, 507 three-style examples, 676 level forms, 320 earlier forms accepted, 16 topics, '+tokens+' mapped token occurrences; level isolation, search/topic, 60-entry normal/30-entry slow three-style page queues, stop/error/page isolation, comparison, audio gate, stale callbacks, checked listening, alternate forms, real-clip mock, transcript and self-rating evidence, local restore.');
 
 // V16.9 full reply dataset, level-specific workout, guided conversations and richer practice.
 const {QUESTION_ANSWERS,QUESTION_SCENARIOS,QUESTION_MISTAKES,QUESTION_TRANSFORMS,QUESTION_DIALOGUES,questionDialogueGroups,questionDialogueReply}=await import('../modules/question-conversation-data.js');
-assert.equal(Object.keys(QUESTION_ANSWERS).length,160);
+assert.equal(Object.keys(QUESTION_ANSWERS).length,169);
 let replyTokens=0;
 for(const item of QUESTION_INTENTS){const a=QUESTION_ANSWERS[item.id];assert.ok(a,item.id);for(const m of [...Object.values(a.models),a.negative].filter(Boolean)){assert.ok(m.en&&m.fr);for(const w of m.fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){replyTokens++;const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped reply: '+w)}}}
 assert.equal(QUESTION_SCENARIOS.length,16);
@@ -97,14 +97,14 @@ await click('mode:formation');assert.match(markup,/Transform a statement into a 
 await click('mode:daily');assert.match(markup,/15 minutes/);assert.equal(lab.exportData().daily.A0.ids.length,10);await click('daily-start:ask');assert.match(markup,/1\/10/);await click('daily-done:ask');await click('daily-back');assert.match(markup,/1\/5 stages completed/);
 lv='B1';lab.setLevel();markup=lab.view();assert.match(markup,/0\/5 stages completed/);assert.equal(lab.stats().replied,0);assert.equal(lab.exportData().daily.A0.done.length,1);
 await click('mode:review');assert.match(markup,/Replies matched/);
-console.log('PASS: 160 curated answer sets, '+replyTokens+' mapped reply token occurrences, 16 guided scenario paths, 12 transformations, Q→A repeat queue, answer hide/reveal and match, dictation gate, daily and reply progress isolated by level.');
+console.log('PASS: 169 curated answer sets, '+replyTokens+' mapped reply token occurrences, 16 guided scenario paths, 12 transformations, Q→A repeat queue, answer hide/reveal and match, dictation gate, daily and reply progress isolated by level.');
 
 
 // V17.6 reference dialogue: complete, non-circular ordered situations; preserve
 // both the original bank's order and the original progress/assessment IDs.
 lv='A0';lab.setLevel();markup=lab.view();
 const dialogueIds=QUESTION_DIALOGUES.flatMap(g=>g.ids);
-assert.equal(dialogueIds.length,160);
+assert.equal(dialogueIds.length,169);
 for(const item of QUESTION_INTENTS){for(const lv of QUESTION_LEVELS){const reply=questionDialogueReply(item,lv);assert.ok(reply.fr&&reply.en);assert.doesNotMatch(reply.fr,/\?/);for(const w of reply.fr.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped dialogue reply: '+w)}}}
 assert.match(QUESTION_ANSWERS.name.models.B1.fr,/Et vous/);
 
@@ -132,6 +132,6 @@ await click('english');assert.doesNotMatch(markup,/What is your name\?/);assert.
 input('cq-search','name');assert.equal([...markup.matchAll(/data-cq-turn=/g)].length,1);await click('exchange-slow:name');assert.equal(spoken.at(-1).fr,first.forms.A0);spoken.at(-1).end();tick();assert.equal(spoken.at(-1).fr,QUESTION_ANSWERS.name.models.A0.fr);spoken.at(-1).end();
 lv='B1';lab.setLevel();markup=lab.view();change('cq-topic','Identity & greetings');assert.match(markup,/B1 · Polite wording/);assert.match(markup,/A2\/B1 · Expanded · Your level/);await click('scene:0');assert.equal(spoken.at(-1).fr,first.forms.B1);spoken.at(-1).end();tick();assert.equal(spoken.at(-1).fr,questionDialogueReply(first,'B1').fr);await click('stop');
 lv='A0';lab.setLevel();markup=lab.view();
-console.log('PASS: all 160 dialogue intents once, scene order, all 3 question→reply versions, scene and continuous playback, per-exchange audio, active answer level, English toggle, search, B1 and stop.');
+console.log('PASS: all 169 dialogue intents once, scene order, all 3 question→reply versions, scene and continuous playback, per-exchange audio, active answer level, English toggle, search, B1 and stop.');
 
 const restored=installQuestions(opts);assert.equal(restored.stats('A0').checked,1);assert.equal(restored.stats('A0').replied,1);

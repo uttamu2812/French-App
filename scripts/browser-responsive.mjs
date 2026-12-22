@@ -77,6 +77,10 @@ try {
           await page.locator('.basic-focus-top [data-basic="next-batch"]').click();
           assert.match(await page.locator('.basic-focus-top').innerText(),/item 21 of 101/);
           await inspect('basics-number-batch');
+          await page.locator('#basic-topic').selectOption('Ordinal numbers');
+          assert.match(await page.locator('.basic-focus-top').innerText(),/item 1 of 20/);
+          await page.locator('.basic-focus-content').getByText('premier / première',{exact:true}).waitFor();
+          await inspect('basics-ordinal-numbers',[390,1440].includes(width));
           if(!await picker.evaluate(e=>e.open))await picker.locator('summary').click();
           await page.locator('.basic-cats button').filter({hasText:'Everyday questions'}).click();
           const styles=page.locator('.basic-focus .basic-question-styles');
@@ -120,6 +124,18 @@ try {
           assert.equal(await page.locator('.basic-focus-content [lang="fr-CA"]').count(),1);
           await inspect('basics-similar-expressions-recall');
 
+        }
+        if (route==='reading') {
+          await page.locator('#reading-select').selectOption('curriculum-v177-new-student');
+          assert.equal(await page.locator('.reading-title h2').innerText(),'Mon premier jour');
+          await inspect('curriculum-reading',[390,1440].includes(width));
+        }
+        if (route==='pronunciation') {
+          await page.locator('[data-sn="sec:vowels"]').click();
+          await page.locator('.snd').filter({has:page.locator('b',{hasText:/^ou$/})}).click();
+          assert.ok(await page.locator('[data-sn^="ex:"]').count()>=3);
+          assert.equal(await page.locator('[data-sn^="exslow:"]').count(),await page.locator('[data-sn^="ex:"]').count());
+          await inspect('pronunciation-contrast',[390,1440].includes(width));
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:bank"]').click();

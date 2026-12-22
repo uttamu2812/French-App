@@ -33,6 +33,12 @@ export const QF_ACTIONS=[
  ['apprendre','le français','learn French','A2',['yes','what','where','how','why','withwhom'],{what:['','learn']}],
  ['payer','par carte','pay by card','A2',['yes','how','when','howmuch'],{how:['','pay'],howmuch:['','pay']}],
  ['venir','au bureau','come to the office','A2',['yes','when','where','why','how','withwhom'],{where:['','come']}],
+ ['visiter','le musée','visit the museum','A1',['yes','what','when','why','withwhom'],{what:['','visit']}],
+ ['choisir','une chambre','choose a room','A1',['yes','what','why','when'],{what:['','choose']}],
+ ['ouvrir','la fenêtre','open the window','A1',['yes','what','why','when'],{what:['','open']}],
+ ['commencer','le cours','start the class','A1',['yes','what','when','where'],{what:['','start']}],
+ ['finir','le repas','finish the meal','A1',['yes','what','when'],{what:['','finish']}],
+
 ].map(([id,fr,en,min,patterns,variants])=>({id,fr,en,min,patterns,variants}));
 // Optional objects/actions/destinations are curated, not freely concatenated.
 export const QF_COMPLEMENTS={

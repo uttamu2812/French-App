@@ -79,3 +79,7 @@ The Academy catalogue renders all four stable curriculum sections independent of
 ### V17.6.9 Basics expression practice
 
 `basics-data.js` derives its expression-group references from the same curated `EXPRESSION_GROUPS` module used in Vocabulary. Existing Basics entries are matched by normalized French spelling and kept unchanged. Only missing entries are appended. `basics.js` resolves the selected group to those canonical Basics rows, overlays curated meanings/usage, and reuses the existing audio, recall and progress machinery. The virtual group focus adds no new navigation route or external dependency.
+
+### V17.7 curriculum integration
+
+No separate textbook module was created. Lessons extend `academy-data.js`; Basics, Vocabulary and Reading flow through their existing data owners; Questions uses existing intent, conversation and formation modules; practice additions stay within Foundations, Sentence Lab and structured workbook JSON. `tests/test-curriculum-v177.mjs` uses a V17.6.9 inventory fixture to detect accidental changes to previously published data and progress identities.
