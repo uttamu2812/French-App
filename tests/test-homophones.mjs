@@ -39,7 +39,7 @@ const VOC=content.vocabulary.map((w,i)=>({i,id:w.id,fr:w.fr,en:w.en,lv:w.level,t
 lab=installMastery({VOC,U:[],CONTENT:content,S:{},esc,say:(fr,rate)=>spoken.push([fr,rate]),render:()=>markup=lab.vocab(),act(){},weak:{record:r=>evidence.push(r)},mic(){},ai:async()=>'',legacy:()=>'',sentenceLab:{}});
 const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>s==='[data-master]'?{dataset:{master:a}}:null}})};
 const search=value=>{for(const f of events.change)f({target:{dataset:{mf:'query'},value}})};
-lab.setLevel('A0');markup=lab.vocab();
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();
 assert.match(markup,/Homophones <small>12 groups/);
 await click('homophones');assert.match(markup,/12 matching groups/);
 assert.match(markup,/ou \/ où/);assert.match(markup,/a \/ à \/ as/);assert.match(markup,/marché \/ marcher/);
@@ -58,8 +58,8 @@ answer='marcher';await click('check');assert.match(markup,/Model answer: marché
 answer='marché';await click('check');assert.match(markup,/Correct!/);
 const saved=JSON.parse(store['parlons-v142']);assert.equal(saved.words[oldId].skills.Listening.total,4);assert.equal(saved.words[oldId].skills.Listening.ok,2);assert.ok(saved.favorites.includes(oldId));assert.equal(evidence.at(-1).fr,'le marché');
 await click('next');assert.match(markup,/Je vais ____\./);
-await click('vm:Explore');search('');lab.setLevel('B1');markup=lab.vocab();assert.match(markup,/39 matching groups · 95 forms/);
+await click('vm:Explore');search('');for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'B1'}});markup=lab.vocab();assert.match(markup,/39 matching groups · 95 forms/);
 search('reindeer');assert.match(markup,/reine \/ renne/);
 await click('cognate:All');assert.doesNotMatch(markup,/data-homophone-group=/);
-lab.setLevel('A0');markup=lab.vocab();await click('replytopic');assert.match(markup,/35 matching entries/);
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();await click('replytopic');assert.match(markup,/35 matching entries/);
 console.log('PASS: 39 sound groups, 95 unique forms, 33 new stable vocabulary IDs, exact offline lookup, grouped search and level scope, pagination, word/example audio, contextual recall, strict spelling and retained favorite/progress IDs.');

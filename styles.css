@@ -1223,3 +1223,38 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 /* Short expressions are displayed as natural utterances with precise usage cues. */
 .vm-expression-group .vm-homophone-term small{font-size:.84rem;line-height:1.4}
 .vm-expression-group .vm-homophone-row{padding:9px 0}
+
+/* V17.8 shared vocabulary workspace */
+.vl-nav{display:flex;flex-wrap:wrap;gap:.45rem;margin: .65rem 0 1rem}
+.vl-library-controls{align-items:end;flex-wrap:wrap;margin:.65rem 0}
+.vl-library-controls label{display:flex;gap:.5rem;align-items:center}
+.vl-library-controls button[aria-pressed=true]{border-color:var(--accent,#8299ed);font-weight:650}
+.vl-config{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.7rem;margin:.75rem 0}
+.vl-config label{display:grid;gap:.3rem;min-width:0;font-size:.9rem}
+.vl-config select,.vl-config input{width:100%;min-width:0;max-width:100%}
+.vl-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin:1rem 0}
+.vl-progress progress{flex:1;min-width:100px;max-width:100%;accent-color:var(--accent,#8299ed)}
+.vl-task{display:grid;gap:.65rem}
+.vl-task p{margin:.2rem 0}
+.vl-target{display:grid;gap:.3rem;overflow-wrap:anywhere;padding:.8rem 0}
+.vl-target strong{font-size:clamp(1.15rem,2.4vw,1.7rem)}
+.vl-task audio{width:min(100%,420px)}
+.vl-task input,.vl-task textarea{min-width:0;max-width:100%}
+.vl-feedback{padding:.65rem;border:1px solid var(--line,#667085);border-radius:8px;overflow-wrap:anywhere}
+.vl-connections,.vl-skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.65rem;margin:.85rem 0}
+.vl-connection,.vl-skill-grid>div{display:flex;flex-direction:column;gap:.45rem;padding:.75rem;border:1px solid var(--line,#667085);border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.vl-connection>strong{font-size:1.13rem}
+.vl-connection small,.vl-skill-grid span{font-size:.8rem}
+.vl-connection p{margin:.25rem 0}
+.vl-skill-grid progress{width:100%;accent-color:var(--accent,#8299ed)}
+.vl-review-row{padding:.5rem 0;border-bottom:1px solid var(--line,#667085);overflow-wrap:anywhere}
+@media(max-width:600px){
+ .vl-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vl-nav button{white-space:normal;text-align:left;min-height:44px}
+ .vl-task .row,.vl-setup .row{flex-wrap:wrap}
+ .vl-library-controls label{flex-wrap:wrap}
+ .vl-connections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vl-connection .row{flex-wrap:wrap}
+ .vl-connection{padding:.55rem}
+}
+@media(max-width:340px){.vl-connections{grid-template-columns:1fr}}

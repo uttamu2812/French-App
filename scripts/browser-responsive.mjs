@@ -161,6 +161,8 @@ try {
           await inspect('question-dialogue-reply-revealed');
         }
         if (route==='vocab') {
+          assert.equal(await page.locator('#app [data-a^="pathlevel:"]').count(),0);
+          await page.locator('[data-mf="level"]').selectOption('A0');
           for (const kind of ['True friends','False friends']) {
             await page.locator('#app [data-master="cognate:'+kind+'"]').click();
             await page.locator('#app .vm-pron-hint').first().waitFor({state:'visible'});
@@ -239,7 +241,19 @@ try {
           await inspect('vocab-expression-recall',[390,1440].includes(width));
           await page.locator('[data-master="vm:Explore"]').click();
           await page.locator('[data-master="cognate:All"]').click();
-
+          await page.locator('[data-mf="level"]').selectOption('All');
+          await page.locator('[data-master="vm:Daily"]').click();
+          await page.locator('[data-vlab-field="fresh"]').selectOption('5');
+          await page.locator('[data-vlab="start"]').click();
+          await inspect('vocab-daily-batch',[390,1440].includes(width));
+          await page.locator('[data-vlab="ready"]').click();
+          assert.equal(await page.locator('[data-vlab="check"]').isDisabled(),true);
+          await inspect('vocab-listening-recall');
+          await page.locator('[data-master="vm:Mind maps"]').click();
+          await inspect('vocab-connections',[390,1440].includes(width));
+          await page.locator('[data-master="vm:Revision"]').click();
+          await inspect('vocab-smart-revision',[390,1440].includes(width));
+          await page.locator('[data-master="vm:Explore"]').click();
         }
         if (route==='foundations') {
           const compare=page.locator('#app [data-fd="learn"]');

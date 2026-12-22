@@ -35,7 +35,7 @@ const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>
 const search=value=>{for(const f of events.change)f({target:{dataset:{mf:'query'},value}})};
 
 
-lab.setLevel('A0');markup=lab.vocab();
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();
 assert.match(markup,/Similar expressions <small>22 groups/);
 await click('similar-expressions');assert.match(markup,/22 matching groups/);
 assert.match(markup,/See you soon \/ later/);assert.match(markup,/within the same day/);
@@ -59,7 +59,7 @@ await click('expression-listen');await click('expression-listen-slow');assert.de
 answer='À tout à l’heure !';await click('check');assert.match(markup,/Model answer: À bientôt/);
 answer='À bientôt';await click('check');assert.match(markup,/Correct!/);
 assert.equal(JSON.parse(store['parlons-v142']).words[oldId].skills.Listening.total,4);
-await click('vm:Explore');search('');lab.setLevel('B1');markup=lab.vocab();assert.match(markup,/34 matching groups · 120 expressions/);
+await click('vm:Explore');search('');for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'B1'}});markup=lab.vocab();assert.match(markup,/34 matching groups · 120 expressions/);
 await click('similar-sounds');assert.match(markup,/40 matching groups · 90 forms/);assert.doesNotMatch(markup,/data-expression-group=/);
 await click('homophones');assert.match(markup,/39 matching groups · 95 forms/);
 await click('cognate:All');assert.doesNotMatch(markup,/data-homophone-group=/);

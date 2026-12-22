@@ -36,7 +36,7 @@ lab=installMastery({VOC,U:[],CONTENT:content,S:{},esc,say:(fr,rate)=>spoken.push
 const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>s==='[data-master]'?{dataset:{master:a}}:null}})};
 const search=value=>{for(const f of events.change)f({target:{dataset:{mf:'query'},value}})};
 
-lab.setLevel('A0');markup=lab.vocab();
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();
 assert.match(markup,/Similar sounds <small>17 groups/);
 assert.match(markup,/Homophones <small>12 groups/);
 await click('similar-sounds');assert.match(markup,/17 matching groups/);
@@ -59,7 +59,7 @@ answer='marié';await click('check');assert.match(markup,/Model answer: mari/);
 answer='mari';await click('check');assert.match(markup,/Correct!/);
 const saved=JSON.parse(store['parlons-v142']);assert.equal(saved.words[oldId].skills.Listening.total,4);assert.equal(saved.words[oldId].skills.Listening.ok,2);assert.ok(saved.favorites.includes(oldId));assert.equal(evidence.at(-1).fr,'le mari');
 await click('next');assert.match(markup,/Il est ____/);
-await click('vm:Explore');search('');lab.setLevel('B1');markup=lab.vocab();assert.match(markup,/40 matching groups · 90 forms/);
+await click('vm:Explore');search('');for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'B1'}});markup=lab.vocab();assert.match(markup,/40 matching groups · 90 forms/);
 search('alarm clock');assert.match(markup,/réveil \/ réveiller/);
 await click('homophones');assert.match(markup,/39 matching groups · 95 forms/);
 assert.doesNotMatch(markup,/data-similar-sound-group=/);
