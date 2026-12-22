@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.10.1 — Topic Questions automatic advancement
+
+- Advance the canonical question queue after accepted answers or questions, independently of microphone loop state or audio availability; retain manual controls and optional auto-next opt-out.
+- Corrections, unclear replies and pronunciation shadowing remain paused. Correction-card retry in Topic Questions is assessed by Claude so a subsequently accepted reply advances normally.
+- Recover from failed feedback playback without recording automatically; guard against late audio callbacks and preserve all existing progress.
+
 ## V17.10.0 — Unified Camille AI
 
 - Group Learn, Conversation, Topic Questions and Pronunciation in one coaching workspace; retain both established tutoring and voice engines, guided scenarios, revision and legacy route aliases.
