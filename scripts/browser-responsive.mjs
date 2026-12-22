@@ -126,7 +126,7 @@ try {
 
         }
         if (route==='chat') {
-          await page.locator('[data-a="camille:questions"]').click();
+          await page.locator('.camille-modebar [data-a="camille:questions"]').click();
           assert.match(await page.locator('.camille-bank-setup').innerText(),/507 question forms/);
           assert.equal(await page.locator('#vp-bank-topic option').count(),17);
           await page.locator('#vp-bank-topic').selectOption('Identity & greetings');
@@ -134,12 +134,12 @@ try {
           assert.match(await page.locator('.camille-bank-setup').innerText(),/10 question forms/);
           await page.locator('#vp-bank-direction').selectOption('ask');
           await inspect('camille-topic-questions',[390,1440].includes(width));
-          await page.locator('[data-a="camille:pronunciation"]').click();
+          await page.locator('.camille-modebar [data-a="camille:pronunciation"]').click();
           await page.getByRole('heading',{name:'Pronunciation coaching'}).waitFor();
           await inspect('camille-pronunciation',[390,1440].includes(width));
-          await page.locator('[data-a="camille:conversation"]').click();
+          await page.locator('.camille-modebar [data-a="camille:conversation"]').click();
           await page.getByRole('heading',{name:'Choose a conversation'}).waitFor();
-          await page.locator('[data-a="camille:learn"]').click();
+          await page.locator('.camille-modebar [data-a="camille:learn"]').click();
           await page.getByRole('heading',{name:'Learn with Camille'}).waitFor();
         }
         if (route==='workbook') {
@@ -355,7 +355,7 @@ try {
           }
         }
         if (route==='chat') {
-          await page.locator('.workspace-modebar [data-a="tab:partner"]').click();
+          await page.locator('.camille-modebar [data-a="camille:conversation"]').click();
           await inspect('partner', [390,1440].includes(width));
         }
       } catch (error) { failures.push(width+' '+route+': '+error.message.split('\n')[0]); }

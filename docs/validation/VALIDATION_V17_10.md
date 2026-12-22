@@ -35,3 +35,7 @@ Prepared from the V17.9.0 workbook repair (based on V17.8.0 main, 90f6eabd28793a
 ## Remaining limits
 
 Question feedback is AI guidance, not an official CEFR or TEF/TCF score. Typed and speech-recognized text can be practised; actual acoustic pronunciation feedback requires the separate optional configured service. Canadian French synthesis depends on installed/available voices. The existing workbook is a partial transcription and supplemental practice, not an official answer key. See the V17.9 report for its audit scope.
+
+### PR #30 CI follow-up
+
+The initial GitHub Actions automated test job passed. The first responsive-browser run checked 330 views and reported six failures (one per viewport) because a new unscoped Topic Questions locator matched both the main mode control and the contextual coach shortcut. The test now scopes every mode click to the Camille mode bar and replaces an obsolete legacy partner-navigation selector. These are test-only corrections; the learning runtime and data are unchanged. The next CI run must validate the previously skipped Camille scenarios. The initial Cloudflare Workers build check failed; GitHub did not expose its underlying build error. No Worker configuration or deployment changes were made.
