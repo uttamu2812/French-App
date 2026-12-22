@@ -1,8 +1,24 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.8.0 — Vocabulary Mastery (Claude-only)**
+**Current learning release: V17.10.0 — Camille AI (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.10
+
+- **Camille AI** is a single coaching workspace: Learn, Conversation, Topic Questions and Pronunciation. Use the existing Claude coach, guided conversation, hands-free voice and personal Weak Areas revision without a second main menu.
+- **Topic Questions** uses all 169 existing question intents across 16 topics, in three styles (507 forms). Filter by topic and style, then answer Camille in French or ask the question yourself. Ask mode hides the French wording until reveal or an attempt. Camille provides level-aware feedback and accepts natural alternatives.
+- Normal/slow French audio, optional English, microphone or typed replies, retry/skip, saved position per level/topic/style/direction and separate practice progress. Hands-free advances after an accepted answer; corrections pause for review.
+- Pronunciation offers a focused repeat-and-compare activity using the same question bank and original voice playback. Transcript feedback is not acoustic scoring. The existing optional acoustic assessment remains off by default.
+- Camille question progress is local and included in the existing progress-file export/import. Audio and conversation text are not added to that progress file. All earlier content and saved history are retained, including the V17.9 workbook fixes. See [validation](docs/validation/VALIDATION_V17_10.md).
+
+## What's new in V17.9
+
+- Saison activities and Extra practice have consistent in-page **Check answer**, **Solution**, and **Retry** controls. No confirmation dialogs or early answer playback.
+- 966 supplemental answer gaps filled (944 expected/model answers and 22 open-ended speaking samples); all 1,535 original exercise rows remain accessible. Model translations allow self-review rather than rejecting every alternative wording.
+- Normal/slow Canadian French audio, listening passages, corrected missing choices and exercise context, clearer pagination, duplicate sections hidden by default (still accessible).
+- Both original and supplemental workbook progress use their existing local storage keys. Reveals are saved separately from checked and self-rated progress, with a combined workbook-specific JSON export/import.
+- See [validation report](docs/validation/VALIDATION_V17_9.md). The Saison content is a partial transcription with supplemental practice, not the complete official book or official answer key.
 
 ## What's new in V17.8
 

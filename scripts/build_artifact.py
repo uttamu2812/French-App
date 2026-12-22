@@ -15,7 +15,7 @@ MODULES = [
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/cognate-data.js", "modules/homophone-data.js", "modules/similar-sound-data.js", "modules/expression-data.js", "modules/vocabulary-lab.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",
-    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-expansion.js", "modules/basics-replies.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
+    "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/basics-expansion.js", "modules/basics-replies.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/ai-questions.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
 ]
 
 def read(path):
@@ -45,6 +45,7 @@ def build():
     html = replace_once(shell, '<link rel="stylesheet" href="styles.css">', "<style>\n"+style+"\n</style>")
     html = replace_once(html, '<link rel="manifest" href="manifest.webmanifest">', "")
     workbook = replace_once(read("saison-practice.html"), '<link rel="stylesheet" href="styles.css">', "<style>"+style+"</style>")
+    workbook = replace_once(workbook, '<script src="modules/workbook.js"></script>', '<script>\n'+read("modules/workbook.js")+'\n</script>')
     workbook = sub_once(r'<script type="module">\s*if\(parent===window\).*?</script>', "", workbook)
     data = {
         "content": json.loads(read("data/content.json")),

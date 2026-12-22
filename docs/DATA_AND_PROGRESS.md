@@ -13,6 +13,8 @@ V17.6.3 adds optional reply metadata (everydayReply, replyHint, replyNote, reply
 
 V17.7 adds original curriculum records with the `curriculum-v177-*` and `basic-v177-*` prefixes; supplemental workbook question IDs include the unit ID. Previous lesson records, Basics IDs, foundation row positions, Quick Review indices, question IDs, reading IDs, dictionary entries and vocabulary IDs (including generated cognates) are retained. Existing ordinal Basics entries are grouped under a new topic without changing their IDs. Explicit level tags on new foundation entries apply only to those entries. No new local storage key or schema migration is required.
 
+V17.9 adds an inline JSON answer-overlay in `saison-practice.html`, keyed by the existing supplemental module and row index (e.g. `14-0`). Source arrays remain unchanged; display corrections and missing solution models are overlay metadata. Five duplicate sections are excluded only from default browsing and the progress denominator; their historical records remain available.
+
 Changing canonical JSON requires rebuilding the standalone Artifact. Historical reports under [coverage](coverage/) are evidence of past audits, not an assurance of complete coverage for future dynamic Claude vocabulary. Existing assets/data paths are preserved for offline caching.
 
 ## Local storage (current keys)
@@ -28,10 +30,12 @@ Changing canonical JSON requires rebuilding the standalone Artifact. Historical 
 | `parlons-foundations-v15` | Foundations exercise history / revision |
 | `parlons-sentence-lab-v1`, `parlons-quick-review-v1`, `parlons-daily-sentences-v1` | Sentence practice, saved sentences, daily batches/results |
 | `parlons-question-formation-v1` | Per-level formation exercise history: checked word/model matches, recognized spoken matches, checked listening, self-ratings, review state and custom builder prompt parameters. Voice clips are session-only; no automatic upload. |
+| `parlons-camille-questions-v1` | AI question attempts per level/direction/canonical intent/style, last status, source, assisted flag, timestamp and topic/style resume cursor. No voice clips or transcripts in progress. |
 | `parlons-conversation-questions-v1` | Separate question intent activity by level: completed model audio, checked listening, curated model matches, and self-rated review confidence. Voice recordings are session-only. |
 | `parlons-basic-v1` | Shared Basics category, stable item ID/index, completed playback, self-rated confidence, checked listening counts, last listening result and recording attempt count. |
 | `parlons-reading-intros-v1` | Optional local four-level introduction override; not included in reading progress export. |
 | `parlons-reading-v1` | Separate level-scoped passage resume, completed playback, self-practice and latest comprehension results; optional locally saved personal text. Audio clips are session-only. Export includes the saved personal text. |
+| `saison-listening-v4`, `saison-extra-v5` | Workbook records retain existing index IDs and value/correct fields; optional revealed, self, checkedValue, feedback and lastEvidence distinguish attempts. Workbook-specific JSON v2 exports both maps, accepts legacy original-only files, and merges matching entries. |
 | `parlons-guided-v16` | Guided sessions, level-specific history, spaced-review schedule and lesson coverage. Separate export/import, no recordings. |
 | `parlons-level-path-v1` | Level selection, checked targets, activity, readiness history |
 | `parlons-dictionary-cache-v149` | Locally cached user-triggered Claude lookup suggestions |
@@ -93,3 +97,7 @@ No storage schema changes. The existing most-recent lesson and per-level resume 
 ## V17.6.9 Basics expression focus
 
 The existing `parlons-basic-v1` version-2 progress format gains an optional `expressionFocus` group ID for resuming a group. All 1,291 prior Basics entries and IDs remain unchanged; 61 new `basic-expression-<vocabulary-id>` rows extend the inventory to 1,352. The 34 groups reference 120 distinct Basics IDs. Listening, confidence and scheduling data are written to their usual per-item records, not duplicated into a group store. Old backups remain valid; other level-specific and Vocabulary progress are untouched.
+
+## V17.10 Camille AI question progress
+
+The canonical Questions bank is unchanged. Camille reuses its 169 intent IDs and three style keys, and tracks the resulting 507 forms separately for each selected A0–B1 level and practice direction (answer, ask, repeat). The most recent AI feedback status is not a formal CEFR result or an acoustic pronunciation score. An explicitly revealed model is marked assisted on the next attempt. Skipping updates the resume cursor, not the attempt count. New optional `camilleQuestions` in the existing progress backup is validated and restored independently; old backups without it leave the new store alone. Only summary fields and stable queue cursors are loaded or saved. The existing Weak Areas, tutoring, conversation, voice recordings and other progress paths remain separate. The conversation transcript export remains an explicit user action.

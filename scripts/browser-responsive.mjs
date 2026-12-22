@@ -125,6 +125,53 @@ try {
           await inspect('basics-similar-expressions-recall');
 
         }
+        if (route==='chat') {
+          await page.locator('.camille-modebar [data-a="camille:questions"]').click();
+          assert.match(await page.locator('.camille-bank-setup').innerText(),/507 question forms/);
+          assert.equal(await page.locator('#vp-bank-topic option').count(),17);
+          await page.locator('#vp-bank-topic').selectOption('Identity & greetings');
+          await page.locator('#vp-bank-style').selectOption('standard');
+          assert.match(await page.locator('.camille-bank-setup').innerText(),/10 question forms/);
+          await page.locator('#vp-bank-direction').selectOption('ask');
+          await inspect('camille-topic-questions',[390,1440].includes(width));
+          await page.locator('.camille-modebar [data-a="camille:pronunciation"]').click();
+          await page.getByRole('heading',{name:'Pronunciation coaching'}).waitFor();
+          await inspect('camille-pronunciation',[390,1440].includes(width));
+          await page.locator('.camille-modebar [data-a="camille:conversation"]').click();
+          await page.getByRole('heading',{name:'Choose a conversation'}).waitFor();
+          await page.locator('.camille-modebar [data-a="camille:learn"]').click();
+          await page.getByRole('heading',{name:'Learn with Camille'}).waitFor();
+        }
+        if (route==='workbook') {
+          const wb=page.frameLocator('iframe.practice-frame');
+          const first=wb.locator('[data-workbook-key="0-0"]');
+          await first.locator('.workbook-reveal').waitFor();
+          assert.equal(await first.locator('.workbook-solution').isVisible(),false);
+          await first.locator('.workbook-check').click();
+          assert.match(await first.locator('.feedback').innerText(),/Enter an answer/);
+          await first.locator('.workbook-reveal').click();
+          assert.match(await first.locator('.workbook-solution').innerText(),/Je m’appelle Anna/);
+          assert.equal(await first.locator('.workbook-solution .audio-icon').count(),2);
+          await first.getByRole('button',{name:'Retry',exact:true}).click();
+          assert.equal(await first.locator('.workbook-solution').isVisible(),false);
+          await wb.getByRole('button',{name:'Extra practice',exact:true}).click();
+          await wb.getByRole('combobox',{name:'Extra practice section'}).selectOption('14');
+          const model=wb.locator('[data-workbook-key="14-0"]');
+          await model.getByRole('textbox').fill("J'ai mangé une pomme.");
+          await model.locator('.workbook-check').click();
+          assert.match(await model.locator('.feedback').innerText(),/Correct/);
+          await wb.getByRole('combobox',{name:'Extra practice section'}).selectOption('26');
+          const reading=wb.locator('[data-workbook-key="26-0"]');
+          await reading.locator('.workbook-reveal').click();
+          await reading.locator('.workbook-solution').waitFor();
+          assert.match(await reading.locator('.workbook-answer').innerText(),/réunion/);
+          await wb.getByRole('combobox',{name:'Extra practice section'}).selectOption('53');
+          await wb.locator('[data-workbook-key="53-0"] .workbook-reveal').click();
+          assert.match(await wb.locator('[data-workbook-key="53-0"] .workbook-solution').innerText(),/Sample response/);
+          const iframeWidth=await wb.locator('body').evaluate(e=>({scroll:e.scrollWidth,width:e.clientWidth}));
+          assert.ok(iframeWidth.scroll<=iframeWidth.width+2,'Workbook horizontal overflow');
+          await inspect('workbook-solutions',[390,1440].includes(width));
+        }
         if (route==='reading') {
           await page.locator('#reading-select').selectOption('curriculum-v177-new-student');
           assert.equal(await page.locator('.reading-title h2').innerText(),'Mon premier jour');
@@ -308,7 +355,7 @@ try {
           }
         }
         if (route==='chat') {
-          await page.locator('.workspace-modebar [data-a="tab:partner"]').click();
+          await page.locator('.camille-modebar [data-a="camille:conversation"]').click();
           await inspect('partner', [390,1440].includes(width));
         }
       } catch (error) { failures.push(width+' '+route+': '+error.message.split('\n')[0]); }

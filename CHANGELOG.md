@@ -2,6 +2,21 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.10.0 — Unified Camille AI
+
+- Group Learn, Conversation, Topic Questions and Pronunciation in one coaching workspace; retain both established tutoring and voice engines, guided scenarios, revision and legacy route aliases.
+- Reuse all 169 canonical question intents / 507 forms, with 16 topics, three styles, two conversation directions and repeat-and-compare pronunciation. English guidance, normal/slow audio, real-recording playback, explicit reveal and corrections; hands-free advances only after accepted answers.
+- Store level/direction-specific attempt summaries and topic/style resume cursors in `parlons-camille-questions-v1`; extend the existing backup with an optional, validated field. No conversation text or audio included in that progress.
+- Preserve existing progress and V17.9 workbook repairs. Add deterministic queue, feedback and progress tests plus responsive browser scenarios.
+
+## V17.9.0 — Saison Workbook repair
+
+- Replace native modal answer reveals with accessible in-page feedback; separate checked correctness, alternative model comparison, self-rating and revealed answers.
+- Fill 966 missing supplemental answer entries: 944 expected/model answers and 22 speaking examples. Correct selected invalid options, copied-answer leaks and malformed word-order tasks with display overrides.
+- Preserve 121 original and 1,414 supplemental source rows and legacy progress IDs. Show 1,389 distinct supplemental rows by default; five repeated five-question documents remain explicitly accessible.
+- Provide normal/slow French and English prompt playback where applicable, complete-sentence examples for simple cloze questions, listening modes, retry and combined workbook backup/restore.
+- Extract workbook behavior to an offline-cached shared script; embed the same runtime in the standalone Artifact. Preserve Weak Areas integration, existing lessons and other modules. Added mocked regression and responsive test scenarios.
+
 ## V17.8.0 — Vocabulary Mastery
 
 - Shared vocabulary library with optional independent CEFR filtering; curated everyday essentials.
