@@ -267,3 +267,18 @@ for(const line of questionMore.split('\n')){
  const [topic,id,en,spoken,standard,inversion,B1]=line.split('|');
  QUESTION_INTENTS.push({id,topic,en,styles:{spoken,standard,inversion},legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1}});
 }
+
+// V17.7: original situations missing from the existing everyday bank.
+const curriculumQuestionsRaw=`Home & daily routine|housing-share|Do you share an apartment?|Vous partagez un appartement ?|Est-ce que vous partagez un appartement ?|Partagez-vous un appartement ?|Pourriez-vous me dire si vous partagez un appartement ?
+Home & daily routine|housing-rent|How much rent do you pay?|Vous payez combien de loyer ?|Combien est-ce que vous payez de loyer ?|Combien payez-vous de loyer ?|Pourriez-vous me dire combien vous payez de loyer ?
+Home & daily routine|housing-furniture|Is your room furnished?|Votre chambre est meublée ?|Est-ce que votre chambre est meublée ?|Votre chambre est-elle meublée ?|Pourriez-vous me dire si votre chambre est meublée ?
+School & learning|study-year|What year are you in?|Vous êtes en quelle année ?|En quelle année est-ce que vous êtes ?|En quelle année êtes-vous ?|Pourriez-vous me préciser en quelle année vous êtes ?
+Food & restaurants|recipe-quantity|How many carrots are you adding?|Vous ajoutez combien de carottes ?|Combien de carottes est-ce que vous ajoutez ?|Combien de carottes ajoutez-vous ?|Pourriez-vous me dire combien de carottes vous ajoutez ?
+Food & restaurants|recipe-time|How long do you cook the soup?|Vous faites cuire la soupe combien de temps ?|Combien de temps est-ce que vous faites cuire la soupe ?|Combien de temps faites-vous cuire la soupe ?|Pourriez-vous me préciser combien de temps vous faites cuire la soupe ?
+Transport & travel|travel-return-ticket|Do you want a round-trip ticket?|Vous voulez un billet aller-retour ?|Est-ce que vous voulez un billet aller-retour ?|Voulez-vous un billet aller-retour ?|Pourriez-vous me confirmer si vous voulez un billet aller-retour ?
+Transport & travel|travel-platform|Which platform does the train leave from?|Le train part de quel quai ?|De quel quai est-ce que le train part ?|De quel quai le train part-il ?|Pourriez-vous me préciser de quel quai part le train ?
+Friends & leisure|culture-exhibition|What exhibition are you going to visit?|Vous allez visiter quelle exposition ?|Quelle exposition est-ce que vous allez visiter ?|Quelle exposition allez-vous visiter ?|Pourriez-vous me dire quelle exposition vous allez visiter ?`;
+for(const line of curriculumQuestionsRaw.split('\n')){
+ const [topic,id,en,spoken,standard,inversion,B1]=line.split('|');
+ QUESTION_INTENTS.push({id,topic,en,styles:{spoken,standard,inversion},legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1}});
+}

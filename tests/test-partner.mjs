@@ -5,7 +5,7 @@ const correction={reply:'Très bien ! Où habitez-vous ?',translation:'Very good
 const correct={reply:'Excellent ! Quel temps fait-il ?',translation:'Excellent! What is the weather like?',status:'correct',corrected:'',explanation:'Your sentence works.',suggestions:[]};
 assert.equal(parsePartnerReply('~~~'.replaceAll('~','`')+'json\n'+JSON.stringify(open)+'\n'+'~~~'.replaceAll('~','`'),true).reply,open.reply);
 assert.throws(()=>parsePartnerReply('not json'));assert.throws(()=>parsePartnerReply(JSON.stringify({...correction,corrected:''})));
-assert.equal(PARTNER_SCENARIOS.length,12);assert.match(partnerPrompt({level:'A0',scenario:'free',custom:'coffee',style:'gentle',history:[],input:'Je vas bien',source:'voice',opening:false}),/Je vas bien/);
+assert.equal(PARTNER_SCENARIOS.length,15);assert.match(partnerPrompt({level:'A0',scenario:'free',custom:'coffee',style:'gentle',history:[],input:'Je vas bien',source:'voice',opening:false}),/Je vas bien/);
 const events={};globalThis.document={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null};
 let markup='',connected=false,available=true,active=true,said=[],onEnd,callback,recognizing=false,cancelled=0,stops=0;
 let answers=[open,correction,correct];const prompts=[],weak=[],acts=[];
@@ -21,4 +21,4 @@ change('vp-auto-send','on',true);lab.listen();recognizing=false;callback('J’ha
 answers.push(new Error('Rate limit'));input('vp-draft','Il fait beau.');await click('send');assert.match(markup,/Rate limit/);assert.match(markup,/Il fait beau/);
 lab.listen();assert.ok(recognizing);lab.leave();assert.equal(cancelled,1);active=false;callback('ignored');assert.equal(prompts.length,4);
 active=true;await click('new');connected=false;available=false;await click('start');assert.match(markup,/AI-enabled Claude Artifact/);assert.match(markup,/Choose a conversation/);
-console.log('PASS: structured replies, 12 scenarios, dynamic history, voice transcript review/auto send, correction and weak area, spoken reply chain, exact retry, error & draft recovery, mic cancellation, disconnected handling.');
+console.log('PASS: structured replies, 15 scenarios, dynamic history, voice transcript review/auto send, correction and weak area, spoken reply chain, exact retry, error & draft recovery, mic cancellation, disconnected handling.');

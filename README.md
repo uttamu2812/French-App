@@ -1,8 +1,20 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.6.9 — Basics Expression Practice (Claude-only)**
+**Current learning release: V17.7.0 — Curriculum Enhancement (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.7
+
+An audit against the ten units of the user-provided *Rendez-Vous* A1 book identified gaps and enrichment opportunities. New explanations, examples and exercises have been written independently and placed in the existing Parlons learning modules.
+
+- **Lessons:** nine expanded guides and four enhanced existing guides, with explicit rules, exceptions, bilingual examples and assessment. All 78 lesson records remain.
+- **Basics:** 70 additional audio-first items, including an **Ordinal numbers** topic under Numbers, dates & time (1st–20th). All 1,422 shared items remain available without a level filter.
+- **Vocabulary, Foundations and pronunciation:** 65 additional vocabulary entries, 365 exact dictionary additions (116 word/entry mappings and 249 contextual lookups), 23 new foundation reference/practice entries, and individually playable sound-contrast examples at normal or slow speed.
+- **Practice:** 8 original bilingual readings with 24 questions, 9 everyday question intents with three styles and level-specific replies, 5 question-builder actions, 17 Quick Review sentences and 25 supplemental workbook exercises.
+- **AI Coaching:** housing, preparing a meal and planning a museum outing as new level-aware scenarios using the existing Claude-only integration.
+
+No new main navigation, no changes to the saved-progress schema, no publisher PDF or audio bundled. See the [curriculum coverage audit](docs/coverage/CURRICULUM_V17_7.md) and [validation report](docs/validation/VALIDATION_V17_7.md).
 
 ## Start learning
 

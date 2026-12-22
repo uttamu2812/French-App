@@ -140,6 +140,48 @@
             "J’ai vingt ans."
           ],
           "explanation": "Use avoir for age."
+        },
+        {
+          "type": "match",
+          "prompt": "Match each French expression to its English meaning.",
+          "pairs": [
+            {
+              "left": "premier / première",
+              "right": "first"
+            },
+            {
+              "left": "sixième",
+              "right": "sixth"
+            },
+            {
+              "left": "neuvième",
+              "right": "ninth"
+            },
+            {
+              "left": "vingtième",
+              "right": "twentieth"
+            }
+          ],
+          "answer": {
+            "premier / première": "first",
+            "sixième": "sixth",
+            "neuvième": "ninth",
+            "vingtième": "twentieth"
+          },
+          "explanation": "Ordinals describe position, not quantity.",
+          "id": "u0-curriculum-v177-1"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Je suis en première année.",
+          "lang": "fr-CA",
+          "answer": "Je suis en première année.",
+          "accepted": [
+            "Je suis en première année."
+          ],
+          "explanation": "Use première with feminine année.",
+          "id": "u0-curriculum-v177-2"
         }
       ],
       "readings": [
@@ -298,6 +340,28 @@
             "Je ne parle pas allemand."
           ],
           "explanation": "Negation."
+        },
+        {
+          "type": "mcq",
+          "prompt": "A woman says that she is a sales assistant. Complete: Je suis ___.",
+          "options": [
+            "vendeur",
+            "vendeuse",
+            "vendeurs"
+          ],
+          "answer": "vendeuse",
+          "explanation": "Use a feminine profession form.",
+          "id": "u1-curriculum-v177-1"
+        },
+        {
+          "type": "fill",
+          "prompt": "Make negative: Je vois quelqu'un. → Je ne vois ___.",
+          "answer": "personne",
+          "accepted": [
+            "personne"
+          ],
+          "explanation": "Personne means nobody.",
+          "id": "u1-curriculum-v177-2"
         }
       ],
       "readings": [
@@ -443,6 +507,44 @@
             "Il y a un salon, une cuisine et deux chambres."
           ],
           "explanation": "Dictation."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Choose the demonstrative for appartement: ___ appartement.",
+          "options": [
+            "ce",
+            "cet",
+            "cette"
+          ],
+          "answer": "cet",
+          "explanation": "Appartement is masculine and begins with a vowel.",
+          "id": "u2-curriculum-v177-1"
+        },
+        {
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "chambre",
+            "Cette",
+            "lumineuse",
+            "est",
+            "."
+          ],
+          "answer": "Cette chambre est lumineuse.",
+          "explanation": "Demonstrative + noun + être + adjective.",
+          "id": "u2-curriculum-v177-2"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Je partage un appartement.",
+          "lang": "fr-CA",
+          "answer": "Je partage un appartement.",
+          "accepted": [
+            "Je partage un appartement."
+          ],
+          "explanation": "Partager means to share.",
+          "id": "u2-curriculum-v177-3"
         }
       ],
       "readings": [
@@ -590,6 +692,40 @@
             "Le soir, je regarde la télévision et je me couche à onze heures."
           ],
           "explanation": "Dictation."
+        },
+        {
+          "type": "fill",
+          "prompt": "Je ___ prépare avant de partir.",
+          "answer": "me",
+          "accepted": [
+            "me"
+          ],
+          "explanation": "Me is the reflexive pronoun used with je.",
+          "id": "u3-curriculum-v177-1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is 9:45?",
+          "options": [
+            "neuf heures et quart",
+            "dix heures moins le quart",
+            "neuf heures et demie"
+          ],
+          "answer": "dix heures moins le quart",
+          "explanation": "Fifteen minutes before ten.",
+          "id": "u3-curriculum-v177-2"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Nous allons prendre le train.",
+          "lang": "fr-CA",
+          "answer": "Nous allons prendre le train.",
+          "accepted": [
+            "Nous allons prendre le train."
+          ],
+          "explanation": "Near future: aller plus infinitive.",
+          "id": "u3-curriculum-v177-3"
         }
       ],
       "readings": [
@@ -759,6 +895,31 @@
             "Léa invite Tom, mais Tom ne peut pas venir : il doit travailler."
           ],
           "explanation": "Dictation."
+        },
+        {
+          "type": "fill",
+          "prompt": "___ exposition est gratuite. (This exhibition)",
+          "answer": "Cette",
+          "accepted": [
+            "Cette"
+          ],
+          "explanation": "Exposition is feminine.",
+          "id": "u4-curriculum-v177-1"
+        },
+        {
+          "type": "order",
+          "prompt": "Put the words in the right order.",
+          "words": [
+            "visiter",
+            "allons",
+            "samedi",
+            "Nous",
+            "le musée",
+            "."
+          ],
+          "answer": "Nous allons visiter le musée samedi.",
+          "explanation": "Near future uses aller plus the infinitive.",
+          "id": "u4-curriculum-v177-2"
         }
       ],
       "readings": [
@@ -924,6 +1085,40 @@
             "Épluchez les fruits et coupez-les en morceaux."
           ],
           "explanation": "Recipe instruction."
+        },
+        {
+          "type": "fill",
+          "prompt": "Ajoutez une pincée ___ sel.",
+          "answer": "de",
+          "accepted": [
+            "de"
+          ],
+          "explanation": "Quantities are followed by de.",
+          "id": "u5-curriculum-v177-1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Choose the polite command to cut the tomatoes.",
+          "options": [
+            "Coupez les tomates.",
+            "Couper les tomates.",
+            "Vous coupes les tomates."
+          ],
+          "answer": "Coupez les tomates.",
+          "explanation": "The vous imperative is coupez.",
+          "id": "u5-curriculum-v177-2"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Laissez cuire à feu doux.",
+          "lang": "fr-CA",
+          "answer": "Laissez cuire à feu doux.",
+          "accepted": [
+            "Laissez cuire à feu doux."
+          ],
+          "explanation": "À feu doux means over low heat.",
+          "id": "u5-curriculum-v177-3"
         }
       ],
       "readings": [
@@ -1090,6 +1285,48 @@
             "La bibliothèque est en face du parc."
           ],
           "explanation": "Directions."
+        },
+        {
+          "type": "match",
+          "prompt": "Match each French expression to its English meaning.",
+          "pairs": [
+            {
+              "left": "à pied",
+              "right": "on foot"
+            },
+            {
+              "left": "en train",
+              "right": "by train"
+            },
+            {
+              "left": "en avion",
+              "right": "by plane"
+            },
+            {
+              "left": "à vélo",
+              "right": "by bicycle"
+            }
+          ],
+          "answer": {
+            "à pied": "on foot",
+            "en train": "by train",
+            "en avion": "by plane",
+            "à vélo": "by bicycle"
+          },
+          "explanation": "Learn the transport preposition together with the expression.",
+          "id": "u6-curriculum-v177-1"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Je voudrais un billet aller-retour.",
+          "lang": "fr-CA",
+          "answer": "Je voudrais un billet aller-retour.",
+          "accepted": [
+            "Je voudrais un billet aller-retour."
+          ],
+          "explanation": "A polite request for a round-trip ticket.",
+          "id": "u6-curriculum-v177-2"
         }
       ],
       "readings": [
@@ -1254,6 +1491,40 @@
             "Nous avons réparé le vélo."
           ],
           "explanation": "Passé composé."
+        },
+        {
+          "type": "fill",
+          "prompt": "Nous avons ___ le train. (prendre)",
+          "answer": "pris",
+          "accepted": [
+            "pris"
+          ],
+          "explanation": "The past participle of prendre is pris.",
+          "id": "u7-curriculum-v177-1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Choose the past habitual description.",
+          "options": [
+            "Je lisais chaque soir.",
+            "Je lirai chaque soir.",
+            "Je vais lire chaque soir."
+          ],
+          "answer": "Je lisais chaque soir.",
+          "explanation": "Imparfait expresses habits in the past.",
+          "id": "u7-curriculum-v177-2"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Je n'ai rien oublié.",
+          "lang": "fr-CA",
+          "answer": "Je n'ai rien oublié.",
+          "accepted": [
+            "Je n'ai rien oublié."
+          ],
+          "explanation": "Rien goes before the past participle here.",
+          "id": "u7-curriculum-v177-3"
         }
       ],
       "readings": [
@@ -1397,6 +1668,41 @@
             "À Barcelone, il fait chaud et il fait beau."
           ],
           "explanation": "Weather."
+        },
+        {
+          "type": "fill",
+          "prompt": "Je viens ___ Inde.",
+          "answer": "d’",
+          "accepted": [
+            "d’",
+            "d'"
+          ],
+          "explanation": "Use de or d’ for many feminine country names; Inde begins with a vowel.",
+          "id": "u8-curriculum-v177-1"
+        },
+        {
+          "type": "mcq",
+          "prompt": "Choose the country preposition in Je vais ___ Canada.",
+          "options": [
+            "au",
+            "en",
+            "aux"
+          ],
+          "answer": "au",
+          "explanation": "Use au Canada.",
+          "id": "u8-curriculum-v177-2"
+        },
+        {
+          "type": "listen",
+          "prompt": "Listen and type what you hear.",
+          "audio_text": "Il fait moins dix degrés.",
+          "lang": "fr-CA",
+          "answer": "Il fait moins dix degrés.",
+          "accepted": [
+            "Il fait moins dix degrés."
+          ],
+          "explanation": "Minus ten degrees.",
+          "id": "u8-curriculum-v177-3"
         }
       ],
       "readings": [
@@ -1562,6 +1868,28 @@
             "Demain, nous allons planter des arbres."
           ],
           "explanation": "Futur proche."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Choose the negative command.",
+          "options": [
+            "Ne touchez pas.",
+            "Ne pas touchez.",
+            "Touchez ne pas."
+          ],
+          "answer": "Ne touchez pas.",
+          "explanation": "Ne and pas surround the imperative verb.",
+          "id": "u9-curriculum-v177-1"
+        },
+        {
+          "type": "fill",
+          "prompt": "Nous ___ trier les déchets demain. (near future)",
+          "answer": "allons",
+          "accepted": [
+            "allons"
+          ],
+          "explanation": "The near future uses aller plus an infinitive.",
+          "id": "u9-curriculum-v177-2"
         }
       ],
       "readings": [

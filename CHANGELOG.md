@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.7.0 — Curriculum Enhancement
+
+- Expand nine lesson guides and four existing guides after the Rendez-Vous topic audit; retain all 78 lesson records.
+- Add 70 Basics entries, 65 vocabulary entries, 365 offline dictionary entries, 23 Foundation items, 8 reading passages (24 comprehension questions), 9 question intents, 5 builder actions, 17 Quick Review sentences and 25 workbook exercises.
+- Add normal/slow pronunciation contrast examples and three level-aware Claude speaking scenarios. Keep the existing navigation, Canadian French voice preference and English guidance.
+- Verify prior data and history keys using the V17.6.9 inventory regression fixture; no progress migrations required. No publisher-owned PDF pages, exercises or media redistributed.
+
 ## V17.6.9 — Basics expression practice
 
 - Add a discoverable Basics shortcut and Common phrases focus for the same 34 Vocabulary groups (120 expressions). Compare complete groups with usage, bilingual meanings and normal/slow individual or group playback.

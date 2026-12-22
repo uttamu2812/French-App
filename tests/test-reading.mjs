@@ -5,8 +5,8 @@ import {makeDictionaryResolver} from '../modules/dictionary.js';
 const data=JSON.parse(fs.readFileSync(new URL('../data/reading.json',import.meta.url)));
 const dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
 const content=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
-assert.ok(readingValidData(data));assert.equal(data.passages.length,44);assert.equal(data.passages.reduce((n,p)=>n+p.questions.length,0),93);
-assert.deepEqual(['A0','A1','A2','B1'].map(l=>data.passages.filter(p=>p.level===l).length),[11,16,11,6]);
+assert.ok(readingValidData(data));assert.equal(data.passages.length,52);assert.equal(data.passages.reduce((n,p)=>n+p.questions.length,0),117);
+assert.deepEqual(['A0','A1','A2','B1'].map(l=>data.passages.filter(p=>p.level===l).length),[13,20,12,7]);
 const resolve=makeDictionaryResolver(dictionary),miss=new Set();let tokens=0;
 for(const p of data.passages)for(const line of [p.title,...p.sentences.map(s=>s.fr)])for(const w of line.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){tokens++;const r=resolve(w);if(!r?.item||r.kind==='variant')miss.add(w)}
 assert.deepEqual([...miss],[]);assert.ok(tokens>2827);assert.equal(content.vocabulary.filter(w=>w.id.startsWith('reading-v162-')).length,115);
@@ -39,4 +39,4 @@ click('next');assert.match(markup,/Ma famille/);assert.equal(lab.exportData().le
 lab.leave();lv='B1';render();assert.match(markup,/Mon parcours et mes passions/);assert.equal(lab.stats('B1').done,0);assert.equal(lab.stats('A0').done,1);
 click('intro');assert.match(markup,/Arjun/);click('english');assert.match(markup,/Indian origin/);click('continuous');assert.match(markup,/reading-continuous/);click('browse');assert.match(markup,/reading-search/);assert.ok(readingValidProgress(lab.exportData()));assert.equal(readingValidProgress({version:1,levels:{B2:{}}}),false);
 const restored=installReading(opts);lv='A0';assert.match(restored.view(),/Voici ma famille/);assert.equal(restored.stats('A0').done,1);
-console.log('PASS: 44 passages, 93 questions, '+tokens+' mapped title/passage token occurrences, all four levels, sequential normal/slow audio, stop & late callback protection, answer concealment, listening gate, distinct evidence, local recording/delete, personal text, progress/resume and restore.');
+console.log('PASS: 52 passages, 117 questions, '+tokens+' mapped title/passage token occurrences, all four levels, sequential normal/slow audio, stop & late callback protection, answer concealment, listening gate, distinct evidence, local recording/delete, personal text, progress/resume and restore.');

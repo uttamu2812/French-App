@@ -85,8 +85,8 @@ for(const k of Object.keys(cats)){
  for(let j=0;j<refRows.length;j++)assert.equal((refRows[j].match(/data-fd="audio"/g)||[]).length,cats[k].items[j].fr.split(/\s+\/\s+/).length+1);
  await click('practice');assert.match(markup,/Complete the sentence/);await click('skip');assert.equal(weak.at(-1).ok,false)
 }
-await click('cat:phrases');await click('learn');assert.match(markup,/113 of 113 phrases/);change('fd-phrase-topic','Shopping & dining');const shop=cats.phrases.items.filter(x=>x.topic==='Shopping & dining').length;assert.equal((markup.match(/class="fd-ref-row"/g)||[]).length,shop);
-events.input[0]({target:{id:'fd-phrase-search',value:'sugar',selectionStart:5}});assert.match(markup,/1 of 113 phrases/);await click('clear-phrase-filter');
+await click('cat:phrases');await click('learn');assert.match(markup,/119 of 119 phrases/);change('fd-phrase-topic','Shopping & dining');const shop=cats.phrases.items.filter(x=>x.topic==='Shopping & dining').length;assert.equal((markup.match(/class="fd-ref-row"/g)||[]).length,shop);
+events.input[0]({target:{id:'fd-phrase-search',value:'sugar',selectionStart:5}});assert.match(markup,/1 of 119 phrases/);await click('clear-phrase-filter');
 await click('cat:verbs');await click('practice');change('fd-mode','choice');assert.match(markup,/fd-choices/);assert.match(markup,/fd-choice-row/);
 change('fd-mode','listen');assert.match(markup,/Dictation/);assert.ok(!markup.includes('fd-cue'));
 change('fd-mode','speak');assert.match(markup,/Record your voice/);await click('speak-reveal');assert.match(markup,/I recalled it/);await click('self-good');assert.equal(weak.at(-1).skill,'Speaking');assert.equal(weak.at(-1).ok,true);

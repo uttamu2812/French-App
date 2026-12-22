@@ -52,6 +52,7 @@ const fdDay=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.get
 const fdIntervals=[0,1,3,7,14,30];
 const fdKey='parlons-foundations-v15';
 export function foundationMinLevel(category,i,r){
+ if(['A0','A1','A2','B1'].includes(r?.level))return r.level;
  const lv=['A0','A1','A2','B1'];
  if(category==='pronouns')return i<9?'A0':i<17?'A1':'A2';
  if(category==='articles')return i<7?'A0':i<14?'A1':'A2';

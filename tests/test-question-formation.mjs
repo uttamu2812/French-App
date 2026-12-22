@@ -23,10 +23,10 @@ gen({action:'payer',pattern:'howmuch',tense:'present',style:'spoken'},'Vous paie
 // Each row must hold meaning, pronoun, tense and object fixed across the three registers.
 const comparisonState={action:'parler',subject:'vous',tense:'present',pattern:'yes',complement:0};
 const matrix=qfComparisonRows(comparisonState);
-assert.equal(matrix.length,122);
+assert.equal(matrix.length,142);
 assert.equal(new Set(matrix.map(r=>r.action+':'+r.pattern)).size,matrix.length);
 assert.deepEqual(matrix.slice(0,6).map(r=>r.type),['who','what','why','where','when','how']);
-assert.equal(new Set(matrix.map(r=>r.action)).size,28);
+assert.equal(new Set(matrix.map(r=>r.action)).size,33);
 for(const [subject] of QF_SUBJECTS)for(const [tense] of QF_TENSES){
  const rows=qfComparisonRows({...comparisonState,subject,tense});
  assert.equal(rows.length,matrix.length);
@@ -68,11 +68,11 @@ assert.match(markup,/Do you speak French/);assert.doesNotMatch(markup,/Could you
 await click('audio',{qfText:'Vous parlez français ?',qfSlow:'1'});assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();
 await click('tab:builder');assert.match(markup,/Compare six tenses/);assert.match(markup,/Compare pronouns/);assert.match(markup,/Object \/ action \/ destination/);
 assert.match(markup,/Same meaning, different question styles \(3\)/);
-assert.match(markup,/122 question comparisons/);
-assert.match(markup,/1–12 of 122/);
+assert.match(markup,/142 question comparisons/);
+assert.match(markup,/1–12 of 142/);
 for(const r of matrix.slice(0,6))for(const m of r.styles)assert.ok(markup.includes(m.fr));
-await click('compare-next');assert.match(markup,/13–24 of 122/);
-await click('compare-prev');assert.match(markup,/1–12 of 122/);
+await click('compare-next');assert.match(markup,/13–24 of 142/);
+await click('compare-prev');assert.match(markup,/1–12 of 142/);
 change('compare-type','who');assert.match(markup,/À qui parlez-vous/);assert.match(markup,/Avec qui travaillez-vous/);
 change('compare-verb','travailler');assert.match(markup,/Who do you work with/);assert.match(markup,/1–1 of 1/);
 await click('audio',{qfText:'Avec qui travaillez-vous ?',qfSlow:'1'});assert.equal(spoken.at(-1).speed,.55);assert.equal(spoken.at(-1).fr,'Avec qui travaillez-vous ?');spoken.at(-1).end();
@@ -93,4 +93,4 @@ await click('next');input('Une autre question.');await click('check');assert.mat
 await click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);await click('review');assert.match(markup,/1 \/ 1/);await click('self');assert.match(markup,/1 \/ 1/);
 lv='B1';lab.setLevel();markup=lab.view();assert.equal(lab.stats().matched,0);await click('tab:builder');assert.match(markup,/Conditionnel/);
 const restored=installQuestionFormation(opts);assert.equal(restored.stats().matched,0);lv='A0';assert.equal(restored.stats().matched,1);
-console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 30 guide patterns; 122 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');
+console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 30 guide patterns; 142 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');

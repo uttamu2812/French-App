@@ -50,6 +50,13 @@ P|Which word has the usual ch sound in chat?|chat|chorale;école|Ch is often sh,
 P|Which pair illustrates the written -ent verb ending?|ils parlent|un enfant;un bon vin|In parlent, -ent is silent.
 P|Which word contains French u rather than ou?|tu|tout;vous|Listen to tu and tout separately.
 
+R|Contrast nasal vowels|In many French accents, an/en (ɑ̃), on (ɔ̃), and in/ain (ɛ̃) are different nasal sounds. Do not group the spelling on with an/en. Québec French has its own vowel qualities; listen to the contrast.
+R|The rounded u|For French u [y], keep the tongue position of French i while rounding your lips. For ou [u], the tongue is further back. English-style hints are approximations.
+E|sans|without|an nasal
+E|son|his or her|on nasal
+E|bain|bath|in nasal
+P|Which spelling normally produces the rounded French u sound?|tu|tout;tout le monde|Tu and tout have different vowel sounds.
+
 @a0-v14-liaison
 G|Recognize required, optional and forbidden links between words, and distinguish them from elision.
 R|Liaison|A normally silent final consonant may be pronounced before a following vowel or silent h. It is required in common combinations such as les amis and vous avez.
@@ -146,6 +153,13 @@ P|Choose 71.|soixante et onze|soixante et un;quatre-vingt-un|70 uses soixante pl
 P|Choose 80.|quatre-vingts|quatre-vingt-un;quatre-vingt-dix|The s is present when 80 stands alone.
 P|Choose “I am twenty years old”.|J'ai vingt ans.|Je suis vingt ans.;J'ai dix ans.|French age uses avoir, not être.
 P|Choose 81.|quatre-vingt-un|quatre-vingts;quatre-vingt et un|No et and no final s in quatre-vingt before un.
+
+R|Ordinal numbers|Use premier/première for first. Other ordinals generally add -ième: deuxième, troisième, quatrième; they do not normally change for gender. Cinq becomes cinquième and neuf becomes neuvième.
+E|Le premier étage|The first floor
+E|La première fois|The first time
+E|Le deuxième jour|The second day
+E|La neuvième page|The ninth page
+P|Choose the ordinal for ninth.|neuvième|neufième;neuf|Neuf becomes neuvième.
 
 @a0-days-and-months
 G|Identify weekdays and months and say a simple date.
@@ -389,6 +403,15 @@ P|Choose “on the table”.|sur la table|sous la table;chez la table|Sur means 
 P|Choose “for four years” for an ongoing activity.|depuis quatre ans|dans quatre ans;vers quatre ans|Depuis describes ongoing time.
 P|Choose “in two days” in the future.|dans deux jours|depuis deux jours;sous deux jours|Dans can express a future interval.
 
+R|Transport|Use en for many enclosed vehicles (en voiture, en train, en avion), and à for walking or riding (à pied, à vélo). Canadian French also uses en autobus.
+X|Country names and origin|Use au Canada, en Inde, aux États-Unis; de France, d'Inde, du Canada, des États-Unis. Some country names are exceptions, so learn the article with the country.
+E|Je vais au Canada.|I am going to Canada.
+E|Je viens d'Inde.|I come from India.
+E|Je rentre des États-Unis.|I am returning from the United States.
+E|Je vais au travail à pied.|I go to work on foot.
+E|Je voyage en train.|I travel by train.
+P|Choose the preposition for travel by train.|en train|à train;sur train|Use en train.
+
 @a1-more-question-words
 G|Select a question word by the kind of information you want.
 R|People and things|Qui asks who; que or quoi asks what. Quoi appears after a preposition or at the end of a spoken question.
@@ -535,6 +558,13 @@ P|Choose the negative of Je parle français.|Je ne parle pas français.|Je ne pa
 P|Choose “I never eat meat”.|Je ne mange jamais de viande.|Je mange jamais pas viande.;Je ne mange plus de viande.|Jamais means never.
 P|Choose the negative of J'ai mangé.|Je n'ai pas mangé.|J'ai ne mangé pas.;Je n'ai mangé pas.|Negation surrounds the auxiliary.
 P|Choose “I no longer work here”.|Je ne travaille plus ici.|Je ne travaille jamais ici.;Je travaille plus ici.|Ne…plus means no longer.
+R|Negative subjects|Rien and personne can be subjects: Rien ne change; Personne ne vient. Quelqu'un often becomes personne, quelque chose becomes rien, toujours becomes jamais; choose according to meaning.
+X|Position of personne|With passé composé, personne usually follows the participle (Je n'ai vu personne), whereas rien commonly precedes it (Je n'ai rien vu).
+E|Je n'ai vu personne.|I didn't see anyone.
+E|Je n'ai rien vu.|I didn't see anything.
+E|Personne ne vient.|Nobody is coming.
+P|Make the sentence negative: Je vois quelqu'un.|Je ne vois personne.|Je ne vois rien.;Je ne vois pas personne.|Personne negates somebody.
+
 @a1-pronouns
 G|Choose the subject pronoun before a conjugated verb.
 R|Singular|Je = I, tu = you (familiar), il = he/it, elle = she/it, on = one/we in everyday speech.
@@ -661,6 +691,204 @@ E|Pourquoi apprenez-vous le français ?|Why are you learning French?
 P|Ask the price.|Combien ça coûte ?|Où habitez-vous ?;Quand êtes-vous disponible ?|Combien asks about amount.
 P|Ask where the washroom is.|Où sont les toilettes ?|Quel âge avez-vous ?;Pouvez-vous répéter ?|Où asks for location.
 P|Ask whether card payment is possible.|Puis-je payer par carte ?|Vous travaillez où ?;Comment vous appelez-vous ?|Puis-je means may/can I.
+
+@a1-jobs
+G|Introduce your occupation, ask about work and understand masculine and feminine profession names.
+R|After être|State a profession without an article: Je suis architecte. With c'est, usually introduce the person with an article: C'est une architecte.
+R|Gender patterns|Many nouns add -e; examples include étudiant/étudiante, employé/employée. Many names in -iste and words already ending in -e stay the same: un/une journaliste.
+R|Other forms|Some -eur forms become -euse (vendeur/vendeuse); some -teur forms become -trice (acteur/actrice). Learn the particular form with its article.
+X|Qualified profession|An article is possible when the noun is qualified: C'est une excellente architecte.
+X|Canadian usage|Feminine titles such as une auteure, une professeure, une ingénieure and une médecin are used in Canada. Other French-speaking regions may use different forms.
+E|Je suis architecte.|I am an architect.
+E|Il est étudiant.|He is a student.
+E|Elle est étudiante.|She is a student.
+E|Je travaille comme vendeuse.|I work as a saleswoman.
+E|Un vendeur conseille les clients.|A salesman advises customers.
+E|Une actrice joue dans un film.|An actress acts in a film.
+E|Elle est ingénieure.|She is an engineer.
+E|C'est une journaliste.|She is a journalist.
+E|Il est professeur.|He is a teacher.
+E|Quelle est votre profession ?|What is your occupation?
+E|Dans quel domaine travaillez-vous ?|What field do you work in?
+P|Complete: Elle est ___ . (student)|étudiante|étudiant;étudiants|The feminine form takes -e.
+P|Choose the natural unqualified job statement.|Je suis architecte.|Je suis architectes.;Je suis de architecte.|Use no article for an unqualified profession after être.
+P|Choose the feminine form of vendeur.|vendeuse|vendeur;vendante|Vendeur becomes vendeuse.
+ 
+@a1-this-and-that
+G|Point to people and objects using ce, cet, cette and ces, and distinguish them from c'est.
+R|Singular masculine|Use ce before a masculine noun beginning with a consonant; use cet before a vowel or silent h.
+R|Singular feminine|Use cette before a feminine noun, even if it begins with a vowel.
+R|Plural|Ces works for both masculine and feminine plurals.
+R|Near and far|French demonstrative determiners mean this/that or these/those. Optionally attach -ci or -là to the noun to contrast two items.
+X|Aspirated h|Use ce héros, not cet héros. The h is not pronounced but blocks elision and liaison.
+X|Identification|C'est introduces or identifies; ce livre is a determiner plus noun.
+E|Ce manteau est chaud.|This coat is warm.
+E|Cet appartement est grand.|This apartment is large.
+E|Cette armoire est pratique.|This wardrobe is practical.
+E|Cette école est près de chez moi.|This school is close to my home.
+E|Ces chaises sont libres.|These chairs are free.
+E|Ces livres sont à vous.|These books are yours.
+E|Je préfère ce manteau-ci.|I prefer this coat here.
+E|Ce manteau-là est trop cher.|That coat is too expensive.
+E|Cet hôtel est près de la gare.|This hotel is near the station.
+E|C'est mon appartement.|This is my apartment.
+P|Complete: ___ appartement est lumineux.|Cet|Ce;Cette|Appartement is masculine and begins with a vowel.
+P|Complete: ___ école est ouverte.|Cette|Cet;Ce|École is feminine.
+P|Complete: ___ chaises sont libres.|Ces|Cette;Cet|Use ces for any plural noun.
+
+@a1-v14-reflexive
+G|Describe daily routines and change the reflexive pronoun with the subject.
+R|Present tense|Use je me, tu te, il/elle/on se, nous nous, vous vous, ils/elles se before the conjugated verb.
+R|Elision|Me, te and se become m', t' and s' before a vowel or silent h: je m'habille.
+R|Negation|Place ne before the reflexive pronoun and pas after the conjugated verb: je ne me lève pas tôt.
+R|Two verbs and past|With aller + infinitive, put the reflexive pronoun before the infinitive: je vais me préparer. In passé composé, pronominal verbs use être; agreement has exceptions involving direct objects.
+X|Commands|An affirmative command puts a stressed pronoun after the verb with a hyphen; a negative command puts the usual pronoun before the verb: levez-vous / ne vous levez pas.
+X|Possessive contrast|Use the definite article with body parts when the reflexive pronoun identifies their owner: je me lave les mains.
+E|Je me réveille à six heures.|I wake up at six o'clock.
+E|Tu te lèves tôt.|You get up early.
+E|Elle s'habille vite.|She gets dressed quickly.
+E|Nous nous préparons.|We get ready.
+E|Vous vous couchez tard.|You go to bed late.
+E|Ils se reposent.|They rest.
+E|Je ne me lève pas tôt.|I don't get up early.
+E|Je me lave les mains.|I wash my hands.
+E|Je vais me préparer.|I am going to get ready.
+E|Levez-vous, s'il vous plaît.|Please get up.
+E|Elle s'est levée tôt.|She got up early.
+P|Complete: Nous ___ préparons.|nous|vous;se|The reflexive pronoun agrees with nous.
+P|Complete: Je ___ habille.|m'|me;se|Elide me before a vowel in habille.
+P|Make the affirmative command polite: se lever.|Levez-vous.|Vous levez.;Ne vous levez pas.|The affirmative vous pronoun follows the command.
+
+@a1-telling-the-time
+G|Ask for the time, give hours and minutes, and distinguish a time from a duration.
+R|Clock time|Use Il est une heure for one o'clock and Il est deux heures for two. In schedules, the 24-hour clock is common.
+R|Minutes|Use et quart for :15, et demie for :30, and moins le quart for the next hour minus 15 minutes.
+R|Appointments|Use à for the specific appointment time; vers means approximately.
+R|Duration|Une heure can also mean a duration of one hour. Depuis, pendant and dans describe different time relationships.
+X|Midi and minuit|Say midi or minuit, not douze heures du matin in ordinary noon/midnight contexts. Say midi et demi, but une heure et demie.
+E|Quelle heure est-il ?|What time is it?
+E|Il est une heure.|It is one o'clock.
+E|Il est sept heures et quart.|It is quarter past seven.
+E|Il est neuf heures et demie.|It is half past nine.
+E|Il est dix heures moins le quart.|It is quarter to ten.
+E|Il est midi et demi.|It is half past noon.
+E|Il est minuit.|It is midnight.
+E|Le cours commence à huit heures.|Class starts at eight.
+E|Je rentre vers dix-huit heures.|I get home around six p.m.
+E|Le trajet dure trente minutes.|The journey takes thirty minutes.
+P|Choose 7:15.|sept heures et quart|sept heures et demie;huit heures moins le quart|Et quart adds fifteen minutes.
+P|Choose 9:45.|dix heures moins le quart|neuf heures et quart;dix heures et demie|It is fifteen minutes before ten.
+P|Complete: Le rendez-vous est ___ neuf heures.|à|en;chez|À introduces a specific time.
+
+@a1-everyday-imperatives
+G|Give instructions politely, follow a recipe and form affirmative and negative commands.
+R|Three persons|The imperative uses tu, nous and vous verb forms without the subject pronoun: parle, parlons, parlez.
+R|Regular -er verbs|The tu command usually drops the final s: parle, prépare, mange. The nous and vous forms follow the present tense.
+R|Negative commands|Put ne and pas around the verb: ne parlez pas. Object and reflexive pronouns generally precede a negative command.
+R|Recipe instructions|Use the vous imperative for clear sequential steps. D'abord, ensuite, puis and enfin organise the instructions.
+X|Irregular imperatives|Être: sois, soyons, soyez; avoir: aie, ayons, ayez; savoir: sache, sachons, sachez.
+X|Before en and y|A normally s-less tu command adds s directly before en or y when these pronouns depend on that command: manges-en, vas-y.
+E|Écoutez attentivement.|Listen carefully.
+E|Parle plus lentement.|Speak more slowly.
+E|Soyez prudent.|Be careful.
+E|Ayez confiance.|Have confidence.
+E|Ne touchez pas la casserole.|Do not touch the saucepan.
+E|Lavez les légumes.|Wash the vegetables.
+E|Coupez les tomates.|Cut the tomatoes.
+E|Ajoutez un peu de sel.|Add a little salt.
+E|Mélangez les ingrédients.|Mix the ingredients.
+E|Laissez cuire à feu doux.|Let it cook over low heat.
+E|Servez chaud.|Serve hot.
+P|Choose the polite instruction (listen).|Écoutez.|Écouter.;Vous écoutez.|The imperative omits the subject.
+P|Choose the tu command of manger.|Mange.|Manges.;Mangez.|The regular -er tu command drops s here.
+P|Choose the negative command.|Ne touchez pas.|Ne pas touchez.;Touchez ne pas.|Ne and pas surround the command.
+
+@a2-future-going-to-will
+G|Compare near-future plans with simple-future predictions and promises.
+R|Near future|Conjugate aller in the present and add an infinitive: je vais, tu vas, il va, nous allons, vous allez, ils vont + action.
+R|Simple future|For regular verbs use the infinitive stem plus ai, as, a, ons, ez, ont. For -re verbs remove the final e.
+R|Meaning|The near future often presents intentions or expected events; the simple future often expresses predictions, commitments or future facts. Both can refer to tomorrow.
+R|Negation and pronouns|Negate the conjugated verb: je ne vais pas sortir. For a reflexive infinitive, use je vais me lever.
+X|Irregular stems|Être uses ser-, avoir aur-, aller ir-, faire fer-, venir viendr-, pouvoir pourr- and devoir devr-.
+E|Je vais visiter le musée.|I am going to visit the museum.
+E|Nous allons préparer le repas.|We are going to prepare the meal.
+E|Vous allez prendre le train.|You are going to take the train.
+E|Elle va se reposer.|She is going to rest.
+E|Je ne vais pas sortir ce soir.|I am not going out this evening.
+E|Je visiterai le musée demain.|I will visit the museum tomorrow.
+E|Nous prendrons le train.|We will take the train.
+E|Vous aurez le temps.|You will have time.
+E|Il fera froid demain.|It will be cold tomorrow.
+E|Je serai à la maison.|I will be at home.
+P|Choose the near future of visiter with nous.|Nous allons visiter.|Nous visitons.;Nous visiterons.|The near future uses aller plus infinitive.
+P|Choose the simple future of faire with il.|Il fera.|Il faira.;Il faisait.|Faire uses fer-.
+P|Choose a negative near-future sentence.|Je ne vais pas sortir.|Je vais ne pas sorti.;Je ne vais sortir pas.|Negate the conjugated aller.
+
+@a2-past-what-i-did
+G|Talk about completed past actions using an auxiliary and past participle.
+R|Formation|Passé composé = present of avoir or être + past participle. Most verbs use avoir.
+R|Regular participles|Regular -er verbs use -é (parlé), regular -ir verbs such as finir use -i (fini), and many regular -re verbs use -u (vendu).
+R|Être|Certain movement or change-of-state verbs and all pronominal verbs use être in passé composé. With ordinary être verbs, the participle agrees with the subject.
+R|With avoir|The participle usually does not agree with the subject. Agreement with a preceding direct object is a separate rule.
+R|Negation and order|Put ne...pas around the auxiliary. Words such as déjà and bien very often appear between auxiliary and participle.
+X|Irregular participles|Avoir eu, être été, faire fait, prendre pris, boire bu, voir vu, lire lu, écrire écrit, mettre mis.
+X|Changing auxiliary|Some verbs use être when used intransitively and avoir with a direct object: elle est sortie / elle a sorti la poubelle.
+E|J'ai visité un musée.|I visited a museum.
+E|Tu as fini le travail.|You finished the work.
+E|Il a vendu son vélo.|He sold his bike.
+E|Nous avons pris le train.|We took the train.
+E|Vous avez lu le message.|You read the message.
+E|Elles ont fait les courses.|They did the shopping.
+E|Elle est arrivée hier.|She arrived yesterday.
+E|Ils sont partis tôt.|They left early.
+E|Je n'ai pas bu de café.|I did not drink coffee.
+E|J'ai déjà mangé.|I have already eaten.
+E|Elle a sorti la poubelle.|She took out the trash.
+P|Complete: Nous avons ___ le train.|pris|prendre;prendu|Prendre has irregular participle pris.
+P|Complete: Elle est ___ hier.|arrivée|arrivé;arriver|With être, the participle agrees with the feminine subject.
+P|Choose the standard negative past form.|Je n'ai pas mangé.|Je n'ai mangé pas.;Je ne pas ai mangé.|Negate the auxiliary.
+
+@b1-imperfect-used-to-was
+G|Use imparfait for habitual or ongoing past situations and contrast it with completed events.
+R|Stem|Take the present nous form, remove -ons and add ais, ais, ait, ions, iez, aient. Example: nous finissons → je finissais.
+R|Past habits|Use imparfait for repeated habits and descriptions in a past period: chaque matin, autrefois, quand j'étais jeune.
+R|Background and event|Imparfait provides the ongoing background; passé composé often supplies a completed event: il pleuvait quand le train est arrivé.
+R|Spelling|Keep necessary changes for -ger and -cer before a: je mangeais, je commençais. Before i, use nous mangions and nous commencions.
+X|Être|Imparfait of être uses the special stem ét-: j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.
+E|Quand j'étais jeune, je lisais beaucoup.|When I was young, I used to read a lot.
+E|Nous habitions près de la gare.|We used to live near the station.
+E|Chaque matin, elle prenait le train.|Every morning, she used to take the train.
+E|Il faisait froid.|It was cold.
+E|Je mangeais une soupe.|I was eating soup.
+E|Nous mangions ensemble.|We used to eat together.
+E|Je commençais tôt.|I used to start early.
+E|Nous commencions à huit heures.|We used to start at eight.
+E|Il pleuvait quand le train est arrivé.|It was raining when the train arrived.
+E|Hier, j'ai visité le musée.|Yesterday, I visited the museum.
+P|Choose the habitual past.|Je lisais chaque soir.|Je lirai chaque soir.;Je vais lire chaque soir.|Imparfait expresses a repeated past habit.
+P|Complete: Quand j'___ enfant…|étais|être;avais|Être uses the irregular ét- stem.
+P|Choose the background of a completed event.|Il pleuvait.|Il a pleuver.;Il pleuva.|Imparfait describes the ongoing weather.
+
+@a1-weather-and-seasons
+G|Discuss seasons, weather and plans in everyday Canadian French.
+R|Weather expressions|Use il fait + adjective (froid, chaud, beau, mauvais); use il y a for conditions such as du vent or du brouillard.
+R|Seasons|Use au printemps, en été, en automne, en hiver. The seasons themselves are nouns.
+R|Temperatures|Use Il fait cinq degrés or Il fait moins dix. In Canada temperatures are usually expressed in Celsius.
+R|Activities|Use faire du ski, faire du vélo and jouer au hockey; which preposition is used depends on the activity.
+X|Independent verbs|Il pleut and il neige use the verbs pleuvoir and neiger, not il fait.
+E|Il fait froid aujourd'hui.|It is cold today.
+E|Il y a du vent.|It is windy.
+E|Il neige beaucoup.|It is snowing a lot.
+E|Il pleut ce matin.|It is raining this morning.
+E|Il fait moins dix degrés.|It is minus ten degrees.
+E|Au printemps, il fait doux.|In spring, the weather is mild.
+E|En été, je fais du vélo.|In summer, I cycle.
+E|En automne, les feuilles tombent.|In autumn, the leaves fall.
+E|En hiver, nous faisons du ski.|In winter, we ski.
+E|Quel temps fera-t-il demain ?|What will the weather be like tomorrow?
+P|Complete: ___ printemps, il fait doux.|Au|En;À|Use au printemps.
+P|Complete: ___ hiver, il neige.|En|Au;À|Use en with hiver.
+P|Choose the correct expression for rain.|Il pleut.|Il fait pleut.;Il est pluie.|Pleuvoir is a separate verb.
 
 `;
 export const ACADEMY_CURATED=Object.create(null);

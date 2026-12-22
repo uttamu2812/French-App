@@ -160,7 +160,16 @@ need-why|Pour comprendre.|To understand.|J’ai besoin d’aide pour comprendre 
 service-open|À neuf heures.|At nine o’clock.|Nous ouvrons à neuf heures.|We open at nine o’clock.|Nous fermons à cinq heures.|We close at five o’clock.
 service-form|Oui, bien sûr.|Yes, of course.|Oui, je peux vous montrer comment le remplir.|Yes, I can show you how to fill it out.|Commencez par votre nom.|Start with your name.|Non, demandez à l’accueil.|No, ask at reception.
 service-documents|Votre pièce d’identité.|Your ID.|Vous avez besoin de votre pièce d’identité.|You need your ID.|Vérifiez la liste des documents demandés.|Check the list of required documents.
-service-possible|Oui, un instant.|Yes, one moment.|Oui, je vais chercher quelqu’un.|Yes, I will get someone.|Veuillez patienter un instant.|Please wait a moment.|Non, personne n’est disponible maintenant.|No, no one is available right now.`;
+service-possible|Oui, un instant.|Yes, one moment.|Oui, je vais chercher quelqu’un.|Yes, I will get someone.|Veuillez patienter un instant.|Please wait a moment.|Non, personne n’est disponible maintenant.|No, no one is available right now.
+housing-share|Oui, avec une amie.|Yes, with a friend.|Oui, je partage un appartement avec une amie.|Yes, I share an apartment with a friend.|Nous avons une cuisine commune.|We have a shared kitchen.|Non, j'habite seul.|No, I live alone.
+housing-rent|Six cents dollars.|Six hundred dollars.|Je paie six cents dollars par mois.|I pay six hundred dollars a month.|Le chauffage est compris dans le loyer.|Heating is included in the rent.
+housing-furniture|Oui.|Yes.|Oui, ma chambre est meublée.|Yes, my room is furnished.|Il y a un lit et un bureau.|There is a bed and a desk.|Non, elle est vide.|No, it is empty.
+study-year|En première année.|In my first year.|Je suis en première année.|I am in my first year.|J'étudie le français à l'université.|I study French at university.
+recipe-quantity|Deux carottes.|Two carrots.|J'ajoute deux carottes.|I add two carrots.|Je les coupe en petits morceaux.|I cut them into small pieces.
+recipe-time|Vingt minutes.|Twenty minutes.|Je fais cuire la soupe pendant vingt minutes.|I cook the soup for twenty minutes.|Je laisse la casserole à feu doux.|I leave the saucepan on low heat.
+travel-return-ticket|Oui, s'il vous plaît.|Yes, please.|Oui, je voudrais un billet aller-retour.|Yes, I would like a round-trip ticket.|Je rentre dimanche soir.|I return Sunday evening.|Non, un aller simple suffit.|No, a one-way ticket is enough.
+travel-platform|Du quai deux.|From platform two.|Le train part du quai deux.|The train leaves from platform two.|Il faut vérifier l'écran avant de partir.|You need to check the screen before leaving.
+culture-exhibition|Une exposition de photos.|A photography exhibition.|Je vais visiter une exposition de photos.|I am going to visit a photography exhibition.|J'aime beaucoup la photographie.|I really like photography.`;
 
 export const QUESTION_ANSWERS=Object.fromEntries(questionAnswersRaw.split('\n').map(line=>{
  const [id,short,shortEn,full,fullEn,detail,detailEn,negative,negativeEn]=line.split('|');
@@ -175,16 +184,16 @@ export const QUESTION_SCENARIOS=[
  ['Booking a date','Dates, days & months',['date','appointment-date','date-next','date-until','return-date']],
  ['Scheduling','Time & schedules',['time','start-time','duration','end-time','time-leave','time-move']],
  ['Finding your way','Places & directions',['station','far','place-walk','place-map','turn','place-right']],
- ['Taking transit','Transport & travel',['bus','ticket','transport-fare','transport-transfer','stop','transport-arrive']],
- ['At a restaurant','Food & restaurants',['menu','food-recommend','ingredients','order','drink','food-water','bill']],
+ ['Taking transit','Transport & travel',['bus','ticket','transport-fare','transport-transfer','stop','transport-arrive','travel-return-ticket','travel-platform']],
+ ['At a restaurant','Food & restaurants',['menu','food-recommend','ingredients','order','drink','food-water','bill','recipe-quantity','recipe-time']],
  ['Shopping','Shopping & money',['buy-what','size','shop-color','try','price','card','shop-receipt']],
  ['At work','Work & meetings',['job','work-place','work-who','meeting','work-opinion','help-task','deadline']],
- ['Daily life','Home & daily routine',['live','wake','breakfast','home-time','home-evening','weekend']],
- ['French class','School & learning',['learn-why','learn','school-difficulty','understand','repeat','school-slow','school-correction']],
+ ['Daily life','Home & daily routine',['live','wake','breakfast','home-time','home-evening','weekend','housing-share','housing-rent','housing-furniture']],
+ ['French class','School & learning',['learn-why','learn','school-difficulty','understand','repeat','school-slow','school-correction','study-year']],
  ['The weather','Weather & seasons',['weather','weather-temperature','cold','weather-coat','weather-tomorrow','rain']],
  ['Booking a visit','Health & appointments',['appointment','health-card','health-wait','pain-where','health-since','feel']],
  ['On the phone','Phone & technology',['tech-hear','wifi','tech-password','tech-connect','send','call']],
- ['Making plans','Friends & leisure',['hobby','leisure-time','plans','leisure-together','meet-when','meet']],
+ ['Making plans','Friends & leisure',['hobby','leisure-time','plans','leisure-together','meet-when','meet','culture-exhibition']],
  ['Asking for help','Help & services',['help','problem','need-why','service-form','service-documents','information']]
 ].map(([name,topic,ids])=>({name,topic,ids}));
 // Reference-only dialogue order: each original intent appears exactly once.
@@ -231,6 +240,12 @@ export const QUESTION_DIALOGUES=[
  ['Making plans together',['coffee','movie','leisure-together','meet-when','meet','plans']],
  ['Getting help with a form',['help','problem','need-why','slowly','service-form','service-documents']],
  ['At reception',['information','service-open','permission','service-possible']]
+,
+ ['Finding a room',['housing-share','housing-rent','housing-furniture']],
+ ['Meeting a fellow student',['study-year']],
+ ['Preparing a soup',['recipe-quantity','recipe-time']],
+ ['Booking a return journey',['travel-return-ticket','travel-platform']],
+ ['Visiting an exhibition',['culture-exhibition']]
 ].map(([name,ids])=>({name,ids}));
 export function questionDialogueGroups(items){
  const byId=new Map(items.map(q=>[q.id,q]));
