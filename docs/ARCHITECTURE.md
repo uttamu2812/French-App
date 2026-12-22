@@ -26,6 +26,7 @@ flowchart TD
 | Full-width shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
 | Shared Vocabulary / Wordbook / original lesson drills; daily batches, connections and revision | `modules/mastery.js`, `modules/vocabulary-lab.js` | `test-vocabulary-lab.mjs`, shell and grouped vocabulary checks |
 | Everyday question bank, curated three-style and legacy reference, ordered question-answer scenes, question recall, listening and conversation reply | `modules/question-data.js`, `modules/question-conversation-data.js`, `modules/questions.js` | `test-questions.mjs`, `test-shell.mjs` |
+| Camille AI workspace, canonical topic-question queue, answer/ask/repeat direction, scoped progress and voice integration | `app.js`, `modules/ai-questions.js`, `modules/partner.js`, existing question data | `test-camille-questions.mjs`, `test-partner.mjs`, `test-shell.mjs` |
 | Question formation, reusable patterns, curated generation, filterable 3-style comparison, audio, practice & level history | `modules/question-formation-data.js`, `modules/question-formation.js` | `test-question-formation.mjs`, `test-shell.mjs` |
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
 | Core verbs, six tense table, forms, Foundations practice | `modules/foundations.js`, `modules/foundations-data.js` | `test-foundations.mjs` |
@@ -37,7 +38,7 @@ flowchart TD
 | Adaptive review and weak records | `modules/adaptive.js`, `modules/weak.js` | Level-path and shell checks |
 | Dynamic speaking partner, turn history, correction prompts | `modules/partner.js` | `test-partner.mjs`, `test-handsfree.mjs` |
 | Browser and host dictation, acoustic client | `modules/partner-voice.js` | `test-handsfree.mjs`, `test-pronunciation-client.mjs` |
-| Learning studio and source workbook | `studio.js`, `saison-practice.html`, `data/a1plus_exercises.json` | Shell checks, manual workbook and playback |
+| Learning studio and source workbook | `studio.js`, `saison-practice.html` (source rows + supplemental keyed solutions), `modules/workbook.js`, `data/a1plus_exercises.json` | `test-workbook.mjs`, shell checks, responsive smoke and manual playback |
 | Offline/PWA | `sw.js`, `manifest.webmanifest`, `icons/` | Cache path validation; manual offline reload |
 | Existing Cloudflare REST AI Worker | `backend/` | JS parse only; independent legacy deployment |
 | Optional acoustic assessment endpoint | `optional-pronunciation-worker/` | `optional-pronunciation-worker/test-worker.mjs` |

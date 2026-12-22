@@ -1258,3 +1258,42 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
  .vl-connection{padding:.55rem}
 }
 @media(max-width:340px){.vl-connections{grid-template-columns:1fr}}
+
+/* Saison workbook: responsive, shared controls and in-page answer feedback. */
+.practice-page .workbook-nav-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1 1 100%;min-width:0}
+.practice-page .workbook-nav-controls select{flex:1 1 260px;max-width:100%;min-width:0}
+.practice-page .workbook-row{padding:14px 0;min-width:0}
+.practice-page .workbook-prompt,.practice-page .workbook-passage,.practice-page .workbook-answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.practice-page .workbook-prompt{font-weight:600;margin:5px 0 8px}
+.practice-page .workbook-control{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-width:0}
+.practice-page .workbook-control textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;resize:vertical;color:var(--ink);background:var(--card)}
+.practice-page .workbook-actions,.practice-page .workbook-pagination,.practice-page .workbook-words{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+.practice-page .workbook-pagination{justify-content:space-between}
+.practice-page .workbook-solution{padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.practice-page .workbook-solution p{margin:6px 0}
+.practice-page .workbook-solution small{display:block}
+.practice-page .workbook-solution button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}
+.practice-page .workbook-control label{max-width:100%;margin:0}
+.practice-page button:disabled{opacity:.55;cursor:not-allowed}
+.practice-page #workbook-notice:empty{display:none}
+@media(max-width:520px){.practice-page .workbook-control textarea{font-size:16px}.practice-page .workbook-nav-controls select{flex-basis:100%}.practice-page .workbook-pagination{gap:4px}.practice-page .workbook-row{padding:12px 0}}
+
+/* Single Camille workspace: shared coaching modes and topic question progress. */
+.camille-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.camille-heading h1{margin:0 0 4px}.camille-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.camille-modebar{width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin:12px 0}
+.camille-modebar button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.camille-revision,.camille-question-link{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.camille-revision button,.camille-question-link button{font-size:13px;min-height:36px}
+.camille-bank-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.camille-bank-stats>div{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0;background:var(--soft)}
+.camille-bank-stats strong,.camille-bank-stats small{display:block;overflow-wrap:anywhere}
+.camille-bank-stats strong{font-size:clamp(19px,3vw,28px);color:var(--blue)}
+.camille-bank-stats small{font-size:12px;color:var(--mut)}
+.camille-current-question,.camille-bank-setup{min-width:0;overflow-wrap:anywhere}
+.camille-question-meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.camille-current-question .vp-fr{margin:10px 0;font-size:clamp(19px,3vw,25px);font-weight:650;min-width:0}
+.camille-current-question progress,.camille-bank-setup progress{width:100%;margin:8px 0}
+.camille-current-question .row{margin-top:8px}
+.camille-shell .vp-head h2{font-size:20px;margin:0 0 4px}
+@media(max-width:560px){.camille-modebar{grid-template-columns:repeat(2,minmax(0,1fr))}.camille-modebar button{min-height:44px}.camille-bank-stats>div{padding:8px}.camille-bank-stats small{font-size:11px}.camille-status{width:100%;justify-content:space-between}}
