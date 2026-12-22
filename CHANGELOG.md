@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.10.2 — French recognition safeguards
+
+- Explicit fr-CA/fr-FR browser recognition choice and optional browser-only microphone mode, with visible recognizer information and guidance for host language mismatch.
+- Reject unexpected writing scripts before sending or grading speech; pause hands-free and preserve the current question and existing progress. Retain actual local recording when supported.
+- Shared exercise microphone also checks recognized scripts. No automatic translation, progress migration, new provider, or pronunciation accuracy guarantee. Add regression tests for both recognizers and the wrong-script retry path.
+
 ## V17.10.1 — Topic Questions automatic advancement
 
 - Advance the canonical question queue after accepted answers or questions, independently of microphone loop state or audio availability; retain manual controls and optional auto-next opt-out.

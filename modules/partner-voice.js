@@ -1,3 +1,11 @@
+// French input uses Latin script. This is a script guard, not language identification
+// or pronunciation scoring; Latin-script French, English help and names are allowed.
+export function hasUnexpectedSpeechScript(text){
+ return /[\p{Script=Bengali}\p{Script=Devanagari}]/u.test(String(text??''))||[...String(text??'').normalize('NFC')].some(c=>/\p{L}/u.test(c)&&!/\p{Script=Latin}/u.test(c));
+}
+export function frenchRecognitionLocale(locale){return locale==='fr-FR'?'fr-FR':'fr-CA'}
+export const FRENCH_SCRIPT_NOTICE='Speech was recognized in a non-French script. No answer was submitted or scored. Retry in French, choose another French recognition option, or type your reply.';
+
 // Separate partner microphone lifecycle. No recording or network upload until user starts.
 export function createPartnerVoice(env=globalThis){
  const Recognition=env.SpeechRecognition||env.webkitSpeechRecognition;
@@ -9,7 +17,7 @@ export function createPartnerVoice(env=globalThis){
   try{j.rec?.abort()}catch{}try{if(j.media?.state==='recording')j.media.stop()}catch{}release(j)
  }
  function stop(){const j=current;if(!j)return;if(!j.rec){abort();j.fail('Microphone stopped before it was ready.');return}try{j.rec.stop();if(current===j&&!j.ending){clearTimeout(j.watchdog);j.watchdog=setTimeout(()=>{try{j.rec.abort()}catch{}j.finish()},1800)}}catch{j.finish()}}
- async function start({silence=2200,record=true,result,fail,state=()=>{}}){
+ async function start({silence=2200,record=true,locale='fr-CA',result,fail,state=()=>{}}){
   abort();if(!Recognition){fail('Automatic speech recognition is unavailable here. Use manual Speak or type your reply.');return}
   const j={stream:null,rec:null,media:null,chunks:[],text:'',seen:false,ending:false,timer:null,limit:null,watchdog:null,fail};current=j;
   state('Preparing microphone…');
@@ -32,16 +40,16 @@ export function createPartnerVoice(env=globalThis){
    release(j);if(current!==j)return;current=null;
    if(j.error){fail(j.error);return}
    if(!j.text.trim()){fail('No speech detected. Resume when you are ready, or type your reply.');return}
-   result({text:j.text.trim(),blob})
+   result({text:j.text.trim(),blob,source:'browser',locale:frenchRecognitionLocale(locale)})
   };j.finish=finish;
   const schedule=ms=>{clearTimeout(j.timer);j.timer=setTimeout(()=>{if(current===j)stop()},ms)};
   try{
-   const rec=j.rec=new Recognition();rec.lang='fr-CA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
-   rec.onstart=()=>{if(current!==j||j.ending)return;try{j.media?.start()}catch{j.media=null;release(j)}state('Listening…');schedule(14000);j.limit=setTimeout(()=>{if(current===j)stop()},27000)};
+   const rec=j.rec=new Recognition();rec.lang=frenchRecognitionLocale(locale);rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+   rec.onstart=()=>{if(current!==j||j.ending)return;try{j.media?.start()}catch{j.media=null;release(j)}state('Listening · French '+(rec.lang==='fr-FR'?'(France)':'(Canada)')+'…');schedule(14000);j.limit=setTimeout(()=>{if(current===j)stop()},27000)};
    rec.onspeechstart=()=>{if(current!==j)return;j.seen=true;schedule(Math.max(5000,silence))};
    rec.onspeechend=()=>{if(current===j&&j.seen)schedule(silence)};
    rec.onresult=e=>{if(current!==j||j.ending)return;j.text=Array.from(e.results,r=>r[0]?.transcript||'').join(' ').trim();if(j.text)j.seen=true;schedule(silence)};
-   rec.onerror=e=>{if(current!==j)return;if(e.error!=='aborted')j.error=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone or speech recognition permission was blocked. Use manual Speak or type.':e.error==='no-speech'?'No speech detected. Resume or type.':'Speech recognition could not continue ('+e.error+'). Resume or type.';finish()};
+   rec.onerror=e=>{if(current!==j)return;if(e.error!=='aborted')j.error=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone or speech recognition permission was blocked. Use manual Speak or type.':e.error==='no-speech'?'No speech detected. Resume or type.':e.error==='language-not-supported'?'French recognition language is not supported here. Choose the other French locale or type your reply.':'Speech recognition could not continue ('+e.error+'). Resume or type.';finish()};
    rec.onend=finish;
    // Permission or recognition startup can stall. Never restart silently forever.
    schedule(15000);rec.start()
@@ -110,9 +118,10 @@ export function createCompatiblePartnerVoice(primary,host){
  function abort(){primary.abort();host.abort();backend=null}
  function start(opts){
   abort();const beginHost=()=>{backend=host;preferHost=true;host.start(opts)};
-  if((preferHost||!primary.supported())&&host.supported()){beginHost();return}
+  if(opts.browserOnly&&!primary.supported()){opts.fail('Browser French recognition is unavailable. Choose automatic microphone or type your reply.');return}
+  if(!opts.browserOnly&&(preferHost||!primary.supported())&&host.supported()){beginHost();return}
   backend=primary;
-  primary.start({...opts,fail:msg=>{if(backend!==primary)return;if(host.supported()&&/permission|unavailable|could not start|service-not-allowed|blocked/i.test(msg)){opts.state?.('Browser microphone blocked · trying Claude host mic');beginHost()}else opts.fail(msg)}});
+  primary.start({...opts,fail:msg=>{if(backend!==primary)return;if(!opts.browserOnly&&host.supported()&&/permission|unavailable|could not start|service-not-allowed|blocked/i.test(msg)){opts.state?.('Browser microphone blocked · trying Claude host mic');beginHost()}else opts.fail(msg)}});
  }
- return {start,stop:()=>backend?.stop(),abort,supported:()=>primary.supported()||host.supported(),active:()=>!!backend?.active(),backend:()=>backend===host?'host':'browser',preferBrowser:()=>{preferHost=false}}
+ return {start,stop:()=>backend?.stop(),abort,supported:({browserOnly=false}={})=>primary.supported()||(!browserOnly&&host.supported()),active:()=>!!backend?.active(),backend:()=>backend===host?'host':'browser',preferBrowser:()=>{preferHost=false}}
 }
