@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.10.0 — Camille AI (Claude-only)**
+**Current learning release: V17.10.1 — Camille AI automatic question advancement (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.10.1
+
+- Topic Questions advances after Claude accepts a reply in either question direction, including typed and manually submitted microphone replies. Hands-free still resumes listening after the next French prompt when supported.
+- Audio-off and failed feedback playback no longer block the next question. Corrections, coaching and uncertain answers pause for review. Disable **Next question after a correct reply** in conversation options to review before continuing. Pronunciation practice still pauses for recording comparison.
+- See [validation](docs/validation/VALIDATION_V17_10_1.md). No changes to question IDs, lesson data or progress keys.
 
 ## What's new in V17.10
 

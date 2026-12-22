@@ -134,6 +134,38 @@ try {
           assert.match(await page.locator('.camille-bank-setup').innerText(),/10 question forms/);
           await page.locator('#vp-bank-direction').selectOption('ask');
           await inspect('camille-topic-questions',[390,1440].includes(width));
+          // Stub the Claude host, never invoke a live model or microphone during browser CI.
+          await page.evaluate(()=>{
+            window.__camilleQuestionTestCount=0;
+            window.claude={use:async name=>name==='sample'?async()=>{
+              const n=++window.__camilleQuestionTestCount;
+              return {text:JSON.stringify(n===2
+                ?{reply:'Merci.',translation:'Thank you.',status:'correction',corrected:'Je viens du Canada.',explanation:'Use viens with je.'}
+                :{reply:'Très bien !',translation:'Very good!',status:'correct',corrected:'',explanation:'Accepted.'})};
+            }:null};
+          });
+          await page.locator('#vp-bank-direction').selectOption('answer');
+          await page.locator('.vp-setup .vp-preferences > summary').click();
+          assert.equal(await page.locator('#vp-auto-next').isChecked(),true);
+          await page.locator('#vp-handsfree').uncheck();
+          // The app re-renders settings after a preference change; reopen only if needed.
+          const prefs=page.locator('.vp-setup .vp-preferences');
+          if(!await prefs.evaluate(e=>e.open))await prefs.locator('summary').first().click();
+          await page.locator('#vp-auto-speak').uncheck();
+          await page.locator('[data-vp="start"]').click();
+          await page.locator('.camille-current-question').waitFor();
+          await page.locator('#vp-draft').fill('Je m’appelle Alex.');
+          await page.locator('[data-vp="send"]').click();
+          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('2/10'));
+          await page.locator('#vp-draft').fill('Je vas Canada.');
+          await page.locator('[data-vp="send"]').click();
+          await page.getByText('Suggested correction',{exact:true}).waitFor();
+          assert.match(await page.locator('.camille-question-meta').innerText(),/2\/10/);
+          await page.locator('#vp-draft').fill('Je viens du Canada.');
+          await page.locator('[data-vp="send"]').click();
+          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('3/10'));
+          await inspect('camille-auto-next',[390,1440].includes(width));
+          await page.locator('[data-vp="new"]').click();
           await page.locator('.camille-modebar [data-a="camille:pronunciation"]').click();
           await page.getByRole('heading',{name:'Pronunciation coaching'}).waitFor();
           await inspect('camille-pronunciation',[390,1440].includes(width));
