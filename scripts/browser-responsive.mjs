@@ -147,6 +147,9 @@ try {
           await page.locator('#vp-bank-direction').selectOption('answer');
           await page.locator('.vp-setup .vp-preferences > summary').click();
           assert.equal(await page.locator('#vp-auto-next').isChecked(),true);
+          assert.equal(await page.locator('#vp-recognition-locale').inputValue(),'fr-CA');
+          assert.deepEqual(await page.locator('#vp-recognition-locale option').evaluateAll(xs=>xs.map(x=>x.value)),['fr-CA','fr-FR']);
+          assert.deepEqual(await page.locator('#vp-mic-mode option').evaluateAll(xs=>xs.map(x=>x.value)),['auto','browser']);
           await page.locator('#vp-handsfree').uncheck();
           // The app re-renders settings after a preference change; reopen only if needed.
           const prefs=page.locator('.vp-setup .vp-preferences');
@@ -154,6 +157,11 @@ try {
           await page.locator('#vp-auto-speak').uncheck();
           await page.locator('[data-vp="start"]').click();
           await page.locator('.camille-current-question').waitFor();
+          await page.locator('#vp-draft').fill('Bonjour \u092e\u0948\u0902');
+          await page.locator('[data-vp="send"]').click();
+          await page.getByText('Speech was recognized in a non-French script.',{exact:false}).waitFor();
+          assert.match(await page.locator('.camille-question-meta').innerText(),/1\/10/);
+          assert.equal(await page.evaluate(()=>window.__camilleQuestionTestCount),0);
           await page.locator('#vp-draft').fill('Je m’appelle Alex.');
           await page.locator('[data-vp="send"]').click();
           await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('2/10'));

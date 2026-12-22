@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parlons V17.10.1: Camille AI &amp; Topic Questions</title>
+<title>Parlons V17.10.2: Camille AI &amp; Topic Questions</title>
 <meta name="claude:search" content="A French learning app from complete beginner (A0) to B1 with 78 lessons, a searchable A0 to B1 vocabulary section, a daily spaced-repetition review, listening dialogues, dictation, daily goals and weekly progress checks: flashcards with audio, listening practice, short quizzes, sentence-building and grammar drills, speaking practice with AI correction, and a conversation tutor that role-plays everyday situations like ordering at a café. Similar to Duolingo or a phrasebook with a personal tutor.">
 
 
@@ -1316,7 +1316,7 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 
 </head>
 <body>
-<header class="shell-top"><a class="skip" href="#app">Skip to learning</a><button data-a="tab:today" class="brand">Parlons <small>17.10.1</small></button><span class="shell-locale">Canadian French · English guidance</span><button id="dictionary-toggle" aria-pressed="false" aria-label="Toggle dictionary lookup mode">Dictionary</button><button id="shell-settings-toggle" aria-controls="shell-settings" aria-expanded="false">Settings</button><button id="shell-coach" aria-controls="coach" aria-expanded="false">Ask Camille</button></header><div class="shell-grid"><aside id="desktop-nav" aria-label="Desktop navigation"></aside><main id="app" tabindex="-1"></main><aside id="coach" aria-label="Learning assistant" hidden></aside></div><aside id="shell-settings" aria-label="Application settings" hidden><div class="shell-panel-title"><h2>Settings</h2><button id="settings-close" aria-label="Close settings">×</button></div><div id="shell-settings-content"></div><button id="shell-theme" aria-label="Toggle color theme">Toggle light / dark theme</button><p class="mut">Canadian French is preferred; available voices depend on your device.</p><button data-a="tab:prog">Progress &amp; backup</button></aside><nav id="mobile-more" aria-label="Category navigation" hidden></nav>
+<header class="shell-top"><a class="skip" href="#app">Skip to learning</a><button data-a="tab:today" class="brand">Parlons <small>17.10.2</small></button><span class="shell-locale">Canadian French · English guidance</span><button id="dictionary-toggle" aria-pressed="false" aria-label="Toggle dictionary lookup mode">Dictionary</button><button id="shell-settings-toggle" aria-controls="shell-settings" aria-expanded="false">Settings</button><button id="shell-coach" aria-controls="coach" aria-expanded="false">Ask Camille</button></header><div class="shell-grid"><aside id="desktop-nav" aria-label="Desktop navigation"></aside><main id="app" tabindex="-1"></main><aside id="coach" aria-label="Learning assistant" hidden></aside></div><aside id="shell-settings" aria-label="Application settings" hidden><div class="shell-panel-title"><h2>Settings</h2><button id="settings-close" aria-label="Close settings">×</button></div><div id="shell-settings-content"></div><button id="shell-theme" aria-label="Toggle color theme">Toggle light / dark theme</button><p class="mut">Canadian French is preferred; available voices depend on your device.</p><button data-a="tab:prog">Progress &amp; backup</button></aside><nav id="mobile-more" aria-label="Category navigation" hidden></nav>
 <div id="toast" role="status"></div>
 <nav id="mobile-nav" aria-label="Mobile navigation"><button data-a="tab:today"><span class="nav-symbol" aria-hidden="true">⌂</span>Today</button><button data-category="learn" aria-controls="mobile-more" aria-expanded="false"><span class="nav-symbol" aria-hidden="true">▤</span>Learn</button><button data-category="practice" aria-controls="mobile-more" aria-expanded="false"><span class="nav-symbol" aria-hidden="true">◎</span>Practice</button><button data-a="tab:chat"><span class="nav-symbol" aria-hidden="true">◉</span>Camille</button><button data-a="tab:prog"><span class="nav-symbol" aria-hidden="true">▥</span>Progress</button></nav>
 <script type="application/json" id="bundle-content">
@@ -6139,6 +6139,14 @@ function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,act,ai,i
  return {view:markup,stats,busy:()=>aiBusy,setLevel:l=>{pathLv=l;pathScope='cumulative';focus='all';tenseFilter=['A0','A1'].includes(l)?'present':'all';person='all';scope='selected';selectedReview=false;resetQuestion()},leave:cleanupAudio,openVerbs:()=>{cat='verbs';view='compare';selectedReview=false;hidden=false;revealed.clear();resetQuestion()}};
 }
 
+// French input uses Latin script. This is a script guard, not language identification
+// or pronunciation scoring; Latin-script French, English help and names are allowed.
+function hasUnexpectedSpeechScript(text){
+ return /[\p{Script=Bengali}\p{Script=Devanagari}]/u.test(String(text??''))||[...String(text??'').normalize('NFC')].some(c=>/\p{L}/u.test(c)&&!/\p{Script=Latin}/u.test(c));
+}
+function frenchRecognitionLocale(locale){return locale==='fr-FR'?'fr-FR':'fr-CA'}
+const FRENCH_SCRIPT_NOTICE='Speech was recognized in a non-French script. No answer was submitted or scored. Retry in French, choose another French recognition option, or type your reply.';
+
 // Separate partner microphone lifecycle. No recording or network upload until user starts.
 function createPartnerVoice(env=globalThis){
  const Recognition=env.SpeechRecognition||env.webkitSpeechRecognition;
@@ -6150,7 +6158,7 @@ function createPartnerVoice(env=globalThis){
   try{j.rec?.abort()}catch{}try{if(j.media?.state==='recording')j.media.stop()}catch{}release(j)
  }
  function stop(){const j=current;if(!j)return;if(!j.rec){abort();j.fail('Microphone stopped before it was ready.');return}try{j.rec.stop();if(current===j&&!j.ending){clearTimeout(j.watchdog);j.watchdog=setTimeout(()=>{try{j.rec.abort()}catch{}j.finish()},1800)}}catch{j.finish()}}
- async function start({silence=2200,record=true,result,fail,state=()=>{}}){
+ async function start({silence=2200,record=true,locale='fr-CA',result,fail,state=()=>{}}){
   abort();if(!Recognition){fail('Automatic speech recognition is unavailable here. Use manual Speak or type your reply.');return}
   const j={stream:null,rec:null,media:null,chunks:[],text:'',seen:false,ending:false,timer:null,limit:null,watchdog:null,fail};current=j;
   state('Preparing microphone…');
@@ -6173,16 +6181,16 @@ function createPartnerVoice(env=globalThis){
    release(j);if(current!==j)return;current=null;
    if(j.error){fail(j.error);return}
    if(!j.text.trim()){fail('No speech detected. Resume when you are ready, or type your reply.');return}
-   result({text:j.text.trim(),blob})
+   result({text:j.text.trim(),blob,source:'browser',locale:frenchRecognitionLocale(locale)})
   };j.finish=finish;
   const schedule=ms=>{clearTimeout(j.timer);j.timer=setTimeout(()=>{if(current===j)stop()},ms)};
   try{
-   const rec=j.rec=new Recognition();rec.lang='fr-CA';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
-   rec.onstart=()=>{if(current!==j||j.ending)return;try{j.media?.start()}catch{j.media=null;release(j)}state('Listening…');schedule(14000);j.limit=setTimeout(()=>{if(current===j)stop()},27000)};
+   const rec=j.rec=new Recognition();rec.lang=frenchRecognitionLocale(locale);rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+   rec.onstart=()=>{if(current!==j||j.ending)return;try{j.media?.start()}catch{j.media=null;release(j)}state('Listening · French '+(rec.lang==='fr-FR'?'(France)':'(Canada)')+'…');schedule(14000);j.limit=setTimeout(()=>{if(current===j)stop()},27000)};
    rec.onspeechstart=()=>{if(current!==j)return;j.seen=true;schedule(Math.max(5000,silence))};
    rec.onspeechend=()=>{if(current===j&&j.seen)schedule(silence)};
    rec.onresult=e=>{if(current!==j||j.ending)return;j.text=Array.from(e.results,r=>r[0]?.transcript||'').join(' ').trim();if(j.text)j.seen=true;schedule(silence)};
-   rec.onerror=e=>{if(current!==j)return;if(e.error!=='aborted')j.error=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone or speech recognition permission was blocked. Use manual Speak or type.':e.error==='no-speech'?'No speech detected. Resume or type.':'Speech recognition could not continue ('+e.error+'). Resume or type.';finish()};
+   rec.onerror=e=>{if(current!==j)return;if(e.error!=='aborted')j.error=e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone or speech recognition permission was blocked. Use manual Speak or type.':e.error==='no-speech'?'No speech detected. Resume or type.':e.error==='language-not-supported'?'French recognition language is not supported here. Choose the other French locale or type your reply.':'Speech recognition could not continue ('+e.error+'). Resume or type.';finish()};
    rec.onend=finish;
    // Permission or recognition startup can stall. Never restart silently forever.
    schedule(15000);rec.start()
@@ -6251,11 +6259,12 @@ function createCompatiblePartnerVoice(primary,host){
  function abort(){primary.abort();host.abort();backend=null}
  function start(opts){
   abort();const beginHost=()=>{backend=host;preferHost=true;host.start(opts)};
-  if((preferHost||!primary.supported())&&host.supported()){beginHost();return}
+  if(opts.browserOnly&&!primary.supported()){opts.fail('Browser French recognition is unavailable. Choose automatic microphone or type your reply.');return}
+  if(!opts.browserOnly&&(preferHost||!primary.supported())&&host.supported()){beginHost();return}
   backend=primary;
-  primary.start({...opts,fail:msg=>{if(backend!==primary)return;if(host.supported()&&/permission|unavailable|could not start|service-not-allowed|blocked/i.test(msg)){opts.state?.('Browser microphone blocked · trying Claude host mic');beginHost()}else opts.fail(msg)}});
+  primary.start({...opts,fail:msg=>{if(backend!==primary)return;if(!opts.browserOnly&&host.supported()&&/permission|unavailable|could not start|service-not-allowed|blocked/i.test(msg)){opts.state?.('Browser microphone blocked · trying Claude host mic');beginHost()}else opts.fail(msg)}});
  }
- return {start,stop:()=>backend?.stop(),abort,supported:()=>primary.supported()||host.supported(),active:()=>!!backend?.active(),backend:()=>backend===host?'host':'browser',preferBrowser:()=>{preferHost=false}}
+ return {start,stop:()=>backend?.stop(),abort,supported:({browserOnly=false}={})=>primary.supported()||(!browserOnly&&host.supported()),active:()=>!!backend?.active(),backend:()=>backend===host?'host':'browser',preferBrowser:()=>{preferHost=false}}
 }
 
 // Speaking-first, Claude-only, transcript-based conversation partner.
@@ -6308,9 +6317,10 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
  const selectedTitle=()=>bankMode()?(workspaceMode==='pronunciation'?'Pronunciation coaching':'Topic questions')+' · '+bankTopic:selected()[1];
 
  let scenario='free',custom='',level='A0',style='gentle',autoSpeak=true,autoSend=false,showEnglish=true,showHints=false,active=false,opening=null,turns=[],draft='',source='typed',busy=false,connecting=false,error='',generation=0,audioGeneration=0,retry=null,retryResult='',ownsMic=false;
- let micNotice='',handsFree=!!voice,loop=false,recordVoice=true,silence=3500,phase='Ready',latest=null,reference='',assessment=null,assessmentBusy=false,assessmentError='',endpoint='',accessToken='',assessmentOn=false,assessmentController=null,voiceEpoch=0,audioTimer=null;
+ let micNotice='',recognitionLocale='fr-CA',micMode='auto',handsFree=!!voice,loop=false,recordVoice=true,silence=3500,phase='Ready',latest=null,reference='',assessment=null,assessmentBusy=false,assessmentError='',endpoint='',accessToken='',assessmentOn=false,assessmentController=null,voiceEpoch=0,audioTimer=null;
  const selected=()=>PARTNER_SCENARIOS.find(x=>x[0]===scenario)||PARTNER_SCENARIOS[0];
  const valid=()=>isActive();
+ const voiceAvailable=()=>!!voice?.supported({browserOnly:micMode==='browser'});
  function refresh(){if(valid()){render();const log=document.querySelector?.(".vp-history");if(log)log.scrollTop=log.scrollHeight}}
  const play=(t,slow=false,label)=>t?`<button type="button" class="audio-icon ${slow?'audio-slow':'audio-play'}" data-vp="${slow?'slow':'play'}" data-vp-text="${esc(t)}" aria-label="${esc(label||(slow?'Slow audio: ':'Listen: ')+t)}" title="${esc(label||(slow?'Slow audio: ':'Listen: ')+t)}"></button>`:'';
  const field=(id,label,opts,val)=>`<label class="vp-field"><span>${esc(label)}</span><select id="${id}">${opts.map(([k,t])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -6321,18 +6331,33 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
   loop=false;voiceEpoch++;voice?.abort();if(ownsMic){ownsMic=false;cancelMic()}haltAudio();phase=message;
  }
  function keepRecording(blob,text){if(!blob?.size)return;clearRecording();latest={blob,url:URL.createObjectURL(blob),text};reference=retry?.corrected||(bankMode()&&direction()==='repeat'?bankItem()?.fr:text)||text}
+ function receiveSpeech({text,blob=null,source:micSource,locale=recognitionLocale},sendAutomatically){
+  text=String(text??'').trim();
+  clearRecording();
+  const host=micSource==='host';
+  micNotice=host?'Claude host microphone · French requested, transcript only.':
+   'Browser recognition · French '+(locale==='fr-FR'?'(France)':'(Canada)')+' requested.'+(!blob&&recordVoice?' Recording unavailable; transcript only.':'');
+  if(hasUnexpectedSpeechScript(text)){
+   // Keep the actual clip, if available, but do not display/save or submit the unrelated transcript.
+   keepRecording(blob,'');draft='';source='typed';loop=false;voice?.preferBrowser?.();phase='Paused · wrong recognition script';
+   error=FRENCH_SCRIPT_NOTICE+(host?' Claude host dictation may use its own language settings; try browser-only French recognition if available.':' Try French (France) if Canadian French recognition is not working.');
+   refresh();return;
+  }
+  keepRecording(blob,text);draft=text.slice(0,1800);source='voice';phase='Ready';error='';refresh();if(sendAutomatically&&draft)run();
+ }
+ function recognitionSettings(){return field('vp-recognition-locale','Recognition language',[['fr-CA','French (Canada)'],['fr-FR','French (France)']],recognitionLocale)+field('vp-mic-mode','Microphone source',[['auto','Automatic · browser first, Claude fallback'],['browser','Browser French only']],micMode)+'<p class="mut vp-note">Browser recognition requests the selected French locale. Claude host dictation requests French but may use host language settings. Non-Latin transcripts are paused, never automatically graded.</p>';}
  function startVoice(){
-  if(!active||busy||connecting||!valid()||!voice?.supported())return;
+  if(!active||busy||connecting||!valid()||!voiceAvailable())return;
   haltAudio();const epoch=++voiceEpoch;phase='Preparing microphone…';refresh();
-  voice.start({silence,record:recordVoice,
+  voice.start({silence,record:recordVoice,locale:recognitionLocale,browserOnly:micMode==='browser',
    state:t=>{if(epoch===voiceEpoch&&valid()){phase=t;refresh()}},
-   result:({text,blob,source:micSource})=>{if(epoch!==voiceEpoch||!valid())return;clearRecording();micNotice=micSource==="host"?"Claude host microphone: transcript only; raw recording unavailable.":!blob&&recordVoice?"Recording unavailable for this reply; transcript only.":"";keepRecording(blob,text);draft=text.slice(0,1800);source='voice';phase='Ready';refresh();if((loop||autoSend)&&draft)run()},
+   result:r=>{if(epoch!==voiceEpoch||!valid())return;receiveSpeech(r,loop||autoSend)},
    fail:msg=>{if(epoch!==voiceEpoch||!valid())return;loop=false;phase='Paused';error=msg;refresh()}
   });
  }
  function resumeLoop(){
   if(!active||busy||connecting||!valid())return;
-  if(!voice?.supported()){error='Automatic speech recognition is unavailable in this host. Use manual Speak or type.';loop=false;phase='Paused';refresh();return}
+  if(!voiceAvailable()){error=micMode==='browser'?'Browser French recognition is unavailable. Choose automatic microphone or type your reply.':'Automatic speech recognition is unavailable in this host. Use manual Speak or type.';loop=false;phase='Paused';refresh();return}
   if(draft.trim()){error='Send or clear the current draft before resuming.';refresh();return}
   handsFree=true;loop=true;error='';startVoice()
  }
@@ -6387,7 +6412,7 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
  function nextBank({automatic=false,skip=false,silent=false}={}){
   if(!bankMode()||!active||busy||!bankItem())return;
   if(!skip&&!turns.length)return;
-  const nextLoop=automatic&&!silent&&loop&&handsFree&&autoSpeak&&!!voice?.supported();
+  const nextLoop=automatic&&!silent&&loop&&handsFree&&autoSpeak&&voiceAvailable();
   pauseLoop();generation++;clearRecording();retry=null;retryResult='';error='';draft='';source='typed';
   bankPrevious=turns.at(-1)||null;bankIndex++;bankRevealed=false;saveBankCursor();
   if(silent)error=bankItem()?'French audio could not play. The next question is ready; use manual playback or type your reply.':'French audio could not play, but your final accepted reply was saved.';
@@ -6399,6 +6424,7 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
   if(busy||connecting||!valid())return;
   if(micIsOn()||voice?.active()){toast('Stop speaking and review the transcript first.');return}
   if(!isOpening&&!draft.trim()){toast('Speak or type a response first.');return}
+  if(!isOpening&&hasUnexpectedSpeechScript(draft)){loop=false;phase='Paused · wrong recognition script';error=FRENCH_SCRIPT_NOTICE;refresh();return}
   if(!isOpening&&retry){checkRetry();return}
   const text=draft.trim().slice(0,1800),kind=source,epoch=++generation,wasLoop=loop;
   busy=true;phase='Thinking…';error='';haltAudio();refresh();
@@ -6409,7 +6435,7 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
    if(bankMode()&&!item)throw Error('Select a question batch first.');
    const parsed=item&&isOpening?bankOpening():parsePartnerReply(await ask(item?aiQuestionPrompt({item,level,direction:direction(),text,source:kind,style}):partnerPrompt({level,scenario,custom,style,history:history(),input:text,source:kind,opening:isOpening,weakAreas:getWeak(level).slice(0,5),lessonContext:guidedContext})),isOpening);
    if(epoch!==generation||!valid())return;
-   if(isOpening){opening=parsed;active=true;turns=[];if(handsFree&&voice?.supported()&&autoSpeak)loop=true;}
+   if(isOpening){opening=parsed;active=true;turns=[];if(handsFree&&voiceAvailable()&&autoSpeak)loop=true;}
    else {const t={text,source:kind,...parsed};turns.push(t);saveCorrection(t);if(item){
     bankTranscript.push({question:item,direction:direction(),...t});
     if(!bankProgress.record(level,direction(),item,parsed.status,kind,direction()==='ask'&&(bankRevealed||turns.length>1)))toast('Question progress could not be saved in this browser.');
@@ -6434,16 +6460,18 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
  function listen(){
   if(!active||busy||connecting)return;
   if(voice?.active()){voice.stop();return}
-  if(voice?.supported()){loop=false;startVoice();return}
+  if(voiceAvailable()){loop=false;startVoice();return}
+  if(micMode==='browser'){error='Browser French recognition is unavailable. Choose automatic microphone or type your reply.';refresh();return}
   listenHost()
  }
  function listenHost(){
   if(!active||busy||connecting)return;
+  if(micMode==='browser'){error='Browser French only is selected. Choose automatic microphone to use Claude host dictation.';refresh();return}
   if(voice?.active())pauseLoop();
   loop=false;
   if(micIsOn()){mic(()=>{});return}
   haltAudio();const epoch=generation;ownsMic=true;
-  try{mic(t=>{ownsMic=false;if(!valid()||epoch!==generation)return;clearRecording();micNotice='Host mic: transcript only; raw recording unavailable.';draft=String(t).trim().slice(0,1800);source='voice';refresh();if(autoSend&&draft)run()})}catch{ownsMic=false;toast('Speech input is unavailable. Type your response instead.')}
+  try{mic((t,meta)=>{ownsMic=false;if(!valid()||epoch!==generation)return;receiveSpeech({text:t,source:meta?.source||'host',locale:meta?.locale||recognitionLocale},autoSend)},{locale:recognitionLocale,allowWrongScript:true})}catch{ownsMic=false;toast('Speech input is unavailable. Type your response instead.')}
  }
  function checkRetry(){
   loop=false;phase='Paused';
@@ -6476,19 +6504,19 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
   return `<section class="vp-lab"><header class="vp-head"><div><h2>${workspaceMode==='questions'?'Topic questions':workspaceMode==='pronunciation'?'Pronunciation coaching':'Speak with Camille'}</h2><p class="mut">${bankMode()?'Structured practice · Canadian French':'Natural conversation · Canadian French'}</p></div></header>
   ${error?`<div class="card vp-error" role="alert">${esc(error)}</div>`:''}
   ${micNotice?'<p class="card mut" role="status">'+esc(micNotice)+'</p>':''}
-  ${!active?`<section class="card vp-setup"><h2>${bankMode()?'Choose questions to practise':'Choose a conversation'}</h2>${bankMode()?bankSetup():''}<div class="vp-settings">${bankMode()?'':field('vp-scenario','Situation',PARTNER_SCENARIOS.map(x=>[x[0],x[1]]),scenario)}<div class="vp-field"><span>Study level</span><strong>${esc(level)}</strong></div>${field('vp-style','Corrections',[['gentle','Gentle · key mistakes'],['detailed','Detailed · up to 2 errors']],style)}</div>${bankMode()?'':`<label class="vp-field"><span>Optional topic or role</span><input id="vp-custom" value="${esc(custom)}" maxlength="250" placeholder="e.g. ask a colleague about a project"></label>`}<details class="vp-preferences" data-ui-section="partner-setup"><summary>Voice, translation &amp; recording options</summary><div class="vp-options">${workspaceMode==='questions'?tick('vp-auto-next','Next question after a correct reply',bankAutoNext):''}${tick('vp-handsfree','Hands-free conversation',handsFree)}${tick('vp-record','Record my replies for local playback',recordVoice)}${tick('vp-auto-speak','Speak replies and corrections',autoSpeak)}${tick('vp-auto-send','Send speech transcript automatically',autoSend)}${tick('vp-english','Show English',showEnglish)}</div>${field('vp-silence','Pause before sending',[['1500','1.5 seconds'],['2200','2.2 seconds'],['3500','3.5 seconds · beginner'],['5000','5 seconds · extra time']],String(silence))}${settingsPanel()}</details><div class="row vp-start"><button class="pri" data-vp="start" ${busy||connecting?'disabled':''}>${busy?'Opening…':bankMode()?'Start / resume practice':'Start conversation'}</button>${bankMode()?`<button data-vp="bank-restart" ${busy||connecting?'disabled':''}>Restart selected batch</button>`:''}${bankFinished?'<p role="status">Batch finished. Choose another topic or restart.</p>':''}${bankTranscript.length?'<button data-vp="export">Save session transcript</button>':''}${!connected()?`<button data-vp="connect" ${busy||connecting?'disabled':''}>${connecting?'Connecting…':'Connect Claude AI'}</button>`:''}</div><button data-vp="mic-check">Microphone check</button><p class="mut vp-note">Claude generates the conversation from your responses. Hands-free sends recognized speech automatically after a pause. You can stop, edit or use manual mode. The latest recording stays in this session unless you explicitly request external assessment. Your submitted text is sent to Claude; AI corrections may be saved locally in Weak Areas. No extra AI key is needed inside a compatible Claude Artifact.</p></section>`:`
+  ${!active?`<section class="card vp-setup"><h2>${bankMode()?'Choose questions to practise':'Choose a conversation'}</h2>${bankMode()?bankSetup():''}<div class="vp-settings">${bankMode()?'':field('vp-scenario','Situation',PARTNER_SCENARIOS.map(x=>[x[0],x[1]]),scenario)}<div class="vp-field"><span>Study level</span><strong>${esc(level)}</strong></div>${field('vp-style','Corrections',[['gentle','Gentle · key mistakes'],['detailed','Detailed · up to 2 errors']],style)}</div>${bankMode()?'':`<label class="vp-field"><span>Optional topic or role</span><input id="vp-custom" value="${esc(custom)}" maxlength="250" placeholder="e.g. ask a colleague about a project"></label>`}<details class="vp-preferences" data-ui-section="partner-setup"><summary>Voice, translation &amp; recording options</summary><div class="vp-options">${workspaceMode==='questions'?tick('vp-auto-next','Next question after a correct reply',bankAutoNext):''}${tick('vp-handsfree','Hands-free conversation',handsFree)}${tick('vp-record','Record my replies for local playback',recordVoice)}${tick('vp-auto-speak','Speak replies and corrections',autoSpeak)}${tick('vp-auto-send','Send speech transcript automatically',autoSend)}${tick('vp-english','Show English',showEnglish)}</div>${field('vp-silence','Pause before sending',[['1500','1.5 seconds'],['2200','2.2 seconds'],['3500','3.5 seconds · beginner'],['5000','5 seconds · extra time']],String(silence))}${recognitionSettings()}${settingsPanel()}</details><div class="row vp-start"><button class="pri" data-vp="start" ${busy||connecting?'disabled':''}>${busy?'Opening…':bankMode()?'Start / resume practice':'Start conversation'}</button>${bankMode()?`<button data-vp="bank-restart" ${busy||connecting?'disabled':''}>Restart selected batch</button>`:''}${bankFinished?'<p role="status">Batch finished. Choose another topic or restart.</p>':''}${bankTranscript.length?'<button data-vp="export">Save session transcript</button>':''}${!connected()?`<button data-vp="connect" ${busy||connecting?'disabled':''}>${connecting?'Connecting…':'Connect Claude AI'}</button>`:''}</div><button data-vp="mic-check">Microphone check</button><p class="mut vp-note">Claude generates the conversation from your responses. Hands-free sends recognized speech automatically after a pause. You can stop, edit or use manual mode. The latest recording stays in this session unless you explicitly request external assessment. Your submitted text is sent to Claude; AI corrections may be saved locally in Weak Areas. No extra AI key is needed inside a compatible Claude Artifact.</p></section>`:`
   <div class="vp-toolbar card"><div><strong>${esc(selectedTitle())}</strong> · ${esc(level)} <span class="mut">· ${total} turns · ${corrections} corrections</span></div><div class="row"><button data-vp="new">End / new conversation</button><button data-vp="stop-audio">Stop audio</button></div><details data-ui-section="partner-tools"><summary>Transcript &amp; microphone tools</summary><div class="row"><button data-vp="export">Save transcript</button><button data-vp="mic-check">Microphone check</button></div></details></div>
-  ${bankMode()?bankPanel():''}<div class="vp-live card"><div class="vp-live-state" role="status"><span class="vp-dot ${speaking?'vp-listening':''}"></span><strong>${esc(phase)}</strong><small>${loop?'Hands-free on':'Hands-free paused / manual'}</small></div><div class="row"><button class="pri" data-vp="${loop||speaking?'pause':'resume'}" ${busy&&!loop?'disabled':''}>${loop||speaking?'Pause microphone':'Resume hands-free'}</button><button data-vp="repeat">Repeat last question</button></div></div><details class="vp-preferences" data-ui-section="partner-live"><summary>Conversation options</summary><div class="vp-options">${workspaceMode==='questions'?tick('vp-auto-next','Next question after a correct reply',bankAutoNext):''}${tick('vp-auto-speak','Auto speak',autoSpeak)}${tick('vp-auto-send','Auto send manual voice',autoSend)}${tick('vp-record','Record replies',recordVoice)}${tick('vp-english','English',showEnglish)}${tick('vp-hints','Show reply ideas',showHints)}</div></details>
+  ${bankMode()?bankPanel():''}<div class="vp-live card"><div class="vp-live-state" role="status"><span class="vp-dot ${speaking?'vp-listening':''}"></span><strong>${esc(phase)}</strong><small>${loop?'Hands-free on':'Hands-free paused / manual'}</small></div><div class="row"><button class="pri" data-vp="${loop||speaking?'pause':'resume'}" ${busy&&!loop?'disabled':''}>${loop||speaking?'Pause microphone':'Resume hands-free'}</button><button data-vp="repeat">Repeat last question</button></div></div><details class="vp-preferences" data-ui-section="partner-live"><summary>Conversation options</summary><div class="vp-options">${workspaceMode==='questions'?tick('vp-auto-next','Next question after a correct reply',bankAutoNext):''}${tick('vp-auto-speak','Auto speak',autoSpeak)}${tick('vp-auto-send','Auto send manual voice',autoSend)}${tick('vp-record','Record replies',recordVoice)}${tick('vp-english','English',showEnglish)}${tick('vp-hints','Show reply ideas',showHints)}</div>${recognitionSettings()}</details>
   <div class="vp-workspace"><div class="vp-history" role="log" aria-label="Conversation history" aria-live="polite">${bankMode()?'':assistantCard(opening,-1)}${turns.map((t,i)=>`<article class="vp-turn vp-learner"><div class="vp-speaker">You · ${t.source==='voice'?'recognized speech':'typed'}</div><div class="vp-fr"><span>${esc(t.text)}</span></div></article>${assistantCard(t,i)}`).join('')}${busy?'<p class="vp-thinking" role="status">Camille is thinking…</p>':''}</div>
   <div class="vp-compose card">${retry?`<div class="vp-correction"><strong>Repeat the corrected sentence</strong><div class="vp-fr" lang="fr-CA"><span>${esc(retry.corrected)}</span>${play(retry.corrected)}${play(retry.corrected,true)}</div><button data-vp="continue">Continue conversation instead</button></div>`:''}${retryResult?`<p class="vp-note" role="status">${esc(retryResult)}</p>`:''}
   ${showHints&&!retry&&last?.suggestions?.length?`<details open class="vp-hints"><summary>Possible replies</summary>${last.suggestions.map(s=>`<div><span lang="fr-CA">${esc(s.fr)}</span> ${play(s.fr)}${showEnglish?`<small>${esc(s.en)}</small>`:''}</div>`).join('')}</details>`:''}
-  <label for="vp-draft"><strong>${retry?'Your retry':bankMode()&&direction()==='ask'?'Your French question':'Your reply'}${source==='voice'?' · recognized transcript':''}</strong></label><textarea id="vp-draft" rows="3" maxlength="1800" placeholder="Speak or type in French…" ${busy?'disabled':''}>${esc(draft)}</textarea><div class="vp-input-actions"><button type="button" class="pri vp-mic audio-mic" data-a="micpartner" data-vp-independent="${voice?.active()?'yes':'no'}" ${busy?'disabled':''} aria-label="${speaking?'Stop microphone':'Speak'}">${speaking?'Stop':'Speak'}</button><button data-vp="host-mic" ${busy?'disabled':''}>Host mic</button><button class="pri" data-vp="send" ${busy?'disabled':''}>${busy?'Sending…':retry?'Check retry':'Send reply'}</button><button data-vp="clear" ${busy?'disabled':''}>Clear</button></div>
+  <label for="vp-draft"><strong>${retry?'Your retry':bankMode()&&direction()==='ask'?'Your French question':'Your reply'}${source==='voice'?' · recognized transcript':''}</strong></label><textarea id="vp-draft" rows="3" maxlength="1800" lang="${esc(recognitionLocale)}" placeholder="Speak or type in French…" ${busy?'disabled':''}>${esc(draft)}</textarea><div class="vp-input-actions"><button type="button" class="pri vp-mic audio-mic" data-a="micpartner" data-vp-independent="${voice?.active()?'yes':'no'}" ${busy?'disabled':''} aria-label="${speaking?'Stop microphone':'Speak'}">${speaking?'Stop':'Speak'}</button><button data-vp="host-mic" ${busy||micMode==='browser'?'disabled':''}>Host mic</button><button class="pri" data-vp="send" ${busy?'disabled':''}>${busy?'Sending…':retry?'Check retry':'Send reply'}</button><button data-vp="clear" ${busy?'disabled':''}>Clear</button></div>
   <p class="mut vp-note">${loop?'Hands-free sends automatically after silence and resumes after Camille finishes. Pause to review or type.':autoSend?'Manual voice transcript sends automatically after you stop.':'Review or edit the recognized text before sending.'} AI grammar feedback uses the transcript. Host mic is a fallback without local recording. ${speaking?'Microphone is active.':''}</p>${field('vp-silence','Silence before sending',[['1500','1.5 seconds'],['2200','2.2 seconds'],['3500','3.5 seconds'],['5000','5 seconds']],String(silence))}${feedbackPanel()}${settingsPanel()}</div></div>`}</section>`;
  }
  function reset(){guidedContext=null;bankQueue=[];bankIndex=0;bankFinished=false;bankRevealed=false;bankTranscript=[];bankPrevious=null;micNotice='';pauseLoop();clearRecording();generation++;busy=false;connecting=false;error='';active=false;opening=null;turns=[];draft='';source='typed';retry=null;retryResult='';haltAudio();if(ownsMic){ownsMic=false;cancelMic()}refresh()}
  function leave(){pauseLoop();clearRecording();generation++;busy=false;connecting=false;haltAudio();if(ownsMic){ownsMic=false;cancelMic()}}
  function handleInput(e){if(e.target.id==='vp-draft'){draft=e.target.value;/* retain voice source when a learner edits the transcript */}else if(e.target.id==='vp-custom')custom=e.target.value;else if(e.target.id==='vp-reference')reference=e.target.value;else if(e.target.id==='vp-endpoint')endpoint=e.target.value;else if(e.target.id==='vp-token')accessToken=e.target.value}
- function handleChange(e){const id=e.target.id,v=e.target.value;if(id==='vp-bank-topic'&&AI_QUESTION_TOPICS.includes(v)){bankTopic=v;bankFinished=false;}else if(id==='vp-bank-style'&&AI_QUESTION_STYLES.some(x=>x[0]===v)){bankStyle=v;bankFinished=false;}else if(id==='vp-bank-direction'&&AI_QUESTION_DIRECTIONS.some(x=>x[0]===v)){bankDirection=v;bankFinished=false;}else if(id==='vp-scenario')scenario=v;else if(id==='vp-level'){if(onLevelChange){onLevelChange(v);return}level=v;}else if(id==='vp-style')style=v;else if(id==='vp-auto-speak'){autoSpeak=e.target.checked;if(!autoSpeak)pauseLoop()}else if(id==='vp-handsfree')handsFree=e.target.checked;else if(id==='vp-record'){recordVoice=e.target.checked;if(voice?.active())pauseLoop('Paused · recording setting changed')}else if(id==='vp-silence')silence=Number(v);else if(id==='vp-assessment'){assessmentOn=e.target.checked;if(!assessmentOn){assessmentController?.abort();assessmentController=null;assessmentBusy=false;assessment=null;assessmentError=''}}else if(id==='vp-auto-next')bankAutoNext=e.target.checked;else if(id==='vp-auto-send')autoSend=e.target.checked;else if(id==='vp-english')showEnglish=e.target.checked;else if(id==='vp-hints')showHints=e.target.checked;else return;refresh()}
+ function handleChange(e){const id=e.target.id,v=e.target.value;if(id==='vp-bank-topic'&&AI_QUESTION_TOPICS.includes(v)){bankTopic=v;bankFinished=false;}else if(id==='vp-bank-style'&&AI_QUESTION_STYLES.some(x=>x[0]===v)){bankStyle=v;bankFinished=false;}else if(id==='vp-bank-direction'&&AI_QUESTION_DIRECTIONS.some(x=>x[0]===v)){bankDirection=v;bankFinished=false;}else if(id==='vp-scenario')scenario=v;else if(id==='vp-level'){if(onLevelChange){onLevelChange(v);return}level=v;}else if(id==='vp-style')style=v;else if(id==='vp-auto-speak'){autoSpeak=e.target.checked;if(!autoSpeak)pauseLoop()}else if(id==='vp-handsfree')handsFree=e.target.checked;else if(id==='vp-record'){recordVoice=e.target.checked;if(voice?.active())pauseLoop('Paused · recording setting changed')}else if(id==='vp-silence')silence=Number(v);else if(id==='vp-assessment'){assessmentOn=e.target.checked;if(!assessmentOn){assessmentController?.abort();assessmentController=null;assessmentBusy=false;assessment=null;assessmentError=''}}else if(id==='vp-recognition-locale'||id==='vp-mic-mode'){pauseLoop('Paused · recognition setting changed');if(id==='vp-recognition-locale')recognitionLocale=frenchRecognitionLocale(v);else micMode=v==='browser'?'browser':'auto';voice?.preferBrowser?.();error='';micNotice=''}else if(id==='vp-auto-next')bankAutoNext=e.target.checked;else if(id==='vp-auto-send')autoSend=e.target.checked;else if(id==='vp-english')showEnglish=e.target.checked;else if(id==='vp-hints')showHints=e.target.checked;else return;refresh()}
  globalThis.addEventListener?.('pagehide',()=>{pauseLoop();clearRecording()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&valid()){pauseLoop('Paused · page hidden');refresh()}});
  document.addEventListener('play',e=>{if(e.target.id==='vp-recording'&&(loop||voice?.active())){loop=false;voiceEpoch++;voice?.abort();audioGeneration++;stopAudio();phase='Paused for playback';const status=document.querySelector('.vp-live-state strong');if(status)status.textContent=phase;}},true);
@@ -6511,8 +6539,8 @@ function installPartner({esc,say,stopAudio=()=>{},render,toast,weak,act,ask,conn
   if(a==='bank-reveal'&&bankMode()&&active&&!busy){bankRevealed=true;pauseLoop();refresh();return}
   if(a==='bank-next'||a==='bank-skip'){if(bankMode())nextBank({skip:a==='bank-skip'});return}
   if(a==='bank-retry'&&bankMode()&&active&&!busy){pauseLoop();retry=null;retryResult='';draft='';source='typed';refresh();return}
-  if(a==='bank-restart'&&bankMode()&&!busy&&!connecting){if(prepareBank(true)){loop=handsFree&&!!voice?.supported()&&autoSpeak;await run(true)}return}
-  if(a==='start'){if(bankMode()&&!prepareBank()){refresh();return}loop=handsFree&&!!voice?.supported()&&autoSpeak;await run(true);if(handsFree&&!voice?.supported()&&voice&&active){error='Hands-free recognition is unavailable in this host. Use Speak, Host mic, or type.';refresh()}return}
+  if(a==='bank-restart'&&bankMode()&&!busy&&!connecting){if(prepareBank(true)){loop=handsFree&&voiceAvailable()&&autoSpeak;await run(true)}return}
+  if(a==='start'){if(bankMode()&&!prepareBank()){refresh();return}loop=handsFree&&voiceAvailable()&&autoSpeak;await run(true);if(handsFree&&!voiceAvailable()&&voice&&active){error='Hands-free recognition is unavailable in this host. Use Speak, Host mic, or type.';refresh()}return}
   if(a==='send'){await run();return}
   if(a==='new'){reset();return}
   if(a==='clear'){draft='';source='typed';refresh();return}
@@ -12249,18 +12277,18 @@ const DLG=CONTENT.dialogues.map(dialogue=>({
 }));
 function playDlg(x,sl){if(!("speechSynthesis" in window))return toast("Audio isn’t available in this browser.");speechSynthesis.cancel();const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("fr"));x.l.forEach((l,k)=>{const u=new SpeechSynthesisUtterance(l.replace(/^[^:]+:\s*/,""));u.lang="fr-CA";const ca=v.filter(x=>x.lang.toLowerCase()==="fr-ca"),voices=ca.length?ca:v;if(voices.length)u.voice=voices[k%2&&voices[1]?1:0];u.pitch=k%2?1.3:.8;u.rate=sl?Math.min(.55,S.rate):S.rate;speechSynthesis.speak(u)})}
 /* AI and mic */
-let SM=null,D=null,micOn=false,buf="",cur=null,rec=null,partnerVoice=null,partnerHost=null,partner=null;
+let SM=null,D=null,micOn=false,buf="",cur=null,rec=null,curAllowWrongScript=false,curRecognitionLocale="fr-CA",curMicSource="browser",partnerVoice=null,partnerHost=null,partner=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 async function connectClaude(){try{SM=await window.claude.use("sample")}catch(e){}try{if(!D){D=await window.claude.use("dictation");if(D){D.onFinal(e=>{if(!partnerHost?.final(e.text))buf+=e.text});D.onState(e=>{if(partnerHost?.state(e.state))return;setMic(e.state!=="idle");if(e.state==="idle")fin()})}}}catch(e){}if(S.tab==="chat")render();return !!SM;}
 connectClaude();
 const errMsg=c=>c==="none"?"The AI tutor works when this page is opened inside Claude.":c==="not_granted"?"AI access was declined. Reload the page to allow it.":c==="rate_limited"?"The AI is busy or your Claude usage limit was reached. Your message is saved. Wait a minute and press Send again.":"The tutor couldn’t answer. Try again.";
 function setMic(on){micOn=on;document.querySelectorAll('[data-a^="mic"]').forEach(b=>{if(b.dataset.vpIndependent==="yes")return;b.setAttribute("aria-label",on?"Stop microphone":"Speak");b.title=on?"Stop microphone":"Speak";if(!b.classList.contains("audio-icon"))b.textContent=on?"Stop":"Speak";b.classList.toggle("rec",on)})}
-function fin(){setMic(false);const t=buf.trim(),cb=cur;buf="";cur=null;if(t&&cb)cb(t)}
-function mic(cb){
+function fin(){setMic(false);const t=buf.trim(),cb=cur,allow=curAllowWrongScript,meta={source:curMicSource,locale:curRecognitionLocale};buf="";cur=null;curAllowWrongScript=false;if(t&&cb){if(!allow&&hasUnexpectedSpeechScript(t)){toast(FRENCH_SCRIPT_NOTICE);return}cb(t,meta)}}
+function mic(cb,{locale="fr-CA",allowWrongScript=false}={}){
   if(micOn){D&&D.active()?D.stop():rec&&rec.stop();return}
-  cur=cb;buf="";
-  const sr=()=>{rec=new SR();rec.lang="fr-CA";rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;try{rec.start();setMic(true)}catch{buf="";cur=null;setMic(false);toast("Could not start microphone. Type your response instead.")}};
-  if(D)D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")});
+  cur=cb;buf="";curAllowWrongScript=allowWrongScript;curRecognitionLocale=frenchRecognitionLocale(locale);
+  const sr=()=>{curMicSource="browser";rec=new SR();rec.lang=curRecognitionLocale;rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;try{rec.start();setMic(true)}catch{buf="";cur=null;setMic(false);toast("Could not start microphone. Type your response instead.")}};
+  if(D){curMicSource="host";D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")})}
   else if(SR)sr();else toast("Speech input isn’t available here. Type your answer instead.");
 }
 

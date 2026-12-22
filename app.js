@@ -5,7 +5,7 @@ import {installBasics} from "./modules/basics.js";
 import {installReading} from "./modules/reading.js";
 import {installGuided} from "./modules/guided.js";
 import {installLevelPath,PATH_LEVELS,PATH_INFO} from "./modules/level-path.js";
-import {createPartnerVoice,createPartnerHostVoice,createCompatiblePartnerVoice,assessPartnerRecording} from "./modules/partner-voice.js";
+import {createPartnerVoice,createPartnerHostVoice,createCompatiblePartnerVoice,assessPartnerRecording,hasUnexpectedSpeechScript,frenchRecognitionLocale,FRENCH_SCRIPT_NOTICE} from "./modules/partner-voice.js";
 import {installPartner} from "./modules/partner.js";
 import {installFoundations} from "./modules/foundations.js";
 import {installDictionary} from "./modules/dictionary.js";
@@ -83,18 +83,18 @@ const DLG=CONTENT.dialogues.map(dialogue=>({
 }));
 function playDlg(x,sl){if(!("speechSynthesis" in window))return toast("Audio isn’t available in this browser.");speechSynthesis.cancel();const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWith("fr"));x.l.forEach((l,k)=>{const u=new SpeechSynthesisUtterance(l.replace(/^[^:]+:\s*/,""));u.lang="fr-CA";const ca=v.filter(x=>x.lang.toLowerCase()==="fr-ca"),voices=ca.length?ca:v;if(voices.length)u.voice=voices[k%2&&voices[1]?1:0];u.pitch=k%2?1.3:.8;u.rate=sl?Math.min(.55,S.rate):S.rate;speechSynthesis.speak(u)})}
 /* AI and mic */
-let SM=null,D=null,micOn=false,buf="",cur=null,rec=null,partnerVoice=null,partnerHost=null,partner=null;
+let SM=null,D=null,micOn=false,buf="",cur=null,rec=null,curAllowWrongScript=false,curRecognitionLocale="fr-CA",curMicSource="browser",partnerVoice=null,partnerHost=null,partner=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 async function connectClaude(){try{SM=await window.claude.use("sample")}catch(e){}try{if(!D){D=await window.claude.use("dictation");if(D){D.onFinal(e=>{if(!partnerHost?.final(e.text))buf+=e.text});D.onState(e=>{if(partnerHost?.state(e.state))return;setMic(e.state!=="idle");if(e.state==="idle")fin()})}}}catch(e){}if(S.tab==="chat")render();return !!SM;}
 connectClaude();
 const errMsg=c=>c==="none"?"The AI tutor works when this page is opened inside Claude.":c==="not_granted"?"AI access was declined. Reload the page to allow it.":c==="rate_limited"?"The AI is busy or your Claude usage limit was reached. Your message is saved. Wait a minute and press Send again.":"The tutor couldn’t answer. Try again.";
 function setMic(on){micOn=on;document.querySelectorAll('[data-a^="mic"]').forEach(b=>{if(b.dataset.vpIndependent==="yes")return;b.setAttribute("aria-label",on?"Stop microphone":"Speak");b.title=on?"Stop microphone":"Speak";if(!b.classList.contains("audio-icon"))b.textContent=on?"Stop":"Speak";b.classList.toggle("rec",on)})}
-function fin(){setMic(false);const t=buf.trim(),cb=cur;buf="";cur=null;if(t&&cb)cb(t)}
-function mic(cb){
+function fin(){setMic(false);const t=buf.trim(),cb=cur,allow=curAllowWrongScript,meta={source:curMicSource,locale:curRecognitionLocale};buf="";cur=null;curAllowWrongScript=false;if(t&&cb){if(!allow&&hasUnexpectedSpeechScript(t)){toast(FRENCH_SCRIPT_NOTICE);return}cb(t,meta)}}
+function mic(cb,{locale="fr-CA",allowWrongScript=false}={}){
   if(micOn){D&&D.active()?D.stop():rec&&rec.stop();return}
-  cur=cb;buf="";
-  const sr=()=>{rec=new SR();rec.lang="fr-CA";rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;try{rec.start();setMic(true)}catch{buf="";cur=null;setMic(false);toast("Could not start microphone. Type your response instead.")}};
-  if(D)D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")});
+  cur=cb;buf="";curAllowWrongScript=allowWrongScript;curRecognitionLocale=frenchRecognitionLocale(locale);
+  const sr=()=>{curMicSource="browser";rec=new SR();rec.lang=curRecognitionLocale;rec.onresult=e=>buf=e.results[0][0].transcript;rec.onerror=e=>toast(e.error==="not-allowed"?"Microphone is blocked. Type your answer instead.":"Couldn’t hear you. Try again or type.");rec.onend=fin;try{rec.start();setMic(true)}catch{buf="";cur=null;setMic(false);toast("Could not start microphone. Type your response instead.")}};
+  if(D){curMicSource="host";D.start({language:"fr"}).catch(e=>{if(e.code==="unavailable"&&SR)sr();else if(e.code!=="stopped")toast("Microphone unavailable. Type your answer instead.")})}
   else if(SR)sr();else toast("Speech input isn’t available here. Type your answer instead.");
 }
 

@@ -37,7 +37,7 @@ flowchart TD
 | Level selection, readiness, six-skill evidence and level progress | `modules/level-path.js` | `test-level-path.mjs`, `test-shell.mjs` |
 | Adaptive review and weak records | `modules/adaptive.js`, `modules/weak.js` | Level-path and shell checks |
 | Dynamic speaking partner, turn history, correction prompts | `modules/partner.js` | `test-partner.mjs`, `test-handsfree.mjs` |
-| Browser and host dictation, acoustic client | `modules/partner-voice.js` | `test-handsfree.mjs`, `test-pronunciation-client.mjs` |
+| Browser and host dictation, French locale selection and script safeguard, acoustic client | `modules/partner-voice.js`, `modules/partner.js`, `app.js` | `test-french-recognition.mjs`, `test-handsfree.mjs`, `test-pronunciation-client.mjs` |
 | Learning studio and source workbook | `studio.js`, `saison-practice.html` (source rows + supplemental keyed solutions), `modules/workbook.js`, `data/a1plus_exercises.json` | `test-workbook.mjs`, shell checks, responsive smoke and manual playback |
 | Offline/PWA | `sw.js`, `manifest.webmanifest`, `icons/` | Cache path validation; manual offline reload |
 | Existing Cloudflare REST AI Worker | `backend/` | JS parse only; independent legacy deployment |

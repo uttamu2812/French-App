@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.10.1 — Camille AI automatic question advancement (Claude-only)**
+**Current learning release: V17.10.2 — French recognition safeguards (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.10.2
+
+- In Camille's **Voice, translation & recording options** / **Conversation options**, select French (Canada), the default, or French (France) for browser recognition. Choose **Browser French only** to prevent Claude host dictation fallback; automatic mode still supports the host when browser recognition is blocked.
+- Unexpected non-Latin transcripts (including Bengali and Devanagari) pause conversation without sending an answer to Claude or affecting question progress. Retry, change recognizer, or type in French. An original clip remains available when browser recording succeeded; host dictation is transcript-only.
+- Shared voice exercises reject unexpected scripts before submitting them to practice callbacks. Recognition language tags are requests, not guarantees; Latin-script misrecognition is still possible, and the app does not translate or invent speech. See [validation](docs/validation/VALIDATION_V17_10_2.md).
 
 ## What's new in V17.10.1
 

@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {hasUnexpectedSpeechScript,frenchRecognitionLocale,createPartnerVoice,createCompatiblePartnerVoice} from '../modules/partner-voice.js';
+import {installPartner} from '../modules/partner.js';
+const bengali='\u0986\u09ae\u09bf',hindi='\u092e\u0948\u0902';
+for(const s of [bengali,hindi,'Bonjour '+hindi,'\u09e7','\u0434\u0430','\u4f60\u597d'])assert.equal(hasUnexpectedSpeechScript(s),true,s);
+for(const s of ['Bonjour, j’habite à Montréal.','J’ai mal au cœur.','Cafe\u0301','Can you help me?','38 ans !','À bientôt 👋'])assert.equal(hasUnexpectedSpeechScript(s),false,s);
+assert.equal(frenchRecognitionLocale('hi-IN'),'fr-CA');
+assert.equal(frenchRecognitionLocale('fr-FR'),'fr-FR');
+let instance,received;
+class SR{constructor(){instance=this}start(){this.onstart()}abort(){}stop(){this.onend()}}
+const native=createPartnerVoice({SpeechRecognition:SR});
+for(const [requested,expected] of [['bn-IN','fr-CA'],['fr-FR','fr-FR']]){
+ await native.start({locale:requested,record:false,result:r=>received=r,fail:e=>assert.fail(e)});
+ assert.equal(instance.lang,expected);instance.onresult({results:[[{transcript:'Bonjour.'}]]});native.stop();await Promise.resolve();await Promise.resolve();
+ assert.equal(received.text,'Bonjour.');assert.equal(received.source,'browser');assert.equal(received.locale,expected);
+}
+let primaryJob,hostJob,failMessage,primaryAvailable=true;
+const primary={supported:()=>primaryAvailable,start:j=>primaryJob=j,abort:()=>{primaryJob=null}};
+const host={supported:()=>true,start:j=>hostJob=j,abort:()=>{hostJob=null}};
+const combined=createCompatiblePartnerVoice(primary,host);
+combined.start({fail:e=>failMessage=e});primaryJob.fail('permission blocked');assert.ok(hostJob);
+combined.start({browserOnly:true,locale:'fr-FR',fail:e=>failMessage=e});assert.ok(primaryJob);assert.equal(hostJob,null);
+primaryJob.fail('permission blocked');assert.equal(failMessage,'permission blocked');assert.equal(hostJob,null);
+primaryAvailable=false;assert.equal(combined.supported({browserOnly:true}),false);combined.start({browserOnly:true,fail:e=>failMessage=e});assert.match(failMessage,/unavailable/);assert.equal(hostJob,null);
+let events={},markup='',job,hostCallback,askCount=0,weakCount=0,preferCount=0,acts=0,end;
+globalThis.document={addEventListener:(n,f)=>(events[n]??=[]).push(f),querySelector:()=>null,hidden:false};
+const storageMap=new Map(),storage={getItem:k=>storageMap.get(k),setItem:(k,v)=>storageMap.set(k,v)};
+const voice={supported:()=>true,active:()=>!!job,abort:()=>{job=null},start:j=>{job=j},stop:()=>{},preferBrowser:()=>preferCount++};
+const change=(id,value,checked)=>events.change[0]({target:{id,value,checked}});
+const input=value=>events.input[0]({target:{id:'vp-draft',value}});
+const click=async a=>events.click[0]({target:{closest:()=>({dataset:{vp:a}})}});
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const lab=installPartner({esc,storage,voice,render:()=>markup=lab.view(),toast:()=>{},say:(t,r,cb)=>end=cb,stopAudio:()=>{},weak:{record:()=>weakCount++},act:()=>acts++,ask:async()=>{askCount++;return JSON.stringify({reply:'Très bien !',translation:'Very good!',status:'correct',corrected:'',explanation:'Accepted.',suggestions:[]})},connect:async()=>true,connected:()=>true,mic:(cb,opts)=>{hostCallback=cb;assert.equal(opts.allowWrongScript,true)},isActive:()=>true});
+lab.setMode('questions');lab.setLevel('A1');change('vp-bank-topic','Identity & greetings');change('vp-bank-style','standard');
+await click('start');end();assert.equal(job.locale,'fr-CA');assert.equal(job.browserOnly,false);
+const prior=JSON.stringify(lab.exportQuestionData()),priorActs=acts;
+let turn=job;job=null;turn.result({text:bengali,source:'host'});
+assert.equal(askCount,0);assert.equal(weakCount,0);assert.equal(acts,priorActs);assert.equal(JSON.stringify(lab.exportQuestionData()),prior);assert.equal(preferCount,1);
+assert.match(markup,/wrong recognition script/);assert.match(markup,/1\/10/);assert.ok(!markup.includes(bengali));
+change('vp-auto-send','on',true);await click('host-mic');hostCallback(hindi,{source:'host'});assert.equal(askCount,0);assert.ok(!markup.includes(hindi));assert.equal(JSON.stringify(lab.exportQuestionData()),prior);
+change('vp-recognition-locale','fr-FR');change('vp-mic-mode','browser');assert.match(markup,/lang="fr-FR"/);await click('resume');assert.equal(job.locale,'fr-FR');assert.equal(job.browserOnly,true);
+turn=job;job=null;turn.result({text:'Bonjour '+hindi,source:'browser',locale:'fr-FR',blob:new Blob(['voice'])});assert.match(markup,/Your last recording/);assert.equal(askCount,0);assert.ok(!markup.includes(hindi));
+input(hindi);await click('send');assert.equal(askCount,0);assert.equal(JSON.stringify(lab.exportQuestionData()),prior);
+input('Je m’appelle Alex.');await click('send');assert.equal(askCount,1);assert.equal(lab.questionStats('answer').accepted,1);end();assert.match(markup,/2\/10/);
+lab.leave();
+console.log('PASS: French locale enforcement, native/browser-only and Claude fallback, wrong-script rejection for both voice paths and typed submissions, local recording retained, progress untouched, valid French resumes auto-next.');
