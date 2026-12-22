@@ -2,6 +2,16 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.8.0 — Vocabulary Mastery
+
+- Shared vocabulary library with optional independent CEFR filtering; curated everyday essentials.
+- Configurable new-word and due-review batches, learn/recall flow, listening playback gate, self-rated speaking and pronunciation, browser-local recording, gender and contextual exercises.
+- Interactive word connections and topic browser, normal/slow queued playback and practice, wordbook collection practice, skill-specific checked progress and separate self-ratings.
+- Smart Revision uses studied words only; stable IDs, legacy modes, wordbook/progress and all 78 lessons retained.
+- Vocabulary added to progress-file backups without invalidating older files; new optional local schema under `parlons-v142.vocabLab`. No recording blobs saved.
+- Updated standalone build, service-worker cache, regression coverage and responsive-browser test scenarios.
+
+
 ## V17.7.0 — Curriculum Enhancement
 
 - Expand nine lesson guides and four existing guides after the Rendez-Vous topic audit; retain all 78 lesson records.

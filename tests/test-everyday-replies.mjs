@@ -31,7 +31,7 @@ const VOC=c.vocabulary.map((w,i)=>({i,id:w.id,fr:w.fr,en:w.en,lv:w.level,tp:w.to
 lab=installMastery({VOC,U:[],CONTENT:c,S:{},esc,say:(fr,rate)=>spoken.push([fr,rate]),render:()=>markup=lab.vocab(),act(){},weak:{record:r=>evidence.push(r)},mic(){},ai:async()=>'',legacy:()=>'',sentenceLab:{practice(){return ''}}});
 const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>s==='[data-master]'?{dataset:{master:a}}:null}})};
 const change=(mf,value)=>{for(const fn of events.change)fn({target:{dataset:{mf},value}})};
-lab.setLevel('A0');markup=lab.vocab();
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();
 assert.match(markup,/Everyday replies <small>35/);
 await click('replytopic');assert.match(markup,/35 matching entries/);
 assert.match(markup,/Je vais bien/);assert.match(markup,/Je n&#39;ai pas de questions/);
@@ -44,11 +44,11 @@ change('query','fine, thank you');await click('vm:Practice');await click('skill:
 assert.doesNotMatch(markup,/Ça va bien, merci\.<\/strong>/);
 answer='Ça va bien merci';await click('check');assert.match(markup,/Correct!/);assert.equal(evidence.at(-1).ok,true);
 await click('skill:Recognition');answer='I am good';await click('check');assert.match(markup,/Correct!/);
-await click('vm:Explore');lab.setLevel('A1');markup=lab.vocab();await click('replytopic');
+await click('vm:Explore');for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A1'}});markup=lab.vocab();await click('replytopic');
 assert.match(markup,/42 matching entries/);assert.match(markup,/Pas de problème/);assert.match(markup,/Aucune question/);
 assert.match(markup,/aria-pressed="true">★/);
 change('query','no way');assert.match(markup,/Pas question !/);assert.doesNotMatch(markup,/Aucune question/);
 const unchanged=JSON.parse(store['parlons-v142']);assert.equal(unchanged.words[oldFavorite].skills.Listening.total,2);assert.ok(unchanged.favorites.includes(oldFavorite));
 await click('cognate:All');assert.doesNotMatch(markup,/Filters · Everyday replies/);
-lab.setLevel('B1');assert.doesNotMatch(lab.vocab(),/data-master="replytopic"/);
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'B1'}});assert.doesNotMatch(lab.vocab(),/data-master="replytopic"/);
 console.log('PASS: 77 everyday replies, 49 new unique vocabulary IDs, A0/A1 topic/search, dictionary coverage, normal/slow audio, punctuation-tolerant model practice, level and legacy progress isolation.');

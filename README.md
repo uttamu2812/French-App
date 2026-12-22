@@ -1,8 +1,16 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.7.0 — Curriculum Enhancement (Claude-only)**
+**Current learning release: V17.8.0 — Vocabulary Mastery (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.8
+
+- Vocabulary is a shared A0–B1 reference, independent of the study-path selector. The library offers an optional level filter, curated everyday essentials, legacy list/cards/quiz, cognates, same/similar sounds and similar expressions.
+- Daily Practice plans adjustable new/review batches from all words, current filters, essentials, favorites, due or weak words. Learn first, then recall; listening, speaking, pronunciation, spelling, recognition, noun gender and self-rated context practice are available.
+- Word Connections replaces the two fixed maps with curated relationships and all existing vocabulary topics. Each visible set can be played normally/slowly and turned into a practice batch.
+- Smart Revision separates checked answer results from self-ratings; unseen words are not treated as due. Short local microphone recordings are ephemeral. Progress, wordbook and session data remain under the original vocabulary storage key and are included in new progress-file backups.
+- Conjugation stays in Foundations Mastery, accessed via a shortcut rather than a duplicate tab. Existing free practice and Claude sentence coaching remain available.
 
 ## What's new in V17.7
 

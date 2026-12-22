@@ -24,7 +24,7 @@ flowchart TD
 | Learning Academy catalogue, focused lesson canvas/roadmap, stable-ID course ownership, expanded bilingual rules, practice and lesson score/resume | modules/academy-data.js, modules/academy.js, app.js | test-academy.mjs, test-shell.mjs |
 | Unified shell, desktop/mobile category navigation, global panels, original lesson activities, sound chart, number tables, legacy study, core progress, Claude bridge | `app.js`, `index.html` | `test-shell.mjs`, `test-level-path.mjs` |
 | Full-width shared layout, themes, mobile, audio controls | `styles.css` | Browser layout checks (manual) |
-| Vocabulary / Wordbook / original lesson drills | `modules/mastery.js` | Shell and level-path checks; add feature-specific tests |
+| Shared Vocabulary / Wordbook / original lesson drills; daily batches, connections and revision | `modules/mastery.js`, `modules/vocabulary-lab.js` | `test-vocabulary-lab.mjs`, shell and grouped vocabulary checks |
 | Everyday question bank, curated three-style and legacy reference, ordered question-answer scenes, question recall, listening and conversation reply | `modules/question-data.js`, `modules/question-conversation-data.js`, `modules/questions.js` | `test-questions.mjs`, `test-shell.mjs` |
 | Question formation, reusable patterns, curated generation, filterable 3-style comparison, audio, practice & level history | `modules/question-formation-data.js`, `modules/question-formation.js` | `test-question-formation.mjs`, `test-shell.mjs` |
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
@@ -83,3 +83,8 @@ The Academy catalogue renders all four stable curriculum sections independent of
 ### V17.7 curriculum integration
 
 No separate textbook module was created. Lessons extend `academy-data.js`; Basics, Vocabulary and Reading flow through their existing data owners; Questions uses existing intent, conversation and formation modules; practice additions stay within Foundations, Sentence Lab and structured workbook JSON. `tests/test-curriculum-v177.mjs` uses a V17.6.9 inventory fixture to detect accidental changes to previously published data and progress identities.
+
+
+## V17.8 vocabulary state
+
+The global study level is not a vocabulary filter. The optional library filter is local to Vocabulary; checked attempts are credited to the word's canonical/recommended level rather than the currently selected course. The legacy dictionary and vocabulary IDs remain unchanged. The existing `parlons-v142` database retains `words`, `favorites`, `collections`, `custom`, `questions` and `font`; optional `vocabLab: {version: 1, self, session}` stores only metadata and canonical IDs. `words[id].lastAt` identifies the latest checked attempt; revision scheduling uses the latest available checked or self assessment, without merging their scores. Full progress file exports now include `vocabulary`; old files without that property leave browser vocabulary state intact. Import validates the vocabulary object before applying it. Recordings are object URLs for the current attempt only, revoked on retry/leave; they are never included in backups or sent to AI. The curated connection groups label their links; topic associations are not synonyms.

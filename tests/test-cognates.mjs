@@ -43,7 +43,7 @@ globalThis.document={documentElement:{dataset:{}},addEventListener:(name,fn)=>(e
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const VOC=content.vocabulary.map((w,i)=>({i,id:w.id,fr:w.fr,en:w.en,lv:w.level,tp:w.topic,ty:w.type,p:w.pronunciation||'',cognate:meta.get(w.id)}));
 lab=installMastery({VOC,U:[],CONTENT:content,S:{},esc,say:(fr,rate)=>spoken.push([fr,rate]),render:()=>markup=lab.vocab(),act(){},weak:{record:x=>weakRecords.push(x)},mic(){},ai:async()=>'',legacy:()=>'<p>Original</p>',sentenceLab:{practice(){return ''}}});
-lab.setLevel('A0');markup=lab.vocab();
+for(const fn of events.change)fn({target:{dataset:{mf:'level'},value:'A0'}});markup=lab.vocab();
 const click=async a=>{for(const fn of events.click)await fn({target:{closest:s=>s==='[data-master]'?{dataset:{master:a}}:null}})};
 const change=(mf,value)=>{for(const fn of events.change)fn({target:{dataset:{mf},value}})};
 assert.match(markup,/True friends <small>96/);
