@@ -229,6 +229,9 @@ try {
           assert.match(await page.locator('.qf-lab').innerText(),/Où est la gare/);
           assert.match(await page.locator('.qf-lab').innerText(),/Combien de temps cela prend-il/);
           assert.equal(await page.locator('.qf-guide-style > small').first().innerText(),'Inversion / direct');
+          const formationSectionHeadings=await page.locator('.qf-lab .card > h3').allTextContents();
+          assert.deepEqual(formationSectionHeadings,['Core verb and question-word patterns','Everyday questions · location, time, duration and more']);
+
           await inspect('formation-patterns',[390,1440].includes(width));
           await page.locator('[data-qf="tab:builder"]').click();
           assert.equal(await page.locator('#qf-style').inputValue(),'inversion');
