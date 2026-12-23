@@ -84,7 +84,7 @@ assert.equal(QUESTION_SCENARIOS.length,16);
 for(const sc of QUESTION_SCENARIOS){for(const id of sc.ids)assert.ok(QUESTION_INTENTS.some(q=>q.id===id&&q.topic===sc.topic));}
 for(const t of [...QUESTION_TRANSFORMS.map(t=>t.statement),...QUESTION_MISTAKES.map(t=>t.correct)])for(const w of t.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped reference: '+w)}
 await click('mode:bank');change('cq-topic','Identity & greetings');input('cq-search','What is your name');await click('display:answers');
-assert.match(markup,/A0 · Short/);assert.match(markup,/A1 · Full/);assert.match(markup,/A2\/B1 · Expanded/);assert.match(markup,/Reply · works with all three styles/);assert.doesNotMatch(markup,/Related follow-up/);
+assert.match(markup,/A0 · Short/);assert.match(markup,/A1 · Full/);assert.match(markup,/A2\/B1 · Expanded/);assert.match(markup,/Answer · works with all three styles/);assert.doesNotMatch(markup,/Related follow-up/);
 await click('play:name:answer-A0');assert.equal(spoken.at(-1).fr,QUESTION_ANSWERS.name.models.A0.fr);spoken.at(-1).end();
 change('cq-player-style','qa');change('cq-player-repeat','2');change('cq-player-pause','5');
 const qaStart=spoken.length;await click('all');for(let n=0;n<4;n++){spoken.at(-1).end();if(n<3)tick()}

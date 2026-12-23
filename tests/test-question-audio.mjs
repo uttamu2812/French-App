@@ -37,12 +37,12 @@ const change=(id,value,checked)=>events.change.forEach(h=>h({target:{id,value,ch
 const tick=()=>{const [id,fn]=timers.entries().next().value;timers.delete(id);fn()};
 const visibility=hidden=>{doc.hidden=hidden;events.visibilitychange.forEach(h=>h())};
 const last=()=>utterances.at(-1);
-install();await click('mode:continuous');assert.match(ui,/Continue when switching browser tabs/);assert.match(ui,/Two distinct French voices/);await click('qa-preview:question');assert.equal(last().options.voice,n);await click('qa-preview:answer');assert.equal(last().options.voice,a);
-await click('qa-play');assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);assert.equal(last().options.questionPlayback,true);
+install();await click('mode:continuous');assert.match(ui,/Continue when switching browser tabs/);assert.match(ui,/Two distinct French voices/);assert.match(ui,/qa-role-question qa-line/);assert.match(ui,/qa-role-answer qa-line/);assert.match(ui,/qa-role-question qa-upcoming-line/);assert.match(ui,/qa-role-answer qa-upcoming-line/);assert.doesNotMatch(ui,/qa-now-playing/);await click('qa-preview:question');assert.equal(last().options.voice,n);await click('qa-preview:answer');assert.equal(last().options.voice,a);
+await click('qa-play');assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);assert.equal(last().options.questionPlayback,true);assert.match(ui,/qa-role-question qa-line qa-active/);assert.doesNotMatch(ui,/qa-role-answer qa-line qa-active/);assert.match(ui,/qa-now-playing/);
 visibility(true);last().end();tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,a);
 last().end();tick();assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);
-visibility(false);assert.match(ui,/Repeat 2\/2/);
-last().end();tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,a);
+visibility(false);assert.match(ui,/Repeat 2\/2/);assert.match(ui,/qa-role-question qa-line qa-active/);
+last().end();assert.doesNotMatch(ui,/qa-now-playing/);tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,a);assert.match(ui,/qa-role-answer qa-line qa-active/);
 // Simulate OS suspending an utterance without giving a completion event.
 const interrupted=last();visibility(true);speaking=false;visibility(false);assert.match(ui,/Playback interrupted/);interrupted.end();assert.equal(timers.size,0);assert.equal(lab.stats().heard,0);
 await click('qa-resume');assert.equal(last().fr,first.answer);last().end();assert.equal(lab.stats().heard,1);tick();assert.equal(last().fr,EVERYDAY_QA[1].styles.spoken);
@@ -55,7 +55,7 @@ await click('qa-resume');assert.equal(last().fr,EVERYDAY_QA[1].answer);assert.eq
 change('qa-background','on',false);const stopped=last();visibility(true);stopped.end();assert.equal(timers.size,0);visibility(false);assert.match(ui,/Paused/);
 // Changing voices while running pauses; missing explicit selection falls back.
 change('qa-voice-question','fr-thomas');await click('qa-play');assert.equal(last().options.voice,f);voices=[a,n];voiceChanged();assert.match(ui,/Saved voice unavailable/);
-await click('qa-stop');await click('mode:bank');await click('display:answers');change('qa-background','on',true);await click('exchange:name');assert.equal(last().options.voice,a);visibility(true);last().end();tick();assert.equal(last().options.voice,n);last().end();visibility(false);
+await click('qa-stop');await click('mode:bank');await click('display:answers');assert.match(ui,/cq-dialogue-questions qa-role-question/);assert.match(ui,/cq-dialogue-reply qa-role-answer/);assert.match(ui,/qa-role-label">Answer · works with all three styles/);change('qa-background','on',true);await click('exchange:name');assert.equal(last().options.voice,a);visibility(true);last().end();tick();assert.equal(last().options.voice,n);last().end();visibility(false);
 // Explicit stop and navigating away cancels background reference playback.
 await click('exchange:name');const bankStale=last();await click('mode:continuous');bankStale.end();assert.equal(timers.size,0);
 await click('qa-play');const external=last();lab.pauseForExternalAudio();external.end();assert.equal(timers.size,0);

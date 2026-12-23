@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.1 — Question and answer visual distinction
+
+- Use shared blue question and green answer visual roles, visible role labels, role-specific playback outlines, and compact responsive dialogue cards. Apply to Continuous Q&A, upcoming pairs, Question Bank model replies and revealed practice answers. Preserve the English toggle, all audio and progress.
+
 ## V17.12.0 — Two-speaker Q&A and background listening
 
 - Give question and reply playback independent French device voice settings, automatic distinct choices (Canadian French first), explicit preview, swap and unavailable-voice fallback. Apply to Continuous Q&A and Question Bank reference playback, including conversation exchanges.

@@ -228,6 +228,20 @@ try {
           await page.locator('[data-cq="mode:continuous"]').click();
           assert.match(await page.locator('.qa-player').innerText(),/396 pairs/);
           assert.equal(await page.locator('#qa-repeat').inputValue(),'2');
+          // Shared question/answer role styles must remain distinct in light and dark themes.
+          const question=page.locator('.qa-exchange .qa-role-question'),reply=page.locator('.qa-exchange .qa-role-answer');
+          assert.equal(await question.locator('.qa-role-label').innerText(),'Question');
+          assert.equal(await reply.locator('.qa-role-label').innerText(),'Answer');
+          for(const theme of ['light','dark']){
+            await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+            const qStyle=await question.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderInlineStartColor}));
+            const aStyle=await reply.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderInlineStartColor}));
+            assert.notEqual(qStyle.bg,aStyle.bg);assert.notEqual(qStyle.border,aStyle.border);
+          }
+          await page.evaluate(()=>delete document.documentElement.dataset.theme);
+          const qBox=await question.boundingBox(),aBox=await reply.boundingBox();
+          if(width<=700)assert.ok(aBox.y>=qBox.y+qBox.height-1,'mobile reply should follow question');
+
           await page.locator('#qa-repeat').selectOption('3');
           await page.locator('#qa-style').selectOption('inversion');
           await page.locator('[data-cq="qa-english"]').click();
@@ -274,6 +288,8 @@ try {
           assert.equal(await turns.first().locator('.cq-dialogue-questions .cq-style-cell').count(),3);
           assert.equal(await turns.first().locator('.cq-dialogue-questions button:visible').count(),6);
           assert.equal(await turns.first().locator('.cq-current-reply').count(),1);
+          assert.equal(await turns.first().locator('.cq-dialogue-questions.qa-role-question').count(),1);
+          assert.equal(await turns.first().locator('.cq-dialogue-reply.qa-role-answer').count(),1);
           await inspect('question-dialogues',[390,1440].includes(width));
           await page.locator('[data-cq="english"]').click();
           assert.equal(await turns.first().locator('.cq-turn-meaning').count(),0);

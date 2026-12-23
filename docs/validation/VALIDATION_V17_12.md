@@ -14,3 +14,8 @@
 - `test-shell.mjs` checks actual generated Artifact dispatch of two distinct mock Canadian French voices and swaps.
 - Responsive Chromium scenarios include voice selectors, preview, swap, background and wake-lock controls at the six existing viewport widths. Local Chromium launch failed (missing executable). The browser CI job must verify layout and mock wiring. Genuine installed voice quality, physical-device screen lock, real audio and Claude are not tested here.
 - Existing source data is unchanged. Preferences/checkpoint use a separate browser-local key and are not proficiency evidence or exported learning progress.
+
+## V17.12.1 — Dialogue styling
+
+- Separate question/answer semantic classes, role labels, tinted cards, active line state, and responsive stacking. Theme colors follow existing light/dark palette. Upcoming pairs and all model replies use the same roles; hidden practice answers remain hidden.
+- New mocked assertions cover role classes and playing indicators, and responsive test scenarios verify computed role colors in both themes. Real-device/browser limitations remain as above.
