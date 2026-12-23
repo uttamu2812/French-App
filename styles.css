@@ -1313,24 +1313,23 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 
 /* Shared question/answer speaker controls. Keep native selects keyboard-accessible. */
 .qa-speakers{border:1px solid var(--line);border-radius:10px;padding:.7rem;margin:.65rem 0}
-.qa-speaker-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.65rem;align-items:end}
-.qa-speaker-control{display:flex;gap:.35rem;align-items:end;min-width:0}
-.qa-speaker-control label{display:grid;gap:.25rem;flex:1;min-width:0;font-size:.85rem}
-.qa-speaker-control select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.qa-speaker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:center}
+.qa-speaker-control{display:flex;gap:.5rem;align-items:center;min-width:0}
+.qa-speaker-name{display:grid;gap:.25rem;flex:1;min-width:0;font-size:.85rem;overflow-wrap:anywhere}
+
 .qa-speaker-control .audio-icon{flex:none;margin-bottom:1px}
 .qa-voice-note{font-size:.84rem;margin:.6rem 0 0;overflow-wrap:anywhere}
 .qa-background-controls{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.65rem;align-items:center}
 .qa-background-controls label{display:flex;gap:.35rem;align-items:center;min-width:0;font-size:.86rem}
 .qa-background-controls input{flex:none}
-@media(max-width:680px){.qa-speaker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qa-speaker-grid>button{justify-self:start;grid-column:1/-1}}
 @media(max-width:430px){.qa-speaker-grid{grid-template-columns:minmax(0,1fr)}.qa-background-controls{align-items:start;flex-direction:column}}
 
 /* Shared dialogue roles: distinguish the question from the model answer in both themes. */
 .cq-lab .qa-role-question{--qa-accent:var(--blue);--qa-role-bg:color-mix(in srgb,var(--blue) 8%,var(--card))}
 .cq-lab .qa-role-answer{--qa-accent:color-mix(in srgb,var(--ok) 74%,var(--ink));--qa-role-bg:color-mix(in srgb,var(--ok) 8%,var(--card))}
 .cq-lab .qa-role-label{color:var(--qa-accent);font-size:.79rem;line-height:1.3;font-weight:750}
-.qa-speaker-control label{color:var(--qa-accent);font-weight:650}
-.qa-speaker-control select{color:var(--ink);font-weight:400}
+.qa-speaker-name strong{color:var(--qa-accent);font-weight:650}
+.qa-speaker-name span{color:var(--ink);font-weight:400}
 .qa-current .qa-exchange{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin-top:.65rem}
 .qa-exchange .qa-line{background:var(--qa-role-bg,var(--card));border-inline-start:4px solid var(--qa-accent);align-content:start;gap:.45rem;padding:clamp(.65rem,1.7vw,1rem)}
 .qa-line-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}

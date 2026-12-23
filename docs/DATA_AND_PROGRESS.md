@@ -108,6 +108,8 @@ Source exchange IDs are stable `qa-###`; `source` records the one-based caption-
 
 
 ## V17.12 Q&A local playback preferences
+
+Since V17.12.3 the legacy question and answer voice preference fields remain readable/writable without migration: both preserve the old automatic question resolution, but the old answer preference no longer controls answer playback. Answer voice is derived automatically from device voice metadata; no new preference or progress fields.
 `parlons-qa-player-v1` stores the two preferred browser voice URIs (or auto), background and screen-awake flags, the continuous topic/style/repeat/speed/gap/English settings, stable pair ID, next line (question or answer), repeat index, level and completion flag. It is independent of progress and is not exported as mastery data. Save only after completed lines and on controls/leave. Restore without autoplay; a partially played line is replayed. If the study level changes, partial pair repetition is reset before listening in the new level so completed evidence stays level-scoped. Existing `parlons-conversation-questions-v1` remains unchanged. No recordings or audio blobs stored for these preferences.
 
 
