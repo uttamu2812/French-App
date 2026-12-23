@@ -17,7 +17,7 @@ export function createPartnerVoice(env=globalThis){
   try{j.rec?.abort()}catch{}try{if(j.media?.state==='recording')j.media.stop()}catch{}release(j)
  }
  function stop(){const j=current;if(!j)return;if(!j.rec){abort();j.fail('Microphone stopped before it was ready.');return}try{j.rec.stop();if(current===j&&!j.ending){clearTimeout(j.watchdog);j.watchdog=setTimeout(()=>{try{j.rec.abort()}catch{}j.finish()},1800)}}catch{j.finish()}}
- async function start({silence=2200,record=true,locale='fr-CA',result,fail,state=()=>{}}){
+ async function start({silence=2200,record=true,locale='fr-CA',allowPartial=false,result,fail,state=()=>{}}){
   abort();if(!Recognition){fail('Automatic speech recognition is unavailable here. Use manual Speak or type your reply.');return}
   const j={stream:null,rec:null,media:null,chunks:[],text:'',seen:false,ending:false,timer:null,limit:null,watchdog:null,fail};current=j;
   state('Preparing microphone…');
@@ -38,8 +38,11 @@ export function createPartnerVoice(env=globalThis){
     const timer=setTimeout(end,1500);j.media.onstop=end;try{j.media.stop()}catch{end()}
    });
    release(j);if(current!==j)return;current=null;
-   if(j.error){fail(j.error);return}
-   if(!j.text.trim()){fail('No speech detected. Resume when you are ready, or type your reply.');return}
+   if(j.error||!j.text.trim()){
+    const notice=j.error||'No speech detected. Resume when you are ready, or type your reply.';
+    if(allowPartial&&blob){result({text:'',blob,source:'browser',locale:frenchRecognitionLocale(locale),notice});return}
+    fail(notice);return
+   }
    result({text:j.text.trim(),blob,source:'browser',locale:frenchRecognitionLocale(locale)})
   };j.finish=finish;
   const schedule=ms=>{clearTimeout(j.timer);j.timer=setTimeout(()=>{if(current===j)stop()},ms)};

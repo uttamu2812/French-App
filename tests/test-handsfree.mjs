@@ -35,5 +35,13 @@ got=null;await native.start({result:r=>got=r,fail:e=>failed=e,record:true});nati
 await native.start({result:r=>got=r,fail:e=>failed=e,record:false});rec.onerror({error:'not-allowed'});await wait();assert.match(failed,/permission/);
 await native.start({result:r=>got=r,fail:e=>failed=e,record:false});rec.onend();await wait();assert.match(failed,/No speech/);
 got=null;await native.start({silence:30,result:r=>got=r,fail:e=>failed=e,record:false});rec.onresult({results:[[{transcript:'Bonjour.'}]]});await new Promise(r=>setTimeout(r,70));assert.equal(got.text,'Bonjour.');assert.equal(native.active(),false);
+// Question capture retains a real clip even if speech recognition fails.
+got=null;failed=null;
+await native.start({record:true,allowPartial:true,result:r=>got=r,fail:e=>failed=e});
+rec.onerror({error:'no-speech'});await wait();assert.equal(got.text,'');assert.ok(got.blob.size);assert.match(got.notice,/No speech/);assert.equal(failed,null);assert.equal(native.active(),false);
+// Default Camille behaviour still fails and does not deliver a silent transcript.
+got=null;failed=null;
+await native.start({record:true,result:r=>got=r,fail:e=>failed=e});
+rec.onerror({error:'no-speech'});await wait();assert.equal(got,null);assert.match(failed,/No speech/);
 let release,trackReleased=false;const pending=createPartnerVoice({...env,navigator:{mediaDevices:{getUserMedia:()=>new Promise(r=>release=r)}}});const pendingStart=pending.start({record:true,result:()=>assert.fail(),fail:()=>assert.fail()});pending.abort();release({getTracks:()=>[{stop:()=>trackReleased=true}]});await pendingStart;assert.ok(trackReleased);
 console.log('PASS: hands-free automatic three-turn loop; TTS/mic ordering; configurable silence; recorded blob; pause, late callback, retry, no-speech and TTS errors; hidden-page and navigation cancellation; explicit assessment and weak words; native recognition/recorder mocks.');

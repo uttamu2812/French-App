@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {QF_ACTIONS,QF_GUIDE,QF_GUIDE_EN,QF_SUBJECTS,QF_TENSES,QF_STYLES,qfAllowed,qfComplements,qfGenerate,qfAlternatives,qfNormalized,qfComparisonRows,QF_COMPARISON_TYPES} from '../modules/question-formation-data.js';
+import {QF_ACTIONS,QF_GUIDE,QF_GUIDE_EN,QF_GUIDE_INVERSION,QF_SUBJECTS,QF_TENSES,QF_STYLES,qfAllowed,qfComplements,qfGenerate,qfAlternatives,qfNormalized,qfComparisonRows,QF_COMPARISON_TYPES} from '../modules/question-formation-data.js';
 import {qfDeck,installQuestionFormation} from '../modules/question-formation.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
 import {partnerPrompt} from '../modules/partner.js';
@@ -50,7 +50,8 @@ assert.equal(qfNormalized(' Qu’est-ce que tu fais ? '),"qu'est-ce que tu fais"
 assert.deepEqual(qfAllowed('A0').tenses.map(x=>x[0]),['present']);assert.equal(qfAllowed('B1').tenses.length,6);
 const words=new Set(),unique=new Set(),dict=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))),resolve=makeDictionaryResolver(dict);let cases=0;
 const collect=t=>{for(const w of t.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[])words.add(w)};
-QF_GUIDE.forEach(x=>{collect(x[2]);collect(x[3])});
+assert.equal(QF_GUIDE.length,56);assert.equal(QF_GUIDE_INVERSION.length,56);assert.deepEqual(QF_STYLES.map(x=>x[0]),["inversion","standard","spoken"]);
+QF_GUIDE.forEach((x,i)=>{collect(x[2]);collect(x[3]);collect(QF_GUIDE_INVERSION[i]);assert.ok(QF_GUIDE_EN[i])});
 for(const a of QF_ACTIONS)for(const pattern of a.patterns)for(const [subject] of QF_SUBJECTS)for(const [tense] of QF_TENSES)for(const [style] of QF_STYLES)for(const gender of ['m','f'])for(const plural of [false,true])for(let complement=0;complement<qfComplements(a.id,pattern).length;complement++){
  const m=qfGenerate({action:a.id,pattern,subject,tense,style,gender,plural,complement});if(subject==='je'&&style==='inversion'){assert.equal(m,null);continue}
  assert.ok(m);assert.match(m.fr,/ \?$/);assert.match(m.en,/\?$/);assert.doesNotMatch(m.fr,/undefined|est-ce que (?:il|elle|on)\b|qu’\s/);assert.doesNotMatch(m.en,/undefined|did \w+ be /i);collect(m.fr);collect(m.statement);unique.add(m.fr);cases++;
@@ -64,11 +65,11 @@ const opts={esc:String,render:()=>markup=lab.view(),toast:()=>{},say:(fr,speed,e
 lab=installQuestionFormation(opts);markup=lab.view();
 const click=async (a,extra={})=>{for(const f of events.click)await f({target:{closest:s=>s==='[data-qf]'?{dataset:{qf:a,...extra}}:null}})};
 const change=(id,value)=>events.change.forEach(f=>f({target:{id:'qf-'+id,value}}));const input=value=>events.input.forEach(f=>f({target:{id:'qf-answer',value}}));
-assert.match(markup,/Do you speak French/);assert.doesNotMatch(markup,/Could you tell me where/);
+assert.match(markup,/Do you speak French/);assert.match(markup,/Où est la gare/);assert.match(markup,/Combien de temps cela prend-il/);assert.match(markup,/Quelle heure est-il/);assert.ok(markup.indexOf("Inversion / direct")<markup.indexOf("Everyday speech"));assert.doesNotMatch(markup,/Could you tell me where/);
 await click('audio',{qfText:'Vous parlez français ?',qfSlow:'1'});assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();
 await click('tab:builder');assert.match(markup,/Compare six tenses/);assert.match(markup,/Compare pronouns/);assert.match(markup,/Object \/ action \/ destination/);
 assert.match(markup,/Same meaning, different question styles \(3\)/);
-assert.match(markup,/142 question comparisons/);
+assert.match(markup,/142 question comparisons/);assert.match(markup,/<option value="inversion" selected>Inversion/);assert.match(markup,/Inversion<\/th><th[^>]*>Est-ce que<\/th><th[^>]*>Everyday speech/);
 assert.match(markup,/1–12 of 142/);
 for(const r of matrix.slice(0,6))for(const m of r.styles)assert.ok(markup.includes(m.fr));
 await click('compare-next');assert.match(markup,/13–24 of 142/);
@@ -93,4 +94,4 @@ await click('next');input('Une autre question.');await click('check');assert.mat
 await click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);await click('review');assert.match(markup,/1 \/ 1/);await click('self');assert.match(markup,/1 \/ 1/);
 lv='B1';lab.setLevel();markup=lab.view();assert.equal(lab.stats().matched,0);await click('tab:builder');assert.match(markup,/Conditionnel/);
 const restored=installQuestionFormation(opts);assert.equal(restored.stats().matched,0);lv='A0';assert.equal(restored.stats().matched,1);
-console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 30 guide patterns; 142 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');
+console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 56 guide patterns; 142 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');
