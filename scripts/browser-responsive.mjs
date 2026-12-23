@@ -225,8 +225,21 @@ try {
           await inspect('pronunciation-contrast',[390,1440].includes(width));
         }
         if (route==='questions') {
+          await page.locator('[data-cq="mode:formation"]').click();
+          assert.match(await page.locator('.qf-lab').innerText(),/Où est la gare/);
+          assert.match(await page.locator('.qf-lab').innerText(),/Combien de temps cela prend-il/);
+          assert.equal(await page.locator('.qf-guide-style > small').first().innerText(),'Inversion / direct');
+          await inspect('formation-patterns',[390,1440].includes(width));
+          await page.locator('[data-qf="tab:builder"]').click();
+          assert.equal(await page.locator('#qf-style').inputValue(),'inversion');
+          assert.equal(await page.locator('.qf-matrix th').nth(1).innerText(),'Inversion');
+          await inspect('formation-builder',[390,1440].includes(width));
+          await page.locator('[data-cq="mode:conversation"]').click();
+          assert.equal(await page.locator('.cq-record [data-cq="record"]').count(),1);
+          assert.equal(await page.locator('.cq-record [data-cq="mic"]').count(),0);
+          await inspect('conversation-one-mic',[390,1440].includes(width));
           await page.locator('[data-cq="mode:continuous"]').click();
-          assert.match(await page.locator('.qa-player').innerText(),/396 pairs/);
+          assert.match(await page.locator('.qa-player').innerText(),/507 pairs · 500 question intents/);
           assert.equal(await page.locator('#qa-repeat').inputValue(),'2');
           // Shared question/answer role styles must remain distinct in light and dark themes.
           const question=page.locator('.qa-exchange .qa-role-question'),reply=page.locator('.qa-exchange .qa-role-answer');

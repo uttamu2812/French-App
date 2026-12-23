@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.12.3 — Natural male answer voice (Claude-only)**
+**Current learning release: V17.12.4 — Question formation, complete listening and one microphone (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.12.4
+
+- **Question Formation:** Inversion / direct question first, then est-ce que and everyday speech in the guide, builder and comparison. 26 additional everyday patterns with English, audio and grammar guidance (56 total), including where/what is, time, duration, distance and frequency. The existing 142 generated comparisons and historical drill queues remain intact.
+- **Continuous Q&A:** All 500 bank intents are covered by 507 pairs: original 396 caption exchanges (389 unique intents) plus 111 previously uncovered bank questions using study-level model replies. Seven existing alternate caption exchanges remain. The original pair IDs and listening checkpoints are preserved, and a previously completed queue can resume at the new material.
+- **Conversation, Ask, Reply:** one Speak/Stop action records the original voice and recognizes French together when supported. The clip is playable, the transcript editable, and submission remains explicit. If combined capture is unavailable, record-only or Claude host dictation-only fallback is offered where supported. No new AI provider, paid service or recording upload by Parlons. See [validation](docs/validation/VALIDATION_V17_12_4.md).
 
 ## What's new in V17.12.3
 

@@ -2,6 +2,13 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.4 — Inversion-first formation, full Q&A coverage and one microphone
+
+- Lead with inversion/direct questions, then est-ce que and everyday forms; add 26 bilingual pattern examples with normal/slow audio and rules. Make inversion available in the A0 builder without changing the legacy practice deck, stable IDs or progress.
+- Add the 111 missing canonical intents to Continuous Q&A. Preserve its 396 original pairs, including 7 alternate exchanges, for 507 pairs covering 500 intents. New pairs use the current level's model reply; preserve the saved pair/round/line and resume old completed queues at new material.
+- Replace separate recording and speech-to-text actions in Questions' conversation, ask and reply modes with one Speak/Stop action. Native recognition and original voice recording run in parallel when supported; no auto-grading. Maintain partial recording when recognition fails; offer record-only or host transcript-only fallback where available and keep wrong-script rejection.
+- Preserve existing voice selection, automatic pagination, progress, English guidance and all lessons. Browser voice/microphone support varies.
+
 ## V17.12.3 — Natural male answer voice and simpler controls
 
 - Preserve the legacy question voice resolution and its stored preference; use one automatically selected French male answer voice. Prefer advertised natural/neural/enhanced voice quality, with distinct speaker, Canadian French and provider/locale similarity as tie-breakers. No gender or actual audio-quality guarantee from browser voice metadata.

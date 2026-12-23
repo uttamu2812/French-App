@@ -64,7 +64,7 @@ await click('qa-pause');
 await click('qa-resume');assert.equal(last().options.voice,n);last().end();tick();assert.equal(last().options.voice,m);
 await click('qa-pause');
 // Reload: part, round, position and speaker choices are retained without autoplay.
-install();await click('mode:continuous');assert.match(ui,/Pair 2\/396/);assert.match(ui,/saved position/);assert.equal(utterances.length,0);
+install();await click('mode:continuous');assert.match(ui,/Pair 2\/507/);assert.match(ui,/saved position/);assert.equal(utterances.length,0);
 await click('qa-resume');assert.equal(last().fr,EVERYDAY_QA[1].answer);assert.equal(last().options.voice,m);
 change('qa-background','on',false);const stopped=last();visibility(true);stopped.end();assert.equal(timers.size,0);visibility(false);assert.match(ui,/Paused/);
 // Legacy stored choices remain compatible; the previous answer choice no
@@ -115,3 +115,10 @@ studyLevel='B1';lab.setLevel();ui=lab.view();assert.match(ui,/data-cq="bank-resu
 // One-page mode keeps the original stopping behavior and starts a fresh session.
 change('cq-topic',topicName);await click('display:styles');change('cq-player-style','level');change('cq-player-auto-next','off',false);await click('all');const normal=QUESTION_INTENTS.filter(x=>x.topic===topicName).slice(0,20);for(let i=0;i<normal.length;i++){assert.equal(last().fr,normal[i].forms.A1);last().end();if(i+1<normal.length)tick()}assert.equal(timers.size,0);assert.match(ui,/Page 1 \/ 2/);assert.equal(JSON.parse(storage.get(bankKey)).levels.A1,undefined);
 console.log('PASS: all 27 filtered Q&A intents across two pages and 324 repeated lines; exact pause/stop/reload cursor, separate levels, no heard-count inflation, empty-search restore, browser tab continuation, later-page slow resume, error retry and one-page opt-out.');
+
+// Legacy "finished" cursor advances to the first supplemental bank pair, not
+// the end of the expanded playlist, and waits for an explicit Resume.
+const oldKey='parlons-qa-player-v1',oldLast=EVERYDAY_QA.at(-1);
+storage.set(oldKey,JSON.stringify({topic:'All',repeat:2,style:'spoken',pair:oldLast.id,round:0,part:0,level:'A1',finished:true}));
+install();await click('mode:continuous');assert.match(ui,/new questions available/);assert.match(ui,/Pair 397\/507/);assert.equal(utterances.length,0);await click('qa-resume');assert.equal(JSON.parse(storage.get(oldKey)).coverage,2);assert.match(JSON.parse(storage.get(oldKey)).pair,/^bank-/);await click('qa-pause');
+console.log('PASS: legacy completed 396-pair queue resumes at first added pair without autoplay.');

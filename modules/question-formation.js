@@ -1,14 +1,14 @@
-import {QF_LEVELS,QF_ACTIONS,QF_PATTERNS,QF_STYLES,QF_GUIDE,QF_GUIDE_EN,QF_SUBJECTS,QF_TENSES,qfAllowed,qfComplements,qfGenerate,qfAlternatives,qfNormalized,QF_COMPARISON_TYPES,qfComparisonRows} from './question-formation-data.js';
+import {QF_LEVELS,QF_ACTIONS,QF_PATTERNS,QF_STYLES,QF_GUIDE,QF_GUIDE_EN,QF_GUIDE_INVERSION,QF_SUBJECTS,QF_TENSES,qfAllowed,qfComplements,qfGenerate,qfAlternatives,qfNormalized,QF_COMPARISON_TYPES,qfComparisonRows} from './question-formation-data.js';
 import {createGuideRecorder} from './guided.js';
 
 const QF_KEY='parlons-question-formation-v1';
 const qfTenseLabel=t=>QF_TENSES.find(x=>x[0]===t)?.[2]||t;
 export function qfDeck(level){
- const a=qfAllowed(level),subjects=['vous','tu','il','elle','nous','ils','je','elles','on'];
+ const a=qfAllowed(level),legacyStyles=['spoken','standard',...(level==='A0'?[]:['inversion'])],subjects=['vous','tu','il','elle','nous','ils','je','elles','on'];
  return a.actions.flatMap((v,i)=>{
   const patterns=a.patterns.filter(p=>v.patterns.includes(p[0]));
   return patterns.map((p,j)=>{
-   const subject=subjects[(i+j*2)%subjects.length],tense=a.tenses[(i+j)%a.tenses.length][0],style=a.styles[(i+j)%a.styles.length][0];
+   const subject=subjects[(i+j*2)%subjects.length],tense=a.tenses[(i+j)%a.tenses.length][0],style=legacyStyles[(i+j)%legacyStyles.length];
    const state={action:v.id,pattern:p[0],subject,tense,style:subject==='je'&&style==='inversion'?'standard':style,gender:'m'};
    return {...state,id:[v.id,p[0],subject,tense].join('-')};
   });
@@ -19,7 +19,7 @@ export function installQuestionFormation({esc,say,stopAudio=()=>{},render,toast,
  const level=()=>getLevel(),allowed=()=>qfAllowed(level()),bucket=()=>db.levels[level()]??={},record=id=>bucket()[id]??={};
  const save=()=>{try{storage?.setItem(QF_KEY,JSON.stringify(db))}catch{toast('Formation progress could not be saved.')}};
  const refresh=()=>{if(isActive())render()};
- let tab='patterns',form={action:'parler',subject:'vous',pattern:'yes',tense:'present',style:'standard',gender:'m',plural:false,complement:0},mode='build',review=false,reviewIds=[],i=0,answer='',transcript='',picked=[],revealed=false,checked=false,ready=false,feedback='',notice='',url='',epoch=0,audioEpoch=0,playing=false,busy=false;
+ let tab='patterns',form={action:'parler',subject:'vous',pattern:'yes',tense:'present',style:'inversion',gender:'m',plural:false,complement:0},mode='build',review=false,reviewIds=[],i=0,answer='',transcript='',picked=[],revealed=false,checked=false,ready=false,feedback='',notice='',url='',epoch=0,audioEpoch=0,playing=false,busy=false;
  let compareVerb='all',compareType='all',comparePage=0;
  const compareSize=12;
  const all=()=>qfDeck(level()),deck=()=>review?reviewIds.map(id=>all().find(x=>x.id===id)||bucket()[id]?.state).filter(Boolean):all(),current=()=>deck()[Math.min(i,deck().length-1)];
@@ -36,13 +36,19 @@ export function installQuestionFormation({esc,say,stopAudio=()=>{},render,toast,
  const audioPair=fr=>`<span class="qf-audio">${audio(fr)}${audio(fr,true)}</span>`;
  const field=(id,label,options,value)=>`<label>${esc(label)}<select id="qf-${id}">${options.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(value)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
  function line(fr,en=''){return `<div class="qf-line"><span lang="fr-CA">${esc(fr)}</span>${audioPair(fr)}${en?`<small>${esc(en)}</small>`:''}</div>`}
- function patterns(){const g=QF_GUIDE.filter(x=>QF_LEVELS.indexOf(x[0])<=QF_LEVELS.indexOf(level()));return `<section class="card"><h2>Learn the question patterns</h2><p>Start with the subject + verb. Use rising intonation, then try est-ce que without changing the statement's word order. Compare the everyday and standard / polite versions.</p><div class="qf-grid">${g.map(([lv,en,fr,standard,note])=>`<article class="qf-rule"><h3>${esc(en)}</h3>${line(fr,QF_GUIDE_EN[QF_GUIDE.findIndex(x=>x[2]===fr)])}${line(standard)}<small class="mut">${esc(note)}</small></article>`).join('')}</div></section>`}
+ function patterns(){
+  const g=QF_GUIDE.map((row,i)=>({row,i})).filter(({row})=>QF_LEVELS.indexOf(row[0])<=QF_LEVELS.indexOf(level()));
+  const cards=items=>items.map(({row:[lv,en,fr,standard,note],i})=>`<article class="qf-rule"><h3>${esc(en)}</h3><p class="mut">${esc(QF_GUIDE_EN[i])}</p>${example('Inversion / direct',QF_GUIDE_INVERSION[i])}${example('Est-ce que',standard)}${example('Everyday speech',fr)}<small class="mut">${esc(note)}</small></article>`).join('');
+  const example=(label,fr)=>`<div class="qf-guide-style"><small class="mut">${label}</small>${line(fr)}</div>`;
+  return `<section class="card"><h2>Learn the question patterns</h2><p><b>Inversion first:</b> put the finite verb before the subject pronoun, joined by a hyphen (parlez-vous). Put the question word first (où habitez-vous). With a noun subject or subject question, use a natural direct question (où est la gare, qui vient) rather than forcing inversion. Compare with est-ce que and everyday speech.</p><p class="mut">More formal inversion and neutral est-ce que are both useful; everyday speech is common in conversations. With il/elle/on, add -t- when needed (a-t-il, parle-t-elle).</p><h3>Everyday questions · location, time, duration and more</h3><div class="qf-grid">${cards(g.filter(x=>x.i>=30))}</div><h3>Core verb and question-word patterns</h3><div class="qf-grid">${cards(g.filter(x=>x.i<30))}</div></section>`
+ }
+
  function comparison(){
   const rows=qfComparisonRows(form,{verb:compareVerb,type:compareType}),pages=Math.max(1,Math.ceil(rows.length/compareSize));
   comparePage=Math.min(comparePage,pages-1);
   const visible=rows.slice(comparePage*compareSize,(comparePage+1)*compareSize);
   return `<section class="card qf-matrix-card"><h2>Same meaning, different question styles (3)</h2>
-  <p class="mut">Everyday speech, est-ce que and inversion express the same question. Compare any supported verb; your study level and practice progress do not change.</p>
+  <p class="mut">Inversion, est-ce que and everyday speech express the same question. Compare any supported verb; your study level and practice progress do not change.</p><div class="row">${b('tab:patterns','Where is? / What is? / How long? — everyday examples')}</div>
   <div class="qf-fields">${field('compare-verb','Compare verb',[['all','All verbs'],['selected','Selected builder verb'],...QF_ACTIONS.map(v=>[v.id,v.id+' — '+v.en])],compareVerb)}${field('compare-type','Question word / purpose',[['all','All question types'],...QF_COMPARISON_TYPES],compareType)}</div>
   <p class="qf-matrix-context"><b lang="fr-CA">${esc(form.subject)}</b> · ${esc(qfTenseLabel(form.tense))} · ${rows.length} question comparisons. Pronoun and tense follow the builder above.</p>
   ${form.subject==='je'?'<p class="mut">Inversion with je has special exceptions; use the everyday or est-ce que form instead.</p>':''}

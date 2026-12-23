@@ -1,4 +1,5 @@
 import {EVERYDAY_QA} from './everyday-qa-data.js';
+import {QUESTION_INTENTS} from './question-data.js';
 // Fictional sample responses for learning, not claims about the learner, current schedules,
 // health, location or prices. Each response has an English meaning.
 // A0 short | A1 complete | A2/B1 complete + related detail | optional negative alternative.
@@ -289,6 +290,16 @@ export function questionDialogueReply(item,lv){
  if(!base||!detail||!['A2','B1'].includes(lv))return base||null;
  const full=QUESTION_ANSWERS[item.id].models.A1;
  return {fr:full.fr+' '+detail[0],en:full.en+' '+detail[1]};
+}
+// Preserve every caption exchange and its saved ID; append one model pair for
+// each canonical intent not already represented. Additional pairs use level models.
+const captionIntentIds=new Set(EVERYDAY_QA.map(q=>q.intent));
+export const CONTINUOUS_MISSING_INTENTS=QUESTION_INTENTS.filter(q=>!captionIntentIds.has(q.id));
+export function questionContinuousPairs(lv){
+ return [...EVERYDAY_QA,...CONTINUOUS_MISSING_INTENTS.map(q=>{
+  const reply=questionDialogueReply(q,lv);
+  return {id:'bank-'+q.id,intent:q.id,topic:q.topic,en:q.en,styles:q.styles,answer:reply.fr,answerEn:reply.en,source:[]}
+ })];
 }
 export function questionAnswerModels(item,lv){return QUESTION_ANSWERS[item.id]?.models[lv]||null}
 export function questionFollowUp(item,intents){const scenario=QUESTION_SCENARIOS.find(s=>s.topic===item.topic),all=intents.filter(q=>q.topic===item.topic),ids=scenario?.ids||all.map(q=>q.id),i=ids.indexOf(item.id),next=ids[(i+1)%ids.length];return intents.find(q=>q.id===next&&q.id!==item.id)||all.find(q=>q.id!==item.id)}
