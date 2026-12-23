@@ -12,7 +12,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = [
-    "modules/everyday-qa-data.js",
+    "modules/everyday-qa-data.js", "modules/question-audio.js",
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
     "modules/cognate-data.js", "modules/homophone-data.js", "modules/similar-sound-data.js", "modules/expression-data.js", "modules/vocabulary-lab.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js",

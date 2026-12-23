@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.0 — Two-speaker Q&A and background listening
+
+- Give question and reply playback independent French device voice settings, automatic distinct choices (Canadian French first), explicit preview, swap and unavailable-voice fallback. Apply to Continuous Q&A and Question Bank reference playback, including conversation exchanges.
+- Allow reference playback to continue when the browser tab is hidden, optionally request a screen wake lock while visible and listening, and save the current continuous Q&A checkpoint locally. Stop on navigation, explicit pause/stop, microphone practice, or conflicting external audio. Real lock-screen/background behavior remains browser/OS dependent.
+- No curriculum, provider, mastery history, or progress export migration. All 78 lessons and V17.11 content remain unchanged.
+
 ## V17.11.0 — Everyday conversation & continuous listening
 
 - Integrate 398 caption exchanges (396 unique French Q&A pairs) in 16 existing topics, 331 new canonical question intents with three styles and model replies; reuse original IDs for known matches and accept source alternative wording/replies.

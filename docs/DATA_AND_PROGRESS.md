@@ -105,3 +105,7 @@ The canonical Questions bank is unchanged. Camille reuses its 169 intent IDs and
 
 ## V17.11 everyday Q&A
 Source exchange IDs are stable `qa-###`; `source` records the one-based caption-pair ordinals, not timestamps. Canonical new question IDs have `qa-q-*` prefixes; older IDs, levels and models stay as-is, with accepted extra forms and alternate replies. Continuous playback records completed pair listening against the canonical intent in the current level's existing question progress. It does not mark speaking or assessment mastery. Playback cursor and settings are session-only, and no source media or private transcripts are stored in progress. New Basics and vocabulary IDs are appended; Quick Review appends rows and preserves old indices. No schema migration.
+
+
+## V17.12 Q&A local playback preferences
+`parlons-qa-player-v1` stores the two preferred browser voice URIs (or auto), background and screen-awake flags, the continuous topic/style/repeat/speed/gap/English settings, stable pair ID, next line (question or answer), repeat index, level and completion flag. It is independent of progress and is not exported as mastery data. Save only after completed lines and on controls/leave. Restore without autoplay; a partially played line is replayed. If the study level changes, partial pair repetition is reset before listening in the new level so completed evidence stays level-scoped. Existing `parlons-conversation-questions-v1` remains unchanged. No recordings or audio blobs stored for these preferences.

@@ -1,3 +1,4 @@
+import {questionSpeakerVoices,createQuestionWakeLock} from './question-audio.js';
 import {EVERYDAY_QA} from './everyday-qa-data.js';
 import {QUESTION_INTENTS,QUESTION_LEVELS,QUESTION_STYLES} from './question-data.js';
 import {QUESTION_ANSWERS,QUESTION_SCENARIOS,questionAnswerModels,questionFollowUp,questionDialogueGroups,questionDialogueReply,QUESTION_MISTAKES,QUESTION_TRANSFORMS} from './question-conversation-data.js';
@@ -8,7 +9,7 @@ const QUESTION_PROGRESS_KEY='parlons-conversation-questions-v1';
 const questionNormalize=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[’‘ʼ]/g,"'").replace(/[‐‑–]/g,'-').trim().replace(/[?!.,;:]+$/,'').replace(/\s+/g,' ').trim();
 const questionSearch=s=>questionNormalize(s).normalize('NFD').replace(/\p{M}/gu,'');
 export function questionMatches(intent,answer){return [...Object.values(intent.forms),...Object.values(intent.styles||{}),...Object.values(intent.legacyForms||{}),...(intent.extraForms||[])].some(fr=>questionNormalize(fr)===questionNormalize(answer))}
-export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act=()=>{},getLevel,isActive,mic,micIsOn=()=>false,cancelMic=()=>{},storage,ai,openPartner,recorder=createGuideRecorder(),doc=globalThis.document,env=globalThis}){
+export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act=()=>{},getLevel,isActive,mic,micIsOn=()=>false,cancelMic=()=>{},storage,ai,openPartner,getVoices=()=>[],subscribeVoices=()=>{},audioActive=()=>null,requestWakeLock,recorder=createGuideRecorder(),doc=globalThis.document,env=globalThis}){
  const topics=[...new Set(QUESTION_INTENTS.map(x=>x.topic))];let db={version:1,levels:{}};
  try{let d=JSON.parse(storage?.getItem(QUESTION_PROGRESS_KEY)||'null');if(d?.version===1&&d.levels&&typeof d.levels==='object'&&!Array.isArray(d.levels))db=d}catch{}
  const level=()=>getLevel(),bucket=()=>db.levels[level()]??={},row=x=>bucket()[x.id]??={heard:0,listen:0,listenCorrect:0,recalls:0,confidence:''};
@@ -22,52 +23,86 @@ export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act
  const scenario=()=>QUESTION_SCENARIOS.find(s=>s.topic===topic)||QUESTION_SCENARIOS[0];
  const pool=()=>dailyScope&&mode!=='review'?daily().ids.map(id=>QUESTION_INTENTS.find(x=>x.id===id)).filter(Boolean):mode==='conversation'?scenario().ids.map(id=>QUESTION_INTENTS.find(x=>x.id===id)).filter(Boolean):topics.flatMap(t=>QUESTION_INTENTS.filter(x=>x.topic===t)).filter(x=>(mode==='review'?due(x):true)&&(topic==='All'||x.topic===topic)&&(filter==='all'||bucket()[x.id]?.confidence==='again')&&questionSearch([x.en,x.topic,...Object.values(x.forms),...Object.values(x.legacyForms||{})].join(' ')).includes(questionSearch(query)));
  const current=()=>pool()[Math.max(0,Math.min(index,pool().length-1))];
- const refresh=()=>{if(isActive())render()};
+ const refresh=()=>{if(isActive()&&!doc.hidden)render()};
  function stats(l=level()){const b=db.levels[l]||{};return {total:QUESTION_INTENTS.length,heard:QUESTION_INTENTS.filter(x=>b[x.id]?.heard>0).length,checked:QUESTION_INTENTS.filter(x=>b[x.id]?.listen>0).length,correct:QUESTION_INTENTS.filter(x=>b[x.id]?.listenCorrect>0).length,recalled:QUESTION_INTENTS.filter(x=>b[x.id]?.recalls>0).length,again:QUESTION_INTENTS.filter(x=>b[x.id]?.confidence==='again').length,replied:QUESTION_INTENTS.filter(x=>b[x.id]?.replyMatched>0).length,replyPractised:QUESTION_INTENTS.filter(x=>b[x.id]?.replyAttempts>0||b[x.id]?.replySelf>0).length}}
  function release(){doc.querySelector('#cq-recording')?.pause?.();if(clip){env.URL.revokeObjectURL(clip);clip=''}}
  const schedule=env.setTimeout?.bind(env)||globalThis.setTimeout,unschedule=env.clearTimeout?.bind(env)||globalThis.clearTimeout;
- function stop(){epoch++;unschedule(timer);timer=undefined;playing=playingVersion='';if(qaRunning)qaStatus='Paused';qaRunning=false;stopAudio()}
+ function stop(){epoch++;unschedule(timer);timer=undefined;playing=playingVersion='';if(qaRunning)qaStatus='Paused';qaRunning=false;qaSpeaking=false;bankSpeaking=false;qaWake.setWanted(false);qaPersist();stopAudio()}
  function leave(){if(mode==='formation')formation.leave();if(micIsOn())cancelMic();stop();recEpoch++;recorder.abort();release();ready=checked=false;answer=heardText=feedback=recNotice='';choices=[];aiBusy=false}
  function reset(){leave();const x=current();if(x){const same=QUESTION_INTENTS.filter(y=>y.topic===x.topic&&y.id!==x.id);const distract=same.slice(index%same.length).concat(same).filter((y,i,a)=>a.findIndex(v=>v.id===y.id)===i).slice(0,3);choices=[x,...distract];const k=(index+QUESTION_LEVELS.indexOf(level()))%choices.length;choices=choices.slice(k).concat(choices.slice(0,k));}}
  function select(i){index=Math.max(0,Math.min(i,pool().length-1));reset();refresh()}
  function play(list,slow=false,{allowGate=false,version=level(),versions=[version],repeat=1,pause=1.5,scroll=false}={}){
-  if(recorder.active()||micIsOn())return toast('Stop the microphone first.');doc.querySelector('#cq-recording')?.pause?.();stop();const token=epoch,lv=level();
+  if(recorder.active()||micIsOn())return toast('Stop the microphone first.');doc.querySelector('#cq-recording')?.pause?.();stop();const token=epoch,lv=level();qaWake.setWanted(mode==='bank'&&qaKeepAwake);
   // Row-major queue: read every selected style for one intent before advancing.
   const queue=list.flatMap(x=>Array.from({length:repeat},()=>versions.map(key=>({x,key,fr:key.startsWith('alternative-')?QUESTION_ANSWERS[x.id]?.alternatives?.[Number(key.slice(12))]?.fr:key==='negative'?QUESTION_ANSWERS[x.id]?.negative?.fr:key.startsWith('answer-')?(mode==='bank'&&bankDisplay==='answers'?questionDialogueReply(x,key.slice(7)):questionAnswerModels(x,key.slice(7)))?.fr:x.forms[key]||x.styles[key]||x.legacyForms?.[key.replace('old-','')]}))).flat()).filter(item=>item.fr);let at=0;const heardIds=new Set();
   const valid=()=>isActive()&&token===epoch&&lv===level();
-  const finish=()=>{playing=playingVersion='';timer=undefined;refresh()};
-  const next=()=>{if(!valid())return;if(at>=queue.length){finish();return}const {x,key,fr}=queue[at],step=at;let completed=false;playing=x.id;playingVersion=key;refresh();if(scroll)doc.querySelector('[data-cq-playing="true"]')?.scrollIntoView?.({block:'nearest',behavior:'smooth'});
-   say(fr,slow?.55:undefined,()=>{if(!valid()||completed||step!==at)return;completed=true;
+  const finish=()=>{playing=playingVersion='';timer=undefined;bankSpeaking=false;qaWake.setWanted(false);refresh()};
+  const next=()=>{if(!valid())return;if(at>=queue.length){finish();return}const {x,key,fr}=queue[at],step=at;let completed=false;playing=x.id;playingVersion=key;bankSpeaking=true;refresh();if(scroll&&!doc.hidden)doc.querySelector('[data-cq-playing="true"]')?.scrollIntoView?.({block:'nearest',behavior:'smooth'});
+   say(fr,slow?.55:undefined,()=>{if(!valid()||completed||step!==at)return;completed=true;bankSpeaking=false;
     if(!heardIds.has(x.id)&&(key===lv||x.styles[key]===x.forms[lv])){heardIds.add(x.id);row(x).heard++;save();act('lis')}
     if(allowGate&&x===current())ready=true;
     at++;if(at<queue.length){timer=schedule(next,pause*1000)}else finish();
-   },()=>{if(!valid()||completed||step!==at)return;completed=true;feedback='Audio could not play. Check the browser’s French voice.';finish();if(mode==='bank')toast(feedback)})};
+   },()=>{if(!valid()||completed||step!==at)return;completed=true;feedback='Audio could not play. Check the browser’s French voice.';finish();if(mode==='bank')toast(feedback)},qaVoiceOptions(key==='negative'||key.startsWith('answer-')||key.startsWith('alternative-')?'answer':'question'))};
   next()
  }
  // Continuous listening: Q → A → repeat the same pair, then advance.
  let qaTopic='All',qaRepeat=2,qaStyle='spoken',qaSlow=false,qaEnglish=true,qaGap=1.5,qaIndex=0,qaRound=0,qaPart=0,qaRunning=false,qaStatus='Ready',qaSnapshot=[];
+ // Playback preferences and checkpoint are device-local, separate from mastery.
+ const qaSettingsKey='parlons-qa-player-v1';
+ let qaPrefs={question:'auto',answer:'auto'},qaBackground=true,qaKeepAwake=false,qaSpeaking=false,bankSpeaking=false,qaCursorLevel=level(),qaStored=null;
+ try{qaStored=JSON.parse(storage?.getItem(qaSettingsKey)||'null')}catch{}
+ if(qaStored&&typeof qaStored==='object'){
+  for(const role of ['question','answer'])if(typeof qaStored[role]==='string'&&qaStored[role].length<=500)qaPrefs[role]=qaStored[role];
+  if(typeof qaStored.background==='boolean')qaBackground=qaStored.background;
+  if(typeof qaStored.keepAwake==='boolean')qaKeepAwake=qaStored.keepAwake;
+ }
+ const qaWake=createQuestionWakeLock({request:requestWakeLock,visible:()=>!doc.hidden,onState:()=>refresh()});
+ const qaSpeakers=()=>questionSpeakerVoices(getVoices(),qaPrefs);
+ const qaVoiceOptions=role=>({voice:qaSpeakers()[role],questionPlayback:true});
+ function qaPersist(){
+  try{storage?.setItem(qaSettingsKey,JSON.stringify({...qaPrefs,background:qaBackground,keepAwake:qaKeepAwake,topic:qaTopic,repeat:qaRepeat,style:qaStyle,slow:qaSlow,english:qaEnglish,gap:qaGap,pair:qaActive()?.id,round:qaRound,part:qaPart,level:qaCursorLevel,finished:qaStatus==='Finished'}))}catch{}
+ }
+ function qaSpeakerSettings(){
+  const speakers=qaSpeakers(),select=(role,title)=>{const selected=qaPrefs[role],missing=role==='question'?speakers.missingQuestion:speakers.missingAnswer;return `<div class="qa-speaker-control"><label>${title}<select id="qa-voice-${role}"><option value="auto" ${selected==='auto'?'selected':''}>Auto — ${esc(speakers.label(speakers[role]))}</option>${missing?`<option selected value="${esc(selected)}">Saved voice unavailable — fallback</option>`:''}${speakers.list.map(v=>`<option value="${esc(speakers.key(v))}" ${selected===speakers.key(v)?'selected':''}>${esc(speakers.label(v))}</option>`).join('')}</select></label>${audio('qa-preview:'+role,'Preview '+title)}</div>`};
+  return `<div class="qa-speakers"><div class="qa-speaker-grid">${select('question','Question voice')}${select('answer','Answer voice')}${b('qa-swap','Swap voices',speakers.list.length>1?'':'disabled')}</div><p class="mut qa-voice-note">${speakers.question&&speakers.answer&&speakers.question!==speakers.answer?'Two distinct French voices selected.':speakers.list.length?'Both speakers use the same French voice. Choose another if available.':'No French voice listed yet; browser French default will be tried.'} Automatic selection prioritizes Canadian French; voice names and locales depend on your device.</p><div class="qa-background-controls"><label><input type="checkbox" id="qa-background" ${qaBackground?'checked':''}> Continue when switching browser tabs</label><label><input type="checkbox" id="qa-keep-awake" ${qaKeepAwake?'checked':''}> Keep screen awake during playback</label>${qaKeepAwake?`<small role="status" class="mut">${esc(qaWake.state())}</small>`:''}</div><p class="mut qa-voice-note">Background playback is best effort: browsers may suspend speech when a phone locks. Keep screen awake works only when supported and visible. Continuous Q&A saves your position; Resume replays the interrupted line if needed.</p></div>`
+ }
  const qaTopics=[...new Set(EVERYDAY_QA.map(q=>q.topic))];
  const qaPool=()=>EVERYDAY_QA.filter(q=>qaTopic==='All'||q.topic===qaTopic);
  const qaActive=()=>qaPool()[Math.min(qaIndex,qaPool().length-1)];
- function qaReset(){stop();qaIndex=qaRound=qaPart=0;qaStatus='Ready'}
- function qaMove(delta){stop();qaIndex=Math.max(0,Math.min(qaPool().length-1,qaIndex+delta));qaPart=qaRound=0;qaStatus='Ready';refresh()}
+ if(qaStored&&typeof qaStored==='object'){
+  if(qaTopics.includes(qaStored.topic)||qaStored.topic==='All')qaTopic=qaStored.topic;
+  if([1,2,3].includes(qaStored.repeat))qaRepeat=qaStored.repeat;
+  if(QUESTION_STYLES.some(([k])=>k===qaStored.style))qaStyle=qaStored.style;
+  if(typeof qaStored.slow==='boolean')qaSlow=qaStored.slow;
+  if(typeof qaStored.english==='boolean')qaEnglish=qaStored.english;
+  if([.5,1.5,3,5].includes(qaStored.gap))qaGap=qaStored.gap;
+  const i=qaPool().findIndex(x=>x.id===qaStored.pair);
+  if(i>=0){
+   qaIndex=i;qaRound=Number.isInteger(qaStored.round)&&qaStored.round>=0&&qaStored.round<qaRepeat?qaStored.round:0;qaPart=qaStored.part===1?1:0;
+   qaCursorLevel=QUESTION_LEVELS.includes(qaStored.level)?qaStored.level:level();
+   qaStatus=qaStored.finished?'Finished':'Paused — saved position';
+  }
+ }
+
+  function qaMove(delta){stop();qaIndex=Math.max(0,Math.min(qaPool().length-1,qaIndex+delta));qaPart=qaRound=0;qaStatus='Ready';qaPersist();refresh()}
  function qaPlay(restart=false){
   if(recorder.active()||micIsOn())return toast('Stop the microphone first.');
   stop();qaSnapshot=qaPool();if(!qaSnapshot.length)return;
   if(restart||qaIndex>=qaSnapshot.length){qaIndex=qaRound=qaPart=0}
-  qaRunning=true;const token=epoch,lv=level(),valid=()=>isActive()&&mode==='continuous'&&qaRunning&&token===epoch&&lv===level();
+  if(qaCursorLevel!==level()){qaRound=qaPart=0;qaCursorLevel=level()}
+  qaRunning=true;qaStatus='Playing';qaWake.setWanted(qaKeepAwake);qaPersist();const token=epoch,lv=level(),valid=()=>isActive()&&mode==='continuous'&&qaRunning&&token===epoch&&lv===level();
   const next=()=>{
    if(!valid())return;
-   if(qaIndex>=qaSnapshot.length){qaRunning=false;qaStatus='Finished';qaIndex=qaSnapshot.length-1;qaRound=qaPart=0;refresh();return}
+   if(qaIndex>=qaSnapshot.length){qaRunning=false;qaSpeaking=false;qaStatus='Finished';qaIndex=qaSnapshot.length-1;qaRound=qaPart=0;qaWake.setWanted(false);qaPersist();refresh();return}
    const pair=qaSnapshot[qaIndex],part=qaPart,round=qaRound,index0=qaIndex;let ended=false;
-   qaStatus=part?'Answer':'Question';refresh();
+   qaStatus=part?'Answer':'Question';qaSpeaking=true;refresh();
    say(part?pair.answer:pair.styles[qaStyle],qaSlow?.55:undefined,()=>{
-    if(ended||!valid()||part!==qaPart||round!==qaRound||index0!==qaIndex)return;ended=true;
+    if(ended||!valid()||part!==qaPart||round!==qaRound||index0!==qaIndex)return;ended=true;qaSpeaking=false;
     if(qaPart===0){qaPart=1}else{qaPart=0;qaRound++;if(qaRound>=qaRepeat){
      qaRound=0;const q=QUESTION_INTENTS.find(x=>x.id===pair.intent);if(q){row(q).heard++;save();act('lis')}qaIndex++;
     }}
-    timer=schedule(next,qaGap*1000);
-   },()=>{if(!ended&&valid()){ended=true;stop();qaStatus='Audio unavailable — resume when ready';refresh()}});
+    if(qaIndex>=qaSnapshot.length){next();return}qaPersist();timer=schedule(next,qaGap*1000);
+   },()=>{if(!ended&&valid()){ended=true;stop();qaStatus='Audio unavailable — resume when ready';refresh()}},qaVoiceOptions(part?'answer':'question'));
   };next()
  }
  function qaPlayerView(){
@@ -76,7 +111,7 @@ export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act
    <div class="cq-settings-grid"><label>Topic<select id="qa-topic"><option value="All">All topics (${EVERYDAY_QA.length})</option>${qaTopics.map(t=>`<option value="${esc(t)}" ${qaTopic===t?'selected':''}>${esc(t)} (${EVERYDAY_QA.filter(q=>q.topic===t).length})</option>`).join('')}</select></label>
    <label>Repeat each pair<select id="qa-repeat">${[1,2,3].map(n=>`<option value="${n}" ${n===qaRepeat?'selected':''}>${n}×</option>`).join('')}</select></label><label>Question style<select id="qa-style">${QUESTION_STYLES.map(([k,t])=>`<option value="${k}" ${k===qaStyle?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
    <label>Speed<select id="qa-speed"><option value="normal" ${!qaSlow?'selected':''}>Global speed</option><option value="slow" ${qaSlow?'selected':''}>Slow</option></select></label><label>Go to pair<input type="number" id="qa-position" min="1" max="${list.length}" value="${qaIndex+1}" inputmode="numeric"></label><label>Pause between lines<select id="qa-gap">${[0.5,1.5,3,5].map(n=>`<option value="${n}" ${n===qaGap?'selected':''}>${n} sec</option>`).join('')}</select></label></div>
-   <div class="row qa-controls">${b('qa-play','▶ Play all','class="pri"')}${b('qa-pause','Pause',qaRunning?'':'disabled')}${b('qa-resume','Resume',qaRunning?'disabled':'')}${b('qa-stop','Stop')}${b('qa-prev','Previous')}${b('qa-next','Next')}${b('qa-english',qaEnglish?'Hide English':'Show English')}</div>
+   ${qaSpeakerSettings()}<div class="row qa-controls">${b('qa-play','▶ Play all','class="pri"')}${b('qa-pause','Pause',qaRunning?'':'disabled')}${b('qa-resume','Resume',qaRunning?'disabled':'')}${b('qa-stop','Stop')}${b('qa-prev','Previous')}${b('qa-next','Next')}${b('qa-english',qaEnglish?'Hide English':'Show English')}</div>
    ${x?`<div class="qa-current"><div class="row"><b>Pair ${qaIndex+1}/${list.length} · Repeat ${qaRound+1}/${qaRepeat}</b><progress max="${list.length}" value="${qaStatus==='Finished'?list.length:qaIndex}"></progress></div><div class="qa-exchange"><div class="${qaRunning&&qaPart===0?'qa-active':''}"><small>Question</small><strong lang="fr-CA">${esc(x.styles[qaStyle])}</strong>${qaEnglish?`<small>${esc(x.en)}</small>`:''}</div><div class="${qaRunning&&qaPart===1?'qa-active':''}"><small>Answer</small><strong lang="fr-CA">${esc(x.answer)}</strong>${qaEnglish?`<small>${esc(x.answerEn)}</small>`:''}</div></div></div>`:''}
    <p class="mut">The French lines are learning translations of the supplied English captions. Use pause to practise out loud. Listening is not a mastery score.</p><details><summary>Upcoming pairs</summary>${list.slice(qaIndex,qaIndex+10).map((q,i)=>`<div class="qa-row"><span lang="fr-CA">${esc(q.styles[qaStyle])}</span><span lang="fr-CA">${esc(q.answer)}</span>${b('qa-jump:'+(qaIndex+i),'Play from here')}</div>`).join('')}</details></section>`
  }
@@ -116,7 +151,7 @@ export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act
  const option=(v,label,selected)=>`<option value="${esc(v)}" ${String(v)===String(selected)?'selected':''}>${label}</option>`;
  function playerSettings(){
   const modes=bankDisplay==='answers'?[['all','All 3 styles, each with reply'],['level','Current level + reply'],['spoken','Everyday speech + reply'],['standard','Est-ce que + reply'],['inversion','Inversion / direct + reply'],['qa','Continuous dialogue (current level)']]:[['all','All displayed question styles'],['level','Current level'],['spoken','Everyday speech'],['standard','Est-ce que'],['inversion','Inversion / direct'],['qa','Question → pause → answer']];
-  return `<details class="cq-player" ${playerSettingsOpen?'open':''}><summary>Playback settings</summary><div class="cq-settings-grid"><label>Play<select id="cq-player-style">${modes.map(([v,l])=>option(v,l,playerStyle)).join('')}</select></label><label>Repeat<select id="cq-player-repeat">${[1,2,3].map(n=>option(n,n+'×',playerRepeat)).join('')}</select></label><label>Pause<select id="cq-player-pause">${[1.5,3,5,8].map(n=>option(n,n+' seconds',playerPause)).join('')}</select></label><label><input type="checkbox" id="cq-player-scroll" ${playerScroll?'checked':''}> Follow playing row</label></div></details>`
+  return `<details class="cq-player" ${playerSettingsOpen?'open':''}><summary>Playback settings</summary><div class="cq-settings-grid"><label>Play<select id="cq-player-style">${modes.map(([v,l])=>option(v,l,playerStyle)).join('')}</select></label><label>Repeat<select id="cq-player-repeat">${[1,2,3].map(n=>option(n,n+'×',playerRepeat)).join('')}</select></label><label>Pause<select id="cq-player-pause">${[1.5,3,5,8].map(n=>option(n,n+' seconds',playerPause)).join('')}</select></label><label><input type="checkbox" id="cq-player-scroll" ${playerScroll?'checked':''}> Follow playing row</label></div>${qaSpeakerSettings()}</details>`
  }
  function bankView(){const all=bankItems(),slice=bankPage(),groups=[...new Set(slice.map(x=>x.topic))],answers=bankDisplay==='answers';
  const three=playerStyle==='all'&&(bankDisplay==='styles'||answers),qa=answers||playerStyle==='qa';
@@ -135,12 +170,20 @@ export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act
  function recordAttempt(x,skill,ok,given,reason,evidence=true){weak?.record({level:level(),fr:x.forms[level()],answer:given,skill,lesson:'Conversation questions · '+x.topic,prompt:'cq:'+level()+':'+x.id+':'+skill,ok,reason,kind:evidence?'checked':'self',evidence})}
  doc.addEventListener('click',async e=>{const button=e.target.closest('[data-cq]');if(!button||!isActive())return;const [a,v,w]=button.dataset.cq.split(':'),x=current();if(aiBusy)return;
   if(a==='mode'){if(formation.busy())return toast('Wait for Camille to finish.');if(mode==='formation')formation.leave();leave();dailyScope='';mode=v;query='';filter='all';index=0;page=0;reset();refresh();return}
+  if(['continuous','bank'].includes(mode)&&a==='qa-swap'){
+   const v=qaSpeakers();if(v.list.length<2)return;
+   stop();qaPrefs={question:v.answer?v.key(v.answer):'auto',answer:v.question?v.key(v.question):'auto'};qaPersist();playerSettingsOpen=true;refresh();return;
+  }
+  if(['continuous','bank'].includes(mode)&&a==='qa-preview'&&['question','answer'].includes(v)){
+   if(recorder.active()||micIsOn())return toast('Stop the microphone first.');
+   stop();say(v==='question'?'Comment allez-vous ?':'Je vais très bien, merci.',undefined,undefined,undefined,qaVoiceOptions(v));playerSettingsOpen=true;refresh();return;
+  }
   if(a.startsWith('qa-')&&mode==='continuous'){
    if(a==='qa-play')qaPlay(true);else if(a==='qa-resume')qaPlay(qaStatus==='Finished');
-   else if(a==='qa-pause'||a==='qa-stop'){stop();qaStatus=a==='qa-pause'?'Paused':'Stopped';refresh()}
+   else if(a==='qa-pause'||a==='qa-stop'){stop();qaStatus=a==='qa-pause'?'Paused':'Stopped';qaPersist();refresh()}
    else if(a==='qa-prev'||a==='qa-next'){const running=qaRunning;qaMove(a==='qa-next'?1:-1);if(running)qaPlay()}
    else if(a==='qa-jump'){stop();qaIndex=Math.max(0,Math.min(qaPool().length-1,Number(v)||0));qaRound=qaPart=0;qaPlay()}
-   else if(a==='qa-english'){qaEnglish=!qaEnglish;refresh()}
+   else if(a==='qa-english'){qaEnglish=!qaEnglish;qaPersist();refresh()}
    return;
   }
   if(a==='english'){showEn=!showEn;refresh();return}if(a==='display'&&['styles','answers','level','levels','legacy'].includes(v)){stop();bankDisplay=v;refresh();return}
@@ -172,8 +215,21 @@ export function installQuestions({esc,say,stopAudio=()=>{},render,toast,weak,act
   if(a==='ai'&&answer.trim()){aiBusy=true;feedback='Camille is reviewing…';const token=epoch;refresh();try{const text=await ai('Assess the learner’s '+(mode==='ask'?'French question for this intent: '+x.en:'French reply to this question: '+x.forms[level()])+'. The learner said: '+answer+'. Accept natural alternatives, explain briefly in English, suggest a corrected French model using vous for direct address unless informal tu is explicitly appropriate; do not assign pronunciation or CEFR scores.');if(token===epoch&&isActive())feedback=text}catch{if(token===epoch&&isActive())feedback='Claude is unavailable. You can continue practising offline.'}finally{if(token===epoch){aiBusy=false;refresh()}}}
  });
  doc.addEventListener('input',e=>{if(!isActive())return;if(e.target.id==='cq-transform-input'){transformInput=e.target.value;transformResult=''}if(e.target.id==='cq-answer'){answer=e.target.value;if(answer!==heardText)heardText=''}if(e.target.id==='cq-search'){query=e.target.value;page=index=0;const pos=e.target.selectionStart;stop();refresh();const el=doc.querySelector('#cq-search');el?.focus();try{el?.setSelectionRange(pos,pos)}catch{}}});
- doc.addEventListener('change',e=>{if(!isActive())return;const {id,value,checked:flag}=e.target;if(id?.startsWith('qa-')&&mode==='continuous'){stop();qaStatus='Paused';if(id==='qa-topic'){qaTopic=value==='All'||qaTopics.includes(value)?value:'All';qaIndex=0}if(id==='qa-repeat')qaRepeat=[1,2,3].includes(Number(value))?Number(value):2;if(id==='qa-style'&&QUESTION_STYLES.some(([k])=>k===value))qaStyle=value;if(id==='qa-speed')qaSlow=value==='slow';if(id==='qa-gap'&&[.5,1.5,3,5].includes(Number(value)))qaGap=Number(value);if(id==='qa-position')qaIndex=Math.max(0,Math.min(qaPool().length-1,Math.floor(Number(value)||1)-1));qaRound=qaPart=0;refresh()}else if(id==='cq-topic'){dailyScope='';topic=value;page=index=0;reset();refresh()}else if(id==='cq-transform-style'){transformStyle=value;transformResult='';refresh()}else if(id?.startsWith('cq-player-')){stop();playerSettingsOpen=true;if(id==='cq-player-style')playerStyle=value;if(id==='cq-player-repeat')playerRepeat=Number(value);if(id==='cq-player-pause')playerPause=Number(value);if(id==='cq-player-scroll')playerScroll=flag;refresh()}});
- doc.addEventListener('play',e=>{if(isActive()&&e.target.id==='cq-recording'&&playing)stop()},true);
- doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&isActive()){leave();refresh()}});env.addEventListener?.('pagehide',leave);
- return {view,leave,stats,progress,busy:()=>aiBusy||formation.busy(),setLevel:()=>{leave();formation.setLevel();dailyScope='';page=index=0;topic='All';query='';filter='all';choices=[];transformInput=transformResult=''},exportData:()=>JSON.parse(JSON.stringify(db))};
+ doc.addEventListener('change',e=>{if(!isActive())return;const {id,value,checked:flag}=e.target;if(['continuous','bank'].includes(mode)&&['qa-background','qa-keep-awake','qa-voice-question','qa-voice-answer'].includes(id)){
+  if(id==='qa-background')qaBackground=!!flag;
+  else if(id==='qa-keep-awake'){qaKeepAwake=!!flag;qaWake.setWanted(qaKeepAwake&&(qaRunning||mode==='bank'&&!!playing))}
+  else{stop();const role=id.endsWith('question')?'question':'answer';const voices=qaSpeakers();if(value==='auto'||voices.list.some(v=>voices.key(v)===value))qaPrefs[role]=value;}
+  qaPersist();playerSettingsOpen=true;refresh();
+ }else if(id?.startsWith('qa-')&&mode==='continuous'){stop();qaStatus='Paused';if(id==='qa-topic'){qaTopic=value==='All'||qaTopics.includes(value)?value:'All';qaIndex=0}if(id==='qa-repeat')qaRepeat=[1,2,3].includes(Number(value))?Number(value):2;if(id==='qa-style'&&QUESTION_STYLES.some(([k])=>k===value))qaStyle=value;if(id==='qa-speed')qaSlow=value==='slow';if(id==='qa-gap'&&[.5,1.5,3,5].includes(Number(value)))qaGap=Number(value);if(id==='qa-position')qaIndex=Math.max(0,Math.min(qaPool().length-1,Math.floor(Number(value)||1)-1));qaRound=qaPart=0;qaPersist();refresh()}else if(id==='cq-topic'){dailyScope='';topic=value;page=index=0;reset();refresh()}else if(id==='cq-transform-style'){transformStyle=value;transformResult='';refresh()}else if(id?.startsWith('cq-player-')){stop();playerSettingsOpen=true;if(id==='cq-player-style')playerStyle=value;if(id==='cq-player-repeat')playerRepeat=Number(value);if(id==='cq-player-pause')playerPause=Number(value);if(id==='cq-player-scroll')playerScroll=flag;refresh()}});
+ doc.addEventListener('play',e=>{if(isActive()&&e.target.id==='cq-recording'&&(playing||qaRunning))stop()},true);
+ subscribeVoices(()=>{if(isActive()&&['continuous','bank'].includes(mode))refresh()});
+ doc.addEventListener('visibilitychange',()=>{
+  if(!isActive())return;
+  const listening=qaRunning||mode==='bank'&&!!playing;
+  qaWake.visibility();
+  if(doc.hidden){if(!qaBackground||!listening||micIsOn()||recorder.active())leave();else qaPersist();return}
+  if(listening&&(qaSpeaking||bankSpeaking)&&audioActive()===false){stop();qaStatus='Playback interrupted — resume when ready';}
+  refresh();
+ });env.addEventListener?.('pagehide',leave);
+ return {view,leave,pauseForExternalAudio:()=>{if(qaRunning||playing){stop();refresh()}},stats,progress,busy:()=>aiBusy||formation.busy(),setLevel:()=>{leave();formation.setLevel();dailyScope='';page=index=0;topic='All';query='';filter='all';choices=[];transformInput=transformResult=''},exportData:()=>JSON.parse(JSON.stringify(db))};
 }

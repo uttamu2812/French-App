@@ -232,7 +232,37 @@ try {
           await page.locator('#qa-style').selectOption('inversion');
           await page.locator('[data-cq="qa-english"]').click();
           assert.equal(await page.locator('.qa-exchange').getByText('My name is Alex.',{exact:true}).count(),0);
+          // Device voices/utterances are mocked to verify wiring without depending
+          // on the CI machine's installed speech packs or an audible output device.
+          await page.evaluate(()=>{
+            const ss=window.speechSynthesis;
+            window.__qaAudioOriginal={utterance:window.SpeechSynthesisUtterance,getVoices:ss.getVoices,speak:ss.speak,cancel:ss.cancel};
+            window.__qaAudioCalls=[];
+            window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
+            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Amélie',voiceURI:'test-a',lang:'fr-CA'}];
+            ss.speak=u=>window.__qaAudioCalls.push(u);ss.cancel=()=>{};
+            ss.dispatchEvent(new Event('voiceschanged'));
+          });
+          await page.locator('#qa-voice-question').selectOption('test-q');
+          await page.locator('#qa-voice-answer').selectOption('test-a');
+          await page.locator('[data-cq="qa-preview:question"]').click();
+          await page.locator('[data-cq="qa-preview:answer"]').click();
+          assert.deepEqual(await page.evaluate(()=>window.__qaAudioCalls.map(u=>[u.voice.voiceURI,u.lang])),[['test-q','fr-CA'],['test-a','fr-CA']]);
+          await page.locator('[data-cq="qa-swap"]').click();
+          assert.equal(await page.locator('#qa-voice-question').inputValue(),'test-a');
+          assert.equal(await page.locator('#qa-voice-answer').inputValue(),'test-q');
+          assert.equal(await page.locator('#qa-background').isChecked(),true);
+          await page.locator('#qa-keep-awake').check();
+          assert.equal(await page.locator('#qa-keep-awake').isChecked(),true);
           await inspect('questions-continuous-qa',[390,1440].includes(width));
+          await page.locator('#qa-keep-awake').uncheck();
+          await page.locator('#qa-voice-question').selectOption('auto');
+          await page.locator('#qa-voice-answer').selectOption('auto');
+          await page.evaluate(()=>{
+            const ss=window.speechSynthesis,o=window.__qaAudioOriginal;
+            window.SpeechSynthesisUtterance=o.utterance;ss.getVoices=o.getVoices;ss.speak=o.speak;ss.cancel=o.cancel;
+            delete window.__qaAudioOriginal;delete window.__qaAudioCalls;ss.dispatchEvent(new Event('voiceschanged'));
+          });
 
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();

@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever app code or learning content changes.
-const CACHE_VERSION = "v17-11-0-everyday-qa";
+const CACHE_VERSION = "v17-12-0-speakers-background";
 const APP_CACHE = `parlons-app-${CACHE_VERSION}`;
 const FONT_CACHE = "parlons-fonts";
 const APP_FILES = [
@@ -16,6 +16,7 @@ const APP_FILES = [
   "./modules/basics.js",
   "./modules/question-data.js",
   "./modules/everyday-qa-data.js",
+  "./modules/question-audio.js",
   "./modules/question-conversation-data.js",
   "./modules/ai-questions.js",
   "./modules/questions.js",

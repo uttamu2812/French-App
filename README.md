@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.11.0 — Everyday conversation & continuous listening (Claude-only)**
+**Current learning release: V17.12.0 — Two-speaker Q&A & background listening (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.12.0
+
+- **Questions → Continuous Q&A / Question Bank → Playback settings:** independent question and answer device voices, automatic distinct voices with Canadian French preference, preview and swap. If a saved voice disappears or only one French voice exists, use the available French fallback. Native voice gender is not standardized.
+- Background listening is enabled by default for Q&A and reference audio while switching browser tabs; it never keeps microphone practice active when hidden. Optional **Keep screen awake during playback** requests a visible-tab wake lock, releasing it when stopped. Browser/OS suspension or a manual lock can still interrupt speech.
+- Save continuous listening position, repetition, next line and settings locally, so **Resume** works after reload or interruption. No new provider, no recording uploads, no migration of learning progress. See [validation](docs/validation/VALIDATION_V17_12.md).
 
 ## What's new in V17.11.0
 
