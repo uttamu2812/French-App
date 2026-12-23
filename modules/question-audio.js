@@ -9,6 +9,16 @@ const qaVoiceGender=v=>{
  if(/\b(?:thomas|nicolas|daniel|antoine|paul|jean|henri|guillaume|remy|male|masculine)\b/.test(name))return 'male';
  return '';
 };
+// Voice quality and provider are inferred from advertised names/URIs, not audio
+// analysis. Keep the older question resolver unchanged so its voice stays familiar.
+const qaVoiceMetadata=v=>{
+ const name=(qaVoiceName(v)+' '+qaVoiceKey(v)).replace(/([a-z])([A-Z])/g,'$1 $2').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const female=/\b(?:amelie|julie|chantal|audrey|virginie|marie|celine|sylvie|louise|denise|emilie|eveline|lea|gabrielle|helene|brigitte|monique|female|feminine)\b/.test(name);
+ const male=/\b(?:thomas|nicolas|daniel|antoine|paul|jean|henri|guillaume|remy|olivier|louis|laurent|gabriel|marc|pierre|luc|mathieu|romain|hugo|quentin|male|masculine)\b/.test(name);
+ const quality=/\b(?:natural|neural|premium|enhanced|studio|hd)\b/.test(name)?2:/\b(?:compact|basic|legacy|espeak)\b/.test(name)?0:1;
+ const provider=/microsoft|azure/.test(name)?'microsoft':/apple|osx/.test(name)?'apple':/google|android/.test(name)?'google':'';
+ return {gender:male&&!female?'male':female&&!male?'female':'',quality,provider};
+};
 export function questionFrenchVoices(voices=[]){
  const found=new Set();
  return Array.from(voices||[]).filter(v=>v&&/^fr(?:[-_]|$)/i.test(v.lang||'')&&!found.has(qaVoiceKey(v))&&found.add(qaVoiceKey(v))).sort((a,b)=>Number(String(b.lang).toLowerCase().replace('_','-')==='fr-ca')-Number(String(a.lang).toLowerCase().replace('_','-')==='fr-ca'));
@@ -19,10 +29,21 @@ export function questionSpeakerVoices(voices=[],prefs={}){
  const get=k=>k&&k!=='auto'?list.find(v=>qaVoiceKey(v)===k)||null:null;
  const explicitQ=get(prefs.question),explicitA=get(prefs.answer);
  const pick=(gender,exclude)=>{const alternatives=list.filter(v=>v!==exclude);const ca=alternatives.filter(canadian);return preferred(ca.length?ca:alternatives,gender)||exclude||null};
- let question=explicitQ||pick('male',explicitA);
- let answer=explicitA||pick('female',question);
- // Both explicitly set to one voice is an allowed user choice.
- return {list,question,answer,key:qaVoiceKey,label:v=>v?qaVoiceName(v)+' · '+v.lang:'Browser French default',missingQuestion:!!(prefs.question&&prefs.question!=='auto'&&!explicitQ),missingAnswer:!!(prefs.answer&&prefs.answer!=='auto'&&!explicitA)};
+ const question=explicitQ||pick('male',explicitA);
+ // The old answer preference is only used above to preserve the legacy
+ // automatic question choice. Answers now have a single automatic voice.
+ const qMeta=question?qaVoiceMetadata(question):{};
+ const maleVoices=list.filter(v=>qaVoiceMetadata(v).gender==='male');
+ const rank=v=>{
+  const m=qaVoiceMetadata(v);
+  return [m.quality,Number(v!==question),Number(canadian(v)),Number(!!m.provider&&m.provider===qMeta.provider),Number(!!question&&v.lang===question.lang)];
+ };
+ const compare=(a,b)=>{const aa=rank(a),bb=rank(b);for(let i=0;i<aa.length;i++)if(aa[i]!==bb[i])return bb[i]-aa[i];return 0};
+ const answer=[...(maleVoices.length?maleVoices:list)].sort(compare)[0]||null;
+ const answerMale=!!answer&&qaVoiceMetadata(answer).gender==='male';
+ const answerEnhanced=!!answer&&qaVoiceMetadata(answer).quality===2;
+ return {list,question,answer,key:qaVoiceKey,label:v=>v?qaVoiceName(v)+' · '+v.lang:'Browser French default',missingQuestion:!!(prefs.question&&prefs.question!=='auto'&&!explicitQ),answerMale,answerEnhanced};
+
 }
 export function createQuestionWakeLock({request,visible=()=>true,onState=()=>{}}={}){
  let wanted=false,serial=0,lock=null,pending=false,state=request?'Off':'Not supported';

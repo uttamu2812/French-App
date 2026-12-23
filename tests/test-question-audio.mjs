@@ -5,15 +5,27 @@ import {EVERYDAY_QA} from '../modules/everyday-qa-data.js';
 import {QUESTION_INTENTS,QUESTION_STYLES} from '../modules/question-data.js';
 import {questionDialogueGroups,questionDialogueReply} from '../modules/question-conversation-data.js';
 const n={voiceURI:'ca-nicolas',name:'Nicolas',lang:'fr-CA'},a={voiceURI:'ca-amelie',name:'Amélie',lang:'fr-CA'},f={voiceURI:'fr-thomas',name:'Thomas',lang:'fr-FR'},e={voiceURI:'en',name:'English',lang:'en-CA'};
-let voices=[e,f,a,n],p=questionSpeakerVoices(voices);
-assert.deepEqual(p.list,[a,n,f]);assert.equal(p.question,n);assert.equal(p.answer,a);
+const m={voiceURI:'ca-antoine-neural',name:'Microsoft Antoine Online (Natural)',lang:'fr-CA'};
+let voices=[e,f,a,n,m],p=questionSpeakerVoices(voices);
+assert.deepEqual(p.list,[a,n,m,f]);assert.equal(p.question,n);assert.equal(p.answer,m);assert.equal(p.answerMale,true);assert.equal(p.answerEnhanced,true);
 p=questionSpeakerVoices([n,f]);assert.equal(p.question,n);assert.equal(p.answer,f);
 p=questionSpeakerVoices([n]);assert.equal(p.question,n);assert.equal(p.answer,n);
-p=questionSpeakerVoices([e]);assert.equal(p.question,null);assert.equal(p.answer,null);
-p=questionSpeakerVoices(voices,{question:'ca-amelie',answer:'ca-nicolas'});assert.equal(p.question,a);assert.equal(p.answer,n);
-p=questionSpeakerVoices([a,n],{question:'missing'});assert.equal(p.question,n);assert.equal(p.missingQuestion,true);
-p=questionSpeakerVoices([a,n],{question:'ca-amelie',answer:'ca-amelie'});assert.equal(p.question,a);assert.equal(p.answer,a);
-assert.equal(questionSpeakerVoices([{name:'Unnamed',lang:'fr-FR'}]).question.name,'Unnamed');
+p=questionSpeakerVoices([e]);assert.equal(p.question,null);assert.equal(p.answer,null);assert.equal(p.answerMale,false);
+p=questionSpeakerVoices(voices,{question:'ca-amelie',answer:'ca-nicolas'});assert.equal(p.question,a);assert.equal(p.answer,m);
+p=questionSpeakerVoices([a,n,m],{question:'missing'});assert.equal(p.question,n);assert.equal(p.missingQuestion,true);
+p=questionSpeakerVoices([a,n,m],{question:'ca-amelie',answer:'ca-amelie'});assert.equal(p.question,a);assert.equal(p.answer,m);
+// Legacy auto question resolution excludes the prior answer choice as before.
+p=questionSpeakerVoices(voices,{answer:'ca-nicolas'});assert.equal(p.question,m);assert.equal(p.answer,m);
+const compact={name:'Thomas (Compact)',voiceURI:'compact',lang:'fr-CA'};
+p=questionSpeakerVoices([m,compact,a]);assert.equal(p.question,m);assert.equal(p.answer,m);
+const neutral={name:'Unnamed',lang:'fr-FR'};
+p=questionSpeakerVoices([neutral]);assert.equal(p.question,neutral);assert.equal(p.answer,neutral);assert.equal(p.answerMale,false);
+const qaApple={name:'Amélie (Enhanced)',voiceURI:'com.apple.voice.enhanced.fr-CA.Amelie',lang:'fr-CA'};
+const appleMale={name:'Olivier',voiceURI:'com.apple.voice.enhanced.fr-CA.Olivier',lang:'fr-CA'};
+p=questionSpeakerVoices([m,qaApple,appleMale],{question:qaApple.voiceURI});assert.equal(p.question,qaApple);assert.equal(p.answer,appleMale);
+const frNatural={name:'Microsoft Henri (Natural)',voiceURI:'fr-FR-HenriNeural',lang:'fr-FR'};
+p=questionSpeakerVoices([a,n,frNatural],{question:a.voiceURI});assert.equal(p.answer,frNatural);
+p=questionSpeakerVoices([a]);assert.equal(p.answer,a);assert.equal(p.answerMale,false);
 // Wake-lock lifecycle, including a delayed grant arriving after the player stopped.
 let visible=true,requests=[],released=[];
 const lock=()=>{const s={released:false,addEventListener(type,fn){s.releasedCallback=fn},async release(){if(!s.released){s.released=true;released.push(s);s.releasedCallback?.()}}};return s};
@@ -39,31 +51,35 @@ const change=(id,value,checked)=>events.change.forEach(h=>h({target:{id,value,ch
 const tick=()=>{const [id,fn]=timers.entries().next().value;timers.delete(id);fn()};
 const visibility=hidden=>{doc.hidden=hidden;events.visibilitychange.forEach(h=>h())};
 const last=()=>utterances.at(-1);
-install();await click('mode:continuous');assert.match(ui,/Continue when switching browser tabs/);assert.match(ui,/Two distinct French voices/);assert.match(ui,/qa-role-question qa-line/);assert.match(ui,/qa-role-answer qa-line/);assert.match(ui,/qa-role-question qa-upcoming-line/);assert.match(ui,/qa-role-answer qa-upcoming-line/);assert.doesNotMatch(ui,/qa-now-playing/);await click('qa-preview:question');assert.equal(last().options.voice,n);await click('qa-preview:answer');assert.equal(last().options.voice,a);
+install();await click('mode:continuous');assert.match(ui,/Continue when switching browser tabs/);assert.match(ui,/Natural-quality male answer voice selected/);assert.doesNotMatch(ui,/qa-voice-(?:question|answer)|qa-swap/);assert.match(ui,/qa-role-question qa-line/);assert.match(ui,/qa-role-answer qa-line/);assert.match(ui,/qa-role-question qa-upcoming-line/);assert.match(ui,/qa-role-answer qa-upcoming-line/);assert.doesNotMatch(ui,/qa-now-playing/);await click('qa-preview:question');assert.equal(last().options.voice,n);await click('qa-preview:answer');assert.equal(last().options.voice,m);
 await click('qa-play');assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);assert.equal(last().options.questionPlayback,true);assert.match(ui,/qa-role-question qa-line qa-active/);assert.doesNotMatch(ui,/qa-role-answer qa-line qa-active/);assert.match(ui,/qa-now-playing/);
-visibility(true);last().end();tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,a);
+visibility(true);last().end();tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,m);
 last().end();tick();assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);
 visibility(false);assert.match(ui,/Repeat 2\/2/);assert.match(ui,/qa-role-question qa-line qa-active/);
-last().end();assert.doesNotMatch(ui,/qa-now-playing/);tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,a);assert.match(ui,/qa-role-answer qa-line qa-active/);
+last().end();assert.doesNotMatch(ui,/qa-now-playing/);tick();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,m);assert.match(ui,/qa-role-answer qa-line qa-active/);
 // Simulate OS suspending an utterance without giving a completion event.
 const interrupted=last();visibility(true);speaking=false;visibility(false);assert.match(ui,/Playback interrupted/);interrupted.end();assert.equal(timers.size,0);assert.equal(lab.stats().heard,0);
 await click('qa-resume');assert.equal(last().fr,first.answer);last().end();assert.equal(lab.stats().heard,1);tick();assert.equal(last().fr,EVERYDAY_QA[1].styles.spoken);
-await click('qa-pause');await click('qa-swap');assert.match(ui,/qa-voice-question/);
-await click('qa-resume');assert.equal(last().options.voice,a);last().end();tick();assert.equal(last().options.voice,n);
+await click('qa-pause');
+await click('qa-resume');assert.equal(last().options.voice,n);last().end();tick();assert.equal(last().options.voice,m);
 await click('qa-pause');
 // Reload: part, round, position and speaker choices are retained without autoplay.
 install();await click('mode:continuous');assert.match(ui,/Pair 2\/396/);assert.match(ui,/saved position/);assert.equal(utterances.length,0);
-await click('qa-resume');assert.equal(last().fr,EVERYDAY_QA[1].answer);assert.equal(last().options.voice,n);
+await click('qa-resume');assert.equal(last().fr,EVERYDAY_QA[1].answer);assert.equal(last().options.voice,m);
 change('qa-background','on',false);const stopped=last();visibility(true);stopped.end();assert.equal(timers.size,0);visibility(false);assert.match(ui,/Paused/);
-// Changing voices while running pauses; missing explicit selection falls back.
-change('qa-voice-question','fr-thomas');await click('qa-play');assert.equal(last().options.voice,f);voices=[a,n];voiceChanged();assert.match(ui,/Saved voice unavailable/);
-await click('qa-stop');await click('mode:bank');await click('display:answers');assert.match(ui,/cq-dialogue-questions qa-role-question/);assert.match(ui,/cq-dialogue-reply qa-role-answer/);assert.match(ui,/qa-role-label">Answer · works with all three styles/);change('qa-background','on',true);await click('exchange:name');assert.equal(last().options.voice,a);visibility(true);last().end();tick();assert.equal(last().options.voice,n);last().end();visibility(false);
+// Legacy stored choices remain compatible; the previous answer choice no
+// longer overrides the automatic male voice. Missing question voice falls back.
+const qaKey='parlons-qa-player-v1';
+storage.set(qaKey,JSON.stringify({...JSON.parse(storage.get(qaKey)),question:f.voiceURI,answer:a.voiceURI}));
+install();await click('mode:continuous');await click('qa-preview:question');assert.equal(last().options.voice,f);await click('qa-preview:answer');assert.equal(last().options.voice,m);
+voices=[a,n,m];voiceChanged();assert.match(ui,/Saved question voice unavailable/);
+await click('qa-stop');await click('mode:bank');await click('display:answers');assert.match(ui,/cq-dialogue-questions qa-role-question/);assert.match(ui,/cq-dialogue-reply qa-role-answer/);assert.match(ui,/qa-role-label">Answer · works with all three styles/);change('qa-background','on',true);await click('exchange:name');assert.equal(last().options.voice,n);visibility(true);last().end();tick();assert.equal(last().options.voice,m);last().end();visibility(false);
 // Explicit stop and navigating away cancels background reference playback.
 await click('exchange:name');const bankStale=last();await click('mode:continuous');bankStale.end();assert.equal(timers.size,0);
 await click('qa-play');const external=last();lab.pauseForExternalAudio();external.end();assert.equal(timers.size,0);
 await click('mode:ask');micOn=true;visibility(true);assert.ok(cancelCount>0);visibility(false);
 recording=true;visibility(true);assert.ok(abortCount>0);assert.equal(recording,false);
-console.log('PASS: French voice priority, distinct/explicit choices, fallback and preview; background reference Q&A order, pause on suspension, exact persisted position, swap, reload, microphone safety, external audio and navigation cancellation; screen wake-lock grant/release/denial and stale-request cancellation.');
+console.log('PASS: French voice priority, natural male answer, legacy question voice, fallback and preview; background reference Q&A order, pause on suspension, exact persisted position, reload, microphone safety, external audio and navigation cancellation; screen wake-lock grant/release/denial and stale-request cancellation.');
 
 // V17.12.2: automatic bank pagination, stable line/repeat cursor, exact reload,
 // one-page opt-out, empty-search recovery, level isolation and completed evidence.
@@ -75,7 +91,7 @@ change('cq-topic',topicName);change('cq-player-repeat','2');change('cq-player-pa
 assert.match(ui,/id="cq-player-auto-next" checked/);assert.match(ui,/Play all from here/);
 await click('all');
 const firstPageLines=20*2*6;
-for(let i=0;i<firstPageLines;i++){assert.equal(last().fr,expected[i]);assert.equal(last().options.voice,i%2?a:n);last().end();assert.equal(timers.size,1);tick()}
+for(let i=0;i<firstPageLines;i++){assert.equal(last().fr,expected[i]);assert.equal(last().options.voice,i%2?m:n);last().end();assert.equal(timers.size,1);tick()}
 assert.match(ui,/Page 2 \/ 2/);assert.equal(last().fr,expected[firstPageLines]);
 // Pause halfway through second page -> resume exactly the interrupted answer.
 last().end();tick();assert.equal(last().fr,expected[firstPageLines+1]);let interruptedBank=last();await click('bank-pause');interruptedBank.end();assert.equal(timers.size,0);assert.match(ui,/Paused — position saved/);

@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.12.2 — Continuous Question Bank playback & resume (Claude-only)**
+**Current learning release: V17.12.3 — Natural male answer voice (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.12.3
+
+- Continuous Q&A and Question Bank retain the previous question voice preference and automatically choose one male French answer voice, prioritizing natural/enhanced voice names, a distinct voice, Canadian French and a matching provider when comparable. No synthetic pitch manipulation, new API or paid service.
+- Playback settings display the two active voices with preview icons instead of voice dropdowns or Swap. When a natural male voice cannot be identified, the best available fallback is identified in the interface. Browser/OS voice availability and sound quality vary. See [validation](docs/validation/VALIDATION_V17_12_3.md).
 
 ## What's new in V17.12.2
 
@@ -14,7 +19,7 @@ A personal interactive French-learning application with Canadian French audio an
 
 - **Question and answer styling:** blue question panels, green answer panels, visible role labels and role-specific playing highlights in continuous listening and question-bank dialogues. Compact side-by-side player on desktop, stacked question/reply on smaller screens.
 
-- **Questions → Continuous Q&A / Question Bank → Playback settings:** independent question and answer device voices, automatic distinct voices with Canadian French preference, preview and swap. If a saved voice disappears or only one French voice exists, use the available French fallback. Native voice gender is not standardized.
+- **Questions → Continuous Q&A / Question Bank → Playback settings:** independent question and answer device voices, automatic distinct voices with Canadian French preference, preview and swap (superseded by the fixed voice policy in V17.12.3). If a saved voice disappears or only one French voice exists, use the available French fallback. Native voice gender is not standardized.
 - Background listening is enabled by default for Q&A and reference audio while switching browser tabs; it never keeps microphone practice active when hidden. Optional **Keep screen awake during playback** requests a visible-tab wake lock, releasing it when stopped. Browser/OS suspension or a manual lock can still interrupt speech.
 - Save continuous listening position, repetition, next line and settings locally, so **Resume** works after reload or interruption. No new provider, no recording uploads, no migration of learning progress. See [validation](docs/validation/VALIDATION_V17_12.md).
 

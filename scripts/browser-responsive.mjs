@@ -253,25 +253,20 @@ try {
             window.__qaAudioOriginal={utterance:window.SpeechSynthesisUtterance,getVoices:ss.getVoices,speak:ss.speak,cancel:ss.cancel};
             window.__qaAudioCalls=[];
             window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
-            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Amélie',voiceURI:'test-a',lang:'fr-CA'}];
+            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Antoine (Natural)',voiceURI:'test-a',lang:'fr-CA'}];
             ss.speak=u=>window.__qaAudioCalls.push(u);ss.cancel=()=>{};
             ss.dispatchEvent(new Event('voiceschanged'));
           });
-          await page.locator('#qa-voice-question').selectOption('test-q');
-          await page.locator('#qa-voice-answer').selectOption('test-a');
+          assert.match(await page.locator('.qa-speakers').innerText(),/Natural-quality male answer voice selected/);
+          assert.equal(await page.locator('.qa-speaker-grid select, [data-cq="qa-swap"]').count(),0);
           await page.locator('[data-cq="qa-preview:question"]').click();
           await page.locator('[data-cq="qa-preview:answer"]').click();
           assert.deepEqual(await page.evaluate(()=>window.__qaAudioCalls.map(u=>[u.voice.voiceURI,u.lang])),[['test-q','fr-CA'],['test-a','fr-CA']]);
-          await page.locator('[data-cq="qa-swap"]').click();
-          assert.equal(await page.locator('#qa-voice-question').inputValue(),'test-a');
-          assert.equal(await page.locator('#qa-voice-answer').inputValue(),'test-q');
           assert.equal(await page.locator('#qa-background').isChecked(),true);
           await page.locator('#qa-keep-awake').check();
           assert.equal(await page.locator('#qa-keep-awake').isChecked(),true);
           await inspect('questions-continuous-qa',[390,1440].includes(width));
           await page.locator('#qa-keep-awake').uncheck();
-          await page.locator('#qa-voice-question').selectOption('auto');
-          await page.locator('#qa-voice-answer').selectOption('auto');
           // Reference player: retain normal role audio and exact next-line cursor.
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();

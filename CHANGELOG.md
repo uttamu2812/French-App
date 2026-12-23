@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.3 — Natural male answer voice and simpler controls
+
+- Preserve the legacy question voice resolution and its stored preference; use one automatically selected French male answer voice. Prefer advertised natural/neural/enhanced voice quality, with distinct speaker, Canadian French and provider/locale similarity as tie-breakers. No gender or actual audio-quality guarantee from browser voice metadata.
+- Remove the voice dropdowns and swap; retain compact read-only voice labels, previews, speed, repeat, background, wake lock and resume. If no male voice is identified, disclose the French fallback; if the same male voice is best, disclose shared use.
+- Existing question IDs, content, playback checkpoints and learning progress are unchanged. No new network service or API key.
+
 ## V17.12.2 — Question Bank automatic page advance and resume
 
 - All/slow/continuous-conversation reference playback starts on the displayed page and follows the remaining filtered question bank. Optional current-page-only mode restores the previous behavior. Visible page automatically moves to the current intent, and existing follow-row scrolling remains optional.
