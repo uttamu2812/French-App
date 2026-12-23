@@ -228,11 +228,55 @@ try {
           await page.locator('[data-cq="mode:continuous"]').click();
           assert.match(await page.locator('.qa-player').innerText(),/396 pairs/);
           assert.equal(await page.locator('#qa-repeat').inputValue(),'2');
+          // Shared question/answer role styles must remain distinct in light and dark themes.
+          const question=page.locator('.qa-exchange .qa-role-question'),reply=page.locator('.qa-exchange .qa-role-answer');
+          assert.equal(await question.locator('.qa-role-label').innerText(),'Question');
+          assert.equal(await reply.locator('.qa-role-label').innerText(),'Answer');
+          for(const theme of ['light','dark']){
+            await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
+            const qStyle=await question.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderInlineStartColor}));
+            const aStyle=await reply.evaluate(el=>({bg:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderInlineStartColor}));
+            assert.notEqual(qStyle.bg,aStyle.bg);assert.notEqual(qStyle.border,aStyle.border);
+          }
+          await page.evaluate(()=>delete document.documentElement.dataset.theme);
+          const qBox=await question.boundingBox(),aBox=await reply.boundingBox();
+          if(width<=700)assert.ok(aBox.y>=qBox.y+qBox.height-1,'mobile reply should follow question');
+
           await page.locator('#qa-repeat').selectOption('3');
           await page.locator('#qa-style').selectOption('inversion');
           await page.locator('[data-cq="qa-english"]').click();
           assert.equal(await page.locator('.qa-exchange').getByText('My name is Alex.',{exact:true}).count(),0);
+          // Device voices/utterances are mocked to verify wiring without depending
+          // on the CI machine's installed speech packs or an audible output device.
+          await page.evaluate(()=>{
+            const ss=window.speechSynthesis;
+            window.__qaAudioOriginal={utterance:window.SpeechSynthesisUtterance,getVoices:ss.getVoices,speak:ss.speak,cancel:ss.cancel};
+            window.__qaAudioCalls=[];
+            window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
+            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Amélie',voiceURI:'test-a',lang:'fr-CA'}];
+            ss.speak=u=>window.__qaAudioCalls.push(u);ss.cancel=()=>{};
+            ss.dispatchEvent(new Event('voiceschanged'));
+          });
+          await page.locator('#qa-voice-question').selectOption('test-q');
+          await page.locator('#qa-voice-answer').selectOption('test-a');
+          await page.locator('[data-cq="qa-preview:question"]').click();
+          await page.locator('[data-cq="qa-preview:answer"]').click();
+          assert.deepEqual(await page.evaluate(()=>window.__qaAudioCalls.map(u=>[u.voice.voiceURI,u.lang])),[['test-q','fr-CA'],['test-a','fr-CA']]);
+          await page.locator('[data-cq="qa-swap"]').click();
+          assert.equal(await page.locator('#qa-voice-question').inputValue(),'test-a');
+          assert.equal(await page.locator('#qa-voice-answer').inputValue(),'test-q');
+          assert.equal(await page.locator('#qa-background').isChecked(),true);
+          await page.locator('#qa-keep-awake').check();
+          assert.equal(await page.locator('#qa-keep-awake').isChecked(),true);
           await inspect('questions-continuous-qa',[390,1440].includes(width));
+          await page.locator('#qa-keep-awake').uncheck();
+          await page.locator('#qa-voice-question').selectOption('auto');
+          await page.locator('#qa-voice-answer').selectOption('auto');
+          await page.evaluate(()=>{
+            const ss=window.speechSynthesis,o=window.__qaAudioOriginal;
+            window.SpeechSynthesisUtterance=o.utterance;ss.getVoices=o.getVoices;ss.speak=o.speak;ss.cancel=o.cancel;
+            delete window.__qaAudioOriginal;delete window.__qaAudioCalls;ss.dispatchEvent(new Event('voiceschanged'));
+          });
 
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();
@@ -244,6 +288,8 @@ try {
           assert.equal(await turns.first().locator('.cq-dialogue-questions .cq-style-cell').count(),3);
           assert.equal(await turns.first().locator('.cq-dialogue-questions button:visible').count(),6);
           assert.equal(await turns.first().locator('.cq-current-reply').count(),1);
+          assert.equal(await turns.first().locator('.cq-dialogue-questions.qa-role-question').count(),1);
+          assert.equal(await turns.first().locator('.cq-dialogue-reply.qa-role-answer').count(),1);
           await inspect('question-dialogues',[390,1440].includes(width));
           await page.locator('[data-cq="english"]').click();
           assert.equal(await turns.first().locator('.cq-turn-meaning').count(),0);

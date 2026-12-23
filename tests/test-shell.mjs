@@ -27,6 +27,17 @@ const normal=el('#app').innerHTML.match(/data-sn="ex:0" aria-label="Play ([^"]+)
 assert.ok(normal);assert.match(el('#app').innerHTML,/data-sn="exslow:0"/);
 moduleAction('[data-sn]','sn','ex:0');moduleAction('[data-sn]','sn','exslow:0');
 assert.equal(spokenContrast.length,2);assert.equal(spokenContrast[0].text,normal[1]);assert.equal(spokenContrast[1].text,normal[1]);assert.equal(spokenContrast[0].lang,'fr-CA');assert.equal(spokenContrast[1].rate,.55);assert.ok(spokenContrast[0].rate>spokenContrast[1].rate);
+// Speaker previews traverse the actual shared synth adapter in the standalone.
+const qVoice={name:'Nicolas',voiceURI:'q-ca',lang:'fr-CA'},aVoice={name:'Amélie',voiceURI:'a-ca',lang:'fr-CA'};
+ctx.speechSynthesis.getVoices=()=>[aVoice,qVoice];
+action('tab:questions');moduleAction('[data-cq]','cq','mode:continuous');
+assert.match(el('#app').innerHTML,/Two distinct French voices/);
+moduleAction('[data-cq]','cq','qa-preview:question');moduleAction('[data-cq]','cq','qa-preview:answer');
+assert.equal(spokenContrast.at(-2).voice,qVoice);assert.equal(spokenContrast.at(-1).voice,aVoice);
+assert.equal(spokenContrast.at(-2).lang,'fr-CA');assert.equal(spokenContrast.at(-1).lang,'fr-CA');
+moduleAction('[data-cq]','cq','qa-swap');moduleAction('[data-cq]','cq','qa-preview:question');
+assert.equal(spokenContrast.at(-1).voice,aVoice);
+moduleAction('[data-cq]','cq','qa-stop');
 delete ctx.speechSynthesis;delete ctx.SpeechSynthesisUtterance;
 console.log('PASS: expanded sound contrast normal/slow audio dispatch, same French word, fr-CA voice request.');
 // Basics is a shared library, not level evidence. Lessons also have no selector.
