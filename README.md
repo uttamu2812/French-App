@@ -1,8 +1,12 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.12.4 — Question formation, complete listening and one microphone (Claude-only)**
+**Current learning release: V17.12.5 — Core question patterns first (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.12.5
+
+- **Question Formation → Patterns & rules:** Core verb and question-word patterns now appear before the everyday location, time, duration and other examples. The existing level filters, inversion-first style order, English meanings, audio, questions and progress are unchanged. See [validation](docs/validation/VALIDATION_V17_12_5.md).
 
 ## What's new in V17.12.4
 

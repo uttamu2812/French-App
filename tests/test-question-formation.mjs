@@ -66,6 +66,9 @@ lab=installQuestionFormation(opts);markup=lab.view();
 const click=async (a,extra={})=>{for(const f of events.click)await f({target:{closest:s=>s==='[data-qf]'?{dataset:{qf:a,...extra}}:null}})};
 const change=(id,value)=>events.change.forEach(f=>f({target:{id:'qf-'+id,value}}));const input=value=>events.input.forEach(f=>f({target:{id:'qf-answer',value}}));
 assert.match(markup,/Do you speak French/);assert.match(markup,/Où est la gare/);assert.match(markup,/Combien de temps cela prend-il/);assert.match(markup,/Quelle heure est-il/);assert.ok(markup.indexOf("Inversion / direct")<markup.indexOf("Everyday speech"));assert.doesNotMatch(markup,/Could you tell me where/);
+assert.ok(markup.indexOf('Core verb and question-word patterns')<markup.indexOf('Everyday questions · location, time, duration and more'));
+assert.ok(markup.indexOf('Do you speak French')<markup.indexOf('Où est la gare'));
+
 await click('audio',{qfText:'Vous parlez français ?',qfSlow:'1'});assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();
 await click('tab:builder');assert.match(markup,/Compare six tenses/);assert.match(markup,/Compare pronouns/);assert.match(markup,/Object \/ action \/ destination/);
 assert.match(markup,/Same meaning, different question styles \(3\)/);
@@ -92,6 +95,6 @@ await click('drill:speak');assert.doesNotMatch(markup,/Model answer/);await clic
 await click('mic');micCb(qfAlternatives(x)[1].fr);await click('check');assert.equal(lab.stats().spoken,1);assert.equal(weak.at(-1).skill,'Speaking');
 await click('next');input('Une autre question.');await click('check');assert.match(markup,/No incorrect score recorded/);await click('ai');assert.match(markup,/Claude feedback/);
 await click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);await click('review');assert.match(markup,/1 \/ 1/);await click('self');assert.match(markup,/1 \/ 1/);
-lv='B1';lab.setLevel();markup=lab.view();assert.equal(lab.stats().matched,0);await click('tab:builder');assert.match(markup,/Conditionnel/);
+lv='B1';lab.setLevel();markup=lab.view();assert.equal(lab.stats().matched,0);await click('tab:patterns');assert.ok(markup.indexOf('Core verb and question-word patterns')<markup.indexOf('Everyday questions · location, time, duration and more'));await click('tab:builder');assert.match(markup,/Conditionnel/);
 const restored=installQuestionFormation(opts);assert.equal(restored.stats().matched,0);lv='A0';assert.equal(restored.stats().matched,1);
 console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 56 guide patterns; 142 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');

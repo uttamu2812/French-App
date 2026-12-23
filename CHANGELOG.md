@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.5 — Core question patterns first
+
+- Display the original core verb and question-word patterns before the supplementary everyday questions in Formation Lab at every level. Preserve all 56 guide patterns, style/audio order, exercise IDs, 507 continuous pairs and existing progress. Presentation-only change.
+
 ## V17.12.4 — Inversion-first formation, full Q&A coverage and one microphone
 
 - Lead with inversion/direct questions, then est-ce que and everyday forms; add 26 bilingual pattern examples with normal/slow audio and rules. Make inversion available in the A0 builder without changing the legacy practice deck, stable IDs or progress.
