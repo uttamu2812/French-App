@@ -1,3 +1,5 @@
+import {EVERYDAY_QA} from './everyday-qa-data.js';
+import {BASIC_ITEMS} from './basics-data.js';
 // Basics-only, reviewed fixed question variants. Stable IDs refer to existing
 // entries, not new progress items. No generation of ungrammatical inversions.
 const basicStyleRows={
@@ -130,3 +132,5 @@ export const BASIC_QUESTION_STYLES=Object.fromEntries(Object.entries(basicStyleR
  return [id,{spoken,standard,inversion,note:basicStyleNotes[id]||''}];
 })));
 export const BASIC_QUESTION_STYLE_LABELS=[['spoken','Everyday speech'],['standard','Est-ce que'],['inversion','Inversion']];
+
+for(const x of EVERYDAY_QA){const id='basic-qa-'+x.id;if(BASIC_ITEMS.some(b=>b.id===id))BASIC_QUESTION_STYLES[id]={...x.styles,note:'All three questions can use the same model reply.'};}

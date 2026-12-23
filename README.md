@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.10.2 — French recognition safeguards (Claude-only)**
+**Current learning release: V17.11.0 — Everyday conversation & continuous listening (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.11.0
+
+- In **Questions → Continuous Q&A**, play all 396 distinct bilingual model exchanges or choose a topic. Repeat each question and answer 1, 2 (default) or 3 times, select a question style, slow audio, pause between lines, hide English, go to a pair, pause/resume or stop. The player uses browser French speech synthesis, not the original recording; leaving the page pauses it.
+- All 398 supplied English-caption exchanges are represented; two equivalent repeats are consolidated. Translation examples use vous where appropriate. The question bank now contains 500 canonical intents and 1,500 style forms (331 new intents); Camille's Topic Questions accesses this same bank. Original IDs/models remain intact.
+- Added 92 vocabulary entries, 1,616 dictionary keys, 45 Basics prompts with model answers and three-style tooltips, and practical Quick Review replies. See [validation](docs/validation/VALIDATION_V17_11.md).
 
 ## What's new in V17.10.2
 

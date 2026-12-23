@@ -1,3 +1,4 @@
+import {EVERYDAY_QA} from './everyday-qa-data.js';
 // Fictional sample responses for learning, not claims about the learner, current schedules,
 // health, location or prices. Each response has an English meaning.
 // A0 short | A1 complete | A2/B1 complete + related detail | optional negative alternative.
@@ -176,6 +177,14 @@ export const QUESTION_ANSWERS=Object.fromEntries(questionAnswersRaw.split('\n').
  const models={A0:{fr:short,en:shortEn},A1:{fr:full,en:fullEn},A2:{fr:full+' '+detail,en:fullEn+' '+detailEn},B1:{fr:full+' '+detail,en:fullEn+' '+detailEn}};
  return [id,{models,negative:negative?{fr:negative,en:negativeEn}:null}];
 }));
+// A source reply is a sample, not the only correct reply. The same concise reply
+// is suitable across levels; do not invent advanced wording or change old models.
+for(const pair of EVERYDAY_QA){
+ const m={fr:pair.answer,en:pair.answerEn};
+ const entry=QUESTION_ANSWERS[pair.intent]??={models:Object.fromEntries(['A0','A1','A2','B1'].map(l=>[l,m])),negative:null};
+ entry.alternatives??=[];
+ if(![...Object.values(entry.models),entry.negative,...entry.alternatives].filter(Boolean).some(a=>a.fr===m.fr))entry.alternatives.push(m);
+}
 // Topic-specific paths order related questions into purposeful real-life practice.
 // They are model scenarios, not an assertion that every answer is appropriate for the learner.
 export const QUESTION_SCENARIOS=[
@@ -247,6 +256,12 @@ export const QUESTION_DIALOGUES=[
  ['Booking a return journey',['travel-return-ticket','travel-platform']],
  ['Visiting an exhibition',['culture-exhibition']]
 ].map(([name,ids])=>({name,ids}));
+// These are independent short Q&A exchanges, not a single scripted conversation.
+const qaSceneIds=new Set(QUESTION_DIALOGUES.flatMap(g=>g.ids));
+for(const topic of new Set(EVERYDAY_QA.map(q=>q.topic))){
+ const ids=[...new Set(EVERYDAY_QA.filter(q=>q.topic===topic&&!qaSceneIds.has(q.intent)).map(q=>q.intent))];
+ for(let i=0;i<ids.length;i+=8)QUESTION_DIALOGUES.push({name:topic+' · Everyday Q&A '+(i/8+1),ids:ids.slice(i,i+8)});
+}
 export function questionDialogueGroups(items){
  const byId=new Map(items.map(q=>[q.id,q]));
  return QUESTION_DIALOGUES.flatMap(({name,ids})=>{

@@ -1,3 +1,4 @@
+import {EVERYDAY_QA} from './everyday-qa-data.js';
 import {EXPRESSION_GROUPS} from './expression-data.js';
 import {BASIC_EXPANSION} from './basics-expansion.js';
 import {BASIC_REPLY_ROWS} from './basics-replies.js';
@@ -1046,7 +1047,11 @@ const basicCurriculumNew=[
   "exampleEn": ""
  }
 ];
-export const BASIC_ITEMS=basicReplyItems.concat(basicExpressionNew,basicCurriculumNew);
+const basicBeforeQA=basicReplyItems.concat(basicExpressionNew,basicCurriculumNew);
+const basicQASource=new Set([9,13,16,17,21,29,35,40,42,43,47,52,54,64,66,68,74,75,77,78,85,86,92,93,106,111,112,113,117,119,121,129,132,135,138,141,142,143,150,152,153,154,157,159,160,162,166,174,182,190,194,195,197,204,205,206,207,208,214,215,216,218,220,221,222,225,226,228,229,230,234,235,239,241,249,251,252,253,269,270,271,272,274,277,278,281,282,283,284,285,287,291,292,297,300,303,307,308,309,312,313,316,322,323,324,328,329,330,336,337,338,339,340,341,342,343,346,347,348,349,350,351,352,353,354,355,356,357,358,360,364,365,367,370,371,372,374,378,379,380,381,383,384,385,386,387,389,390,391,392,395,396]);
+const basicQASeen=new Set(basicBeforeQA.map(x=>basicKey(x.fr)));
+const basicQA=EVERYDAY_QA.filter(x=>x.source.some(n=>basicQASource.has(n))&&x.answer.split(/\s+/).length<=10&&x.styles.spoken.split(/\s+/).length<=9).filter(x=>{const k=basicKey(x.styles.spoken);if(basicQASeen.has(k))return false;basicQASeen.add(k);return true}).slice(0,45).map(x=>({id:'basic-qa-'+x.id,category:'Everyday questions',topic:'Conversation Q&A',fr:x.styles.spoken,en:x.en,example:x.answer,exampleEn:x.answerEn}));
+export const BASIC_ITEMS=basicBeforeQA.concat(basicQA);
 export const BASIC_EXPRESSION_GROUPS=EXPRESSION_GROUPS.map(group=>({...group,items:group.members.map(m=>basicExpressionLinks.get(m.id))}));
 export const BASIC_EVERYDAY_REPLIES=BASIC_ITEMS.filter(x=>x.everydayReply).sort((a,b)=>a.replyOrder-b.replyOrder);
 

@@ -6,8 +6,8 @@ import {EXPRESSION_GROUPS} from '../modules/expression-data.js';
 import {basicPresentForms} from '../modules/basics-expansion.js';
 import {installBasics,normalizeBasicProgress,basicPronHint} from '../modules/basics.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
-assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1422);
-assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1422);
+assert.equal(BASIC_LEGACY_ITEMS.length,128);assert.equal(BASIC_ITEMS.length,1467);
+assert.equal(new Set(BASIC_ITEMS.map(x=>x.id)).size,1467);
 assert.equal(BASIC_CATEGORIES.length,14);
 const priorIds=JSON.parse(fs.readFileSync(new URL('basics-v174-ids.json',import.meta.url)));
 assert.equal(priorIds.length,347);for(const id of priorIds)assert.ok(BASIC_ITEMS.some(x=>x.id===id),'Missing old ID '+id);
@@ -24,7 +24,7 @@ const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data
 let words=0;for(const x of BASIC_ITEMS)for(const text of [x.fr,basicExample(x)?.fr||'',x.audio||'',...(x.category==='Verbs'?basicPresentForms(x.fr):[])])for(const w of text.match(/[\p{L}\p{M}]+(?:[’‘ʼ'‐‑–-][\p{L}\p{M}]+)*/gu)||[]){words++;assert.ok(resolve(w)?.item&&resolve(w).kind!=='variant','Missing '+w)}
 // Every Basics question has three distinct reviewed forms; no new progress IDs.
 const basicQuestions=BASIC_ITEMS.filter(x=>x.category==='Everyday questions');
-assert.equal(basicQuestions.length,104);
+assert.equal(basicQuestions.length,149);
 assert.deepEqual(Object.keys(BASIC_QUESTION_STYLES).sort(),basicQuestions.map(q=>q.id).sort());
 let styleTokens=0;
 for(const q of basicQuestions){
@@ -94,7 +94,7 @@ click('reveal');assert.match(markup,/3 question styles/);
 click('listen');assert.doesNotMatch(markup,/basic-question-styles|Parlez-vous français/);click('qstyle:'+q.id+':inversion');assert.equal(spoken.length,beforeHidden);
 click('play');spoken.at(-1).end();click('answer:'+q.id);assert.match(markup,/3 question styles/);
 click('repeat');cat('Verbs');assert.doesNotMatch(markup,/basic-question-styles/);
-console.log('PASS: 104 Basics questions × 3 distinct styles, '+styleTokens+' mapped tokens, all audio variants, hidden answers and no progress inflation.');
+console.log('PASS: 149 Basics questions × 3 distinct styles, '+styleTokens+' mapped tokens, all audio variants, hidden answers and no progress inflation.');
 // All 77 replies, including references to other topics, share their original IDs and audio/recall.
 cat('Common phrases');events.change[0]({target:{id:'basic-topic',value:'Everyday replies'}});
 assert.match(markup,/item 1 of 77/);assert.match(markup,/Je vais bien/);assert.match(markup,/Sound hint/);assert.match(markup,/Usage:/);
@@ -170,5 +170,5 @@ assert.ok(lab.importData(expressionSaved));markup=lab.view();assert.match(markup
 console.log('PASS: 34 shared expression groups, 120 unique entries, 59 reused IDs and 61 additions. All normal/slow audio, group queue, recall, recording, listening distractors, English toggle, progress and resume.');
 assert.equal(levelEvents,0);assert.ok(saves>0);assert.match(lab.progress(),/shared progress/);assert.ok(lab.hasProgress());
 const backup=lab.exportData();lab.leave();const restored=installBasics(opts);assert.deepEqual(restored.stats(),lab.stats());assert.equal(restored.exportData().itemId,backup.itemId);assert.equal(restored.importData({bad:true}),false);assert.equal(restored.importData(old),true);assert.equal(restored.stats().ready,1);
-console.log('PASS: 1422 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
+console.log('PASS: 1467 shared basic entries, 128 original IDs, 14 categories, '+words+' mapped French token occurrences; letter/sample audio, normal/slow and example queues, stale cancellation, recording count, self-ratings, listening gate, review, migration, backup and level isolation.');
 

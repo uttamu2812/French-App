@@ -1,3 +1,4 @@
+import {EVERYDAY_QA} from './everyday-qa-data.js';
 // Stable conversation intents. Each row gives the same communicative goal at A0, A1, A2 and B1.
 // The English column is an intent, not always a literal translation of each register.
 const questionRows={
@@ -281,4 +282,17 @@ Friends & leisure|culture-exhibition|What exhibition are you going to visit?|Vou
 for(const line of curriculumQuestionsRaw.split('\n')){
  const [topic,id,en,spoken,standard,inversion,B1]=line.split('|');
  QUESTION_INTENTS.push({id,topic,en,styles:{spoken,standard,inversion},legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1}});
+}
+
+// Keep all legacy records and IDs; append only one canonical intent per new question.
+export const CORE_QUESTION_COUNT=QUESTION_INTENTS.length;
+const qaCanonicalById=new Map(QUESTION_INTENTS.map(q=>[q.id,q]));
+for(const pair of EVERYDAY_QA){
+ let q=qaCanonicalById.get(pair.intent);
+ if(!q){
+  const {spoken,standard,inversion}=pair.styles;
+  q={id:pair.intent,topic:pair.topic,en:pair.en,styles:pair.styles,legacyForms:null,forms:{A0:spoken,A1:standard,A2:inversion,B1:inversion},everydayQA:true};
+  QUESTION_INTENTS.push(q);qaCanonicalById.set(q.id,q);
+ }
+ q.extraForms??=[];for(const text of Object.values(pair.styles))if(!q.extraForms.includes(text)&&!Object.values(q.styles).includes(text))q.extraForms.push(text);
 }

@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.11.0 — Everyday conversation & continuous listening
+
+- Integrate 398 caption exchanges (396 unique French Q&A pairs) in 16 existing topics, 331 new canonical question intents with three styles and model replies; reuse original IDs for known matches and accept source alternative wording/replies.
+- Questions → Continuous Q&A plays every pair with 1–3 repetitions, global/slow French audio, timer-controlled gaps, topic and style filters, English toggle, position jump, pause/resume, cancellation and completed-listening progress.
+- Add 92 vocabulary records, 1,616 dictionary keys and 45 beginner prompts in Basics; append selected reply sentences to Quick Review. Keep existing content and progress. Source captions were English; French is a learning translation, not the original audio.
+
 ## V17.10.2 — French recognition safeguards
 
 - Explicit fr-CA/fr-FR browser recognition choice and optional browser-only microphone mode, with visible recognizer information and guidance for host language mismatch.

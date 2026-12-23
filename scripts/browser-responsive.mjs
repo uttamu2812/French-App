@@ -127,11 +127,11 @@ try {
         }
         if (route==='chat') {
           await page.locator('.camille-modebar [data-a="camille:questions"]').click();
-          assert.match(await page.locator('.camille-bank-setup').innerText(),/507 question forms/);
+          assert.match(await page.locator('.camille-bank-setup').innerText(),/1500 question forms/);
           assert.equal(await page.locator('#vp-bank-topic option').count(),17);
           await page.locator('#vp-bank-topic').selectOption('Identity & greetings');
           await page.locator('#vp-bank-style').selectOption('standard');
-          assert.match(await page.locator('.camille-bank-setup').innerText(),/10 question forms/);
+          assert.match(await page.locator('.camille-bank-setup').innerText(),/14 question forms/);
           await page.locator('#vp-bank-direction').selectOption('ask');
           await inspect('camille-topic-questions',[390,1440].includes(width));
           // Stub the Claude host, never invoke a live model or microphone during browser CI.
@@ -160,18 +160,18 @@ try {
           await page.locator('#vp-draft').fill('Bonjour \u092e\u0948\u0902');
           await page.locator('[data-vp="send"]').click();
           await page.getByText('Speech was recognized in a non-French script.',{exact:false}).waitFor();
-          assert.match(await page.locator('.camille-question-meta').innerText(),/1\/10/);
+          assert.match(await page.locator('.camille-question-meta').innerText(),/1\/14/);
           assert.equal(await page.evaluate(()=>window.__camilleQuestionTestCount),0);
           await page.locator('#vp-draft').fill('Je m’appelle Alex.');
           await page.locator('[data-vp="send"]').click();
-          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('2/10'));
+          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('2/14'));
           await page.locator('#vp-draft').fill('Je vas Canada.');
           await page.locator('[data-vp="send"]').click();
           await page.getByText('Suggested correction',{exact:true}).waitFor();
-          assert.match(await page.locator('.camille-question-meta').innerText(),/2\/10/);
+          assert.match(await page.locator('.camille-question-meta').innerText(),/2\/14/);
           await page.locator('#vp-draft').fill('Je viens du Canada.');
           await page.locator('[data-vp="send"]').click();
-          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('3/10'));
+          await page.waitForFunction(()=>document.querySelector('.camille-question-meta')?.textContent.includes('3/14'));
           await inspect('camille-auto-next',[390,1440].includes(width));
           await page.locator('[data-vp="new"]').click();
           await page.locator('.camille-modebar [data-a="camille:pronunciation"]').click();
@@ -225,6 +225,15 @@ try {
           await inspect('pronunciation-contrast',[390,1440].includes(width));
         }
         if (route==='questions') {
+          await page.locator('[data-cq="mode:continuous"]').click();
+          assert.match(await page.locator('.qa-player').innerText(),/396 pairs/);
+          assert.equal(await page.locator('#qa-repeat').inputValue(),'2');
+          await page.locator('#qa-repeat').selectOption('3');
+          await page.locator('#qa-style').selectOption('inversion');
+          await page.locator('[data-cq="qa-english"]').click();
+          assert.equal(await page.locator('.qa-exchange').getByText('My name is Alex.',{exact:true}).count(),0);
+          await inspect('questions-continuous-qa',[390,1440].includes(width));
+
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();
           const turns=page.locator('.cq-dialogue-turn');
