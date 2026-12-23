@@ -18,10 +18,10 @@ const original=(value,hash,label)=>assert.equal(digest(value),hash,label+' regre
 original(content.lessons,baseline.lessons,'78 lesson records');
 assert.equal(content.lessons.length,78);
 original(Object.fromEntries(Object.entries(dictionary).slice(0,baseline.dictCount)),baseline.dict,'Existing dictionary');
-assert.equal(Object.keys(dictionary).length,baseline.dictCount+365);
+assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616);
 const vocab=content.vocabulary.filter(x=>x.id.startsWith('curriculum-v177-'));assert.equal(vocab.length,65);
 enrichCognateVocabulary(content);
-original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
+original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
 original(BASIC_ITEMS.slice(0,baseline.basicCount),baseline.basic,'All prior Basics items');
 const basics=BASIC_ITEMS.filter(x=>x.id.startsWith('basic-v177-'));assert.equal(basics.length,70);
 assert.equal(BASIC_ITEMS.filter(x=>basicTopic(x)==='Ordinal numbers').length,20);
@@ -31,9 +31,9 @@ for(const [key,[count,hash]] of Object.entries(baseline.foundations)){
  fd.push(...items.slice(count));
 }
 assert.equal(fd.length,23);assert.ok(fd.every(x=>x.level==='A1'));
-original(QUESTION_INTENTS.slice(0,baseline.questionCount),baseline.questions,'Prior question bank');
-original(Object.fromEntries(Object.entries(QUESTION_ANSWERS).filter(([id])=>QUESTION_INTENTS.slice(0,baseline.questionCount).some(q=>q.id===id))),baseline.replies,'Prior answer sets');
-assert.equal(QUESTION_INTENTS.length,169);
+original(QUESTION_INTENTS.slice(0,baseline.questionCount).map(({extraForms,...q})=>q),baseline.questions,'Prior question bank');
+original(Object.fromEntries(Object.entries(QUESTION_ANSWERS).filter(([id])=>QUESTION_INTENTS.slice(0,baseline.questionCount).some(q=>q.id===id)).map(([id,{alternatives,...a}])=>[id,a])),baseline.replies,'Prior answer sets');
+assert.equal(QUESTION_INTENTS.length,500);
 original(reading.passages.slice(0,baseline.readingCount),baseline.reading,'Prior reading passages');
 const newPassages=reading.passages.slice(baseline.readingCount);assert.equal(newPassages.length,8);assert.equal(newPassages.reduce((n,p)=>n+p.questions.length,0),24);
 original(QF_ACTIONS.slice(0,baseline.qfCount),baseline.qf,'Prior question generator actions');

@@ -2,13 +2,13 @@ import assert from 'node:assert/strict';
 import {QUESTION_INTENTS,QUESTION_STYLES} from '../modules/question-data.js';
 import {AI_QUESTION_TOPICS,aiQuestionQueue,aiQuestionPrompt,createAIQuestionProgress} from '../modules/ai-questions.js';
 import {installPartner} from '../modules/partner.js';
-const all=aiQuestionQueue();assert.equal(all.length,507);assert.equal(AI_QUESTION_TOPICS.length,17);
-assert.equal(new Set(all.map(q=>q.key)).size,507);
+const all=aiQuestionQueue();assert.equal(all.length,1500);assert.equal(AI_QUESTION_TOPICS.length,17);
+assert.equal(new Set(all.map(q=>q.key)).size,1500);
 for(const q of QUESTION_INTENTS)for(const [style] of QUESTION_STYLES){
  const item=all.find(x=>x.key===q.id+':'+style);assert.equal(item.fr,q.styles[style]);assert.equal(item.en,q.en);
 }
-assert.equal(AI_QUESTION_TOPICS.slice(1).flatMap(t=>aiQuestionQueue(t)).length,507);
-assert.equal(aiQuestionQueue('All topics','standard').length,169);
+assert.equal(AI_QUESTION_TOPICS.slice(1).flatMap(t=>aiQuestionQueue(t)).length,1500);
+assert.equal(aiQuestionQueue('All topics','standard').length,500);
 for(const q of all){const p=aiQuestionPrompt({item:q,level:'A1',direction:'answer',text:'test',source:'voice'});assert.ok(p.includes(q.fr));assert.match(p,/DO NOT ask a new question/);assert.match(p,/never claim to measure pronunciation/)}
 const storageMap=new Map(),storage={getItem:k=>storageMap.get(k),setItem:(k,v)=>storageMap.set(k,v)};
 let p=createAIQuestionProgress(storage);
@@ -84,7 +84,7 @@ lab.leave();
 setupManual();await click('start');end();lab.listen();job=voiceJob;voiceJob=null;job.result({text:'Oui.',blob:new Blob(['voice'])});await click('send');end();assert.equal(spoken.at(-1),batch[7].fr);end();assert.equal(voiceJob,null);
 // Pause during feedback cancels pending advance. Later manual Next still works.
 input('vp-draft','Oui.');await click('send');const cancelledEnd=end;await click('stop-audio');cancelledEnd();assert.match(markup,/8\//);await click('bank-next');assert.equal(spoken.at(-1),batch[8].fr);end();
-input('vp-draft','Oui.');await click('send');end();assert.equal(spoken.at(-1),batch[9].fr);end();input('vp-draft','Oui.');await click('send');end();assert.match(markup,/Batch finished/);assert.equal(voiceJob,null);
+input('vp-draft','Oui.');await click('send');end();assert.equal(spoken.at(-1),batch[9].fr);end();for(let i=9;i<batch.length;i++){assert.equal(spoken.at(-1),batch[i].fr);input('vp-draft','Oui.');await click('send');end();if(i<batch.length-1)end()}assert.match(markup,/Batch finished/);assert.equal(voiceJob,null);
 lab.leave();
 console.log('PASS: manual typed/host-mic/native-mic, audio-off and audio-failure auto-next, correction retry recheck, opt-out, cancellation and final-item completion.');
-console.log('PASS: 507 exact canonical forms, 16 topics, local opening/skip, hands-free auto-next and correction pause, ask conceal/reveal, resume, rate limit recovery, pronunciation recording comparison, separate level/direction progress, validated transcript-free backups.');
+console.log('PASS: 1500 exact canonical forms, 16 topics, local opening/skip, hands-free auto-next and correction pause, ask conceal/reveal, resume, rate limit recovery, pronunciation recording comparison, separate level/direction progress, validated transcript-free backups.');

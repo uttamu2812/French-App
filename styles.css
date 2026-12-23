@@ -1297,3 +1297,16 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .camille-current-question .row{margin-top:8px}
 .camille-shell .vp-head h2{font-size:20px;margin:0 0 4px}
 @media(max-width:560px){.camille-modebar{grid-template-columns:repeat(2,minmax(0,1fr))}.camille-modebar button{min-height:44px}.camille-bank-stats>div{padding:8px}.camille-bank-stats small{font-size:11px}.camille-status{width:100%;justify-content:space-between}}
+
+/* Continuous Q&A: compact two-column listening card, one column on narrow screens. */
+.qa-player .cq-settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.7rem;margin:1rem 0}
+.qa-player .cq-settings-grid label{display:grid;gap:.3rem;font-size:.85rem;min-width:0}
+.qa-controls{flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+.qa-current{border:1px solid var(--line);border-radius:12px;padding:.8rem;margin:.7rem 0}
+.qa-current progress{width:min(220px,100%);margin-left:auto}
+.qa-exchange,.qa-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:start}
+.qa-exchange>div{display:grid;gap:.45rem;min-width:0;padding:.8rem;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.qa-exchange small{color:var(--mut)}
+.qa-exchange .qa-active{outline:2px solid var(--blue);outline-offset:-2px}
+.qa-row{grid-template-columns:1fr 1fr auto;border-bottom:1px solid var(--line);padding:.6rem;align-items:center;overflow-wrap:anywhere}
+@media(max-width:560px){.qa-exchange,.qa-row{grid-template-columns:1fr}.qa-exchange>div{padding:.7rem}.qa-current progress{width:100%;margin:0}}

@@ -36,11 +36,11 @@ await click('start');end();assert.equal(job.locale,'fr-CA');assert.equal(job.bro
 const prior=JSON.stringify(lab.exportQuestionData()),priorActs=acts;
 let turn=job;job=null;turn.result({text:bengali,source:'host'});
 assert.equal(askCount,0);assert.equal(weakCount,0);assert.equal(acts,priorActs);assert.equal(JSON.stringify(lab.exportQuestionData()),prior);assert.equal(preferCount,1);
-assert.match(markup,/wrong recognition script/);assert.match(markup,/1\/10/);assert.ok(!markup.includes(bengali));
+assert.match(markup,/wrong recognition script/);assert.match(markup,/1\/14/);assert.ok(!markup.includes(bengali));
 change('vp-auto-send','on',true);await click('host-mic');hostCallback(hindi,{source:'host'});assert.equal(askCount,0);assert.ok(!markup.includes(hindi));assert.equal(JSON.stringify(lab.exportQuestionData()),prior);
 change('vp-recognition-locale','fr-FR');change('vp-mic-mode','browser');assert.match(markup,/lang="fr-FR"/);await click('resume');assert.equal(job.locale,'fr-FR');assert.equal(job.browserOnly,true);
 turn=job;job=null;turn.result({text:'Bonjour '+hindi,source:'browser',locale:'fr-FR',blob:new Blob(['voice'])});assert.match(markup,/Your last recording/);assert.equal(askCount,0);assert.ok(!markup.includes(hindi));
 input(hindi);await click('send');assert.equal(askCount,0);assert.equal(JSON.stringify(lab.exportQuestionData()),prior);
-input('Je m’appelle Alex.');await click('send');assert.equal(askCount,1);assert.equal(lab.questionStats('answer').accepted,1);end();assert.match(markup,/2\/10/);
+input('Je m’appelle Alex.');await click('send');assert.equal(askCount,1);assert.equal(lab.questionStats('answer').accepted,1);end();assert.match(markup,/2\/14/);
 lab.leave();
 console.log('PASS: French locale enforcement, native/browser-only and Claude fallback, wrong-script rejection for both voice paths and typed submissions, local recording retained, progress untouched, valid French resumes auto-next.');
