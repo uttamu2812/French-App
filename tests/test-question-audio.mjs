@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {questionSpeakerVoices,createQuestionWakeLock} from '../modules/question-audio.js';
 import {installQuestions} from '../modules/questions.js';
 import {EVERYDAY_QA} from '../modules/everyday-qa-data.js';
+import {QUESTION_INTENTS,QUESTION_STYLES} from '../modules/question-data.js';
+import {questionDialogueGroups,questionDialogueReply} from '../modules/question-conversation-data.js';
 const n={voiceURI:'ca-nicolas',name:'Nicolas',lang:'fr-CA'},a={voiceURI:'ca-amelie',name:'Amélie',lang:'fr-CA'},f={voiceURI:'fr-thomas',name:'Thomas',lang:'fr-FR'},e={voiceURI:'en',name:'English',lang:'en-CA'};
 let voices=[e,f,a,n],p=questionSpeakerVoices(voices);
 assert.deepEqual(p.list,[a,n,f]);assert.equal(p.question,n);assert.equal(p.answer,a);
@@ -27,10 +29,10 @@ const invalid=createQuestionWakeLock({request:()=>Promise.reject(new Error('poli
 assert.equal(createQuestionWakeLock().state(),'Not supported');
 // The actual installed Questions module dispatches selected voices, continues
 // reference audio when hidden, persists only completed lines, cancels mic drills.
-const storage=new Map(),first=EVERYDAY_QA[0];let lab,events,timers,utterances,doc,ui='',active=true,micOn=false,recording=false,abortCount=0,cancelCount=0,speaking=false,timerID=0,voiceChanged;
+const storage=new Map(),first=EVERYDAY_QA[0];let lab,events,timers,utterances,doc,ui='',active=true,micOn=false,recording=false,abortCount=0,cancelCount=0,speaking=false,timerID=0,voiceChanged,studyLevel='A1';
 function install(){
  events={};timers=new Map();utterances=[];doc={hidden:false,querySelector:()=>null,addEventListener:(k,h)=>(events[k]??=[]).push(h)};
- lab=installQuestions({esc:String,say:(fr,speed,end,error,options)=>{speaking=true;utterances.push({fr,speed,end:()=>{speaking=false;end?.()},error:()=>{speaking=false;error?.()},options})},stopAudio(){speaking=false},render:()=>ui=lab.view(),toast(){},weak:{record(){}},getLevel:()=> 'A1',isActive:()=>active,micIsOn:()=>micOn,cancelMic:()=>{micOn=false;cancelCount++},storage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},getVoices:()=>voices,subscribeVoices:fn=>voiceChanged=fn,audioActive:()=>speaking,recorder:{active:()=>recording,abort(){recording=false;abortCount++}},doc,env:{setTimeout(fn){timers.set(++timerID,fn);return timerID},clearTimeout(id){timers.delete(id)},addEventListener(){}}});
+ lab=installQuestions({esc:String,say:(fr,speed,end,error,options)=>{speaking=true;utterances.push({fr,speed,end:()=>{speaking=false;end?.()},error:()=>{speaking=false;error?.()},options})},stopAudio(){speaking=false},render:()=>ui=lab.view(),toast(){},weak:{record(){}},getLevel:()=>studyLevel,isActive:()=>active,micIsOn:()=>micOn,cancelMic:()=>{micOn=false;cancelCount++},storage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},getVoices:()=>voices,subscribeVoices:fn=>voiceChanged=fn,audioActive:()=>speaking,recorder:{active:()=>recording,abort(){recording=false;abortCount++}},doc,env:{setTimeout(fn){timers.set(++timerID,fn);return timerID},clearTimeout(id){timers.delete(id)},addEventListener(){}}});
 }
 const click=async a=>{for(const h of events.click)await h({target:{closest:s=>s==='[data-cq]'?{dataset:{cq:a}}:null}})};
 const change=(id,value,checked)=>events.change.forEach(h=>h({target:{id,value,checked}}));
@@ -62,3 +64,38 @@ await click('qa-play');const external=last();lab.pauseForExternalAudio();externa
 await click('mode:ask');micOn=true;visibility(true);assert.ok(cancelCount>0);visibility(false);
 recording=true;visibility(true);assert.ok(abortCount>0);assert.equal(recording,false);
 console.log('PASS: French voice priority, distinct/explicit choices, fallback and preview; background reference Q&A order, pause on suspension, exact persisted position, swap, reload, microphone safety, external audio and navigation cancellation; screen wake-lock grant/release/denial and stale-request cancellation.');
+
+// V17.12.2: automatic bank pagination, stable line/repeat cursor, exact reload,
+// one-page opt-out, empty-search recovery, level isolation and completed evidence.
+storage.clear();install();await click('mode:bank');await click('display:answers');
+const topicName='Places & directions',bankKey='parlons-question-bank-playback-v1';
+const selected=questionDialogueGroups(QUESTION_INTENTS.filter(x=>x.topic===topicName)).flatMap(g=>g.questions);
+assert.ok(selected.length>20);const expected=selected.flatMap(x=>Array.from({length:2},()=>QUESTION_STYLES.flatMap(([k])=>[x.styles[k],questionDialogueReply(x,'A1').fr])).flat());
+change('cq-topic',topicName);change('cq-player-repeat','2');change('cq-player-pause','1.5');
+assert.match(ui,/id="cq-player-auto-next" checked/);assert.match(ui,/Play all from here/);
+await click('all');
+const firstPageLines=20*2*6;
+for(let i=0;i<firstPageLines;i++){assert.equal(last().fr,expected[i]);assert.equal(last().options.voice,i%2?a:n);last().end();assert.equal(timers.size,1);tick()}
+assert.match(ui,/Page 2 \/ 2/);assert.equal(last().fr,expected[firstPageLines]);
+// Pause halfway through second page -> resume exactly the interrupted answer.
+last().end();tick();assert.equal(last().fr,expected[firstPageLines+1]);let interruptedBank=last();await click('bank-pause');interruptedBank.end();assert.equal(timers.size,0);assert.match(ui,/Paused — position saved/);
+let checkpoint=JSON.parse(storage.get(bankKey)).levels.A1;assert.equal(checkpoint.cursor.id,selected[20].id);assert.equal(checkpoint.cursor.round,0);assert.equal(checkpoint.cursor.slot,1);assert.equal(checkpoint.cursor.page,1);
+await click('bank-resume');assert.equal(last().fr,expected[firstPageLines+1]);last().end();tick();assert.equal(last().fr,expected[firstPageLines+2]);last().end();tick();assert.equal(last().fr,expected[firstPageLines+3]);
+await click('stop');assert.match(ui,/Stopped — position saved/);assert.equal(timers.size,0);
+// Reload and change search to an empty result: Resume remains available, restores
+// original topic/question order, speed and repeat, and never autoplays by itself.
+install();await click('mode:bank');assert.equal(utterances.length,0);assert.match(ui,/Saved listening position/);
+events.input.forEach(h=>h({target:{id:'cq-search',value:'no-such-question-123'}}));assert.match(ui,/No matching questions/);assert.match(ui,/data-cq="bank-resume"\s*>/);await click('bank-resume');assert.equal(last().fr,expected[firstPageLines+3]);assert.match(ui,/Page 2 \/ 2/);
+// Moving to another browser tab should continue after each completed utterance;
+// come back at the next line with the same saved state.
+visibility(true);last().end();tick();assert.equal(last().fr,expected[firstPageLines+4]);visibility(false);
+for(let i=firstPageLines+4;i<expected.length;i++){assert.equal(last().fr,expected[i]);last().end();if(i+1<expected.length)tick()}
+assert.equal(timers.size,0);assert.match(ui,/Finished — all selected questions played/);assert.equal(JSON.parse(storage.get(bankKey)).levels.A1,undefined);
+for(const q of selected)assert.equal(lab.exportData().levels.A1[q.id].heard,1,q.id);
+// Start from a later page (no earlier rows), slow mode, and preserve level-local
+// checkpoint when switching study levels and previewing a single audio line.
+change('cq-player-style','qa');change('cq-player-repeat','1');await click('all-slow');assert.equal(last().fr,selected[20].forms.A1);assert.equal(last().speed,.55);last().end();tick();await click('stop');checkpoint=JSON.parse(storage.get(bankKey)).levels.A1;assert.equal(checkpoint.cursor.slot,1);assert.equal(checkpoint.slow,true);
+studyLevel='B1';lab.setLevel();ui=lab.view();assert.match(ui,/data-cq="bank-resume" disabled/);assert.equal(JSON.parse(storage.get(bankKey)).levels.A1.cursor.slot,1);studyLevel='A1';lab.setLevel();ui=lab.view();await click('bank-resume');assert.equal(last().fr,questionDialogueReply(selected[20],'A1').fr);assert.equal(last().speed,.55);last().error();assert.match(ui,/Audio unavailable — resume when ready/);await click('bank-resume');assert.equal(last().fr,questionDialogueReply(selected[20],'A1').fr);await click('bank-pause');
+// One-page mode keeps the original stopping behavior and starts a fresh session.
+change('cq-topic',topicName);await click('display:styles');change('cq-player-style','level');change('cq-player-auto-next','off',false);await click('all');const normal=QUESTION_INTENTS.filter(x=>x.topic===topicName).slice(0,20);for(let i=0;i<normal.length;i++){assert.equal(last().fr,normal[i].forms.A1);last().end();if(i+1<normal.length)tick()}assert.equal(timers.size,0);assert.match(ui,/Page 1 \/ 2/);assert.equal(JSON.parse(storage.get(bankKey)).levels.A1,undefined);
+console.log('PASS: all 27 filtered Q&A intents across two pages and 324 repeated lines; exact pause/stop/reload cursor, separate levels, no heard-count inflation, empty-search restore, browser tab continuation, later-page slow resume, error retry and one-page opt-out.');

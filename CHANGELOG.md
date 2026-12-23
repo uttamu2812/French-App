@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.12.2 — Question Bank automatic page advance and resume
+
+- All/slow/continuous-conversation reference playback starts on the displayed page and follows the remaining filtered question bank. Optional current-page-only mode restores the previous behavior. Visible page automatically moves to the current intent, and existing follow-row scrolling remains optional.
+- Pause or stop preserves a device-local per-level checkpoint with stable intent IDs, next line/style slot, repeat, page, speed and selection. Resume restores the original selection and exact unconfirmed line after reload, suspension or navigating away. A completed session clears its cursor; starting a new playlist replaces that level's saved session. Individual/scene audio and daily shadowing stay independent.
+- Reconstruct heard-ID deduplication from completed lines when resuming so repetitions or interrupted playback don't inflate evidence. No content, mastery schema or backup migrations. Existing continuous Q&A checkpoint unchanged.
+
 ## V17.12.1 — Question and answer visual distinction
 
 - Use shared blue question and green answer visual roles, visible role labels, role-specific playback outlines, and compact responsive dialogue cards. Apply to Continuous Q&A, upcoming pairs, Question Bank model replies and revealed practice answers. Preserve the English toggle, all audio and progress.

@@ -49,6 +49,7 @@ await click('mode:reply');assert.match(markup,/Answer this question aloud/);inpu
 // Full-page playback must read the three displayed styles per row, not just the first.
 // Simulated completion and timers verify the exact queue order without real audio delays.
 lv='A0';lab.setLevel();await click('mode:bank');await click('display:styles');
+assert.match(markup,/Play all from here \(3 styles\)/);change('cq-player-auto-next','off');
 assert.match(markup,/Play page \(3 styles\)/);
 const ordered=[...new Set(QUESTION_INTENTS.map(x=>x.topic))].flatMap(topic=>QUESTION_INTENTS.filter(x=>x.topic===topic));
 const expectedPage=ordered.slice(0,20).flatMap(x=>QUESTION_STYLES.map(([k])=>x.styles[k]));

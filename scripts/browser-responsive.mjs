@@ -272,7 +272,25 @@ try {
           await page.locator('#qa-keep-awake').uncheck();
           await page.locator('#qa-voice-question').selectOption('auto');
           await page.locator('#qa-voice-answer').selectOption('auto');
+          // Reference player: retain normal role audio and exact next-line cursor.
+          await page.locator('[data-cq="mode:bank"]').click();
+          await page.locator('[data-cq="display:answers"]').click();
+          await page.locator('#cq-topic').selectOption('Places & directions');
+          if(!await page.locator('.cq-player').evaluate(el=>el.open))await page.locator('.cq-player summary').click();
+          assert.equal(await page.locator('#cq-player-auto-next').isChecked(),true);
+          await page.locator('[data-cq="all"]').click();
+          assert.equal(await page.locator('[data-cq="bank-pause"]').isEnabled(),true);
+          await page.evaluate(()=>window.__qaAudioCalls.at(-1).onend());
+          await page.locator('[data-cq="bank-pause"]').click();
+          assert.match(await page.locator('.cq-bank-player-status').innerText(),/Paused.*Answer/s);
+          await page.locator('[data-cq="bank-resume"]').click();
+          assert.equal(await page.evaluate(()=>window.__qaAudioCalls.at(-1).voice.voiceURI),'test-a');
+          await page.locator('[data-cq="stop"]').click();
+          assert.match(await page.locator('.cq-bank-player-status').innerText(),/Stopped/);
+          await inspect('question-bank-resume',[390,1440].includes(width));
+          await page.locator('#cq-topic').selectOption('All');
           await page.evaluate(()=>{
+
             const ss=window.speechSynthesis,o=window.__qaAudioOriginal;
             window.SpeechSynthesisUtterance=o.utterance;ss.getVoices=o.getVoices;ss.speak=o.speak;ss.cancel=o.cancel;
             delete window.__qaAudioOriginal;delete window.__qaAudioCalls;ss.dispatchEvent(new Event('voiceschanged'));
