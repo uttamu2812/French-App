@@ -1,0 +1,16 @@
+# V17.13.0 validation — TCF Canada Speaking Task 1
+
+## Scope
+- Practice → Exam Prep. Speaking available; Listening, Reading and Writing reserved for later. Current implementation is **Task 1 only**, not full TCF speaking.
+- Six themes adapted from the user-supplied screenshots, with original example biography fragments and 42 French questions/English meanings/original sample replies (seven per theme). Text obscured by overlays was replaced with equivalent practice prompts. Not an exact transcript, official question bank or official proficiency assessment.
+- The two-minute no-preparation interview is based on France Éducation international's candidate handbook: https://www.france-education-international.fr/document/manuelcandidattoutes20dc3a9clinaisonsi (oral task 1). Our simulation selects one prompt per theme and allows manual next/end. Timed questions are French-only, without model answers or AI feedback until the session finishes.
+- Six editable introduction sections, preview and TTS, individual normal/slow examples, short native voice clips and editable recognized text, optional explicit Claude feedback, question review and self-ratings. Personal drafts, clips and replies are session-only. On navigation/change of level recording and timed session are canceled; recordings are never included in backups.
+- Existing global study level controls the exam progress, not the question inventory. Separate `parlons-exam-speaking-v1` local data and optional `examSpeaking` field in progress v1; old backups remain valid. No automatic official score, no new API/Worker.
+
+## Validation
+- Build and all 27 automated test scripts passed. Both HTML derivatives regenerated, offline cache includes both new modules. Existing 78 lessons and their stages, 500 bank intents, 507 continuous Q&A pairs, prior vocabulary IDs and dictionary hashes preserved.
+- All 42 IDs unique, six groups of seven, bilingual prompts and models, six bilingual introduction templates/models; all 318 distinct French tokens in the added material resolve. Added 17 verified dictionary records and eight vocabulary entries, prior entries unchanged.
+- Targeted mocks cover audio, normal/slow, introduction preview, combined capture, fallback recording, original clip deletion, non-French-script rejection, navigation and stale callbacks, hidden models, level-specific confidence and review, 120-second deadline, mock prompt rotation, progress backup and restoration.
+- Standalone DOM stub exercises all 17 views across four levels (68 renders); new desktop and mobile menu item, new progress summary and backwards-compatible backup parsing verified.
+- Responsive script adds introduction, follow-up filtering, show-model/self-rating, timed simulation and result assertions and overflow checks at all six viewport widths. Local Chromium launch attempted but `/usr/lib/chromium/chromium` is missing; real-browser validation pending CI.
+- Actual device recording, simultaneous recognizer/recorder capability, audible French voice quality and live Claude were not verified. Browser voice availability and recognition vary; short recordings may fail or return only a transcript. Optional Claude feedback assesses text only, not acoustic pronunciation.

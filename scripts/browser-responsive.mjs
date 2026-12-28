@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const url = 'http://127.0.0.1:' + server.address().port;
 const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
-const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', workbook:'practice', chat:null, prog:null };
+const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
 const failures = [], results = [];
 let browser;
 try {
@@ -223,6 +223,36 @@ try {
           assert.ok(await page.locator('[data-sn^="ex:"]').count()>=3);
           assert.equal(await page.locator('[data-sn^="exslow:"]').count(),await page.locator('[data-sn^="ex:"]').count());
           await inspect('pronunciation-contrast',[390,1440].includes(width));
+        }
+        if (route==='exam') {
+          assert.match(await page.locator('.path-topbar').innerText(),/B1 · TCF Canada exam preparation/);
+          assert.equal(await page.locator('.path-topbar [data-a^="pathlevel:"]').count(),0);
+          assert.equal(await page.locator('[data-ui-section="exam-b1-source"]').count(),1);
+          assert.equal(await page.locator('[data-exam-draft]').count(),6);
+          await page.locator('[data-exam-draft="identity"]').fill('Je m’appelle Alex.');
+          await page.locator('[data-exam="draft"]').click();
+          assert.match(await page.locator('.exam-draft-preview').innerText(),/Je m’appelle Alex/);
+          await inspect('exam-introduction',[390,1440].includes(width));
+          await page.locator('[data-exam="mode:practice"]').click();
+          assert.equal(await page.locator('#exam-question option').count(),42);
+          assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),0);
+          await page.locator('#exam-topic').selectOption('family');
+          assert.equal(await page.locator('#exam-question option').count(),7);
+          await page.locator('[data-exam="reveal"]').click();
+          assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),1);
+          await page.locator('[data-exam="rate:review"]').click();
+          await inspect('exam-followups',[390,1440].includes(width));
+          await page.locator('[data-exam="mode:mock"]').click();
+          await page.locator('[data-exam="mock-start"]').click();
+          assert.match(await page.locator('#exam-clock').innerText(),/0[12]:[0-5][0-9]/);
+          assert.equal(await page.locator('[data-exam="reveal"]').count(),0);
+          assert.equal(await page.locator('[data-exam="feedback"]').count(),0);
+          await inspect('exam-mock',[390,1440].includes(width));
+          await page.locator('[data-exam="mock-next"]').click();
+          assert.match(await page.locator('.exam-lab').innerText(),/Question 2 \/ 6/);
+          await page.locator('[data-exam="mock-end"]').click();
+          assert.match(await page.locator('.exam-lab').innerText(),/Interview complete/);
+          await inspect('exam-summary',[390,1440].includes(width));
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:formation"]').click();

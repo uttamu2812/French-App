@@ -1368,3 +1368,40 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .qf-rule>p{margin:.35rem 0}
 .cq-capture-fallback{display:grid;gap:.2rem;font-size:.82rem;max-width:100%;min-width:0}
 .cq-capture-fallback select{max-width:100%;min-width:0}
+
+/* Exam Prep — share the learning workspace typography and theme tokens. */
+.exam-lab {display:grid;gap:14px;min-width:0}
+.exam-lab .card {min-width:0}
+.exam-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.exam-heading h1,.exam-heading h2,.exam-heading p {margin:0 0 6px}
+.exam-badge,.exam-skills span {border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.exam-skills {display:flex;gap:8px;flex-wrap:wrap}
+.exam-skills span {display:flex;align-items:center;gap:6px;color:var(--mut)}
+.exam-skills .exam-current {color:var(--ink);font-weight:700;border-color:var(--blue)}
+.exam-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exam-metrics div {border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;min-width:0}
+.exam-metrics strong,.exam-metrics small {display:block;overflow-wrap:anywhere}
+.exam-metrics strong {font-size:1.3rem}
+.exam-metrics small {color:var(--mut)}
+.exam-topics,.exam-review {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px;margin:14px 0}
+.exam-topic {border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
+.exam-topic h3 {margin:0 0 4px;font-size:1.08rem}
+.exam-topic p {margin:10px 0}
+.exam-topic small {display:block}
+.exam-line {display:flex;gap:8px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+.exam-line > span:first-child {flex:1;min-width:0;font-weight:600;font-size:1.05rem}
+.exam-line > small {flex:0 0 100%;display:block;color:var(--mut)}
+.exam-model {border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.exam-model h3,.exam-model p {margin:0 0 8px}
+.exam-lab textarea {display:block;width:100%;box-sizing:border-box;resize:vertical;margin:5px 0;min-width:0}
+.exam-filter {display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,2fr) auto;gap:10px;align-items:end;margin:12px 0}
+.exam-filter label {min-width:0}
+.exam-filter select {display:block;width:100%;min-width:0;margin-top:4px}
+.exam-question {border-top:1px solid var(--line);padding-top:14px}
+.exam-question > .exam-line {background:var(--bg);padding:12px;border-radius:10px}
+.exam-capture {margin:12px 0}
+.exam-capture audio,.exam-lab audio {display:block;width:min(100%,420px);margin:8px 0}
+.exam-clock {font-size:1.7rem;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.exam-feedback,.exam-draft-preview {white-space:pre-wrap;overflow-wrap:anywhere}
+.exam-footnote {font-size:.85rem}
+@media(max-width:640px){.exam-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}.exam-filter {grid-template-columns:minmax(0,1fr)}.exam-topics,.exam-review {grid-template-columns:minmax(0,1fr)}.exam-heading {gap:6px}}
