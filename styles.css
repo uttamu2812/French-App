@@ -1405,3 +1405,8 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .exam-feedback,.exam-draft-preview {white-space:pre-wrap;overflow-wrap:anywhere}
 .exam-footnote {font-size:.85rem}
 @media(max-width:640px){.exam-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}.exam-filter {grid-template-columns:minmax(0,1fr)}.exam-topics,.exam-review {grid-template-columns:minmax(0,1fr)}.exam-heading {gap:6px}}
+
+.exam-profile {min-width:0;overflow-wrap:anywhere}
+.exam-profile-file {display:block;max-width:100%;min-width:0;margin:8px 0}
+.exam-profile-file input {display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-top:4px}
+.exam-profile .row {flex-wrap:wrap}

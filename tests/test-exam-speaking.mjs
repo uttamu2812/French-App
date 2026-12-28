@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {EXAM_SPEAKING_TOPICS as topics,EXAM_SPEAKING_QUESTIONS as qs,EXAM_TASK1_SECONDS} from '../modules/exam-speaking-data.js';
-import {installExamSpeaking,validExamSpeakingBackup} from '../modules/exam-speaking.js';
+import {installExamSpeaking,validExamSpeakingBackup,validExamSpeakingProfile} from '../modules/exam-speaking.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
 const dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
 const content=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
@@ -22,7 +22,7 @@ let lv='A0',active=true,markup='',clock=1_000_000,callback=null,storage={},liste
 const doc={querySelector:()=>null,addEventListener:(n,f)=>(listeners[n]??=[]).push(f)};
 const voice={supported:()=>true,active:()=>recording,start:x=>{captureCb=x;recording=true;x.state('Listening')},stop:()=>{recording=false;captureCb.result({text:'Je m’appelle Alex.',blob:new Blob(['voice'])})},abort:()=>{aborts++;recording=false}};
 const recorder={supported:()=>true,active:()=>localRecord,start:x=>{localCb=x;localRecord=true;x.state('Recording')},stop:()=>{localRecord=false;localCb.result(new Blob(['voice-only']))},abort:()=>{localRecord=false;aborts++}};
-const opts={esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),say:(fr,speed,end,error)=>calls.push({fr,speed,end,error}),render:()=>markup=lab.view(),toast:()=>{},getLevel:()=>lv,readingData,isActive:()=>active,storage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},onSave:()=>stamp++,voiceCapture:voice,recorder,doc,env:{URL:{createObjectURL:()=> 'blob:exam-test',revokeObjectURL:u=>deleted.push(u)}},now:()=>clock,schedule:fn=>(callback=fn,1),unschedule:()=>callback=null,ai:async prompt=>{assert.match(prompt,/B1 speaking practice/);assert.match(prompt,/not accent/);return 'Bien dit !'}};
+const opts={esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),say:(fr,speed,end,error)=>calls.push({fr,speed,end,error}),render:()=>markup=lab.view(),toast:()=>{},getLevel:()=>lv,readingData,isActive:()=>active,storage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v,removeItem:k=>delete storage[k]},onSave:()=>stamp++,voiceCapture:voice,recorder,doc,env:{URL:{createObjectURL:()=> 'blob:exam-test',revokeObjectURL:u=>deleted.push(u)}},now:()=>clock,schedule:fn=>(callback=fn,1),unschedule:()=>callback=null,ai:async prompt=>{assert.match(prompt,/B1 speaking practice/);assert.match(prompt,/not accent/);return 'Bien dit !'}};
 lab=installExamSpeaking(opts);markup=lab.view();
 const click=async value=>{for(const fn of listeners.click||[])await fn({target:{closest:s=>s==='[data-exam]'?{dataset:{exam:value}}:null}})};
 const change=(id,value)=>{for(const fn of listeners.change||[])fn({target:{id,value}})};
@@ -50,3 +50,27 @@ assert.ok(stamp>0&&aborts>0);const data=lab.exportData();assert.ok(validExamSpea
 assert.equal(lab.importData({bad:true}),false);assert.equal(lab.hasProgress(),true);
 const restored=installExamSpeaking(opts);assert.equal(restored.stats('B1').confident,1);assert.equal(restored.stats('B1').mocks,2);assert.equal(restored.stats('A0').mocks,3);
 console.log('PASS: six bilingual introduction themes, 42 unique bilingual model Q&A, '+words.size+' mapped French tokens, audio, draft preview, recording and transcript mocks, fallback, wrong-script and stale callbacks, answer concealment, self-ratings, review selection, deadline, mock rotation, fixed B1 practice and retained earlier level history and backup validation.');
+
+// V17.13.2: synthetic local profile only. Never include actual learner information in repository tests.
+const fixture={schemaVersion:1,kind:'parlons-exam-speaking-profile',introduction:Object.fromEntries(topics.map(t=>[t.id,{fr:'Bonjour. Je m’appelle Camélia.',en:'Hello. My name is Camélia.'}])),fullIntroduction:{fr:'Bonjour, je m’appelle Camélia. Je travaille à Lyon.',en:'Hello, my name is Camélia. I work in Lyon.'},answers:Object.fromEntries(qs.map((q,i)=>[q.id,{fr:'Ma réponse personnelle '+(i+1)+'.',en:'My personal answer '+(i+1)+'.',note:'Synthetic test only'}])),glossary:{exemplex:{fr:'Exemplex',en:'Fictional company name'}}};
+assert.ok(validExamSpeakingProfile(fixture));
+assert.equal(validExamSpeakingProfile({...fixture,glossary:{'bad!':{fr:'Test',en:'Test'}}}),false);
+assert.equal(validExamSpeakingProfile({...fixture,answers:{}}),false);
+assert.equal(validExamSpeakingProfile({...fixture,fullIntroduction:{fr:'नमस्ते',en:'Hello'}}),false);
+assert.equal(validExamSpeakingProfile({...fixture,something:'extra'}),false);
+assert.equal(validExamSpeakingProfile({...fixture,fullIntroduction:{fr:'x'.repeat(8001),en:'Hello'}}),false);
+const profileFile=async (value)=>{const json=JSON.stringify(value);for(const f of listeners.change||[])await f({target:{id:'exam-profile-import',files:[{size:json.length,text:async()=>json}]}})};
+await click('mode:intro');await profileFile(fixture);assert.match(markup,/Your B1 profile is active/);assert.match(markup,/Camélia/);assert.equal(JSON.parse(storage['parlons-exam-profile-v1']).profile.fullIntroduction.fr,fixture.fullIntroduction.fr);
+assert.equal(lab.privateGloss('exemplex').en,'Fictional company name');active=false;assert.equal(lab.privateGloss('exemplex'),null);active=true;
+await click('audio:intro-identity');assert.equal(calls.at(-1).fr,fixture.introduction.identity.fr);await click('play-original');assert.equal(calls.at(-1).fr,fixture.fullIntroduction.fr);
+await click('mode:practice');change('exam-topic','all');assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/My model answer/);assert.match(markup,/Ma réponse personnelle 1\./);assert.match(markup,/1 \/ 42/);await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[0].id].fr);
+change('exam-question','5');assert.match(markup,/6 \/ 42/);assert.match(markup,/<option value="5" selected>/);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/Ma réponse personnelle 6\./);await click('slow:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[5].id].fr);
+for(let i=0;i<qs.length;i++){change('exam-question',String(i));assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.ok(markup.includes(fixture.answers[qs[i].id].fr));await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[i].id].fr)}
+await click('mode:mock');await click('mock-start');assert.doesNotMatch(markup,/Ma réponse personnelle|Personal practice profile/);await click('mock-end');assert.match(markup,/Ma réponse personnelle/);
+assert.doesNotMatch(JSON.stringify(lab.exportData()),/Camélia|Ma réponse personnelle|exemplex/);
+await click('mode:intro');await profileFile({...fixture,answers:{}});assert.match(markup,/Invalid profile/);assert.match(markup,/Camélia/);
+await click('profile-toggle');assert.match(markup,/Standard sample/);assert.doesNotMatch(markup,/Camélia/);assert.equal(lab.privateGloss('exemplex'),null);await click('profile-toggle');assert.match(markup,/Camélia/);
+const personalRestored=installExamSpeaking({...opts,doc:{querySelector:()=>null,addEventListener:()=>{}}});assert.match(personalRestored.view(),/Camélia/);
+await click('profile-remove');assert.equal(storage['parlons-exam-profile-v1'],undefined);assert.equal(lab.privateGloss('exemplex'),null);assert.doesNotMatch(markup,/Camélia/);
+assert.ok(lab.stats().mocks>=2);assert.equal(lab.stats('A0').mocks,3);
+console.log('PASS: private profile schema, local import and reload, 42 customized hidden answers, selected question tracking, normal/slow audio, timed review, sample toggle, invalid import, remove, and transcript-free progress backup.');

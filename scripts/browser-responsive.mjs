@@ -233,6 +233,21 @@ try {
           await page.locator('[data-exam="draft"]').click();
           assert.match(await page.locator('.exam-draft-preview').innerText(),/Je m’appelle Alex/);
           await inspect('exam-introduction',[390,1440].includes(width));
+          const {EXAM_SPEAKING_TOPICS,EXAM_SPEAKING_QUESTIONS}=await import('../modules/exam-speaking-data.js');
+          const fixture={schemaVersion:1,kind:'parlons-exam-speaking-profile',introduction:Object.fromEntries(EXAM_SPEAKING_TOPICS.map(t=>[t.id,{fr:'Je m’appelle Camélia.',en:'My name is Camélia.'}])),fullIntroduction:{fr:'Je m’appelle Camélia. Je travaille à Lyon.',en:'My name is Camélia. I work in Lyon.'},answers:Object.fromEntries(EXAM_SPEAKING_QUESTIONS.map((q,i)=>[q.id,{fr:'Une réponse personnelle '+(i+1)+'.',en:'A personal answer '+(i+1)+'.'}]))};
+          await page.locator('[data-ui-section="exam-profile"] summary').click();
+          await page.locator('#exam-profile-import').setInputFiles({name:'synthetic-profile.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+          await page.locator('.exam-profile summary').getByText('Personal practice profile · My profile').waitFor();
+          assert.match(await page.locator('.exam-topics').innerText(),/Camélia/);
+          await page.locator('[data-exam="mode:practice"]').click();
+          assert.equal(await page.locator('.exam-question').getByText('My model answer').count(),0);
+          await page.locator('[data-exam="reveal"]').click();
+          assert.match(await page.locator('.exam-question').innerText(),/Une réponse personnelle 1/);
+          if(!await page.locator('.exam-profile').evaluate(el=>el.open))await page.locator('.exam-profile summary').click();
+          await page.locator('[data-exam="profile-remove"]').click();
+          assert.equal(await page.evaluate(()=>localStorage.getItem('parlons-exam-profile-v1')),null);
+          await page.locator('[data-exam="mode:intro"]').click();
+
           await page.locator('[data-exam="mode:practice"]').click();
           assert.equal(await page.locator('#exam-question option').count(),42);
           assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),0);
