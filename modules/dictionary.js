@@ -91,8 +91,9 @@ export function bindDictionaryGestures({open,doc=document,enabled=()=>false}){
   pending={button,timer:setTimeout(()=>{pending=null;if(button.isConnected)button.click()},320)};
  },true);
 }
-export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,toast=()=>{}}){
- const resolve0=makeDictionaryResolver(dictionary);
+export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,privateGloss=()=>null,toast=()=>{}}){
+ const baseResolve=makeDictionaryResolver(dictionary);
+ const resolve0=value=>{const key=normalizeDictionary(value);const item=privateGloss(key);return item?{kind:'private',word:key,item}:baseResolve(value)};
  const cacheKey='parlons-dictionary-cache-v149',cache=Object.create(null);
  try{const raw=JSON.parse(localStorage.getItem(cacheKey)||'{}');for(const [key,v] of Object.entries(raw)){if(typeof v?.en==='string'&&v.en.length<=500&&typeof v?.base==='string')cache[key]=v}}catch{}
  let active=false,dialog=null,context='',term='',generation=0;
@@ -137,7 +138,7 @@ export function installDictionary({dictionary={},say,queueWord,ai,practiceFrame,
     (item.pron||item.ipa?'<p class="mut">'+escape(item.pron||'')+(item.ipa?' · IPA '+escape(item.ipa):'')+'</p>':'')+
     (found.kind==='variant'?'<p class="mut">Closest accented spelling; verify the intended word.</p>':found.kind==='parts'?'<p class="mut">Component meanings, not a literal sentence translation.</p>':found.kind==='ai'?'<p class="mut">Claude suggestion · cached on this device; verify if uncertain.</p>':'<p class="mut">'+escape(item.source||'Offline French dictionary')+'</p>')+
     (near.length?'<div class="dict-context"><strong>Expression in the visible text</strong>'+near.map(x=>'<p><b>'+escape(x.fr)+'</b> — '+escape(x.en)+'</p>').join('')+'</div>':'')+
-    '<div class="row">'+(queueWord&&item.source!=='V14.9 source notation / spelling guidance'?'<button data-dict-save>Add to smart revision</button>':'')+(ai?'<button data-dict-ai>Ask Claude for context</button>':'')+'</div><p id="dict-status" role="status" class="mut"></p>';
+    '<div class="row">'+(queueWord&&found.kind!=='private'&&item.source!=='V14.9 source notation / spelling guidance'?'<button data-dict-save>Add to smart revision</button>':'')+(ai&&found.kind!=='private'?'<button data-dict-ai>Ask Claude for context</button>':'')+'</div><p id="dict-status" role="status" class="mut"></p>';
    result.querySelector('[data-dict-play]').onclick=()=>say(found.kind==='variant'?item.fr:key);
    result.querySelector('[data-dict-slow]').onclick=()=>say(found.kind==='variant'?item.fr:key,.55);
    const save=result.querySelector('[data-dict-save]');if(save)save.onclick=()=>{try{queueWord({...item,fr:found.kind==='variant'?item.fr:key});save.disabled=true;save.textContent='Added to revision'}catch{result.querySelector('#dict-status').textContent='Could not save revision on this device.'}};

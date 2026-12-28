@@ -20,3 +20,7 @@ parlons-level-progress*.json
 parlons-progress*.json
 parlons-conversation*.json
 parlons-weak-areas*.json
+
+# Local-only speaking profiles
+parlons-exam-profile*.json
+Parlons_Private_Exam*.json

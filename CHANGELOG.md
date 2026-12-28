@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.2 — Private B1 TCF speaking profile
+
+- Add device-local profile import, sample/personal switch and removal for the existing six-topic B1 introduction and all 42 follow-up replies. The timed review uses the same personal models; no example answers during the interview.
+- Keep personal biography out of the public source and progress exports. Add 31 public language glosses and 11 public vocabulary cards, reusing the existing cognate for créer; support a private local glossary. No change to earlier question IDs, learning content, progress or AI provider.
+
 ## V17.13.1 — B1-only TCF speaking
 
 - Fix Exam Prep at B1 without changing the study level of other modules. Reuse the full existing B1 reading passage; add a concise six-theme model and aligned follow-up replies.

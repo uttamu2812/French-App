@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.1 — B1 TCF Canada speaking preparation (Claude-only)**
+**Current learning release: V17.13.2 — Private B1 TCF speaking profile (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.2
+
+- **Exam Prep → Personal practice profile:** import a private JSON profile containing six bilingual introduction sections, the full bilingual introduction and model replies to all 42 existing questions. Includes normal/slow audio, reveal-only answers, and the same personalized models in timed interview review. Switch back to the standard sample or remove the profile.
+- Imported content is stored in this browser only and excluded from progress backups. The public biography and existing question IDs remain unchanged. Keep the original profile file privately to reuse on another device. Claude receives only the reply explicitly submitted for feedback. See [validation](docs/validation/VALIDATION_V17_13_2.md).
 
 ## What's new in V17.13.1
 
