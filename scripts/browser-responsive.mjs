@@ -280,6 +280,8 @@ try {
           await inspect('formation-patterns',[390,1440].includes(width));
           await page.locator('[data-qf="tab:builder"]').click();
           assert.equal(await page.locator('#qf-style').inputValue(),'inversion');
+          assert.equal(await page.locator('.cq-top-controls #qf-style, .cq-top-controls #qf-compare-verb').count(),2);
+          assert.equal(await page.locator('.cq-content .qf-fields').count(),0);
           assert.equal(await page.locator('.qf-matrix th').nth(1).innerText(),'Inversion');
           await inspect('formation-builder',[390,1440].includes(width));
           await page.locator('[data-cq="mode:conversation"]').click();
@@ -287,6 +289,8 @@ try {
           assert.equal(await page.locator('.cq-record [data-cq="mic"]').count(),0);
           await inspect('conversation-one-mic',[390,1440].includes(width));
           await page.locator('[data-cq="mode:continuous"]').click();
+          assert.equal(await page.locator('.cq-top-controls #qa-topic').count(),1);
+          assert.equal(await page.locator('.cq-content #qa-topic, .cq-content #qa-repeat, .cq-content [data-cq="qa-play"]').count(),0);
           assert.match(await page.locator('.qa-player').innerText(),/507 pairs · 500 question intents/);
           assert.equal(await page.locator('#qa-repeat').inputValue(),'2');
           // Shared question/answer role styles must remain distinct in light and dark themes.
@@ -303,8 +307,11 @@ try {
           const qBox=await question.boundingBox(),aBox=await reply.boundingBox();
           if(width<=700)assert.ok(aBox.y>=qBox.y+qBox.height-1,'mobile reply should follow question');
 
+          assert.equal(await page.locator('.cq-top-controls .cq-player').evaluate(el=>el.open),false);
+          await page.locator('.cq-top-controls .cq-player summary').click();
           await page.locator('#qa-repeat').selectOption('3');
           await page.locator('#qa-style').selectOption('inversion');
+          assert.equal(await page.locator('.cq-top-controls .cq-player').evaluate(el=>el.open),true);
           await page.locator('[data-cq="qa-english"]').click();
           assert.equal(await page.locator('.qa-exchange').getByText('My name is Alex.',{exact:true}).count(),0);
           // Device voices/utterances are mocked to verify wiring without depending
@@ -344,6 +351,8 @@ try {
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();
           await page.locator('#cq-topic').selectOption('Places & directions');
+          assert.equal(await page.locator('.cq-top-controls #cq-search, .cq-top-controls #cq-topic, .cq-top-controls #cq-player-repeat').count(),3);
+          assert.equal(await page.locator('.cq-content #cq-search, .cq-content .cq-display, .cq-content .cq-player').count(),0);
           if(!await page.locator('.cq-player').evaluate(el=>el.open))await page.locator('.cq-player summary').click();
           assert.equal(await page.locator('#cq-player-auto-next').isChecked(),true);
           await page.locator('[data-cq="all"]').click();

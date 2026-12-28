@@ -1413,3 +1413,39 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 
 /* Shared question playback language preference. */
 .cq-audio-language{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;margin:.55rem 0 .8rem}.cq-audio-language label{display:inline-flex;align-items:center;gap:.4rem;font-weight:650;cursor:pointer;min-height:32px}.cq-audio-language input{width:1rem;height:1rem;accent-color:var(--blue);margin:0}.cq-audio-language small{min-width:0;overflow-wrap:anywhere}
+
+/* Questions: one contextual control panel, followed by uncluttered study content. */
+.cq-top-controls{display:grid;gap:.55rem;min-width:0;scroll-margin-top:75px}
+.cq-top-controls .row,.cq-top-controls .tabs{flex-wrap:wrap;gap:.35rem;min-width:0;margin:0}
+.cq-top-controls .tabs button,.cq-top-controls .row button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.cq-top-controls .tabs button.on,.cq-top-controls .cq-display button.on{border-color:var(--blue);background:var(--soft)}
+.cq-top-controls .cq-practice-modes{padding:.35rem;margin:0!important}
+.cq-toolbar-common{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.45rem}
+.cq-top-controls .cq-audio-language{margin:0}
+.cq-toolbar-fields{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem;min-width:0}
+.cq-toolbar-fields>label{flex:1 1 170px;display:grid;gap:.25rem;color:var(--mut);font-size:.84rem;min-width:0}
+.cq-toolbar-fields>label:has(#qa-position){flex:0 1 105px}
+.cq-toolbar-fields :is(input,select),.cq-top-controls .cq-settings-grid select,.cq-top-controls .qf-fields select{width:100%;min-width:0;max-width:100%}
+.cq-top-controls .cq-filter-actions:empty{display:none}
+.cq-top-controls .cq-display{padding-top:.45rem;border-top:1px solid var(--line)}
+.cq-top-controls .cq-listhead{align-items:center;gap:.4rem}
+.cq-top-controls .cq-listhead h2{font-size:.95rem;flex:1 1 100%;color:var(--mut)}
+.cq-top-controls .cq-player{margin:0;padding:.5rem .65rem}
+.cq-top-controls .cq-settings-grid,.cq-top-controls .qf-fields{margin:.45rem 0;gap:.45rem}
+.cq-top-controls .cq-settings-grid label:has(input[type=checkbox]){display:flex;align-items:center;gap:.4rem}
+.cq-top-controls .cq-settings-grid label:has(input[type=checkbox]) input{flex:none;width:1rem;height:1rem}
+.cq-top-controls .cq-pages{justify-content:flex-end;border-top:1px solid var(--line);padding-top:.45rem}
+.cq-top-controls .qf-controls{display:grid;gap:.45rem;min-width:0}
+.cq-top-controls .qf-fields label{display:grid;gap:.2rem;font-size:.84rem;color:var(--mut)}
+.cq-top-controls .qf-fields select{margin:0}
+.cq-back-controls{text-align:end;margin-top:.6rem;font-size:.86rem}
+@media(max-width:560px){
+ .cq-top-controls{gap:.45rem;scroll-margin-top:65px}
+ .cq-top-controls .cq-toolbar-common{align-items:flex-start}
+ .cq-top-controls .cq-toolbar-common>button{font-size:.84rem}
+ .cq-top-controls .cq-modes button,.cq-top-controls .cq-practice-modes button{flex:1 1 auto;font-size:.8rem;padding:.4rem .5rem}
+ .cq-top-controls .cq-display button{flex:1 1 auto;font-size:.82rem;padding:.45rem}
+ .cq-toolbar-fields>label{flex:1 1 130px}
+ .cq-top-controls .cq-pages{justify-content:space-between}
+ .cq-top-controls .qf-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

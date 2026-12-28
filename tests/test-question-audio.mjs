@@ -158,3 +158,36 @@ for(let i=0;i<bilingual.length;i++){const [en,fr]=bilingual[i];assert.equal(last
 assert.match(ui,/Finished — all selected questions played/);assert.match(ui,/Page 2 \/ 2/);assert.equal(timers.size,0);
 for(const x of selected)assert.equal(lab.exportData().levels.A1[x.id].heard,1);
 console.log('PASS: bilingual automatic page advance, all 3 styles and replies in order, one heard credit per intent.');
+
+// V17.13.4: common and mode-specific controls live in a single panel before
+// content; switching workspaces never duplicates IDs or hides per-item actions.
+storage.clear();install();
+const splitControls=()=>{
+ const html=lab.view(),parts=html.split('<div class="cq-content">');
+ assert.equal(parts.length,2);assert.equal((html.match(/id="cq-controls"/g)||[]).length,1);
+ assert.match(parts[0],/id="cq-english-audio"/);assert.doesNotMatch(parts[1],/id="cq-english-audio"/);
+ return parts;
+};
+for(const [mode,controls] of [
+ ['bank',['id="cq-topic"','id="cq-search"','id="cq-player-style"','id="cq-player-auto-next"','data-cq="display:answers"','data-cq="bank-resume"']],
+ ['continuous',['id="qa-topic"','id="qa-position"','id="qa-repeat"','id="qa-speed"','id="qa-background"','data-cq="qa-play"']],
+ ['listen',['id="cq-topic"','data-cq="listen-type:dictation"','data-cq="next"']],
+ ['conversation',['id="cq-topic"','data-cq="next"','data-cq="english"']]
+]){
+ await click('mode:'+mode);const [top,body]=splitControls();
+ for(const name of controls){assert.ok(top.includes(name),mode+': '+name);assert.ok(!body.includes(name),mode+': duplicate '+name)}
+ if(mode==='listen')assert.ok(body.includes('data-cq="hear"'));
+ if(mode==='conversation'){assert.ok(body.includes('data-cq="record"'));assert.ok(!body.includes('cq-reveal'))}
+}
+await click('mode:formation');
+for(const h of events.click)await h({target:{closest:s=>s==='[data-qf]'?{dataset:{qf:'tab:builder'}}:null}});
+const [formationTop,formationBody]=splitControls();
+for(const id of ['qf-action','qf-style','qf-tense','qf-compare-verb','qf-compare-type']){
+ assert.ok(formationTop.includes('id="'+id+'"'));assert.ok(!formationBody.includes('id="'+id+'"'));
+}
+assert.ok(formationBody.includes('qf-matrix'));
+await click('mode:bank');await click('display:answers');change('cq-topic','Places & directions');
+let [top,body]=splitControls();assert.match(top,/Page 1 \/ 2/);assert.match(body,/Back to question controls/);
+await click('next-page');[top,body]=splitControls();assert.match(top,/Page 2 \/ 2/);
+assert.match(top,/data-cq="dialogue-play:qa"/);assert.doesNotMatch(body,/data-cq="dialogue-play:qa"/);
+console.log('PASS: single contextual question toolbar across modes, formation filters, page navigation and retained independent learning controls.');

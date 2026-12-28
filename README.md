@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.3 — Optional bilingual Question audio (Claude-only)**
+**Current learning release: V17.13.4 — Unified Question controls (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.4
+
+- **Questions:** one compact, contextual control panel above the learning content. Select workspace, topic, search, review filter, question display, English-first audio, English text visibility, page and playback actions from the top. Advanced playback options (including voice previews, repetitions, speed, pause, auto-next and background listening) are collapsible. The Formation Lab builder/comparison filters and practice mode/queue selectors also appear in the same panel. Individual play, recording, reveal and checking actions remain beside each exercise.
+- Mobile-friendly wrapping, keyboard focus retention for top controls, and a link back to the toolbar below long question lists. No learning content, progress, saved audio preferences or checkpoints changed. See [validation](docs/validation/VALIDATION_V17_13_4.md).
 
 ## What's new in V17.13.3
 
