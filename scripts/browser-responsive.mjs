@@ -225,6 +225,9 @@ try {
           await inspect('pronunciation-contrast',[390,1440].includes(width));
         }
         if (route==='exam') {
+          assert.match(await page.locator('.path-topbar').innerText(),/B1 · TCF Canada exam preparation/);
+          assert.equal(await page.locator('.path-topbar [data-a^="pathlevel:"]').count(),0);
+          assert.equal(await page.locator('[data-ui-section="exam-b1-source"]').count(),1);
           assert.equal(await page.locator('[data-exam-draft]').count(),6);
           await page.locator('[data-exam-draft="identity"]').fill('Je m’appelle Alex.');
           await page.locator('[data-exam="draft"]').click();

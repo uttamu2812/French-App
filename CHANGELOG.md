@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.1 — B1-only TCF speaking
+
+- Fix Exam Prep at B1 without changing the study level of other modules. Reuse the full existing B1 reading passage; add a concise six-theme model and aligned follow-up replies.
+- Keep all 42 prompts and stable IDs, record B1 progress only and retain previous level buckets. Update Claude feedback to use B1.
+
 ## V17.13.0 — TCF Canada Task 1 speaking preparation
 
 - Add Exam Prep in the existing Practice group, with Speaking available and the three other skills marked for later. Task 1 only; six bilingual introduction-builder themes, 42 follow-up questions with model answers and audio, review/self-ratings and a two-minute interview simulation.

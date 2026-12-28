@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.0 — TCF Canada speaking preparation (Claude-only)**
+**Current learning release: V17.13.1 — B1 TCF Canada speaking preparation (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.1
+
+- TCF Speaking is fixed to B1, independent of the main A0–B1 study selector. The six-part short introduction and all 42 model replies follow Arjun’s existing B1 Reading & Listening biography. The full original model is read from the shared reading data, not copied. Some replies are illustrative; personalize them.
+- B1 exam progress and Claude feedback are independent of the current study level; any earlier non-B1 exam records remain in backups unchanged. See [validation](docs/validation/VALIDATION_V17_13_1.md).
 
 ## What's new in V17.13.0
 

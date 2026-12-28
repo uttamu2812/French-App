@@ -8,8 +8,13 @@ const content=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.m
 assert.equal(topics.length,6);assert.equal(qs.length,42);assert.equal(new Set(qs.map(x=>x.id)).size,42);
 assert.equal(EXAM_TASK1_SECONDS,120);
 for(const t of topics){assert.equal(qs.filter(q=>q.topic===t.id).length,7);assert.ok(t.template&&t.en&&t.example&&t.exampleEn)}
+const readingData=JSON.parse(fs.readFileSync(new URL('../data/reading.json',import.meta.url)));
+const original=readingData.passages.find(p=>p.id==='b1-my-intro');
+assert.equal(original.level,'B1');
+assert.match(topics[0].example,/Arjun/);
+assert.doesNotMatch(topics.map(t=>t.example).join(' '),/Alex|Maroc|Ottawa/);
 const resolver=makeDictionaryResolver(dictionary);
-const words=new Set([...topics.flatMap(t=>[t.fr,t.template,t.example]),...qs.flatMap(x=>[x.fr,x.reply])].flatMap(s=>s.match(/[\p{L}\p{M}]+(?:[’'\-][\p{L}\p{M}]+)*/gu)||[]));
+const words=new Set([...topics.flatMap(t=>[t.fr,t.template,t.example]),...qs.flatMap(x=>[x.fr,x.reply]),...original.sentences.map(s=>s.fr)].flatMap(s=>s.match(/[\p{L}\p{M}]+(?:[’'\-][\p{L}\p{M}]+)*/gu)||[]));
 for(const w of words){const d=resolver(w);assert.ok(d?.item&&d.kind!=='english',w)}
 assert.equal(content.vocabulary.filter(x=>x.id.startsWith('exam-v1713-')).length,8);
 assert.equal(Object.values(dictionary).filter(x=>x.source==='V17.13 TCF Task 1 curated gloss').length,17);
@@ -17,12 +22,12 @@ let lv='A0',active=true,markup='',clock=1_000_000,callback=null,storage={},liste
 const doc={querySelector:()=>null,addEventListener:(n,f)=>(listeners[n]??=[]).push(f)};
 const voice={supported:()=>true,active:()=>recording,start:x=>{captureCb=x;recording=true;x.state('Listening')},stop:()=>{recording=false;captureCb.result({text:'Je m’appelle Alex.',blob:new Blob(['voice'])})},abort:()=>{aborts++;recording=false}};
 const recorder={supported:()=>true,active:()=>localRecord,start:x=>{localCb=x;localRecord=true;x.state('Recording')},stop:()=>{localRecord=false;localCb.result(new Blob(['voice-only']))},abort:()=>{localRecord=false;aborts++}};
-const opts={esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),say:(fr,speed,end,error)=>calls.push({fr,speed,end,error}),render:()=>markup=lab.view(),toast:()=>{},getLevel:()=>lv,isActive:()=>active,storage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},onSave:()=>stamp++,voiceCapture:voice,recorder,doc,env:{URL:{createObjectURL:()=> 'blob:exam-test',revokeObjectURL:u=>deleted.push(u)}},now:()=>clock,schedule:fn=>(callback=fn,1),unschedule:()=>callback=null,ai:async prompt=>{assert.match(prompt,/not accent/);return 'Bien dit !'}};
+const opts={esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),say:(fr,speed,end,error)=>calls.push({fr,speed,end,error}),render:()=>markup=lab.view(),toast:()=>{},getLevel:()=>lv,readingData,isActive:()=>active,storage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},onSave:()=>stamp++,voiceCapture:voice,recorder,doc,env:{URL:{createObjectURL:()=> 'blob:exam-test',revokeObjectURL:u=>deleted.push(u)}},now:()=>clock,schedule:fn=>(callback=fn,1),unschedule:()=>callback=null,ai:async prompt=>{assert.match(prompt,/B1 speaking practice/);assert.match(prompt,/not accent/);return 'Bien dit !'}};
 lab=installExamSpeaking(opts);markup=lab.view();
 const click=async value=>{for(const fn of listeners.click||[])await fn({target:{closest:s=>s==='[data-exam]'?{dataset:{exam:value}}:null}})};
 const change=(id,value)=>{for(const fn of listeners.change||[])fn({target:{id,value}})};
 const input=(id,value,dataset={})=>{for(const fn of listeners.input||[])fn({target:{id,value,dataset}})};
-assert.match(markup,/TCF Canada · Speaking · Task 1/);assert.equal((markup.match(/data-exam-draft=/g)||[]).length,6);
+assert.match(markup,/TCF Canada · Speaking · Task 1 .*B1 practice/);assert.match(markup,/Full B1 introduction/);assert.ok(markup.includes(original.sentences[0].fr));await click('play-original');assert.equal(calls.at(-1).fr,original.sentences.map(s=>s.fr).join(' '));await click('slow-original');assert.equal(calls.at(-1).speed,.55);await click('stop-audio');assert.equal((markup.match(/data-exam-draft=/g)||[]).length,6);
 assert.match(markup,/Listening <small>Later/);assert.match(markup,/Reading <small>Later/);assert.match(markup,/Writing <small>Later/);
 input('','Je m’appelle Alex.',{examDraft:'identity'});input('','Je travaille.',{examDraft:'work'});await click('draft');assert.match(markup,/Je m’appelle Alex. Je travaille./);await click('play-draft');assert.equal(calls.at(-1).fr,'Je m’appelle Alex. Je travaille.');calls.at(-1).end();
 await click('play-examples');assert.equal(calls.at(-1).fr,topics.map(t=>t.example).join(' '));await click('stop-audio');
@@ -40,8 +45,8 @@ input('exam-answer','Je m’appelle Alex.');await click('mock-next');assert.matc
 clock+=120000;callback();assert.match(markup,/Time is up/);assert.match(markup,/Interview complete/);assert.equal(lab.stats().mocks,1);assert.match(markup,/My name is|What is your name/);assert.ok(!JSON.stringify(lab.exportData()).includes('Alex'));
 await click('mock-start');assert.equal(calls.at(-1).fr,qs[1].fr);await click('mock-next');await click('mock-end');assert.equal(lab.stats().mocks,2);
 await click('mock-start');active=false;lab.leave();assert.equal(callback,null);assert.equal(lab.stats().mocks,2);
-active=true;lv='B1';lab.setLevel();assert.equal(lab.stats().practised,0);assert.equal(lab.stats().mocks,0);assert.equal(lab.stats('A0').mocks,2);
+active=true;lv='A2';assert.equal(lab.stats().practised,1);assert.equal(lab.stats().mocks,2);assert.equal(lab.stats('A0').mocks,0);assert.equal(lab.stats('A2').mocks,0);assert.match(lab.progress(),/Speaking · B1/);const legacy=lab.exportData();legacy.levels.A0={mocks:3,intros:1,ratings:{[qs[1].id]:'review'}};assert.ok(lab.importData(legacy));assert.equal(lab.stats().mocks,2);assert.equal(lab.stats('A0').mocks,3);
 assert.ok(stamp>0&&aborts>0);const data=lab.exportData();assert.ok(validExamSpeakingBackup(data));assert.equal(validExamSpeakingBackup({version:1,levels:{A0:{mocks:0,intros:0,ratings:{unknown:'confident'}}}}),false);
 assert.equal(lab.importData({bad:true}),false);assert.equal(lab.hasProgress(),true);
-const restored=installExamSpeaking(opts);assert.equal(restored.stats('A0').confident,1);assert.equal(restored.stats('A0').mocks,2);
-console.log('PASS: six bilingual introduction themes, 42 unique bilingual model Q&A, '+words.size+' mapped French tokens, audio, draft preview, recording and transcript mocks, fallback, wrong-script and stale callbacks, answer concealment, self-ratings, review selection, deadline, mock rotation, local level history and backup validation.');
+const restored=installExamSpeaking(opts);assert.equal(restored.stats('B1').confident,1);assert.equal(restored.stats('B1').mocks,2);assert.equal(restored.stats('A0').mocks,3);
+console.log('PASS: six bilingual introduction themes, 42 unique bilingual model Q&A, '+words.size+' mapped French tokens, audio, draft preview, recording and transcript mocks, fallback, wrong-script and stale callbacks, answer concealment, self-ratings, review selection, deadline, mock rotation, fixed B1 practice and retained earlier level history and backup validation.');
