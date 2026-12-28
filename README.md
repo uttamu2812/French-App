@@ -1,8 +1,15 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.12.5 — Core question patterns first (Claude-only)**
+**Current learning release: V17.13.0 — TCF Canada speaking preparation (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.0
+
+- **Practice → Exam Prep → Speaking:** TCF Canada Task 1 guided interview preparation. Six bilingual introduction sections (identity, work/study, learning French, family, leisure, future plans) with editable personal drafts, original models and normal/slow audio; 42 follow-up questions (seven per theme) with revealable model replies, self-rating and review filters.
+- **Timed practice:** two-minute no-preparation simulation, rotating six-theme prompts, French-only interview questions, manual next/end, and review after completion. This is an independent practice tool, not an official question list, full speaking exam or NCLC score prediction. The other two speaking tasks and listening, reading and writing preparation are not yet implemented.
+- **Voice and privacy:** reuse native fr-CA recording/transcription, replay, record-only or host dictation fallback where available, and optional Claude-only transcript feedback outside the timed interview. Personal drafts, recordings and mock replies remain in session memory; only per-level self-ratings and rehearsal/mock counts are stored and included in the existing optional backup.
+- 17 curated dictionary forms and eight canonical vocabulary entries added without changing previous IDs or content. See [validation](docs/validation/VALIDATION_V17_13_0.md).
 
 ## What's new in V17.12.5
 

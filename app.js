@@ -3,6 +3,7 @@ import {installAcademy,academyCourse} from "./modules/academy.js";
 import {installQuestions} from "./modules/questions.js";
 import {installBasics} from "./modules/basics.js";
 import {installReading} from "./modules/reading.js";
+import {installExamSpeaking} from "./modules/exam-speaking.js";
 import {installGuided} from "./modules/guided.js";
 import {installLevelPath,PATH_LEVELS,PATH_INFO} from "./modules/level-path.js";
 import {createPartnerVoice,createPartnerHostVoice,createCompatiblePartnerVoice,assessPartnerRecording,hasUnexpectedSpeechScript,frenchRecognitionLocale,FRENCH_SCRIPT_NOTICE} from "./modules/partner-voice.js";
@@ -312,7 +313,7 @@ window.addEventListener('message',e=>{if(e.source===practiceFrame.contentWindow&
 const shellGroups=[
  ['today','Today',[['today','Today']]],
  ['learn','Learn',[['basic','Basics'],['learn','Lessons'],['vocab','Vocabulary'],['pronunciation','Pronunciation']]],
- ['practice','Practice',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['workbook','Workbook']]],
+ ['practice','Practice',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['exam','Exam Prep'],['workbook','Workbook']]],
  ['ai','Camille AI',[['chat','Camille AI']]],
  ['progress','My Progress',[['prog','My Progress']]]
 ];
@@ -404,11 +405,12 @@ function render(){
   if(lastRenderedTab==="partner"&&S.tab!=="partner"){partner.leave();guided?.returnFromPartner()}
   if(lastRenderedTab==="chat"&&S.tab!=="chat"&&micOn)cancelPartnerMic();
   if(lastRenderedTab==="reading"&&S.tab!=="reading")reading.leave();
+  if(lastRenderedTab==="exam"&&S.tab!=="exam")examSpeaking.leave();
   if(["vocab","wordbook"].includes(lastRenderedTab)&&!["vocab","wordbook"].includes(S.tab))mastery.leave();
   if(lastRenderedTab==="basic"&&S.tab!=="basic")basics.leave();
   if(lastRenderedTab==="questions"&&S.tab!=="questions"){conversationQuestions.leave();cancelPartnerMic()}
   lastRenderedTab=S.tab;
-  app.innerHTML=(S.tab==="learn"?"":["vocab","wordbook"].includes(S.tab)?'':S.tab==="basic"?'<div class="path-topbar"><span><b>Shared Basics</b> · Independent of study level</span></div>':`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+(["prog","adaptive","weak","readiness"].includes(S.tab)?progressNav():"")+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():(S.tab==="partner"||S.tab==="chat")?aiWorkspace():S.tab==="reading"?reading.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?'<h1>Pronunciation</h1>'+levelPronunciation()+'<details class="card sound-reference" data-ui-section="sound-reference" open><summary>Sound &amp; spelling reference and practice</summary>'+sndV()+'</details>':S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+`<details class="card progress-detail" data-ui-section="progress-modules"><summary>Progress by learning module</summary>`+reading.progress(studyLevel)+conversationQuestions.progress()+camilleQuestionProgress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`</details><details class="card path-legacy" data-ui-section="progress-backups"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
+  app.innerHTML=(S.tab==="learn"?"":["vocab","wordbook"].includes(S.tab)?'':S.tab==="basic"?'<div class="path-topbar"><span><b>Shared Basics</b> · Independent of study level</span></div>':`<div class="path-topbar"><span><b>${studyLevel}</b> · ${esc(PATH_INFO[studyLevel].name)}</span>${levelPath.levelButtons()}</div>`)+(["prog","adaptive","weak","readiness"].includes(S.tab)?progressNav():"")+(S.tab==="today"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':S.tab==="foundations"?foundations.view():(S.tab==="partner"||S.tab==="chat")?aiWorkspace():S.tab==="reading"?reading.view():S.tab==="exam"?examSpeaking.view():S.tab==="basic"?basics.view():S.tab==="readiness"?levelPath.assessment():S.tab==="pronunciation"?'<h1>Pronunciation</h1>'+levelPronunciation()+'<details class="card sound-reference" data-ui-section="sound-reference" open><summary>Sound &amp; spelling reference and practice</summary>'+sndV()+'</details>':S.tab==="workbook"?'<h1>Saison workbook</h1><p class="mut">Shared A1 workbook · original source preserved, independent of selected study level.</p><div id="practice-slot"></div>':S.tab==="wordbook"?mastery.vocab():(S.tab==="weak"||S.tab==="adaptive")?reviewV():S.tab==="studio"?todayV()+'<details class="card path-studio"><summary>Learning studio · additional practice</summary>'+studio.view()+'</details>':(S.tab==="vocab"?mastery.vocab():S.tab==="sentences"?sentenceLab.view():S.tab==="questions"?conversationQuestions.view():S.tab==="prog"?((S.pg||"home")==="home"?levelPath.progress()+`<details class="card progress-detail" data-ui-section="progress-modules"><summary>Progress by learning module</summary>`+reading.progress(studyLevel)+examSpeaking.progress(studyLevel)+conversationQuestions.progress()+camilleQuestionProgress()+`<section class="card"><h2>Learning Academy · ${studyLevel}</h2><p>${academy.progress(studyLevel)} of ${U.filter(u=>u.lv===studyLevel).length} lesson checks completed.</p><button data-a="tab:learn">Open lessons</button></section>`+basics.progress()+`</details><details class="card path-legacy" data-ui-section="progress-backups"><summary>All-time progress, original checks & backups</summary>${progV()}</details>`:progV()):S.u===null?home():unitV()));
   if(S.tab==="workbook")document.querySelector("#practice-slot").append(practiceFrame);if(S.tab==="chat")log();setMic(micOn);shellRender();restoreUIDisclosures();
 }
 
@@ -462,7 +464,7 @@ function changeStudyLevel(l,{initial=false,renderNow=true}={}){
  if(!PATH_LEVELS.includes(l))return false;
  if(!initial&&(S.busy||sentenceLab.busy()||foundations.busy()||conversationQuestions.busy())){toast("Wait for Camille to finish before switching levels.");return false}
  if(!initial&&studyLevel===l){if(renderNow)render();return true}
- if(!initial){guided?.leave();reading.leave();basics.leave();conversationQuestions.leave();partner.reset();foundations.leave();sentenceLab.leave();levelPath.leave();cancelPartnerMic();window.speechSynthesis?.cancel()}
+ if(!initial){guided?.leave();reading.leave();examSpeaking.setLevel();basics.leave();conversationQuestions.leave();partner.reset();foundations.leave();sentenceLab.leave();levelPath.leave();cancelPartnerMic();window.speechSynthesis?.cancel()}
  studyLevel=l;S.learnLevel=S.lvl=S.ms.lv=l;S.ms.i=0;S.ms.answer="";S.ms.score=null;S.sc=null;S.lessonContext=null;S.turns=[];S.msgs=[];S.draft="";S.vw="";S.u=null;S.pt=null;S.pg="home";S.dc=S.dl=S.rv=S.ts=null;
  levelPath.select(l);weak.setLevel(l);adaptive.setLevel(l);mastery.setLevel(l);sentenceLab.setLevel(l);foundations.setLevel(l);studio.setLevel(l);partner.setLevel(l);conversationQuestions.setLevel();
  if(renderNow)render();return true
@@ -609,8 +611,8 @@ const FSA="showSaveFilePicker" in window&&"showOpenFilePicker" in window;
 const FSTYPES=[{description:"Parlons progress",accept:{"application/json":[".json"]}}];
 const fsStamp=()=>{try{return localStorage.getItem("parlons_ts")||""}catch(e){return ""}};
 const fsStampNow=()=>{try{localStorage.setItem("parlons_ts",new Date().toISOString())}catch(e){}};
-const hasLocal=()=>K.size>0||Object.keys(P.srs).length>0||Object.keys(P.log).length>0||P.tests.length>0||basics.hasProgress()||mastery.hasProgress()||partner.hasQuestionProgress();
-const fsData=()=>JSON.stringify({app:"parlons",version:1,saved:fsStamp()||new Date().toISOString(),known:[...K],progress:P,academy:academy.exportData(),basics:basics.exportData(),vocabulary:mastery.exportData(),camilleQuestions:partner.exportQuestionData()},null,2);
+const hasLocal=()=>K.size>0||Object.keys(P.srs).length>0||Object.keys(P.log).length>0||P.tests.length>0||basics.hasProgress()||mastery.hasProgress()||partner.hasQuestionProgress()||examSpeaking.hasProgress();
+const fsData=()=>JSON.stringify({app:"parlons",version:1,saved:fsStamp()||new Date().toISOString(),known:[...K],progress:P,academy:academy.exportData(),basics:basics.exportData(),vocabulary:mastery.exportData(),camilleQuestions:partner.exportQuestionData(),examSpeaking:examSpeaking.exportData()},null,2);
 const idbOpen=()=>new Promise((res,rej)=>{const r=indexedDB.open("parlons-fs",1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 async function idbDo(mode,fn){try{const d=await idbOpen();return await new Promise((res,rej)=>{const t=d.transaction("h",mode),r=fn(t.objectStore("h"));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}catch(e){return null}}
 function fsDirty(){if(FS.quiet)return;fsStampNow();if(!FS.h||FS.st!=="ready")return;FS.pend=true;clearTimeout(FS.t);FS.t=setTimeout(fsWrite,1500)}
@@ -620,12 +622,13 @@ function fsParse(txt){
   if(!d||d.app!=="parlons"||!Array.isArray(d.known)||!d.progress||typeof d.progress!=="object")throw new Error("bad file");
   if(d.vocabulary&&!mastery.validBackup(d.vocabulary))throw new Error("bad vocabulary backup");
   if(d.camilleQuestions&&!partner.validQuestionBackup(d.camilleQuestions))throw new Error("bad Camille question backup");
+  if(d.examSpeaking!==undefined&&!examSpeaking.validBackup(d.examSpeaking))throw new Error("bad Exam Prep backup");
   const o=Object.assign({srs:{},log:{},tests:[],dlg:{}},d.progress),isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
   if(!isO(o.srs))o.srs={};if(!isO(o.log))o.log={};if(!isO(o.dlg))o.dlg={};if(!Array.isArray(o.tests))o.tests=[];
-  return{saved:typeof d.saved==="string"?d.saved:"",K:new Set(d.known.filter(x=>typeof x==="string")),P:o,academy:d.academy,basics:d.basics,vocabulary:d.vocabulary,camilleQuestions:d.camilleQuestions};
+  return{saved:typeof d.saved==="string"?d.saved:"",K:new Set(d.known.filter(x=>typeof x==="string")),P:o,academy:d.academy,basics:d.basics,vocabulary:d.vocabulary,camilleQuestions:d.camilleQuestions,examSpeaking:d.examSpeaking};
 }
 function fsApply(d){
-  FS.quiet=true;K=d.K;P=d.P;if(d.academy)academy.importData(d.academy);if(d.basics)basics.importData(d.basics);if(d.vocabulary)mastery.importData(d.vocabulary);if(d.camilleQuestions)partner.importQuestionData(d.camilleQuestions);save();savep();FS.quiet=false;
+  FS.quiet=true;K=d.K;P=d.P;if(d.academy)academy.importData(d.academy);if(d.basics)basics.importData(d.basics);if(d.vocabulary)mastery.importData(d.vocabulary);if(d.camilleQuestions)partner.importQuestionData(d.camilleQuestions);if(d.examSpeaking)examSpeaking.importData(d.examSpeaking);save();savep();FS.quiet=false;
   try{localStorage.setItem("parlons_ts",d.saved||new Date().toISOString())}catch(e){}
   render();
 }
@@ -796,6 +799,7 @@ partner=installPartner({storage:camilleStorage,onQuestionSave:fsDirty,onTurn:t=>
 const studio=installStudio({S,U,VOC,CONTENT,esc,say,render,act,norm,practiceFrame,toast,weak});
 let readingStorage=null;try{readingStorage=localStorage}catch{}
 const reading=installReading({data:READING_DATA,esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,weak,act,getLevel:()=>studyLevel,isActive:()=>S.tab==="reading",micIsOn:()=>micOn,storage:readingStorage});
+const examSpeaking=installExamSpeaking({esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,act,getLevel:()=>studyLevel,isActive:()=>S.tab==="exam",micIsOn:()=>micOn,storage:readingStorage,onSave:fsDirty,hostVoice:partnerHost,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error("Claude unavailable");const r=await SM("Study level "+studyLevel+". "+prompt,{modelTier:"quick",cache:false});return r.text}});
 const basics=installBasics({esc,say,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,onSave:fsDirty,isActive:()=>S.tab==="basic",micIsOn:()=>micOn,storage:readingStorage,dictionary:CONTENT.dictionary||{}});
 conversationQuestions=installQuestions({esc,say,hostVoice:partnerHost,getVoices:()=>window.speechSynthesis?.getVoices?.()||[],subscribeVoices:fn=>window.speechSynthesis?.addEventListener?.("voiceschanged",fn),audioActive:()=>{const ss=window.speechSynthesis;return ss?(!ss.paused&&(ss.speaking||ss.pending)):null},requestWakeLock:navigator.wakeLock?.request?()=>navigator.wakeLock.request("screen"):undefined,stopAudio:()=>window.speechSynthesis?.cancel(),render,toast,weak,act,getLevel:()=>studyLevel,isActive:()=>S.tab==="questions",mic,micIsOn:()=>micOn,cancelMic:cancelPartnerMic,storage:readingStorage,openPartner:ctx=>{S.tab="partner";S.u=null;partner.prepareGuided(ctx);render()},ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error("Claude unavailable");const r=await SM("Study level "+studyLevel+". "+prompt,{modelTier:"quick",cache:false});return r.text}});
 const dictionaryUI=installDictionary({dictionary:CONTENT.dictionary||{},say,queueWord:adaptive.queueWord,practiceFrame,toast,ai:async prompt=>{if(!SM)await connectClaude();if(!SM)throw Error('Claude unavailable');const r=await SM("Study level "+studyLevel+". Use appropriate difficulty and English guidance. "+prompt,{modelTier:'quick',cache:false});return r.text;}});

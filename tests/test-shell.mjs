@@ -13,7 +13,7 @@ ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(source.replace('const idbOpen=','globalThis.__vocabBackupTest={data:fsData,parse:fsParse,valid:x=>mastery.validBackup(x)};\nconst idbOpen='),ctx,{filename:'artifact.js'});await new Promise(r=>setTimeout(r,100));
 assert.equal(errors.length,0,JSON.stringify(errors.map(x=>x.map(String))));assert.match(el('#app').innerHTML,/Your next 30 minutes/);
 const action=a=>{const target={closest:sel=>sel==='[data-a]'?{dataset:{a}}:null};for(const fn of events.click||[])fn({target})};
-for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','vocab','basic','foundations','sentences','questions','reading','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,["basic","learn","vocab"].includes(tab)?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="ql"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/500 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/Full learning roadmap/);assert.equal((h.match(/data-a="open:/g)||[]).length,78);assert.equal((h.match(/data-academy-level=/g)||[]).length,4);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 16 views:',level)}
+for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','vocab','basic','foundations','sentences','questions','reading','exam','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,["basic","learn","vocab"].includes(tab)?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="ql"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/500 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='exam'){assert.match(h,/TCF Canada · Speaking · Task 1/);assert.equal((h.match(/data-exam-draft=/g)||[]).length,6);}if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/Full learning roadmap/);assert.equal((h.match(/data-a="open:/g)||[]).length,78);assert.equal((h.match(/data-academy-level=/g)||[]).length,4);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 17 views:',level)}
 action('qrpractice');assert.match(el('#app').innerHTML,/Sentence recall practice/);assert.match(el('#app').innerHTML,/Sentence Mastery Lab/);
 const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selector?{dataset:{[key]:value}}:null};for(const fn of events.click||[])fn({target})};
 // V17.7: pronunciation contrast controls speak the selected word at normal/slow fr-CA.
@@ -58,7 +58,7 @@ action('tab:questions');assert.match(el('#app').innerHTML,/Practise all question
 console.log('PASS: unified Camille shell, four modes, legacy aliases, exact question pool and level-scoped progress widget.');
 action('tab:questions');moduleAction('[data-cq]','cq','mode:formation');assert.match(el('#app').innerHTML,/Question Formation Lab/);moduleAction('[data-qf]','qf','tab:builder');assert.match(el('#app').innerHTML,/Compare six tenses/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
 action('tab:sentences');moduleAction('[data-sl]','sl','mode:Lesson drills');assert.match(el('#app').innerHTML,/Lesson drills/);assert.doesNotMatch(el('#app').innerHTML,/data-mf="ql"/);
-assert.equal(JSON.parse(storage['parlons-level-path-v1']).selected,'B1');console.log('PASS: embedded artifact startup and 64 level/module navigation renders in DOM stub.');
+assert.equal(JSON.parse(storage['parlons-level-path-v1']).selected,'B1');console.log('PASS: embedded artifact startup and 68 level/module navigation renders in DOM stub.');
 const academyLessons=JSON.parse(payload['bundle-content']).lessons;
 for(const level of ['A0','A1','A2','B1']){
  action('tab:today');action('pathlevel:'+level);action('tab:learn');
@@ -99,7 +99,7 @@ assert.match(el('#app').innerHTML,/Due for revision/);
 assert.match(el('#app').innerHTML,/data-a="resume143"/);
 assert.match(el('#app').innerHTML,/data-a="qrpractice"/);
 const nav=el('#desktop-nav').innerHTML;
-assert.equal((nav.match(/data-a="tab:[^"]+"/g)||[]).length,12);
+assert.equal((nav.match(/data-a="tab:[^"]+"/g)||[]).length,13);
 assert.doesNotMatch(nav,/data-a="tab:(partner|weak|wordbook|studio)"/);
 assert.match(nav,/My Progress/);
 assert.equal(el('#coach').hidden,true);
@@ -121,7 +121,8 @@ assert.match(el('#desktop-nav').innerHTML,/data-a="tab:prog" aria-current="page"
 assert.match(el('#app').innerHTML,/Progress workspace/);
 el('mobile-practice').onclick();
 assert.equal(el('#mobile-more').hidden,false);
-assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,5);
+assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,6);
+assert.match(el('#mobile-more').innerHTML,/tab:exam/);
 assert.doesNotMatch(el('#mobile-more').innerHTML,/tab:chat|tab:prog|tab:learn/);
 el('mobile-practice').onclick();
 assert.equal(el('#mobile-more').hidden,true);
@@ -160,3 +161,16 @@ assert.equal(vm.runInContext('__vocabBackupTest.valid(JSON.parse(__vocabBackupTe
 assert.throws(()=>vm.runInContext('__vocabBackupTest.parse(JSON.stringify({...JSON.parse(__vocabBackupTest.data()),vocabulary:{bad:true}}))',ctx),/bad vocabulary backup/);
 assert.equal(vm.runInContext('(()=>{const d=JSON.parse(__vocabBackupTest.data());delete d.vocabulary;return __vocabBackupTest.parse(JSON.stringify(d)).vocabulary})()',ctx),undefined);
 console.log('PASS: vocabulary progress-file export, valid schema, invalid backup rejection and old-file compatibility.');
+
+// V17.13: additive backup schema and real shell route, without storing personal drafts.
+action('pathlevel:B1');action('tab:exam');moduleAction('[data-exam]','exam','mode:practice');
+assert.match(el('#app').innerHTML,/42 possible interview prompts/);
+assert.doesNotMatch(el('#app').innerHTML,/Sample answer · adapt/);
+moduleAction('[data-exam]','exam','rate:review');
+assert.equal(JSON.parse(storage['parlons-exam-speaking-v1']).levels.B1.ratings['tcf1-identity-01'],'review');
+const examBackup=vm.runInContext('JSON.parse(__vocabBackupTest.data()).examSpeaking',ctx);
+assert.equal(examBackup.version,1);
+assert.throws(()=>vm.runInContext('__vocabBackupTest.parse(JSON.stringify({...JSON.parse(__vocabBackupTest.data()),examSpeaking:{bad:true}}))',ctx),/bad Exam Prep backup/);
+assert.equal(vm.runInContext('(()=>{const d=JSON.parse(__vocabBackupTest.data());delete d.examSpeaking;return __vocabBackupTest.parse(JSON.stringify(d)).examSpeaking})()',ctx),undefined);
+action('tab:prog');assert.match(el('#app').innerHTML,/Exam Prep · Speaking/);
+console.log('PASS: Exam Prep navigation, level progress, optional backward-compatible progress file.');

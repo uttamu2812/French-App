@@ -18,10 +18,10 @@ const original=(value,hash,label)=>assert.equal(digest(value),hash,label+' regre
 original(content.lessons,baseline.lessons,'78 lesson records');
 assert.equal(content.lessons.length,78);
 original(Object.fromEntries(Object.entries(dictionary).slice(0,baseline.dictCount)),baseline.dict,'Existing dictionary');
-assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616);
+assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616+17);
 const vocab=content.vocabulary.filter(x=>x.id.startsWith('curriculum-v177-'));assert.equal(vocab.length,65);
 enrichCognateVocabulary(content);
-original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
+original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')&&!x.id.startsWith('exam-v1713-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
 original(BASIC_ITEMS.slice(0,baseline.basicCount),baseline.basic,'All prior Basics items');
 const basics=BASIC_ITEMS.filter(x=>x.id.startsWith('basic-v177-'));assert.equal(basics.length,70);
 assert.equal(BASIC_ITEMS.filter(x=>basicTopic(x)==='Ordinal numbers').length,20);
