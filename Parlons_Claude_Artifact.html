@@ -19716,6 +19716,7 @@ document.addEventListener('toggle',e=>{const key=e.target.dataset?.uiSection;if(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(shellCoachOpen){shellCoachOpen=false;shellPanels();$('#shell-coach').focus()}else if(shellSettingsOpen){shellSettingsOpen=false;shellPanels();$('#shell-settings-toggle').focus()}else if(mobileCategory){const key=mobileCategory;shellCloseMobile();document.querySelector('#mobile-nav [data-category="'+key+'"]')?.focus()}}});
 
 function render(){
+  document.querySelectorAll('details[data-ui-section]').forEach(d=>{const key=d.dataset.uiSection;if(key)uiDisclosure.set(key,d.open)});
   const routeChanged=lastRenderedTab!==null&&lastRenderedTab!==S.tab;
   if(routeChanged){shellCoachOpen=shellSettingsOpen=false;shellCloseMobile();window.speechSynthesis?.cancel();window.scrollTo?.({top:0,behavior:'instant'})}
   if(lastRenderedTab==="today"&&S.tab!=="today"&&!(S.tab==="partner"&&guided?.hasConversation()))guided?.leave();

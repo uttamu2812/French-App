@@ -310,6 +310,7 @@ try {
           assert.equal(await page.locator('.cq-top-controls .cq-player').evaluate(el=>el.open),false);
           await page.locator('.cq-top-controls .cq-player summary').click();
           await page.locator('#qa-repeat').selectOption('3');
+          assert.equal(await page.locator('.cq-top-controls .cq-player').evaluate(el=>el.open),true,'Playback disclosure must stay open after changing repetitions');
           await page.locator('#qa-style').selectOption('inversion');
           assert.equal(await page.locator('.cq-top-controls .cq-player').evaluate(el=>el.open),true);
           await page.locator('[data-cq="qa-english"]').click();
@@ -548,7 +549,7 @@ try {
           await page.locator('.camille-modebar [data-a="camille:conversation"]').click();
           await inspect('partner', [390,1440].includes(width));
         }
-      } catch (error) { failures.push(width+' '+route+': '+error.message.split('\n')[0]); }
+      } catch (error) { failures.push(width+' '+route+': '+error.message.split('\n').slice(0,8).join('\n')+'\n'+(error.stack?.split('\n').find(line=>line.includes('browser-responsive.mjs:'))||'')); }
     }
     try {
       await navigate('today');
