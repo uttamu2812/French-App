@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.2 — Private B1 TCF speaking profile (Claude-only)**
+**Current learning release: V17.13.3 — Optional bilingual Question audio (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.3
+
+- **Practice → Questions → Play English first:** optional English → French playback of each question and reply in the reference bank, continuous Q&A, shadowing, available practice examples and Formation Lab. French-only is the default; the choice is saved on the device separately from Show/Hide English.
+- Each logical line completes only after French audio; pause/resume replays the interrupted logical line in the currently selected language mode. The existing French question/answer voices, French slow audio, repetition and automatic page advance are unchanged. Missing English translations and unavailable English voices fall back to French; listening comprehension and dictation tests stay French-only. See [validation](docs/validation/VALIDATION_V17_13_3.md).
 
 ## What's new in V17.13.2
 

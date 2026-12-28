@@ -63,3 +63,20 @@ export function createQuestionWakeLock({request,visible=()=>true,onState=()=>{}}
  };
  return {setWanted(value){wanted=!!value;if(wanted){void apply()}else{release();set(request?'Off':'Not supported')}},visibility(){if(wanted){void apply()}},state:()=>state};
 }
+
+// One logical line. Only confirmed French completion advances a queue or earns
+// listening evidence; the English prefix is optional and replayed on resume.
+export function speakQuestionLine({say,fr,en,slow=false,englishFirst=false,valid=()=>true,onEnd=()=>{},onError=()=>{},frOptions={}}){
+ let stage='pending';
+ const finish=()=>{if(stage!=='french'||!valid())return;stage='done';onEnd()};
+ const fail=e=>{if(!valid()||stage==='done')return;stage='done';onError(e)};
+ const french=()=>{if(!valid()||stage==='french'||stage==='done')return;stage='french';say(fr,slow?.55:undefined,finish,e=>{if(stage==='french')fail(e)},{...frOptions,questionPlayback:true})};
+ if(englishFirst&&typeof en==='string'&&en.trim()){
+  stage='english';
+  say(en,undefined,()=>{if(stage==='english')french()},e=>{
+   if(stage!=='english'||!valid())return;
+   // An intentional cancellation must not start the French utterance.
+   if(['canceled','interrupted'].includes(e?.error))fail(e);else french()
+  },{lang:'en-CA',questionPlayback:true})
+ }else french()
+}

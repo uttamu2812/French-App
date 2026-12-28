@@ -314,7 +314,7 @@ try {
             window.__qaAudioOriginal={utterance:window.SpeechSynthesisUtterance,getVoices:ss.getVoices,speak:ss.speak,cancel:ss.cancel};
             window.__qaAudioCalls=[];
             window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
-            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Antoine (Natural)',voiceURI:'test-a',lang:'fr-CA'}];
+            ss.getVoices=()=>[{name:'Nicolas',voiceURI:'test-q',lang:'fr-CA'},{name:'Antoine (Natural)',voiceURI:'test-a',lang:'fr-CA'},{name:'English',voiceURI:'test-en',lang:'en-CA'}];
             ss.speak=u=>window.__qaAudioCalls.push(u);ss.cancel=()=>{};
             ss.dispatchEvent(new Event('voiceschanged'));
           });
@@ -328,6 +328,18 @@ try {
           assert.equal(await page.locator('#qa-keep-awake').isChecked(),true);
           await inspect('questions-continuous-qa',[390,1440].includes(width));
           await page.locator('#qa-keep-awake').uncheck();
+          // Independent audio preference: English first, same French voice,
+          // ordinary English visibility does not change the speech setting.
+          assert.equal(await page.locator('#cq-english-audio').isChecked(),false);
+          await page.locator('#cq-english-audio').check();
+          await page.locator('[data-cq="qa-play"]').click();
+          assert.deepEqual(await page.evaluate(()=>[window.__qaAudioCalls.at(-1).voice.voiceURI,window.__qaAudioCalls.at(-1).lang]),['test-en','en-CA']);
+          await page.evaluate(()=>window.__qaAudioCalls.at(-1).onend());
+          assert.deepEqual(await page.evaluate(()=>[window.__qaAudioCalls.at(-1).voice.voiceURI,window.__qaAudioCalls.at(-1).lang]),['test-q','fr-CA']);
+          await page.locator('[data-cq="qa-pause"]').click();
+          await inspect('questions-english-first',[390,1440].includes(width));
+          await page.locator('#cq-english-audio').uncheck();
+
           // Reference player: retain normal role audio and exact next-line cursor.
           await page.locator('[data-cq="mode:bank"]').click();
           await page.locator('[data-cq="display:answers"]').click();
