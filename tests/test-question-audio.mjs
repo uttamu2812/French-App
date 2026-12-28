@@ -122,3 +122,72 @@ const oldKey='parlons-qa-player-v1',oldLast=EVERYDAY_QA.at(-1);
 storage.set(oldKey,JSON.stringify({topic:'All',repeat:2,style:'spoken',pair:oldLast.id,round:0,part:0,level:'A1',finished:true}));
 install();await click('mode:continuous');assert.match(ui,/new questions available/);assert.match(ui,/Pair 397\/507/);assert.equal(utterances.length,0);await click('qa-resume');assert.equal(JSON.parse(storage.get(oldKey)).coverage,2);assert.match(JSON.parse(storage.get(oldKey)).pair,/^bank-/);await click('qa-pause');
 console.log('PASS: legacy completed 396-pair queue resumes at first added pair without autoplay.');
+
+// V17.13.3: bilingual reference playback uses English once per logical line,
+// before French, without changing French role voices, line cursors or scoring.
+storage.clear();install();await click('mode:continuous');
+assert.match(ui,/id="cq-english-audio"\s*>/);assert.match(ui,/French-only audio \(default\)/);
+change('cq-english-audio','on',true);assert.match(ui,/id="cq-english-audio" checked/);
+await click('qa-play');assert.equal(last().fr,first.en);assert.equal(last().options.lang,'en-CA');assert.equal(lab.stats().heard,0);
+last().end();assert.equal(last().fr,first.styles.spoken);assert.equal(last().options.voice,n);assert.equal(timers.size,0);
+last().end();tick();assert.equal(last().fr,first.answerEn);assert.equal(last().options.lang,'en-CA');
+let enInterrupted=last();await click('qa-pause');enInterrupted.end();assert.equal(timers.size,0);assert.equal(last(),enInterrupted);
+install();await click('mode:continuous');assert.match(ui,/id="cq-english-audio" checked/);await click('qa-resume');
+assert.equal(last().fr,first.answerEn);last().end();assert.equal(last().fr,first.answer);assert.equal(last().options.voice,m);last().end();tick();
+assert.equal(last().fr,first.en);last().end();last().end();tick();assert.equal(last().fr,first.answerEn);last().end();last().end();assert.equal(lab.stats().heard,1);
+await click('qa-stop');await click('mode:bank');await click('display:answers');await click('play:name:inversion');
+const name=QUESTION_INTENTS.find(x=>x.id==='name');assert.equal(last().fr,name.en);last().end();assert.equal(last().fr,name.styles.inversion);last().end();
+await click('slow:name:answer-A1');assert.equal(last().fr,questionDialogueReply(name,'A1').en);assert.equal(last().speed,undefined);last().end();assert.equal(last().fr,questionDialogueReply(name,'A1').fr);assert.equal(last().speed,.55);assert.equal(last().options.voice,m);last().end();
+await click('all');const before=lab.stats().heard;const savedBefore=JSON.parse(storage.get(bankKey)).levels.A1.cursor;assert.equal(last().options.lang,'en-CA');last().end();assert.deepEqual(JSON.parse(storage.get(bankKey)).levels.A1.cursor,savedBefore);assert.equal(lab.stats().heard,before);
+await click('bank-pause');await click('bank-resume');assert.equal(last().options.lang,'en-CA');last().error();assert.equal(last().options.voice,n);last().end();assert.notDeepEqual(JSON.parse(storage.get(bankKey)).levels.A1.cursor,savedBefore);await click('stop');
+await click('mode:listen');assert.match(ui,/Listening checks stay French-only/);await click('hear');assert.equal(last().options.lang,undefined);assert.equal(last().options.voice,n);last().end();await click('listen-type:dictation');await click('hear');assert.equal(last().options.lang,undefined);last().end();
+await click('mode:bank');change('cq-english-audio','off',false);await click('play:name:spoken');assert.equal(last().fr,name.styles.spoken);assert.equal(last().options.voice,n);
+assert.ok(!JSON.stringify(lab.exportData()).includes('english-audio'));console.log('PASS: optional English-first Q&A and individual audio, correct role voices, no early checkpoint or progress, resume/reload, English failure fallback, French-only tests and independent stored preference.');
+const {speakQuestionLine}=await import('../modules/question-audio.js');
+let calls=[],valid=true,ends=0,errors=0;
+const speak=(en='English')=>speakQuestionLine({say:(text,rate,end,error,options)=>calls.push({text,rate,end,error,options}),fr:'Bonjour',en,englishFirst:true,valid:()=>valid,onEnd:()=>ends++,onError:()=>errors++});
+speak('');assert.equal(calls.at(-1).text,'Bonjour');calls.at(-1).end();assert.equal(ends,1);
+speak();const pending=calls.at(-1);pending.error({error:'interrupted'});pending.end();assert.equal(calls.at(-1),pending);assert.equal(errors,1);
+speak();valid=false;const staleEnglish=calls.at(-1);staleEnglish.end();staleEnglish.error({error:'language-unavailable'});assert.equal(calls.at(-1),staleEnglish);assert.equal(ends,1);
+// A bilingual bank playlist retains the exact row-major order across pages.
+storage.clear();install();await click('mode:bank');await click('display:answers');
+change('cq-topic',topicName);change('cq-english-audio','on',true);
+const bilingual=selected.flatMap(x=>QUESTION_STYLES.flatMap(([key])=>[[x.en,x.styles[key]],[questionDialogueReply(x,'A1').en,questionDialogueReply(x,'A1').fr]]));
+await click('all');
+for(let i=0;i<bilingual.length;i++){const [en,fr]=bilingual[i];assert.equal(last().fr,en);last().end();assert.equal(last().fr,fr);assert.equal(last().options.voice,i%2?m:n);last().end();if(i+1<bilingual.length)tick()}
+assert.match(ui,/Finished — all selected questions played/);assert.match(ui,/Page 2 \/ 2/);assert.equal(timers.size,0);
+for(const x of selected)assert.equal(lab.exportData().levels.A1[x.id].heard,1);
+console.log('PASS: bilingual automatic page advance, all 3 styles and replies in order, one heard credit per intent.');
+
+// V17.13.4: common and mode-specific controls live in a single panel before
+// content; switching workspaces never duplicates IDs or hides per-item actions.
+storage.clear();install();
+const splitControls=()=>{
+ const html=lab.view(),parts=html.split('<div class="cq-content">');
+ assert.equal(parts.length,2);assert.equal((html.match(/id="cq-controls"/g)||[]).length,1);
+ assert.match(parts[0],/id="cq-english-audio"/);assert.doesNotMatch(parts[1],/id="cq-english-audio"/);
+ return parts;
+};
+for(const [mode,controls] of [
+ ['bank',['id="cq-topic"','id="cq-search"','id="cq-player-style"','id="cq-player-auto-next"','data-cq="display:answers"','data-cq="bank-resume"']],
+ ['continuous',['id="qa-topic"','id="qa-position"','id="qa-repeat"','id="qa-speed"','id="qa-background"','data-cq="qa-play"']],
+ ['listen',['id="cq-topic"','data-cq="listen-type:dictation"','data-cq="next"']],
+ ['conversation',['id="cq-topic"','data-cq="next"','data-cq="english"']]
+]){
+ await click('mode:'+mode);const [top,body]=splitControls();
+ for(const name of controls){assert.ok(top.includes(name),mode+': '+name);assert.ok(!body.includes(name),mode+': duplicate '+name)}
+ if(mode==='listen')assert.ok(body.includes('data-cq="hear"'));
+ if(mode==='conversation'){assert.ok(body.includes('data-cq="record"'));assert.ok(!body.includes('cq-reveal'))}
+}
+await click('mode:formation');
+for(const h of events.click)await h({target:{closest:s=>s==='[data-qf]'?{dataset:{qf:'tab:builder'}}:null}});
+const [formationTop,formationBody]=splitControls();
+for(const id of ['qf-action','qf-style','qf-tense','qf-compare-verb','qf-compare-type']){
+ assert.ok(formationTop.includes('id="'+id+'"'));assert.ok(!formationBody.includes('id="'+id+'"'));
+}
+assert.ok(formationBody.includes('qf-matrix'));
+await click('mode:bank');await click('display:answers');change('cq-topic','Places & directions');
+let [top,body]=splitControls();assert.match(top,/Page 1 \/ 2/);assert.match(body,/Back to question controls/);
+await click('next-page');[top,body]=splitControls();assert.match(top,/Page 2 \/ 2/);
+assert.match(top,/data-cq="dialogue-play:qa"/);assert.doesNotMatch(body,/data-cq="dialogue-play:qa"/);
+console.log('PASS: single contextual question toolbar across modes, formation filters, page navigation and retained independent learning controls.');

@@ -54,7 +54,7 @@ action('camille:pronunciation');assert.match(el('#app').innerHTML,/Listen, repea
 action('camille:conversation');assert.match(el('#app').innerHTML,/Choose a conversation/);
 action('camille:learn');assert.match(el('#app').innerHTML,/Learn with Camille/);
 action('tab:prog');assert.match(el('#app').innerHTML,/Camille · Topic question practice/);
-action('tab:questions');assert.match(el('#app').innerHTML,/Practise all question styles with Camille AI/);
+action('tab:questions');assert.match(el('#app').innerHTML,/Practise with Camille AI/);
 console.log('PASS: unified Camille shell, four modes, legacy aliases, exact question pool and level-scoped progress widget.');
 action('tab:questions');moduleAction('[data-cq]','cq','mode:formation');assert.match(el('#app').innerHTML,/Question Formation Lab/);moduleAction('[data-qf]','qf','tab:builder');assert.match(el('#app').innerHTML,/Compare six tenses/);assert.equal((el('#app').innerHTML.match(/data-a="pathlevel:/g)||[]).length,4);
 action('tab:sentences');moduleAction('[data-sl]','sl','mode:Lesson drills');assert.match(el('#app').innerHTML,/Lesson drills/);assert.doesNotMatch(el('#app').innerHTML,/data-mf="ql"/);

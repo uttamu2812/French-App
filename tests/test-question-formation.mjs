@@ -59,9 +59,9 @@ for(const a of QF_ACTIONS)for(const pattern of a.patterns)for(const [subject] of
 for(const w of words){const q=resolve(w);assert.ok(q?.item&&q.kind!=='variant','Unmapped '+w)}
 assert.deepEqual(resolve('qu’aime-t-il').parts.map(x=>x.fr),["qu'","aime","t","il"]);
 for(const level of ['A0','A1','A2','B1']){const deck=qfDeck(level);assert.equal(new Set(deck.map(x=>x.id)).size,deck.length);assert.ok(deck.every(x=>qfAllowed(level).tenses.some(t=>t[0]===x.tense)))}
-const events={},stored={},spoken=[],weak=[];let active=true,lv='A0',lab,markup='',rec=false,cb,micCb,partnerCtx;
+const events={},stored={},spoken=[],weak=[];let englishFirst=false,active=true,lv='A0',lab,markup='',rec=false,cb,micCb,partnerCtx;
 const doc={addEventListener:(k,f)=>(events[k]??=[]).push(f),querySelector:()=>null};
-const opts={esc:String,render:()=>markup=lab.view(),toast:()=>{},say:(fr,speed,end,error)=>spoken.push({fr,speed,end,error}),stopAudio(){},weak:{record:x=>weak.push(x)},getLevel:()=>lv,isActive:()=>active,mic:fn=>micCb=fn,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},ai:async()=> 'Claude feedback',openPartner:x=>partnerCtx=x,recorder:{active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['voice']))},abort:()=>{rec=false}},doc,env:{URL:{createObjectURL:()=> 'blob:qf',revokeObjectURL(){}},addEventListener(){}}};
+const opts={esc:String,render:()=>markup=lab.view(),toast:()=>{},say:(fr,speed,end,error,options)=>spoken.push({fr,speed,end,error,options}),englishFirst:()=>englishFirst,stopAudio(){},weak:{record:x=>weak.push(x)},getLevel:()=>lv,isActive:()=>active,mic:fn=>micCb=fn,storage:{getItem:k=>stored[k],setItem:(k,v)=>stored[k]=v},ai:async()=> 'Claude feedback',openPartner:x=>partnerCtx=x,recorder:{active:()=>rec,start:x=>{rec=true;cb=x;x.state('Recording')},stop:()=>{rec=false;cb.result(new Blob(['voice']))},abort:()=>{rec=false}},doc,env:{URL:{createObjectURL:()=> 'blob:qf',revokeObjectURL(){}},addEventListener(){}}};
 lab=installQuestionFormation(opts);markup=lab.view();
 const click=async (a,extra={})=>{for(const f of events.click)await f({target:{closest:s=>s==='[data-qf]'?{dataset:{qf:a,...extra}}:null}})};
 const change=(id,value)=>events.change.forEach(f=>f({target:{id:'qf-'+id,value}}));const input=value=>events.input.forEach(f=>f({target:{id:'qf-answer',value}}));
@@ -96,5 +96,14 @@ await click('mic');micCb(qfAlternatives(x)[1].fr);await click('check');assert.eq
 await click('next');input('Une autre question.');await click('check');assert.match(markup,/No incorrect score recorded/);await click('ai');assert.match(markup,/Claude feedback/);
 await click('again');assert.equal(weak.at(-1).evidence,false);assert.equal(lab.stats().again,1);await click('review');assert.match(markup,/1 \/ 1/);await click('self');assert.match(markup,/1 \/ 1/);
 lv='B1';lab.setLevel();markup=lab.view();assert.equal(lab.stats().matched,0);await click('tab:patterns');assert.ok(markup.indexOf('Core verb and question-word patterns')<markup.indexOf('Everyday questions · location, time, duration and more'));await click('tab:builder');assert.match(markup,/Conditionnel/);
+// English is available for the question model, not for hidden listening answers.
+active=true;englishFirst=true;await click('tab:patterns');assert.match(markup,/data-qf-en="Do you speak French\?"/);
+await click('audio',{qfText:'Parlez-vous français ?',qfEn:'Do you speak French?',qfSlow:'1'});
+assert.equal(spoken.at(-1).fr,'Do you speak French?');assert.equal(spoken.at(-1).options.lang,'en-CA');spoken.at(-1).end();
+assert.equal(spoken.at(-1).fr,'Parlez-vous français ?');assert.equal(spoken.at(-1).speed,.55);spoken.at(-1).end();
+await click('audio',{qfText:'Parlez-vous français ?',qfEn:'Do you speak French?'});const pending=spoken.at(-1);lab.pauseForExternalAudio();pending.end();assert.equal(spoken.at(-1),pending);
+await click('tab:practice');await click('drill:listen');await click('hear');assert.equal(spoken.at(-1).options.lang,undefined);spoken.at(-1).end();
+console.log('PASS: Formation reference uses English-first audio with cancellation; listening drills remain French-only.');
+
 const restored=installQuestionFormation(opts);assert.equal(restored.stats().matched,0);lv='A0';assert.equal(restored.stats().matched,1);
 console.log('PASS: '+cases+' supported parameter cases, '+unique.size+' unique French questions, '+words.size+' distinct mapped tokens, 56 guide patterns; 142 comparison rows, six core WH families, filters, pagination, 3-style equivalence; builder, compatible alternatives, word order, listening gate, stale callbacks, recorded clip, transcript evidence, review and per-level persistence.');

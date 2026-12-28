@@ -2,6 +2,16 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.4 — Unified Question controls
+
+- Consolidate Questions workspace navigation, filters, view and playback options into one contextual top panel; collapse detailed settings and keep individual exercise controls near the content. Formation builder and comparison filters share the same panel. Bank pagination moves to the top with a return link below the list.
+- Preserve English-first opt-in, French-only assessments, progress, playback checkpoints, all existing question content and AI integration.
+
+## V17.13.3 — Optional English-first Questions audio
+
+- Add a shared, saved opt-in English-first checkbox for Questions, including individual examples, Question Bank playlists, shadowing, continuous Q&A and translated Formation references. English uses the device's English voice; French role voices and slow controls remain intact.
+- Keep quizzes French-only and count only confirmed French completion. Pause/resume retains the logical-line cursor; toggling pauses playback and uses the new choice on resume. No learning text or progress schema changes.
+
 ## V17.13.2 — Private B1 TCF speaking profile
 
 - Add device-local profile import, sample/personal switch and removal for the existing six-topic B1 introduction and all 42 follow-up replies. The timed review uses the same personal models; no example answers during the interview.
