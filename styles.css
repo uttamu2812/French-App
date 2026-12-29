@@ -1485,3 +1485,11 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .qg-matrix-scroll .qg-table thead tr>:first-child{background:var(--soft)}
 .qg-matrix-scroll .qg-table .qg-french{flex-wrap:nowrap}
 .qg-matrix-scroll .qg-table th,.qg-matrix-scroll .qg-table td{padding:.4rem .5rem}
+
+/* Quick Guide contextual lesson/practice shortcuts. */
+.qg-links{display:grid;gap:.45rem;margin:.65rem 0 .9rem;padding:.55rem .65rem;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.qg-link-group{display:grid;grid-template-columns:5rem minmax(0,1fr);align-items:baseline;gap:.5rem}
+.qg-link-group>strong{font-size:.8rem;color:var(--mut)}
+.qg-link-group>div{display:flex;flex-wrap:wrap;gap:.35rem}
+.qg-link-group button{font-size:.82rem;min-height:38px;padding:.35rem .55rem;text-align:left}
+@media(max-width:600px){.qg-link-group{grid-template-columns:1fr;gap:.25rem}.qg-link-group button{min-height:44px}}

@@ -253,5 +253,10 @@ export function installFoundations({esc,say,stopAudio=()=>{},render,toast,weak,a
   }else return;
   render();
  });
- return {view:markup,stats,busy:()=>aiBusy,setLevel:l=>{pathLv=l;pathScope='cumulative';focus='all';tenseFilter=['A0','A1'].includes(l)?'present':'all';person='all';scope='selected';selectedReview=false;resetQuestion()},leave:cleanupAudio,openVerbs:()=>{cat='verbs';view='compare';selectedReview=false;hidden=false;revealed.clear();resetQuestion()}};
+ function openPracticeCategory(category){
+  if(!categoryList.some(([id])=>id===category)||category==='mixed')return false;
+  cat=category;view='practice';pathScope='cumulative';selectedReview=false;hidden=false;revealed.clear();
+  mode='fill';scope='all';tenseFilter='all';person='all';focus='all';resetQuestion();return true;
+ }
+ return {view:markup,stats,openPracticeCategory,busy:()=>aiBusy,setLevel:l=>{pathLv=l;pathScope='cumulative';focus='all';tenseFilter=['A0','A1'].includes(l)?'present':'all';person='all';scope='selected';selectedReview=false;resetQuestion()},leave:cleanupAudio,openVerbs:()=>{cat='verbs';view='compare';selectedReview=false;hidden=false;revealed.clear();resetQuestion()}};
 }

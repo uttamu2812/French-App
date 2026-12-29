@@ -102,5 +102,6 @@ export function installQuestionFormation({esc,say,stopAudio=()=>{},render,toast,
  });
  doc.addEventListener('play',e=>{if(isActive()&&e.target.id==='qf-recording')stop()},true);
  doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&isActive()){leave();refresh()}});env.addEventListener?.('pagehide',leave);
- return {view,controls,leave:reset,pauseForExternalAudio:()=>{if(playing){stop();refresh()}},setLevel:()=>{reset();custom=null;i=0;review=false;comparePage=0;validState()},busy:()=>busy,stats,exportData:()=>JSON.parse(JSON.stringify(db))};
+ function openPractice(){reset();tab='practice';mode='build';custom=null;review=false;reviewIds=[];i=0}
+ return {view,controls,openPractice,leave:reset,pauseForExternalAudio:()=>{if(playing){stop();refresh()}},setLevel:()=>{reset();custom=null;i=0;review=false;comparePage=0;validState()},busy:()=>busy,stats,exportData:()=>JSON.parse(JSON.stringify(db))};
 }

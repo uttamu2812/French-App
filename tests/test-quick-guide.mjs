@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import {QUICK_GUIDE,renderQuickGuide} from '../modules/quick-guide.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
 const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
-let tokens=0,audio=0;
+const lessons=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url))).lessons;
+const practiceTargets=new Set(['verbs','articles','pronouns','prepositions','questions','question-words','adjectives','sentences','connectors','adverbs']);
+let tokens=0,audio=0,linkCount=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 assert.equal(QUICK_GUIDE.length,8);
 for(const topic of QUICK_GUIDE){
@@ -14,6 +16,15 @@ for(const topic of QUICK_GUIDE){
  assert.doesNotMatch(html,/data-a="pathlevel:/);
  assert.match(html,/<div class="qg-topics" role="navigation"/);
  assert.doesNotMatch(html,/<nav class="qg-topics"/);
+ assert.ok(topic.links.some(([route])=>route.startsWith('qglesson:')));
+ assert.ok(topic.links.some(([route])=>route.startsWith('qgpractice:')));
+ for(const [route,label] of topic.links){
+  const [kind,id]=route.split(':');
+  assert.ok(kind==='qglesson'?lessons.some(l=>l.id===id):kind==='qgpractice'&&practiceTargets.has(id),route);
+  assert.ok(html.includes('data-a="'+route+'">'+esc(label)+'</button>'));
+  linkCount++;
+ }
+ assert.doesNotMatch(html,/data-a="tab:(?:learn|foundations|questions|sentences)"|>Open lessons</);
  for(const t of topic.tables)for(const row of t.rows){
   assert.equal(row.length,t.headers.length,t.title);
   for(const c of row)if(typeof c==='object'){
@@ -54,4 +65,6 @@ assert.match(matrixHTML,/All pronouns · all six tenses/);
 assert.match(matrixHTML,/data-qg-matrix="parler" data-ui-section="qg-matrix-parler" open/);
 assert.match(matrixHTML,/data-qg-matrix="finir" data-ui-section="qg-matrix-finir">/);
 assert.match(matrixHTML,/data-qg-matrix="attendre" data-ui-section="qg-matrix-attendre">/);
+assert.equal(linkCount,38);
+console.log('Direct Quick Guide shortcuts:',linkCount);
 console.log('Quick Guide:',QUICK_GUIDE.length,'topics,',QUICK_GUIDE.reduce((n,t)=>n+t.tables.length,0),'tables,',tokens,'mapped French token instances,',audio,'playable cells.');
