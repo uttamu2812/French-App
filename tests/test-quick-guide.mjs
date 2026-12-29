@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {QUICK_GUIDE,renderQuickGuide} from '../modules/quick-guide.js';
+import {makeDictionaryResolver} from '../modules/dictionary.js';
+const resolve=makeDictionaryResolver(JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url))));
+let tokens=0,audio=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+assert.equal(QUICK_GUIDE.length,8);
+for(const topic of QUICK_GUIDE){
+ const html=renderQuickGuide(topic.id,esc);
+ assert.match(html,/<h1>Quick Guide<\/h1>/);
+ assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
+ assert.equal((html.match(/<table class="qg-table"/g)||[]).length,topic.tables.length);
+ assert.doesNotMatch(html,/data-a="pathlevel:/);
+ assert.match(html,/<div class="qg-topics" role="navigation"/);
+ assert.doesNotMatch(html,/<nav class="qg-topics"/);
+ for(const t of topic.tables)for(const row of t.rows){
+  assert.equal(row.length,t.headers.length,t.title);
+  for(const c of row)if(typeof c==='object'){
+   for(const token of c.fr.match(/[\p{L}\p{M}]+(?:[’'\-][\p{L}\p{M}]+)*/gu)||[]){
+    const hit=resolve(token);
+    assert.ok(hit&&hit.kind!=='english','Missing French mapping: '+token);
+    tokens++;
+   }
+   if(c.audio){assert.ok(html.includes('data-a="noteaudio:'+esc(encodeURIComponent(c.fr))+'"'));audio++;}
+  }
+ }
+}
+const regular=QUICK_GUIDE[0].tables[0].rows;
+assert.deepEqual(regular[3].slice(1).map(x=>x.fr),['nous parlons','nous finissons','nous attendons']);
+assert.deepEqual(regular[5].slice(1).map(x=>x.fr),['ils parlent','ils finissent','ils attendent']);
+const tenses=QUICK_GUIDE[0].tables[2].rows;
+assert.deepEqual(tenses[1].slice(2,5).map(x=>x.fr),['j’ai parlé','j’ai fini','j’ai attendu']);
+assert.deepEqual(tenses[4].slice(2,5).map(x=>x.fr),['je parlerai','je finirai','j’attendrai']);
+assert.deepEqual(tenses[5].slice(2,5).map(x=>x.fr),['je parlerais','je finirais','j’attendrais']);
+const matrices=QUICK_GUIDE[0].tables.filter(t=>t.matrix);
+assert.deepEqual(matrices.map(t=>t.matrix),['parler','finir','attendre']);
+const expectedSubjects=['je','tu','il','elle','on','nous','vous','ils','elles'];
+const expectedForms={
+ parler:['tu parles','tu as parlé','tu parlais','tu vas parler','tu parleras','tu parlerais'],
+ finir:['nous finissons','nous avons fini','nous finissions','nous allons finir','nous finirons','nous finirions'],
+ attendre:['elles attendent','elles ont attendu','elles attendaient','elles vont attendre','elles attendront','elles attendraient']
+};
+const exampleIndices=[1,5,8];
+for(const [i,matrix] of matrices.entries()){
+ assert.equal(matrix.headers.length,7);
+ assert.deepEqual(matrix.rows.map(r=>r[0].fr),expectedSubjects);
+ assert.deepEqual(matrix.rows[exampleIndices[i]].slice(1).map(c=>c.fr),expectedForms[matrix.matrix]);
+ assert.ok(matrix.rows.every(r=>r.slice(1).every(c=>c.audio)));
+ assert.equal(matrix.rows.flatMap(r=>r.slice(1)).length,54);
+}
+const matrixHTML=renderQuickGuide('verbs',esc);
+assert.match(matrixHTML,/All pronouns · all six tenses/);
+assert.match(matrixHTML,/data-qg-matrix="parler" data-ui-section="qg-matrix-parler" open/);
+assert.match(matrixHTML,/data-qg-matrix="finir" data-ui-section="qg-matrix-finir">/);
+assert.match(matrixHTML,/data-qg-matrix="attendre" data-ui-section="qg-matrix-attendre">/);
+console.log('Quick Guide:',QUICK_GUIDE.length,'topics,',QUICK_GUIDE.reduce((n,t)=>n+t.tables.length,0),'tables,',tokens,'mapped French token instances,',audio,'playable cells.');

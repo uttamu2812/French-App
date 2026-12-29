@@ -1449,3 +1449,39 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
  .cq-top-controls .cq-pages{justify-content:space-between}
  .cq-top-controls .qf-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* V17.13.5 — shared grammar reference */
+.quick-guide{min-width:0;max-width:100%}
+.quick-guide .qg-intro{margin:0 0 .8rem}
+.qg-topics{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.1rem}
+.qg-topics button{min-height:40px;font-size:.9rem;padding:.45rem .7rem}
+.qg-topics button[aria-pressed="true"]{border-color:var(--accent,#819bef);box-shadow:inset 0 0 0 1px var(--accent,#819bef);font-weight:700}
+.quick-guide h2{margin:.8rem 0 .35rem}
+.qg-card{min-width:0;padding:.85rem!important;margin:.65rem 0}
+.qg-card h3{margin:0 0 .5rem;font-size:1rem}
+.qg-table-scroll{overflow-x:auto;max-width:100%;min-width:0;border-radius:6px}
+.qg-table{width:100%;border-collapse:collapse;font-size:.92rem;text-align:left}
+.qg-table th,.qg-table td{padding:.5rem .6rem;vertical-align:top;border-bottom:1px solid var(--line,rgba(128,128,128,.28));text-align:left;overflow-wrap:normal}
+.qg-table thead th{background:var(--card2,rgba(128,128,128,.1));font-size:.82rem}
+.qg-table tbody th{font-weight:600}
+.qg-french{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap}
+.qg-french span[lang]{font-weight:600}
+.qg-table small{display:block;line-height:1.35;margin-top:.2rem;font-size:.81rem}
+.qg-audio{display:inline-flex;flex-shrink:0}
+.qg-audio .audio-icon{min-width:32px;min-height:32px}
+.qg-note{font-size:.83rem;line-height:1.45;margin:.6rem 0 0}
+.qg-links{display:flex;gap:.5rem;flex-wrap:wrap;margin:.85rem 0}
+@media(max-width:600px){.qg-card{padding:.65rem!important}.qg-topics{gap:.35rem}.qg-topics button{padding:.4rem .55rem;min-height:44px;font-size:.82rem}.qg-table th,.qg-table td{padding:.45rem;min-width:5.6rem}.qg-table small{font-size:.8rem}.qg-audio .audio-icon{min-width:36px;min-height:36px}}
+
+/* V17.13.5 follow-up: in-flow topic navigation and all-pronoun tense grids. */
+.qg-topics{position:static;justify-content:flex-start}
+.qg-full-tenses>.qg-note{margin:0 0 .65rem}
+.qg-matrix{border:1px solid var(--line);border-radius:8px;margin:.5rem 0;min-width:0}
+.qg-matrix>summary{cursor:pointer;font-weight:700;padding:.65rem .75rem;min-height:44px}
+.qg-matrix[open]>summary{border-bottom:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0}
+.qg-matrix>.qg-note{padding:0 .65rem .65rem}
+.qg-matrix-scroll .qg-table{min-width:800px}
+.qg-matrix-scroll .qg-table tr>:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:78px;border-right:1px solid var(--line)}
+.qg-matrix-scroll .qg-table thead tr>:first-child{background:var(--soft)}
+.qg-matrix-scroll .qg-table .qg-french{flex-wrap:nowrap}
+.qg-matrix-scroll .qg-table th,.qg-matrix-scroll .qg-table td{padding:.4rem .5rem}

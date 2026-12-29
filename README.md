@@ -1,8 +1,12 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.4 — Unified Question controls (Claude-only)**
+**Current learning release: V17.13.5 — Grammar Quick Guide (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.5
+
+- **Learn → Quick Guide:** a shared A0–B1 reference with 8 topic selectors and 27 compact tables. Compare regular -er/-ir/-re patterns, six tenses for all nine subject pronouns in collapsible comparison grids, irregular verbs, articles, pronouns, prepositions, question words, adjectives/colours, sentence structures, adverbs and connectors. Individual French examples use existing Canadian French audio and dictionary lookup. No new progress or level filtering. See [validation](docs/validation/VALIDATION_V17_13_5.md).
 
 ## What's new in V17.13.4
 

@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const url = 'http://127.0.0.1:' + server.address().port;
 const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
-const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
+const routes = { today:null, basic:'learn', learn:'learn', 'quick-guide':'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
 const failures = [], results = [];
 let browser;
 try {
@@ -59,6 +59,29 @@ try {
       try {
         await navigate(route);
         await inspect(route, [390,1440].includes(width));
+        if(route==='quick-guide'){
+          assert.equal(await page.locator('.qg-topics').evaluate(e=>getComputedStyle(e).position),'static');
+          for(const topic of ['articles','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
+            await page.locator('[data-a="qgtopic:'+topic+'"]').click();
+            assert.equal(await page.locator('.qg-topics button[aria-pressed="true"]').count(),1);
+            await inspect('quick-guide-'+topic,[390,1440].includes(width));
+          }
+          for(const verb of ['parler','finir','attendre']){
+            const matrix=page.locator('[data-qg-matrix="'+verb+'"]');
+            if(!await matrix.evaluate(e=>e.open))await matrix.locator('summary').click();
+            assert.equal(await matrix.locator('tbody tr:visible').count(),9);
+            assert.equal(await matrix.locator('tbody tr:first-child td').count(),6);
+            assert.equal(await matrix.locator('tbody .audio-play:visible').count(),54);
+            const scroll=matrix.locator('.qg-matrix-scroll');
+            const scrollMetrics=await scroll.evaluate(e=>{e.scrollLeft=e.scrollWidth;return {viewport:e.clientWidth,content:e.scrollWidth,left:e.scrollLeft,sticky:getComputedStyle(e.querySelector('tbody th')).position}});
+            assert.equal(scrollMetrics.sticky,'sticky');
+            if(width<=768)assert.ok(scrollMetrics.content>scrollMetrics.viewport&&scrollMetrics.left>0);
+            await scroll.evaluate(e=>{e.scrollLeft=0});
+            await inspect('quick-guide-matrix-'+verb,[390,1440].includes(width));
+            await matrix.locator('summary').click();
+          }
+          await page.locator('.qg-topics').scrollIntoViewIfNeeded();
+        }
         if (route==='basic') {
           await page.locator('.basic-category-picker > summary').click();
           await page.locator('.basic-cats button').filter({hasText:'Simple conversations'}).click();

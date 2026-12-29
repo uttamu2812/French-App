@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.5 — Grammar Quick Guide
+
+- Add a shared Learn → Quick Guide with 8 topics, 27 comparison tables, English explanations, practical examples, exceptions and French audio. Reuse Foundations conjugation data, shared dictionary and audio. No level or progress schema changes.
+- Compare all nine subject pronouns and six tenses for parler, finir and attendre (162 additional playable forms); compact collapsible grids with sticky pronoun column. Correct topic controls inheriting fixed-position navigation CSS.
+- Add the missing offline form noirs (masculine plural of noir).
+
 ## V17.13.4 — Unified Question controls
 
 - Consolidate Questions workspace navigation, filters, view and playback options into one contextual top panel; collapse detailed settings and keep individual exercise controls near the content. Formation builder and comparison filters share the same panel. Bank pagination moves to the top with a return link below the list.
