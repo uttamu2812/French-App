@@ -1,5 +1,5 @@
 import {FOUNDATION_VERBS} from './foundations-data.js';
-import {FD_TENSES,fdConjugate} from './foundations.js';
+import {FD_TENSES,FD_SUBJECTS,fdConjugate} from './foundations.js';
 
 // Reference content only: no level filtering, assessment or progress writes.
 const qgFrench=(fr,en='',audio=true)=>({fr,en,audio});
@@ -19,12 +19,25 @@ const qgTenseRules=[
  ['Simple future','Infinitive (drop final e on -re) + future endings','I will speak / finish / wait'],
  ['Conditional','Future stem + imperfect endings','I would speak / finish / wait']
 ];
+// Full six-tense models; all nine pronouns get their actual spoken form.
+const qgMatrixLabels=['-ER · parler (to speak)','-IR · finir (to finish)','-RE · attendre (to wait)'];
+const qgMatrixNotes=[
+ 'Present stem parl-; imperfect stem parl-; future/conditional stem parler-; past participle parlé.',
+ 'Present stem fin-; plural and imperfect stem finiss-; future/conditional stem finir-; past participle fini.',
+ 'Present stem attend-; imperfect stem attend-; future/conditional stem attendr- (drop final e); past participle attendu.'
+];
+const qgMatrixTables=qgModels.map((verb,i)=>({
+ ...qgTable(qgMatrixLabels[i],['Pronoun',...FD_TENSES.map(([,fr,en])=>fr+' · '+en)],
+ FD_SUBJECTS.map(([subject,en])=>[qgFrench(subject,en,false),...FD_TENSES.map(([tense])=>qgFrench(fdConjugate(qgFind(verb),subject,tense)))]),qgMatrixNotes[i]),
+ matrix:verb
+}));
 export const QUICK_GUIDE=[
  {id:'verbs',label:'Verbs & tenses',intro:'Compare regular patterns first, then check common irregular forms. All examples use standard French.',tables:[
  qgTable('Regular verbs · present tense',['Subject','-ER · parler (speak)','-IR · finir (finish)','-RE · attendre (wait)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgModels,'present')]),'Remove -er, -ir or -re to find the stem of these regular models. The finir pattern applies to second-group -ir verbs, not all -ir verbs. Attendre is a common regular -re pattern, not a rule for every -re verb.'),
  qgTable('Present endings at a glance',['Subject','-ER','-IR (finir)','-RE (attendre)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgPresentEndings[i]]),'— means no added ending for third-person singular: il attend.'),
  qgTable('Six tenses side by side · je',['Tense','Build rule','parler','finir','attendre','English'],FD_TENSES.map(([t,fr],i)=>[qgFrench(fr,qgTenseRules[i][0],false),qgTenseRules[i][1],...qgForms('je',qgModels,t),qgTenseRules[i][2]]),'Regular past participles: -er → -é, second-group -ir → -i, attendre-type -re → -u. Être has the imperfect stem ét-.'),
  qgTable('Imperfect, future & conditional endings',['Subject','Imperfect','Future','Conditional'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),['-ais','-ais','-ait','-ions','-iez','-aient'][i],['-ai','-as','-a','-ons','-ez','-ont'][i],['-ais','-ais','-ait','-ions','-iez','-aient'][i]])),
+ ...qgMatrixTables,
  qgTable('High-frequency irregular verbs · present',['Subject','être (be)','avoir (have)','aller (go)','faire (do/make)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgIrregular.slice(0,4),'present')])),
  qgTable('Modal & common irregular verbs · present',['Subject','pouvoir (can)','vouloir (want)','devoir (must)','venir (come)','prendre (take)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgIrregular.slice(4),'present')])),
  qgTable('Irregular future stems & past participles',['Verb','Future stem','Past participle'],qgIrregular.map(v=>[qgFrench(v,qgFind(v).en),qgFind(v).future+'-',qgFrench(qgFind(v).pp)])),
@@ -130,6 +143,9 @@ export function renderQuickGuide(topic,esc){
  const current=QUICK_GUIDE.find(x=>x.id===topic)||QUICK_GUIDE[0];
  const audio=fr=>'<span class="qg-audio"><button type="button" class="audio-icon audio-play" data-a="noteaudio:'+esc(encodeURIComponent(fr))+'" aria-label="Listen to '+esc(fr)+'" title="Listen"></button></span>';
  const cell=value=>typeof value==='string'?esc(value):'<div class="qg-french"><span lang="fr-CA">'+esc(value.fr)+'</span>'+(value.audio?audio(value.fr):'')+'</div>'+(value.en?'<small class="mut">'+esc(value.en)+'</small>':'');
- const table=t=>'<section class="card qg-card"><h3>'+esc(t.title)+'</h3><div class="qg-table-scroll" role="region" tabindex="0" aria-label="'+esc(t.title)+'"><table class="qg-table"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+cell(v)+'</th>':'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(t.note?'<p class="qg-note mut">'+esc(t.note)+'</p>':'')+'</section>';
- return '<section class="quick-guide"><h1>Quick Guide</h1><p class="mut qg-intro">French grammar at a glance · select a topic for rules, examples and audio.</p><nav class="qg-topics" aria-label="Quick Guide topics">'+QUICK_GUIDE.map(t=>'<button type="button" data-a="qgtopic:'+t.id+'" '+(t.id===current.id?'class="active" aria-pressed="true"':'aria-pressed="false"')+'>'+esc(t.label)+'</button>').join('')+'</nav><h2>'+esc(current.label)+'</h2><p class="mut">'+esc(current.intro)+'</p>'+current.tables.map(table).join('')+'<div class="qg-links">'+current.links.map(([route,label])=>'<button type="button" data-a="tab:'+route+'">'+esc(label)+'</button>').join('')+'</div></section>';
+ const tableBody=t=>'<div class="qg-table-scroll'+(t.matrix?' qg-matrix-scroll':'')+'" role="region" tabindex="0" aria-label="'+esc(t.title)+'"><table class="qg-table"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+cell(v)+'</th>':'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(t.note?'<p class="qg-note mut">'+esc(t.note)+'</p>':'');
+ const table=t=>'<section class="card qg-card"><h3>'+esc(t.title)+'</h3>'+tableBody(t)+'</section>';
+ const matrix=t=>'<details class="qg-matrix" data-qg-matrix="'+esc(t.matrix)+'" data-ui-section="qg-matrix-'+esc(t.matrix)+'"'+(t.matrix==='parler'?' open':'')+'><summary>'+esc(t.title)+'</summary>'+tableBody(t)+'</details>';
+ const body=current.tables.map((t,i)=>t.matrix?(i>0&&current.tables[i-1].matrix?'':'<section class="card qg-card qg-full-tenses"><h3>All pronouns · all six tenses</h3><p class="mut qg-note">Open a verb to compare every pronoun across the six tenses. On a small screen, swipe the table sideways; the pronoun stays visible.</p>'+current.tables.filter(x=>x.matrix).map(matrix).join('')+'</section>'):table(t)).join('');
+ return '<section class="quick-guide"><h1>Quick Guide</h1><p class="mut qg-intro">French grammar at a glance · select a topic for rules, examples and audio.</p><div class="qg-topics" role="navigation" aria-label="Quick Guide topics">'+QUICK_GUIDE.map(t=>'<button type="button" data-a="qgtopic:'+t.id+'" '+(t.id===current.id?'class="active" aria-pressed="true"':'aria-pressed="false"')+'>'+esc(t.label)+'</button>').join('')+'</div><h2>'+esc(current.label)+'</h2><p class="mut">'+esc(current.intro)+'</p>'+body+'<div class="qg-links">'+current.links.map(([route,label])=>'<button type="button" data-a="tab:'+route+'">'+esc(label)+'</button>').join('')+'</div></section>';
 }

@@ -12,6 +12,8 @@ for(const topic of QUICK_GUIDE){
  assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
  assert.equal((html.match(/<table class="qg-table"/g)||[]).length,topic.tables.length);
  assert.doesNotMatch(html,/data-a="pathlevel:/);
+ assert.match(html,/<div class="qg-topics" role="navigation"/);
+ assert.doesNotMatch(html,/<nav class="qg-topics"/);
  for(const t of topic.tables)for(const row of t.rows){
   assert.equal(row.length,t.headers.length,t.title);
   for(const c of row)if(typeof c==='object'){
@@ -31,4 +33,25 @@ const tenses=QUICK_GUIDE[0].tables[2].rows;
 assert.deepEqual(tenses[1].slice(2,5).map(x=>x.fr),['j’ai parlé','j’ai fini','j’ai attendu']);
 assert.deepEqual(tenses[4].slice(2,5).map(x=>x.fr),['je parlerai','je finirai','j’attendrai']);
 assert.deepEqual(tenses[5].slice(2,5).map(x=>x.fr),['je parlerais','je finirais','j’attendrais']);
+const matrices=QUICK_GUIDE[0].tables.filter(t=>t.matrix);
+assert.deepEqual(matrices.map(t=>t.matrix),['parler','finir','attendre']);
+const expectedSubjects=['je','tu','il','elle','on','nous','vous','ils','elles'];
+const expectedForms={
+ parler:['tu parles','tu as parlé','tu parlais','tu vas parler','tu parleras','tu parlerais'],
+ finir:['nous finissons','nous avons fini','nous finissions','nous allons finir','nous finirons','nous finirions'],
+ attendre:['elles attendent','elles ont attendu','elles attendaient','elles vont attendre','elles attendront','elles attendraient']
+};
+const exampleIndices=[1,5,8];
+for(const [i,matrix] of matrices.entries()){
+ assert.equal(matrix.headers.length,7);
+ assert.deepEqual(matrix.rows.map(r=>r[0].fr),expectedSubjects);
+ assert.deepEqual(matrix.rows[exampleIndices[i]].slice(1).map(c=>c.fr),expectedForms[matrix.matrix]);
+ assert.ok(matrix.rows.every(r=>r.slice(1).every(c=>c.audio)));
+ assert.equal(matrix.rows.flatMap(r=>r.slice(1)).length,54);
+}
+const matrixHTML=renderQuickGuide('verbs',esc);
+assert.match(matrixHTML,/All pronouns · all six tenses/);
+assert.match(matrixHTML,/data-qg-matrix="parler" data-ui-section="qg-matrix-parler" open/);
+assert.match(matrixHTML,/data-qg-matrix="finir" data-ui-section="qg-matrix-finir">/);
+assert.match(matrixHTML,/data-qg-matrix="attendre" data-ui-section="qg-matrix-attendre">/);
 console.log('Quick Guide:',QUICK_GUIDE.length,'topics,',QUICK_GUIDE.reduce((n,t)=>n+t.tables.length,0),'tables,',tokens,'mapped French token instances,',audio,'playable cells.');

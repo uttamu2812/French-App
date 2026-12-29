@@ -1472,3 +1472,16 @@ body.unified-workspace .practice-frame{width:100%;display:block;height:78vh;bord
 .qg-note{font-size:.83rem;line-height:1.45;margin:.6rem 0 0}
 .qg-links{display:flex;gap:.5rem;flex-wrap:wrap;margin:.85rem 0}
 @media(max-width:600px){.qg-card{padding:.65rem!important}.qg-topics{gap:.35rem}.qg-topics button{padding:.4rem .55rem;min-height:44px;font-size:.82rem}.qg-table th,.qg-table td{padding:.45rem;min-width:5.6rem}.qg-table small{font-size:.8rem}.qg-audio .audio-icon{min-width:36px;min-height:36px}}
+
+/* V17.13.5 follow-up: in-flow topic navigation and all-pronoun tense grids. */
+.qg-topics{position:static;justify-content:flex-start}
+.qg-full-tenses>.qg-note{margin:0 0 .65rem}
+.qg-matrix{border:1px solid var(--line);border-radius:8px;margin:.5rem 0;min-width:0}
+.qg-matrix>summary{cursor:pointer;font-weight:700;padding:.65rem .75rem;min-height:44px}
+.qg-matrix[open]>summary{border-bottom:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0}
+.qg-matrix>.qg-note{padding:0 .65rem .65rem}
+.qg-matrix-scroll .qg-table{min-width:800px}
+.qg-matrix-scroll .qg-table tr>:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:78px;border-right:1px solid var(--line)}
+.qg-matrix-scroll .qg-table thead tr>:first-child{background:var(--soft)}
+.qg-matrix-scroll .qg-table .qg-french{flex-wrap:nowrap}
+.qg-matrix-scroll .qg-table th,.qg-matrix-scroll .qg-table td{padding:.4rem .5rem}

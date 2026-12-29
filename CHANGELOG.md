@@ -4,7 +4,8 @@ Learning releases are recorded here. Each new release should describe user-facin
 
 ## V17.13.5 — Grammar Quick Guide
 
-- Add a shared Learn → Quick Guide with 8 topics, 24 comparison tables, English explanations, practical examples, exceptions and French audio. Reuse Foundations conjugation data, shared dictionary and audio. No level or progress schema changes.
+- Add a shared Learn → Quick Guide with 8 topics, 27 comparison tables, English explanations, practical examples, exceptions and French audio. Reuse Foundations conjugation data, shared dictionary and audio. No level or progress schema changes.
+- Compare all nine subject pronouns and six tenses for parler, finir and attendre (162 additional playable forms); compact collapsible grids with sticky pronoun column. Correct topic controls inheriting fixed-position navigation CSS.
 - Add the missing offline form noirs (masculine plural of noir).
 
 ## V17.13.4 — Unified Question controls

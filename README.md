@@ -6,7 +6,7 @@ A personal interactive French-learning application with Canadian French audio an
 
 ## What's new in V17.13.5
 
-- **Learn → Quick Guide:** a shared A0–B1 reference with 8 topic selectors and 24 compact tables. Compare regular -er/-ir/-re patterns, six tenses, irregular verbs, articles, pronouns, prepositions, question words, adjectives/colours, sentence structures, adverbs and connectors. Individual French examples use existing Canadian French audio and dictionary lookup. No new progress or level filtering. See [validation](docs/validation/VALIDATION_V17_13_5.md).
+- **Learn → Quick Guide:** a shared A0–B1 reference with 8 topic selectors and 27 compact tables. Compare regular -er/-ir/-re patterns, six tenses for all nine subject pronouns in collapsible comparison grids, irregular verbs, articles, pronouns, prepositions, question words, adjectives/colours, sentence structures, adverbs and connectors. Individual French examples use existing Canadian French audio and dictionary lookup. No new progress or level filtering. See [validation](docs/validation/VALIDATION_V17_13_5.md).
 
 ## What's new in V17.13.4
 
