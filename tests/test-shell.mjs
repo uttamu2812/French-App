@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {QUICK_GUIDE} from '../modules/quick-guide.js';
 const html=fs.readFileSync(new URL('../Parlons_Claude_Artifact.html',import.meta.url),'utf8');
 const payload={};for(const m of html.matchAll(/<script type="application\/json" id="(bundle-[^"]+)">([\s\S]*?)<\/script>/g))payload[m[1]]=m[2];
 const source=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
@@ -22,6 +23,41 @@ for(const topic of ['articles','pronouns','prepositions','questions','adjectives
  action('qgtopic:'+topic);assert.match(el('#app').innerHTML,new RegExp('data-a="qgtopic:'+topic+'" class="active" aria-pressed="true"'));assert.doesNotMatch(el('#app').innerHTML,/data-a="pathlevel:/);
 }
 assert.match(el('#desktop-nav').innerHTML,/data-a="tab:quick-guide" aria-current="page"/);
+// Every guide shortcut follows its actual action, not a generic route. Check at both ends of the level path.
+const guideLessons=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url))).lessons;
+const learnedStateKeys=()=>Object.fromEntries(Object.entries(storage).filter(([k])=>/parlons-(foundations|question-formation|sentence-lab|daily-sentences)/.test(k)));
+const guideProgress=JSON.stringify(learnedStateKeys());
+for(const level of ['A0','B1']){
+ action('pathlevel:'+level);
+ for(const topic of QUICK_GUIDE)for(const [route] of topic.links){
+  action('tab:quick-guide');action('qgtopic:'+topic.id);
+  assert.ok(el('#app').innerHTML.includes('data-a="'+route+'"'));
+  action(route);
+  const h=el('#app').innerHTML,[kind,id]=route.split(':');
+  if(kind==='qglesson'){
+   const dest=guideLessons.find(l=>l.id===id);assert.ok(dest);
+   assert.ok(h.includes('<h1>'+dest.title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</h1>'),route);
+   assert.match(h,/class="academy-layout"/);
+   assert.equal(Number(storage['parlons-resume-v143']),guideLessons.indexOf(dest));
+   assert.match(el('#desktop-nav').innerHTML,/data-a="tab:learn" aria-current="page"/);
+  }else if(id==='questions'){
+   assert.match(h,/Question Formation Lab/);assert.match(h,/data-qf="tab:practice" class="on" aria-pressed="true"/);
+   assert.match(h,/class="card qf-practice"/);assert.match(h,new RegExp('<b>'+level+'</b>'));
+  }else if(id==='sentences'){
+   assert.match(h,/Sentence Mastery Lab/);assert.match(h,/class="on" data-sl="mode:Build"/);assert.match(h,/Choose words below/);
+   assert.match(h,new RegExp('<b>'+level+'</b>'));
+  }else{
+   const cat=id==='question-words'?'questions':id;
+   assert.match(h,/Foundations Mastery/);assert.match(h,new RegExp('aria-pressed="true" data-fd="cat:'+cat+'"'));
+   assert.match(h,/aria-pressed="true" data-fd="practice"/);
+   assert.match(h,new RegExp('<b>'+level+'</b>'));
+   assert.doesNotMatch(h,/No items match|No prompts match/);
+  }
+ }
+}
+assert.equal(JSON.stringify(learnedStateKeys()),guideProgress,'Reference shortcuts do not record exercise attempts');
+console.log('PASS: all 38 Quick Guide lesson/practice shortcuts at A0 and B1, scoped practice, active routes and unchanged exercise progress.');
+
 // V17.7: pronunciation contrast controls speak the selected word at normal/slow fr-CA.
 const spokenContrast=[];
 ctx.SpeechSynthesisUtterance=class {constructor(t){this.text=t}};

@@ -30,7 +30,7 @@ flowchart TD
 | Camille AI workspace, canonical topic-question queue, answer/ask/repeat direction, scoped progress and voice integration | `app.js`, `modules/ai-questions.js`, `modules/partner.js`, existing question data | `test-camille-questions.mjs`, `test-partner.mjs`, `test-shell.mjs` |
 | Question formation, reusable patterns, curated generation, filterable 3-style comparison, audio, practice & level history | `modules/question-formation-data.js`, `modules/question-formation.js` | `test-question-formation.mjs`, `test-shell.mjs` |
 | Sentence generator, Quick Review and Sentence Recall, recordings | `modules/sentence-lab.js` | `test-dictionary.mjs`, shell tests, manual recording |
-| Shared grammar Quick Guide | `modules/quick-guide.js` (read-only reference; reuses Foundations verb data and app audio/dictionary) | `test-quick-guide.mjs`, shell and responsive tests |
+| Shared grammar Quick Guide | `modules/quick-guide.js` (read-only reference; stable-ID lesson/practice shortcuts dispatched by app.js; reuses Foundations verb data and app audio/dictionary) | `test-quick-guide.mjs`, shell and responsive tests |
 | Core verbs, six tense table, forms, Foundations practice | `modules/foundations.js`, `modules/foundations-data.js` | `test-foundations.mjs` |
 | Dictionary normalization, contextual lookup, double-click and Claude fallback | `modules/dictionary.js`, `data/dictionary.json` | `test-dictionary.mjs` |
 | Shared Basics Academy, audio-first content, configurable batches, recall, role-play and local review | `modules/basics.js`, `modules/basics-data.js`, `modules/basics-expansion.js`, `modules/basics-question-styles.js`, generated `modules/basics-replies.js` | `test-basics.mjs`, `test-shell.mjs` |

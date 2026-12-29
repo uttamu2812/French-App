@@ -8,6 +8,7 @@ import { resolve, extname, sep } from 'node:path';
 import assert from 'node:assert/strict';
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'test-results/responsive');
+const guideLessons=JSON.parse(await readFile(resolve(root,'data/content.json'),'utf8')).lessons;
 await mkdir(out, { recursive: true });
 const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webmanifest':'application/manifest+json', '.png':'image/png', '.svg':'image/svg+xml' };
 const server = createServer(async (req, res) => {
@@ -81,6 +82,36 @@ try {
             await matrix.locator('summary').click();
           }
           await page.locator('.qg-topics').scrollIntoViewIfNeeded();
+          // Follow the rendered shortcuts in the same app instance, including after another module was visited.
+          const topics=['verbs','articles','pronouns','prepositions','questions','adjectives','sentence','connectors'];
+          for(const topic of topics){
+            await page.locator('[data-a="qgtopic:'+topic+'"]').click();
+            const allLinks=await page.locator('.qg-links button').evaluateAll(buttons=>buttons.map(b=>b.dataset.a));
+            const actions=[390,1440].includes(width)?allLinks:[allLinks.find(a=>a.startsWith('qglesson:')),...allLinks.filter(a=>a.startsWith('qgpractice:'))];
+            for(const action of actions){
+              const [kind,id]=action.split(':');
+              await page.locator('.qg-links [data-a="'+action+'"]').click();
+              if(kind==='qglesson'){
+                const lesson=guideLessons.find(l=>l.id===id);
+                assert.ok(lesson,action);
+                assert.equal(await page.locator('#app .academy-unit-title h1').innerText(),lesson.title,action);
+              }else if(id==='questions'){
+                assert.equal(await page.locator('#app [data-qf="tab:practice"]').getAttribute('aria-pressed'),'true');
+                assert.equal(await page.locator('#app .qf-practice').count(),1);
+              }else if(id==='sentences'){
+                assert.ok(await page.locator('#app [data-sl="mode:Build"]').first().evaluate(e=>e.classList.contains('on')));
+                assert.ok(await page.locator('#app .sl-more').evaluate(e=>e.open));
+              }else{
+                const category=id==='question-words'?'questions':id;
+                assert.equal(await page.locator('#app [data-fd="cat:'+category+'"]').getAttribute('aria-pressed'),'true');
+                assert.equal(await page.locator('#app [data-fd="practice"]').first().getAttribute('aria-pressed'),'true');
+                assert.equal(await page.locator('#app .fd-practice').count(),1);
+              }
+              await inspect('quick-guide-link-'+id);
+              await navigate('quick-guide');
+              assert.equal(await page.locator('[data-a="qgtopic:'+topic+'"]').getAttribute('aria-pressed'),'true');
+            }
+          }
         }
         if (route==='basic') {
           await page.locator('.basic-category-picker > summary').click();

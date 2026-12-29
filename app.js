@@ -493,6 +493,15 @@ document.addEventListener("click",e=>{
   if(a==="mapverb"){mapState.verb=Number(v);render();return}
   if(a==="lessonTutor"){if(S.busy)return;S.lessonContext=u;S.lvl=u.lv;S.vw="";S.tab="chat";S.sc="Teach current lesson";S.draft="";openChat(["Bonjour ! On va pratiquer.","(Hello! We are going to practise "+u.n+".)"]);return}
   if(a==="qgtopic"){if(S.tab==="quick-guide"&&QUICK_GUIDE.some(t=>t.id===v)){quickGuideTopic=v;window.speechSynthesis?.cancel();render();app.querySelector('[data-a="qgtopic:'+v+'"]')?.focus({preventScroll:true})}return}
+  if(a==='qglesson'||a==='qgpractice'){
+    if(S.tab!=='quick-guide'||!QUICK_GUIDE.find(t=>t.id===quickGuideTopic)?.links.some(([route])=>route===a+':'+v))return;
+    if(a==='qglesson'){const index=U.findIndex(u=>u.id===v);if(openLessonIndex(index))render();else toast('This lesson is unavailable.');return}
+    const category=v==='question-words'?'questions':v;
+    if(v==='questions'){conversationQuestions.openFormationPractice();S.tab='questions'}
+    else if(v==='sentences'){sentenceLab.openBuild();S.tab='sentences';uiDisclosure.set('sentence-tools',true)}
+    else {if(!foundations.openPracticeCategory(category))return;S.tab='foundations'}
+    S.u=null;render();return;
+  }
   if(a==="noteaudio"||a==="pathslowaudio"){say(decodeURIComponent(v),a==="pathslowaudio"?.55:undefined);return}
   if(a==="resume143"){const index=v==="all"&&U[lastLesson]?lastLesson:resumeIndex();if(openLessonIndex(index,true))render();return}
   if(a==="coach143"&&u){S.lessonContext=u;S.lvl=u.lv;S.tab="chat";S.sc="Teach current lesson";S.draft=v;openChat(["Bonjour !", "Let's practise "+u.n]);if(SM)send(v);return}

@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.6 — Quick Guide contextual shortcuts
+
+- Replace generic module links with 38 direct lesson/practice shortcuts. Open exact lesson IDs, matching Foundations active recall, Question Formation practice and Sentence Mastery word order while preserving the global study level. Group related shortcuts above each guide topic. No curriculum or exercise progress schema changes.
+
 ## V17.13.5 — Grammar Quick Guide
 
 - Add a shared Learn → Quick Guide with 8 topics, 27 comparison tables, English explanations, practical examples, exceptions and French audio. Reuse Foundations conjugation data, shared dictionary and audio. No level or progress schema changes.
