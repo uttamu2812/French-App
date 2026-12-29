@@ -1,8 +1,12 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.6 — Quick Guide contextual shortcuts (Claude-only)**
+**Current learning release: V17.13.7 — Important Vocabulary (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.7
+
+- **Vocabulary → Important Vocabulary:** 224 curated everyday entries, including 85 verbs, 50 nouns, 22 adjective forms and core expressions/function words. Includes both supplied vocabulary lists, French sound hints, English meanings, noun articles, normal/slow audio, favorites and category-filtered practice (up to 20 words per batch). Shared across levels; existing vocabulary IDs and progress remain intact. Nine missing canonical entries and 39 offline dictionary keys added. See [validation](docs/validation/VALIDATION_V17_13_7.md).
 
 ## What's new in V17.13.6
 
