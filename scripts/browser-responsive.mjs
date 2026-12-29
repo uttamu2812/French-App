@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const url = 'http://127.0.0.1:' + server.address().port;
 const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
-const routes = { today:null, basic:'learn', learn:'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
+const routes = { today:null, basic:'learn', learn:'learn', 'quick-guide':'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
 const failures = [], results = [];
 let browser;
 try {
@@ -59,6 +59,13 @@ try {
       try {
         await navigate(route);
         await inspect(route, [390,1440].includes(width));
+        if(route==='quick-guide'){
+          for(const topic of ['articles','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
+            await page.locator('[data-a="qgtopic:'+topic+'"]').click();
+            assert.equal(await page.locator('.qg-topics button[aria-pressed="true"]').count(),1);
+            await inspect('quick-guide-'+topic,[390,1440].includes(width));
+          }
+        }
         if (route==='basic') {
           await page.locator('.basic-category-picker > summary').click();
           await page.locator('.basic-cats button').filter({hasText:'Simple conversations'}).click();

@@ -13,13 +13,20 @@ ctx.window=ctx;vm.createContext(ctx);
 vm.runInContext(source.replace('const idbOpen=','globalThis.__vocabBackupTest={data:fsData,parse:fsParse,valid:x=>mastery.validBackup(x)};\nconst idbOpen='),ctx,{filename:'artifact.js'});await new Promise(r=>setTimeout(r,100));
 assert.equal(errors.length,0,JSON.stringify(errors.map(x=>x.map(String))));assert.match(el('#app').innerHTML,/Your next 30 minutes/);
 const action=a=>{const target={closest:sel=>sel==='[data-a]'?{dataset:{a}}:null};for(const fn of events.click||[])fn({target})};
-for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','vocab','basic','foundations','sentences','questions','reading','exam','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,["basic","learn","vocab","exam"].includes(tab)?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="ql"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/500 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='exam'){assert.match(h,/TCF Canada · Speaking · Task 1/);assert.equal((h.match(/data-exam-draft=/g)||[]).length,6);}if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/Full learning roadmap/);assert.equal((h.match(/data-a="open:/g)||[]).length,78);assert.equal((h.match(/data-academy-level=/g)||[]).length,4);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 17 views:',level)}
+for(const level of ['A0','A1','A2','B1']){action('pathlevel:'+level);assert.match(el('#app').innerHTML,new RegExp('<b>'+level+'</b>'));for(const tab of ['learn','quick-guide','vocab','basic','foundations','sentences','questions','reading','exam','pronunciation','workbook','chat','partner','adaptive','weak','prog','readiness','today']){action('tab:'+tab);const h=el('#app').innerHTML;assert.ok(h.length>300,level+' '+tab);assert.doesNotMatch(h,/App could not start/);assert.equal((h.match(/data-a="pathlevel:/g)||[]).length,["basic","learn","quick-guide","vocab","exam"].includes(tab)?0:4,level+' '+tab);assert.doesNotMatch(el('#desktop-nav').innerHTML,/data-a="pathlevel:/);assert.doesNotMatch(h,/data-a="(?:learnlv|mslv|vlv|lvl):|data-mf="ql"|data-sl-field="(?:level|qrlevel)"|id="(?:vp-level|adaptive-level)"/);if(tab==='partner'){assert.match(h,new RegExp('<strong>'+level+'</strong>'));assert.doesNotMatch(h,/id="vp-level"/)}if(tab==='basic'){assert.match(h,/Listen &amp; repeat/);assert.match(h,/Shared essentials/);assert.match(h,/Simple conversations/)}if(tab==='prog')assert.match(h,/Basics · shared progress/);if(tab==='questions'){assert.match(h,/500 everyday intents/);assert.doesNotMatch(h,/Sentence recall practice|Lesson bank/)}if(tab==='reading')assert.match(h,/Play full text/);if(tab==='exam'){assert.match(h,/TCF Canada · Speaking · Task 1/);assert.equal((h.match(/data-exam-draft=/g)||[]).length,6);}if(tab==='readiness')assert.match(h,new RegExp(level+' readiness check'));if(tab==='learn'){assert.match(h,/data-a="open:/);assert.match(h,/academy-roadmap-grid/);assert.match(h,/Full learning roadmap/);assert.equal((h.match(/data-a="open:/g)||[]).length,78);assert.equal((h.match(/data-academy-level=/g)||[]).length,4);assert.equal(doc.body.classList.contains('lesson-workspace'),true);assert.equal(el('#coach').hidden,true)}else assert.equal(doc.body.classList.contains('lesson-workspace'),false);}console.log('Rendered all 17 views:',level)}
 action('qrpractice');assert.match(el('#app').innerHTML,/Sentence recall practice/);assert.match(el('#app').innerHTML,/Sentence Mastery Lab/);
 const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selector?{dataset:{[key]:value}}:null};for(const fn of events.click||[])fn({target})};
+// Quick Guide is a shared route; each topic uses the existing French audio adapter.
+action('tab:quick-guide');assert.match(el('#app').innerHTML,/Regular verbs · present tense/);
+for(const topic of ['articles','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
+ action('qgtopic:'+topic);assert.match(el('#app').innerHTML,new RegExp('data-a="qgtopic:'+topic+'" class="active" aria-pressed="true"'));assert.doesNotMatch(el('#app').innerHTML,/data-a="pathlevel:/);
+}
+assert.match(el('#desktop-nav').innerHTML,/data-a="tab:quick-guide" aria-current="page"/);
 // V17.7: pronunciation contrast controls speak the selected word at normal/slow fr-CA.
 const spokenContrast=[];
 ctx.SpeechSynthesisUtterance=class {constructor(t){this.text=t}};
 ctx.speechSynthesis={cancel(){},getVoices:()=>[{lang:'fr-CA',name:'Mock Canadian French'}],speak:u=>spokenContrast.push(u)};
+action('tab:quick-guide');action('qgtopic:articles');action('noteaudio:'+encodeURIComponent('le livre'));assert.equal(spokenContrast.at(-1).text,'le livre');assert.equal(spokenContrast.at(-1).lang,'fr-CA');spokenContrast.length=0;
 action('tab:pronunciation');moduleAction('[data-sn]','sn','sec:vowels');
 const ouTile=el('#app').innerHTML.match(/data-sn="t:(\d+)" aria-label="ou, as in /);
 assert.ok(ouTile);moduleAction('[data-sn]','sn','t:'+ouTile[1]);
@@ -99,7 +106,7 @@ assert.match(el('#app').innerHTML,/Due for revision/);
 assert.match(el('#app').innerHTML,/data-a="resume143"/);
 assert.match(el('#app').innerHTML,/data-a="qrpractice"/);
 const nav=el('#desktop-nav').innerHTML;
-assert.equal((nav.match(/data-a="tab:[^"]+"/g)||[]).length,13);
+assert.equal((nav.match(/data-a="tab:[^"]+"/g)||[]).length,14);
 assert.doesNotMatch(nav,/data-a="tab:(partner|weak|wordbook|studio)"/);
 assert.match(nav,/My Progress/);
 assert.equal(el('#coach').hidden,true);
@@ -127,7 +134,7 @@ assert.doesNotMatch(el('#mobile-more').innerHTML,/tab:chat|tab:prog|tab:learn/);
 el('mobile-practice').onclick();
 assert.equal(el('#mobile-more').hidden,true);
 el('mobile-learn').onclick();
-assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,4);
+assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,5);
 action('tab:basic');
 assert.equal(el('#mobile-more').hidden,true);
 action('tab:vocab');

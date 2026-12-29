@@ -1,0 +1,135 @@
+import {FOUNDATION_VERBS} from './foundations-data.js';
+import {FD_TENSES,fdConjugate} from './foundations.js';
+
+// Reference content only: no level filtering, assessment or progress writes.
+const qgFrench=(fr,en='',audio=true)=>({fr,en,audio});
+const qgTable=(title,headers,rows,note='')=>({title,headers,rows,note});
+const qgSubjects=['je','tu','il','nous','vous','ils'];
+const qgSubjectLabels=['je','tu','il / elle / on','nous','vous','ils / elles'];
+const qgFind=fr=>FOUNDATION_VERBS.find(v=>v.fr===fr);
+const qgModels=['parler','finir','attendre'];
+const qgIrregular=['être','avoir','aller','faire','pouvoir','vouloir','devoir','venir','prendre'];
+const qgForms=(subject,verbs,tense)=>verbs.map(v=>qgFrench(fdConjugate(qgFind(v),subject,tense)));
+const qgPresentEndings=[['-e','-is','-s'],['-es','-is','-s'],['-e','-it','—'],['-ons','-issons','-ons'],['-ez','-issez','-ez'],['-ent','-issent','-ent']];
+const qgTenseRules=[
+ ['Present','Stem + present endings','I speak / finish / wait'],
+ ['Completed past','Present of avoir or être + past participle','I spoke / finished / waited'],
+ ['Imperfect','Nous present stem without -ons + imperfect endings','I used to speak / finish / wait'],
+ ['Near future','Present of aller + infinitive','I am going to speak / finish / wait'],
+ ['Simple future','Infinitive (drop final e on -re) + future endings','I will speak / finish / wait'],
+ ['Conditional','Future stem + imperfect endings','I would speak / finish / wait']
+];
+export const QUICK_GUIDE=[
+ {id:'verbs',label:'Verbs & tenses',intro:'Compare regular patterns first, then check common irregular forms. All examples use standard French.',tables:[
+ qgTable('Regular verbs · present tense',['Subject','-ER · parler (speak)','-IR · finir (finish)','-RE · attendre (wait)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgModels,'present')]),'Remove -er, -ir or -re to find the stem of these regular models. The finir pattern applies to second-group -ir verbs, not all -ir verbs. Attendre is a common regular -re pattern, not a rule for every -re verb.'),
+ qgTable('Present endings at a glance',['Subject','-ER','-IR (finir)','-RE (attendre)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgPresentEndings[i]]),'— means no added ending for third-person singular: il attend.'),
+ qgTable('Six tenses side by side · je',['Tense','Build rule','parler','finir','attendre','English'],FD_TENSES.map(([t,fr],i)=>[qgFrench(fr,qgTenseRules[i][0],false),qgTenseRules[i][1],...qgForms('je',qgModels,t),qgTenseRules[i][2]]),'Regular past participles: -er → -é, second-group -ir → -i, attendre-type -re → -u. Être has the imperfect stem ét-.'),
+ qgTable('Imperfect, future & conditional endings',['Subject','Imperfect','Future','Conditional'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),['-ais','-ais','-ait','-ions','-iez','-aient'][i],['-ai','-as','-a','-ons','-ez','-ont'][i],['-ais','-ais','-ait','-ions','-iez','-aient'][i]])),
+ qgTable('High-frequency irregular verbs · present',['Subject','être (be)','avoir (have)','aller (go)','faire (do/make)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgIrregular.slice(0,4),'present')])),
+ qgTable('Modal & common irregular verbs · present',['Subject','pouvoir (can)','vouloir (want)','devoir (must)','venir (come)','prendre (take)'],qgSubjects.map((s,i)=>[qgFrench(qgSubjectLabels[i],'',false),...qgForms(s,qgIrregular.slice(4),'present')])),
+ qgTable('Irregular future stems & past participles',['Verb','Future stem','Past participle'],qgIrregular.map(v=>[qgFrench(v,qgFind(v).en),qgFind(v).future+'-',qgFrench(qgFind(v).pp)])),
+ qgTable('Exceptions & agreement',['Rule','Example'],[
+ ['-ger: keep e before a/o when needed',qgFrench('Nous mangeons.','We eat.')],
+ ['-cer: use ç before a/o when needed',qgFrench('Nous commençons.','We start.')],
+ ['Some -ir verbs are irregular',qgFrench('Je pars. Nous partons.','I leave. We leave.')],
+ ['Aller is irregular despite -er',qgFrench('Je vais au travail.','I go to work.')],
+ ['Most verbs take avoir in the completed past',qgFrench("J’ai travaillé.",'I worked.')],
+ ['Some verbs and all reflexive verbs use être',qgFrench('Elle est arrivée.','She arrived.')],
+ ['With être, non-reflexive participles agree with the subject',qgFrench('Elles sont arrivées.','They arrived.')],
+ ['Reflexive agreement depends on direct object placement',qgFrench('Elle s’est lavée.','She washed herself.')],
+ ['With avoir, usually no agreement unless the direct object precedes the verb',qgFrench('Elle a mangé.','She ate.')]])
+ ],links:[['foundations-verbs','Practise verb tenses'],['learn','Open lessons']]},
+ {id:'articles',label:'Articles',intro:'Learn nouns with their article. The article changes with gender, number, sound and meaning.',tables:[
+ qgTable('Definite, indefinite & partitive',['Use','Masculine','Feminine','Before vowel / mute h','Plural'],[
+ ['Specific / general (the)',qgFrench('le livre','the book'),qgFrench('la table','the table'),qgFrench("l’école",'the school'),qgFrench('les livres','the books')],
+ ['One / some (a, an)',qgFrench('un livre','a book'),qgFrench('une table','a table'),qgFrench('une école','a school'),qgFrench('des livres','some books')],
+ ['Unspecified quantity (some)',qgFrench('du pain','some bread'),qgFrench('de la soupe','some soup'),qgFrench("de l’eau",'some water'),qgFrench('des fruits','some fruit')]]),
+ qgTable('Contractions & elision',['Pattern','Example'],[
+ ['à + le → au',qgFrench('Je vais au marché.','I am going to the market.')],
+ ['à + les → aux',qgFrench('Je parle aux enfants.','I speak to the children.')],
+ ['de + le → du',qgFrench('Je viens du marché.','I come from the market.')],
+ ['de + les → des',qgFrench('Je parle des enfants.','I talk about the children.')],
+ ['la / le → l’ before vowel or mute h; no contraction with à la, de la',qgFrench("Je vais à l’école.",'I go to school.')],
+ ['de → d’ before vowel or mute h; d’ is not a separate article',qgFrench("J’ai besoin d’eau.",'I need water.')],
+ ['Negative indefinite/partitive → de or d’ (usually)',qgFrench("Je n’ai pas de voiture.",'I don’t have a car.')],
+ ['After être, keep the indefinite/partitive article',qgFrench("Ce n’est pas un problème.",'It is not a problem.')],
+ ['Aspirated h blocks elision',qgFrench('le haricot','the bean')]])
+ ],links:[['learn','Open lessons'],['foundations','Practise articles']]},
+ {id:'pronouns',label:'Pronouns & possessives',intro:'Subject, object and reflexive pronouns each have a different job in a sentence.',tables:[
+ qgTable('Pronoun chart',['Subject','English','Direct object','Indirect object','Reflexive','Stressed'],[
+ ['je','I','me / m’','me / m’','me / m’','moi'],['tu','you (informal)','te / t’','te / t’','te / t’','toi'],['il','he / it','le / l’','lui','se / s’','lui'],['elle','she / it','la / l’','lui','se / s’','elle'],['on','we / one','—','—','se / s’','soi (general) / nous'],['nous','we','nous','nous','nous','nous'],['vous','you (polite/plural)','vous','vous','vous','vous'],['ils / elles','they','les','leur','se / s’','eux / elles']
+ ].map(r=>r.map((x,i)=>i===1||x==='—'?x:qgFrench(x,'',i===0&&!x.includes('/'))))),
+ qgTable('Object pronouns in use',['Purpose','Example'],[
+ ['Direct: replaces a person/thing without à',qgFrench('Je le vois.','I see him/it.')],
+ ['Indirect: often replaces à + person',qgFrench('Je lui parle.','I speak to him/her.')],
+ ['Reflexive: action back on subject',qgFrench('Je me lève.','I get up.')],
+ ['y: location or à + thing',qgFrench("J’y vais.",'I’m going there.')],
+ ['en: de + thing or quantity',qgFrench("J’en veux deux.",'I want two of them.')],
+ ['Stressed: after a preposition or for emphasis',qgFrench('avec moi','with me')]]),
+ qgTable('Possessive adjectives',['Owner','Masculine noun','Feminine noun','Plural noun'],[
+ ['my','mon','ma','mes'],['your (tu)','ton','ta','tes'],['his/her','son','sa','ses'],['our','notre','notre','nos'],['your (vous)','votre','votre','vos'],['their','leur','leur','leurs']
+ ].map(r=>[r[0],...r.slice(1).map(x=>qgFrench(x))]),'Agree with the thing owned, not the owner. Use mon, ton, son before a feminine noun beginning with a vowel or mute h (mon amie).'),
+ qgTable('Demonstrative adjectives',['Use','Example'],[
+ ['ce (masculine)',qgFrench('ce livre','this book')],['cet (masculine before vowel/mute h)',qgFrench('cet homme','this man')],['cette (feminine)',qgFrench('cette table','this table')],['ces (plural)',qgFrench('ces livres','these books')]])
+ ],links:[['learn','Open lessons'],['foundations','Practise pronouns']]},
+ {id:'prepositions',label:'Prepositions',intro:'A preposition links a noun, place, time or action to the rest of the sentence.',tables:[
+ qgTable('Everyday prepositions',['French','English','Example'],[
+ ['à','to / at','Je vais à Paris.','I go to Paris.'],['de','from / of','Je viens de Paris.','I come from Paris.'],['dans','in / inside / in (time)','Je suis dans la maison.','I am in the house.'],['sur','on','Le livre est sur la table.','The book is on the table.'],['sous','under','Le chat est sous la table.','The cat is under the table.'],['devant','in front of','Je suis devant la porte.','I am in front of the door.'],['derrière','behind','Le jardin est derrière la maison.','The garden is behind the house.'],['près de','near','Je suis près de la gare.','I am near the station.'],['chez','at someone’s place','Je vais chez le médecin.','I am going to the doctor.'],['avec','with','Je parle avec vous.','I speak with you.'],['sans','without','Un café sans sucre.','A coffee without sugar.'],['pour','for / in order to','Je travaille pour vous.','I work for you.'],['par','by / through / per','Je passe par la porte.','I go through the door.'],['entre','between','Entre deux maisons.','Between two houses.'],['avant','before','Avant le dîner.','Before dinner.'],['après','after','Après le travail.','After work.'],['depuis','since / for (ongoing)','Je travaille ici depuis quatre ans.','I have worked here for four years.'],['pendant','during / for (duration)','Je travaille pendant deux heures.','I work for two hours.'],['en','in / by / within','Je vais en train.','I go by train.']
+ ].map(([fr,en,ex,tr])=>[qgFrench(fr),en,qgFrench(ex,tr)])),
+ qgTable('Countries & cities',['Destination / location','Origin'],[
+ [qgFrench('à Paris','in/to Paris'),qgFrench('de Paris','from Paris')],[qgFrench('en France','in/to France'),qgFrench('de France','from France')],[qgFrench('au Canada','in/to Canada'),qgFrench('du Canada','from Canada')],[qgFrench('aux États-Unis','in/to the United States'),qgFrench('des États-Unis','from the United States')],[qgFrench('en Inde','in/to India'),qgFrench("d’Inde",'from India')]],'Cities usually take à/de. Feminine countries and masculine countries starting with a vowel generally take en; masculine consonant-initial countries take au; plural countries take aux. There are geographic exceptions.')
+ ],links:[['learn','Open lessons'],['foundations','Practise prepositions']]},
+ {id:'questions',label:'Question words',intro:'Use vous in polite conversations. Inversion is useful for formal questions and exams.',tables:[
+ qgTable('Core question words',['French','English','Example'],[
+ ['qui','who','Qui êtes-vous ?','Who are you?'],['que','what (before inversion)','Que faites-vous ?','What do you do?'],['quoi','what (after a preposition or in casual speech)','De quoi parlez-vous ?','What are you talking about?'],['où','where','Où habitez-vous ?','Where do you live?'],['quand','when','Quand partez-vous ?','When are you leaving?'],['pourquoi','why','Pourquoi apprenez-vous le français ?','Why are you learning French?'],['comment','how','Comment allez-vous ?','How are you?'],['combien','how much / many','Combien de livres avez-vous ?','How many books do you have?'],['quel / quelle / quels / quelles','which / what (agrees with noun)','Quelle est votre profession ?','What is your profession?'],['depuis combien de temps','how long (ongoing)','Depuis combien de temps habitez-vous ici ?','How long have you lived here?']
+ ].map(([fr,en,ex,tr])=>[qgFrench(fr,'',!fr.includes('/')),en,qgFrench(ex,tr)])),
+ qgTable('Same question in three styles',['Inversion (formal)','Est-ce que (neutral)','Intonation (spoken)'],[
+ [qgFrench('Parlez-vous français ?','Do you speak French?'),qgFrench('Est-ce que vous parlez français ?'),qgFrench('Vous parlez français ?')],
+ [qgFrench('Où habitez-vous ?','Where do you live?'),qgFrench('Où est-ce que vous habitez ?'),qgFrench('Vous habitez où ?')],
+ [qgFrench('Avez-vous des enfants ?','Do you have children?'),qgFrench('Est-ce que vous avez des enfants ?'),qgFrench('Vous avez des enfants ?')],
+ [qgFrench('Où va-t-il ?','Where is he going?'),qgFrench('Où est-ce qu’il va ?'),qgFrench('Il va où ?')]],'Inversion joins verb and subject with a hyphen. Add -t- where needed with il, elle or on: va-t-il. In a compound tense invert the auxiliary: avez-vous mangé ?')
+ ],links:[['questions','Practise questions']]},
+ {id:'adjectives',label:'Adjectives & colours',intro:'Adjectives generally agree with nouns in gender and number.',tables:[
+ qgTable('Common agreement patterns',['Masculine','Feminine','Masculine plural','Feminine plural','English'],[
+ ['petit','petite','petits','petites','small'],['grand','grande','grands','grandes','big / tall'],['bon','bonne','bons','bonnes','good'],['heureux','heureuse','heureux','heureuses','happy'],['beau','belle','beaux','belles','beautiful'],['nouveau','nouvelle','nouveaux','nouvelles','new'],['blanc','blanche','blancs','blanches','white'],['vert','verte','verts','vertes','green'],['bleu','bleue','bleus','bleues','blue'],['rouge','rouge','rouges','rouges','red'],['noir','noire','noirs','noires','black']
+ ].map(r=>[...r.slice(0,4).map(x=>qgFrench(x)),r[4]]),'Most add -e and -s; adjectives ending in -e often have identical masculine/feminine forms. Orange and marron are normally invariable as colours. Beau → bel and nouveau → nouvel before a masculine noun starting with a vowel or mute h.'),
+ qgTable('Placement & meaning',['Rule','Example'],[
+ ['Most adjectives follow the noun',qgFrench('une voiture rouge','a red car')],['Many common short adjectives precede the noun',qgFrench('un petit livre','a small book')],['Some change meaning with placement',qgFrench('un ancien professeur','a former teacher')],['After noun: ancien = old/long-established',qgFrench('un bâtiment ancien','an old building')],['Comparison: plus / moins / aussi + adjective + que',qgFrench('Elle est plus grande que moi.','She is taller than me.')]])
+ ],links:[['learn','Open lessons'],['foundations','Practise adjectives']]},
+ {id:'sentence',label:'Sentence patterns',intro:'Recognize these structures when listening and use them to build everyday sentences.',tables:[
+ qgTable('Core structures',['Pattern','Example'],[
+ ['Subject + verb + object',qgFrench('Je mange une pomme.','I eat an apple.')],
+ ['Subject + être + adjective',qgFrench('Je suis calme.','I am calm.')],
+ ['Subject + avoir + noun',qgFrench("J’ai un fils.",'I have a son.')],
+ ['Modal verb + infinitive',qgFrench('Je peux parler français.','I can speak French.')],
+ ['Want / must + infinitive',qgFrench('Je veux apprendre.','I want to learn.')],
+ ['Near future: aller + infinitive',qgFrench('Je vais travailler.','I am going to work.')],
+ ['Recent past: venir de + infinitive',qgFrench('Je viens de manger.','I have just eaten.')],
+ ['Current action: être en train de + infinitive',qgFrench('Je suis en train de lire.','I am reading right now.')]]),
+ qgTable('Negation & object position',['Pattern','Example'],[
+ ['ne…pas around the conjugated verb',qgFrench('Je ne parle pas français.','I do not speak French.')],
+ ['ne…plus (no longer)',qgFrench('Je ne travaille plus ici.','I no longer work here.')],
+ ['ne…jamais (never)',qgFrench('Je ne fume jamais.','I never smoke.')],
+ ['ne…rien (nothing)',qgFrench('Je ne vois rien.','I see nothing.')],
+ ['ne…personne (nobody)',qgFrench('Je ne connais personne.','I know nobody.')],
+ ['Compound past: ne…pas around auxiliary',qgFrench("Je n’ai pas mangé.",'I did not eat.')],
+ ['Object pronoun usually before conjugated verb',qgFrench('Je vous écoute.','I listen to you.')],
+ ['Before the infinitive it belongs to',qgFrench('Je veux vous aider.','I want to help you.')]])
+ ],links:[['sentences','Practise sentences'],['learn','Open lessons']]},
+ {id:'connectors',label:'Adverbs & connectors',intro:'Add time, frequency, reasons and contrast to your replies.',tables:[
+ qgTable('Time, frequency & degree',['French','English','Example'],[
+ ['aujourd’hui','today','Je travaille aujourd’hui.','I work today.'],['hier','yesterday','Je suis arrivé hier.','I arrived yesterday.'],['demain','tomorrow','Je pars demain.','I am leaving tomorrow.'],['toujours','always','Je travaille toujours ici.','I always work here.'],['souvent','often','Je cuisine souvent.','I cook often.'],['parfois','sometimes','Je marche parfois.','I sometimes walk.'],['déjà','already','J’ai déjà mangé.','I have already eaten.'],['encore','still / again','Il travaille encore.','He is still working.'],['beaucoup','a lot','Je parle beaucoup.','I talk a lot.'],['très','very','Elle est très contente.','She is very happy.']
+ ].map(([fr,en,ex,tr])=>[qgFrench(fr),en,qgFrench(ex,tr)])),
+ qgTable('Connect your ideas',['French','English','Example'],[
+ ['et','and','Je lis et je parle.','I read and I speak.'],['mais','but','Je comprends, mais je parle peu.','I understand, but I speak little.'],['ou','or','Du café ou du thé ?','Coffee or tea?'],['parce que','because','Je travaille parce que j’aime mon métier.','I work because I like my profession.'],['donc','so / therefore','Il pleut, donc je reste à la maison.','It is raining, so I stay home.'],['puis','then','Je mange, puis je pars.','I eat, then I leave.'],['pourtant','however / yet','Il fait froid, pourtant je marche.','It is cold, yet I walk.'],['si','if','Si vous voulez, je peux vous aider.','If you want, I can help you.']
+ ].map(([fr,en,ex,tr])=>[qgFrench(fr),en,qgFrench(ex,tr)]))
+ ],links:[['foundations','Practise connectors'],['sentences','Practise sentences']]}
+];
+
+export function renderQuickGuide(topic,esc){
+ const current=QUICK_GUIDE.find(x=>x.id===topic)||QUICK_GUIDE[0];
+ const audio=fr=>'<span class="qg-audio"><button type="button" class="audio-icon audio-play" data-a="noteaudio:'+esc(encodeURIComponent(fr))+'" aria-label="Listen to '+esc(fr)+'" title="Listen"></button></span>';
+ const cell=value=>typeof value==='string'?esc(value):'<div class="qg-french"><span lang="fr-CA">'+esc(value.fr)+'</span>'+(value.audio?audio(value.fr):'')+'</div>'+(value.en?'<small class="mut">'+esc(value.en)+'</small>':'');
+ const table=t=>'<section class="card qg-card"><h3>'+esc(t.title)+'</h3><div class="qg-table-scroll" role="region" tabindex="0" aria-label="'+esc(t.title)+'"><table class="qg-table"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+cell(v)+'</th>':'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(t.note?'<p class="qg-note mut">'+esc(t.note)+'</p>':'')+'</section>';
+ return '<section class="quick-guide"><h1>Quick Guide</h1><p class="mut qg-intro">French grammar at a glance · select a topic for rules, examples and audio.</p><nav class="qg-topics" aria-label="Quick Guide topics">'+QUICK_GUIDE.map(t=>'<button type="button" data-a="qgtopic:'+t.id+'" '+(t.id===current.id?'class="active" aria-pressed="true"':'aria-pressed="false"')+'>'+esc(t.label)+'</button>').join('')+'</nav><h2>'+esc(current.label)+'</h2><p class="mut">'+esc(current.intro)+'</p>'+current.tables.map(table).join('')+'<div class="qg-links">'+current.links.map(([route,label])=>'<button type="button" data-a="tab:'+route+'">'+esc(label)+'</button>').join('')+'</div></section>';
+}
