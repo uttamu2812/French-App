@@ -325,6 +325,10 @@ try {
         }
         if (route==='questions') {
           await page.locator('[data-cq="mode:formation"]').click();
+          // Quick Guide links intentionally open Formation Practice. Select Rules explicitly
+          // before this independent reference scenario; don't assume the initial tab.
+          await page.locator('[data-qf="tab:patterns"]').click();
+          assert.equal(await page.locator('[data-qf="tab:patterns"]').getAttribute('aria-pressed'),'true');
           assert.match(await page.locator('.qf-lab').innerText(),/Où est la gare/);
           assert.match(await page.locator('.qf-lab').innerText(),/Combien de temps cela prend-il/);
           assert.equal(await page.locator('.qf-guide-style > small').first().innerText(),'Inversion / direct');
