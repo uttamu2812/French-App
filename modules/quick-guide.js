@@ -68,6 +68,82 @@ export const QUICK_GUIDE=[
  ['After être, keep the indefinite/partitive article',qgFrench("Ce n’est pas un problème.",'It is not a problem.')],
  ['Aspirated h blocks elision',qgFrench('le haricot','the bean')]])
  ],links:[['qglesson:a1-articles','Articles'],['qglesson:a1-v14-partitive','Partitive articles'],['qglesson:a0-v14-liaison','Liaison & elision'],['qgpractice:articles','Practise articles']]},
+ {id:'preposition-choice',label:'À, de, en & contractions',intro:'Choose the meaning first, then the noun’s article. Do not memorize au and du as having only one English translation.',tables:[
+ qgTable('1. Start here · what do you mean?',['I want to say…','Choose','French example'],[
+ ['To / at a place, time or person','à (then combine with the article if needed)',qgFrench('Je vais à la gare.','I am going to the station.')],
+ ['From or about','de (then combine with the article if needed)',qgFrench('Je viens du travail.','I come from work.')],
+ ['Of / belonging to (possession)','de (often + person or article)',qgFrench('C’est le livre du professeur.','It is the teacher’s book.')],
+ ['Some (unspecified quantity)','du / de la / de l’ / des',qgFrench('Je bois de l’eau.','I drink some water.')],
+ ['In/to a country that takes en; by transport; in a language','en',qgFrench('Je vais en France.','I am going to France.')],
+ ['Inside a specific place or after a future delay','dans',qgFrench('Je suis dans la maison.','I am inside the house.')],
+ ['At/to someone’s place or a professional’s office','chez',qgFrench('Je vais chez le médecin.','I am going to the doctor’s.')],
+ ['On a surface','sur',qgFrench('Le livre est sur la table.','The book is on the table.')]],'À and de often depend on the verb or expression, not a word-for-word English translation. En also has a separate use as a pronoun; see the last table.'),
+ qgTable('2. Match the article · the four patterns',['Noun with the','To / at the (à)','From / of the (de)','Some (quantity)'],[
+ [qgFrench('le marché','masculine singular'),qgFrench('au marché','à + le → au'),qgFrench('du marché','de + le → du'),qgFrench('du pain','some bread')],
+ [qgFrench('la gare','feminine singular'),qgFrench('à la gare','à + la → à la'),qgFrench('de la gare','de + la → de la'),qgFrench('de la soupe','some soup')],
+ [qgFrench('l’école','vowel / mute h, either gender'),qgFrench('à l’école','à + l’ → à l’'),qgFrench('de l’école','de + l’ → de l’'),qgFrench('de l’eau','some water')],
+ [qgFrench('les magasins','plural, either gender'),qgFrench('aux magasins','à + les → aux'),qgFrench('des magasins','de + les → des'),qgFrench('des pommes','some apples')]],'Contract only these four article combinations: à + le, à + les, de + le, de + les. Never write à le, à les, de le or de les when le/les is the definite article before a noun. À la, de la, à l’ and de l’ stay separate.'),
+ qgTable('3. Same words, different meanings · compare the whole sentence',['Destination / recipient (à)','Origin / topic (de)','Quantity / indefinite (some)'],[
+ [qgFrench('Je vais au café.','I am going to the café.'),qgFrench('Je viens du café.','I come from the café.'),qgFrench('Je bois du café.','I drink some coffee.')],
+ [qgFrench('Je vais à la ferme.','I am going to the farm.'),qgFrench('Je viens de la ferme.','I come from the farm.'),qgFrench('Je mange de la soupe.','I am eating some soup.')],
+ [qgFrench('Je vais à l’école.','I am going to school.'),qgFrench('Je viens de l’école.','I come from school.'),qgFrench('Je bois de l’eau.','I drink some water.')],
+ [qgFrench('Je parle aux enfants.','I speak to the children.'),qgFrench('Je parle des enfants.','I talk about the children.'),qgFrench('J’ai des enfants.','I have children.')]],'Du, de la and de l’ can mean “from/of the” OR “some.” Des can mean “of/from the” OR an indefinite plural (some). The verb and meaning tell you which.'),
+ qgTable('4. When to use de, d’, de l’, un or une',['Situation','French example'],[
+ ['After a quantity or measure: de + consonant',qgFrench('Je bois beaucoup de café.','I drink a lot of coffee.')],
+ ['Before a vowel or mute h, bare de becomes d’',qgFrench('Un verre d’eau.','A glass of water.')],
+ ['Some water, with the partitive article: de l’',qgFrench('Je veux de l’eau.','I want some water.')],
+ ['A specific origin with l’: keep de l’',qgFrench('Je rentre de l’école.','I come home from school.')],
+ ['In a negative, indefinite/partitive usually becomes de or d’',qgFrench('Je ne bois pas de café.','I do not drink coffee.')],
+ ['Before a vowel in the negative: d’',qgFrench('Je n’ai pas d’argent.','I have no money.')],
+ ['Definite article stays after negation',qgFrench('Je n’aime pas le café.','I do not like coffee.')],
+ ['After être, keep the indefinite/partitive article',qgFrench('Ce n’est pas du café.','That is not coffee.')],
+ ['One countable item: un / une; à un / à une do not contract',qgFrench('Je parle à un ami.','I am talking to a friend.')],
+ ['de + un / une elides to d’un / d’une',qgFrench('Je parle d’un ami.','I am talking about a friend.')],
+ ['Feminine example: à une / d’une',qgFrench('Je parle d’une amie.','I am talking about a female friend.')]],'D’ is simply de with its e removed; d’ is not a separate article. De l’ is de + l’, or the partitive. Before an aspirated h, do not elide: le haricot, les haricots.'),
+ qgTable('5. Places · which preposition with each destination?',['Place type','To / at / in','From'],[
+ ['City (normally à / de)',qgFrench('à Toronto','in/to Toronto'),qgFrench('de Toronto','from Toronto')],
+ ['Masculine country, consonant at start',qgFrench('au Canada','in/to Canada'),qgFrench('du Canada','from Canada')],
+ ['Feminine country',qgFrench('en France','in/to France'),qgFrench('de France','from France')],
+ ['Country with initial vowel (including many masculine countries)',qgFrench('en Inde','in/to India'),qgFrench('d’Inde','from India')],
+ ['Plural country',qgFrench('aux États-Unis','in/to the United States'),qgFrench('des États-Unis','from the United States')],
+ ['Canadian province of Québec',qgFrench('au Québec','in/to Québec province'),qgFrench('du Québec','from Québec province')],
+ ['Québec City (city pattern)',qgFrench('à Québec','in/to Québec City'),qgFrench('de Québec','from Québec City')],
+ ['Person / professional’s place',qgFrench('chez le médecin','at/to the doctor’s'),qgFrench('de chez le médecin','from the doctor’s')]],'These are the common geographic patterns; some place names have exceptions. Avec (with) describes company rather than a destination.'),
+ qgTable('6. En, dans, à, chez and sur · common contrasts',['Use','French + English','Why'],[
+ ['Country / region',qgFrench('Je vis en France.','I live in France.'),'Country convention, not inside a specific room.'],
+ ['Inside a particular place',qgFrench('Je suis dans la cuisine.','I am in the kitchen.'),'Physical interior; use the article.'],
+ ['At the location (not necessarily inside)',qgFrench('Je suis à la gare.','I am at the station.'),'General location.'],
+ ['At someone’s home / workplace',qgFrench('Je suis chez moi.','I am at home.'),'Chez + person or business / professional.'],
+ ['Surface',qgFrench('Le livre est sur la table.','The book is on the table.'),'On top of a surface.'],
+ ['By transport',qgFrench('Je vais en train.','I go by train.'),'En train, en voiture, en avion; à pied, à vélo.'],
+ ['On foot',qgFrench('Je vais à pied.','I go on foot.'),'Fixed expression with à.'],
+ ['By bicycle',qgFrench('Je vais à vélo.','I go by bicycle.'),'Another common expression with à.'],
+ ['Language',qgFrench('Je parle en français.','I speak in French.'),'En + language to describe the language used; parler français is also correct.'],
+ ['Month or season',qgFrench('Je pars en janvier.','I leave in January.'),'En + month; en été, en automne, en hiver.'],
+ ['Spring (exception)',qgFrench('Je voyage au printemps.','I travel in spring.'),'Au printemps, not en printemps.'],
+ ['Material',qgFrench('Une table en bois.','A wooden table / a table made of wood.'),'En + material.'],
+ ['Specific clock time',qgFrench('Je pars à huit heures.','I leave at eight o’clock.'),'À + exact time.'],
+ ['Time needed to finish',qgFrench('Je termine en dix minutes.','I finish in ten minutes.'),'Duration to complete an action.'],
+ ['Time until a future event',qgFrench('Je pars dans dix minutes.','I leave in ten minutes.'),'Delay before the event starts.'],
+ ['While/by doing (more advanced)',qgFrench('J’apprends en écoutant.','I learn by listening.'),'En + present participle expresses how or while doing something.']], 'English “in” can become en, dans, à or au depending on the situation.'),
+ qgTable('7. Learn common verbs with their preposition',['Verb pattern','French example'],[
+ ['parler à + person → speak to',qgFrench('Je parle à mon ami.','I speak to my friend.')],
+ ['parler de + topic → talk about',qgFrench('Je parle de mon travail.','I talk about my work.')],
+ ['penser à → think about / of',qgFrench('Je pense à mon travail.','I think about my work.')],
+ ['avoir besoin de → need',qgFrench('J’ai besoin d’aide.','I need help.')],
+ ['commencer à + infinitive → start to',qgFrench('Je commence à travailler.','I start working.')],
+ ['essayer de + infinitive → try to',qgFrench('J’essaie de parler français.','I try to speak French.')],
+ ['venir de + infinitive → have just done',qgFrench('Je viens de manger.','I have just eaten.')],
+ ['de + le (object pronoun) is allowed before a verb',qgFrench('J’ai besoin de le voir.','I need to see him/it.')],
+ ['à + le (object pronoun) is allowed before a verb',qgFrench('J’apprends à le faire.','I am learning to do it.')]],'Do not contract à/de with an object pronoun le or les before a verb. The contractions in table 2 apply to articles before nouns. Some verbs take no preposition before an infinitive (vouloir, pouvoir, devoir).'),
+ qgTable('8. En and y as pronouns · not the same as prepositions',['Original sentence','Shorter sentence','What changed'],[
+ [qgFrench('Je veux du café.','I want some coffee.'),qgFrench('J’en veux.','I want some.'),'en replaces an unspecified quantity (du café).'],
+ [qgFrench('J’ai trois livres.','I have three books.'),qgFrench('J’en ai trois.','I have three of them.'),'en replaces the noun; keep the number.'],
+ [qgFrench('Je parle de mon travail.','I talk about my work.'),qgFrench('J’en parle.','I talk about it.'),'en replaces de + thing.'],
+ [qgFrench('Je vais à la gare.','I go to the station.'),qgFrench('J’y vais.','I go there.'),'y replaces the place.'],
+ [qgFrench('Je pense à mon travail.','I think about my work.'),qgFrench('J’y pense.','I think about it.'),'y replaces à + thing.'],
+ [qgFrench('Je parle à mon ami.','I talk to my friend.'),qgFrench('Je lui parle.','I talk to him.'),'For parler à a person, use lui/leur instead of y.']], 'En and y usually come before the conjugated verb. For de + a specific person, often keep a stressed pronoun: de lui, d’elle. This is different from en as a preposition in en France or en train.')
+ ],links:[['qglesson:a1-articles','Articles & contractions'],['qglesson:a1-v14-partitive','Partitive & quantity'],['qglesson:a1-prepositions','Prepositions'],['qglesson:a1-negation','Negation'],['qgpractice:articles','Practise articles'],['qgpractice:prepositions','Practise prepositions']]},
  {id:'pronouns',label:'Pronouns & possessives',intro:'Subject, object and reflexive pronouns each have a different job in a sentence.',tables:[
  qgTable('Pronoun chart',['Subject','English','Direct object','Indirect object','Reflexive','Stressed'],[
  ['je','I','me / m’','me / m’','me / m’','moi'],['tu','you (informal)','te / t’','te / t’','te / t’','toi'],['il','he / it','le / l’','lui','se / s’','lui'],['elle','she / it','la / l’','lui','se / s’','elle'],['on','we / one','—','—','se / s’','soi (general) / nous'],['nous','we','nous','nous','nous','nous'],['vous','you (polite/plural)','vous','vous','vous','vous'],['ils / elles','they','les','leur','se / s’','eux / elles']
@@ -144,7 +220,7 @@ export function renderQuickGuide(topic,esc){
  const audio=fr=>'<span class="qg-audio"><button type="button" class="audio-icon audio-play" data-a="noteaudio:'+esc(encodeURIComponent(fr))+'" aria-label="Listen to '+esc(fr)+'" title="Listen"></button></span>';
  const cell=value=>typeof value==='string'?esc(value):'<div class="qg-french"><span lang="fr-CA">'+esc(value.fr)+'</span>'+(value.audio?audio(value.fr):'')+'</div>'+(value.en?'<small class="mut">'+esc(value.en)+'</small>':'');
  const tableBody=t=>'<div class="qg-table-scroll'+(t.matrix?' qg-matrix-scroll':'')+'" role="region" tabindex="0" aria-label="'+esc(t.title)+'"><table class="qg-table"><thead><tr>'+t.headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map((v,i)=>i===0?'<th scope="row">'+cell(v)+'</th>':'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(t.note?'<p class="qg-note mut">'+esc(t.note)+'</p>':'');
- const table=t=>'<section class="card qg-card"><h3>'+esc(t.title)+'</h3>'+tableBody(t)+'</section>';
+ const table=t=>'<section class="card qg-card'+(current.id==='preposition-choice'&&t===current.tables[1]?' qg-contraction-chart':'')+'"><h3>'+esc(t.title)+'</h3>'+tableBody(t)+'</section>';
  const matrix=t=>'<details class="qg-matrix" data-qg-matrix="'+esc(t.matrix)+'" data-ui-section="qg-matrix-'+esc(t.matrix)+'"'+(t.matrix==='parler'?' open':'')+'><summary>'+esc(t.title)+'</summary>'+tableBody(t)+'</details>';
  const body=current.tables.map((t,i)=>t.matrix?(i>0&&current.tables[i-1].matrix?'':'<section class="card qg-card qg-full-tenses"><h3>All pronouns · all six tenses</h3><p class="mut qg-note">Open a verb to compare every pronoun across the six tenses. On a small screen, swipe the table sideways; the pronoun stays visible.</p>'+current.tables.filter(x=>x.matrix).map(matrix).join('')+'</section>'):table(t)).join('');
  const links='<div class="qg-links" aria-label="Related learning">'+[['qglesson:','Lessons'],['qgpractice:','Practice']].map(([prefix,heading])=>'<div class="qg-link-group"><strong>'+heading+'</strong><div>'+current.links.filter(([route])=>route.startsWith(prefix)).map(([route,label])=>'<button type="button" data-a="'+esc(route)+'">'+esc(label)+'</button>').join('')+'</div></div>').join('')+'</div>';

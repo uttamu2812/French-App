@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.8 — Choose à, de and en
+
+- Added a dedicated Quick Guide topic with eight decision and comparison tables, bilingual examples, existing French audio and six direct lesson/practice shortcuts.
+- Explains contractions and non-contractions, partitives versus contracted articles, de/d’ after quantities and negation, places, transport, language, time, material, verbs and en/y pronouns. No progress or curriculum schema changes.
+
 ## V17.13.7 — Important Vocabulary
 
 - Add a compact bilingual reference tab with 224 curated entries, 10 word types, French English-style sound hints, normal/slow model audio, search, pagination, favorites, and filtered practice using stable vocabulary IDs. Expand Everyday Essentials and offer the curated list in Daily practice. Add nine missing vocabulary entries and 39 offline dictionary keys without changing existing records or progress schemas.

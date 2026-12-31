@@ -19,7 +19,7 @@ action('qrpractice');assert.match(el('#app').innerHTML,/Sentence recall practice
 const moduleAction=(selector,key,value)=>{const target={closest:sel=>sel===selector?{dataset:{[key]:value}}:null};for(const fn of events.click||[])fn({target})};
 // Quick Guide is a shared route; each topic uses the existing French audio adapter.
 action('tab:quick-guide');assert.match(el('#app').innerHTML,/Regular verbs · present tense/);
-for(const topic of ['articles','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
+for(const topic of ['articles','preposition-choice','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
  action('qgtopic:'+topic);assert.match(el('#app').innerHTML,new RegExp('data-a="qgtopic:'+topic+'" class="active" aria-pressed="true"'));assert.doesNotMatch(el('#app').innerHTML,/data-a="pathlevel:/);
 }
 assert.match(el('#desktop-nav').innerHTML,/data-a="tab:quick-guide" aria-current="page"/);
@@ -56,7 +56,7 @@ for(const level of ['A0','B1']){
  }
 }
 assert.equal(JSON.stringify(learnedStateKeys()),guideProgress,'Reference shortcuts do not record exercise attempts');
-console.log('PASS: all 38 Quick Guide lesson/practice shortcuts at A0 and B1, scoped practice, active routes and unchanged exercise progress.');
+console.log('PASS: all 44 Quick Guide lesson/practice shortcuts at A0 and B1, scoped practice, active routes and unchanged exercise progress.');
 
 // V17.7: pronunciation contrast controls speak the selected word at normal/slow fr-CA.
 const spokenContrast=[];
