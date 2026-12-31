@@ -1,3 +1,4 @@
+import {importantVocabulary,importantIds} from './important-vocabulary.js';
 // Vocabulary practice uses canonical word IDs. Self-rated recall is deliberately
 // independent of checked-answer mastery and does not certify pronunciation.
 import {createGuideRecorder} from './guided.js';
@@ -5,6 +6,8 @@ const vocabNorm=s=>String(s??'').normalize('NFC').toLocaleLowerCase('fr-CA').rep
 const vocabBase=s=>vocabNorm(s).replace(/^(?:le |la |les |un |une |des |du |de la |l')/,'');
 const vocabSearch=s=>vocabNorm(s).normalize('NFD').replace(/\p{M}/gu,'');
 const vocabDay=()=>Math.floor(Date.now()/86400000);
+const curatedSkill=(w,k)=>w.important&&w.fr==='l’'&&['Listening','Speaking','Pronunciation'].includes(k)?'Recognition':k;
+const curatedAudio=w=>w.important&&w.fr==='l’'?'l’école':w.fr;
 const VOCAB_ESSENTIALS='bonjour|merci|s’il vous plaît|pardon|oui|non|être|avoir|aller|faire|pouvoir|vouloir|devoir|savoir|voir|dire|venir|prendre|mettre|donner|parler|comprendre|écouter|entendre|manger|boire|travailler|habiter|aimer|apprendre|acheter|chercher|trouver|partir|arriver|attendre|demander|répondre|penser|lire|écrire|ouvrir|fermer|finir|choisir|je|vous|nous|il|elle|ils|elles|on|qui|quoi|où|quand|comment|pourquoi|combien|et|ou|mais|avec|sans|pour|dans|sur|sous|chez|à|de|ici|là|maintenant|aujourd’hui|demain|hier|toujours|souvent|jamais|très|beaucoup|peu|bien|mal|grand|petit|bon|mauvais|nouveau|vieux|facile|difficile|chaud|froid|content|fatigué|maison|travail|école|famille|ami|enfant|temps|jour|heure|semaine|mois|année|eau|pain|café|repas|argent|prix|train|bus|voiture|rue|ville|magasin|médecin|question|réponse|problème|besoin|aide|nom|adresse|téléphone'.split('|').map(vocabBase);
 // Curated links, not automatically guessed synonyms. Topic sets come from the
 // existing library and are explicitly marked as topic associations.
@@ -36,7 +39,7 @@ const VOCAB_LINKS=[
 ];
 export function vocabEssentialWords(words){
  const rank=new Map(VOCAB_ESSENTIALS.map((s,i)=>[s,i]));
- return words.filter(w=>rank.has(vocabBase(w.fr))).sort((a,b)=>rank.get(vocabBase(a.fr))-rank.get(vocabBase(b.fr))||['A0','A1','A2','B1'].indexOf(a.lv)-['A0','A1','A2','B1'].indexOf(b.lv));
+ return words.filter(w=>rank.has(vocabBase(w.fr))||importantIds.has(w.id)).sort((a,b)=>(rank.get(vocabBase(a.fr))??99999)-(rank.get(vocabBase(b.fr))??99999)||['A0','A1','A2','B1'].indexOf(a.lv)-['A0','A1','A2','B1'].indexOf(b.lv));
 }
 export function vocabUnique(words){
  const seen=new Set(),ids=new Set();return words.filter(w=>{const key=vocabNorm(w.fr)+'|'+vocabNorm(w.en);if(seen.has(key)||ids.has(w.id))return false;seen.add(key);ids.add(w.id);return true});
@@ -46,7 +49,7 @@ export function vocabPlan({words,stats,self={},fresh=15,review=10,skill='Mixed',
  const unique=vocabUnique(words), old=unique.filter(w=>known(w)&&due(w)<=today).sort((a,b)=>due(a)-due(b)).slice(0,review);
  const priority=vocabEssentialWords(unique),rank=new Map(priority.map((w,i)=>[w.id,i]));
  const novel=unique.filter(w=>!known(w)).sort((a,b)=>(rank.get(a.id)??99999)-(rank.get(b.id)??99999)||['A0','A1','A2','B1'].indexOf(a.lv)-['A0','A1','A2','B1'].indexOf(b.lv)).slice(0,fresh);
- return [...old,...novel].map((w,i)=>({id:w.id,skill:skill==='Mixed'?['Listening','Speaking','Recognition','Spelling'][i%4]:skill,study:!known(w),done:false}));
+ return [...old,...novel].map((w,i)=>({id:w.id,skill:curatedSkill(w,skill==='Mixed'?['Listening','Speaking','Recognition','Spelling'][i%4]:skill),study:!known(w),done:false}));
 }
 export function vocabLinkGroups(words){
  const byBase=new Map();for(const w of words){const k=vocabBase(w.fr);if(!byBase.has(k))byBase.set(k,[]);byBase.get(k).push(w)}
@@ -61,17 +64,17 @@ export function installVocabularyLab({all,db,save,esc,say,stopAudio,record,weak,
  const buttons=(a,t,extra='')=>`<button type="button" data-vlab="${e(a)}" ${extra}>${e(t)}</button>`;
  const opt=(key,values,value)=>`<select data-vlab-field="${key}" aria-label="${key}">${values.map(v=>`<option ${String(v)===String(value)?'selected':''}>${e(v)}</option>`).join('')}</select>`;
  const modelAudio=(key,text)=>`<button type="button" class="audio-icon audio-play" data-vlab="${e(key)}" aria-label="${e(text)}"></button><button type="button" class="audio-icon audio-slow" data-vlab="${e(key+':slow')}" aria-label="${e(text+' slowly')}"></button>`;
- const words=()=>all(), lookup=id=>words().find(w=>w.id===id);
+ const words=()=>all(), lookup=id=>(lab.session?.title?.startsWith('Important vocabulary')?importantVocabulary(words()):words()).find(w=>w.id===id)||words().find(w=>w.id===id);
  const known=w=>!!db.words[w.id]||!!lab.self[w.id],due=w=>known(w)&&(lab.self[w.id]?.lastAt>(db.words[w.id]?.lastAt||0)?lab.self[w.id].due:(db.words[w.id]?.due??lab.self[w.id]?.due??Infinity))<=vocabDay();
  const needs=w=>known(w)&&(lab.self[w.id]?.lastAt>(db.words[w.id]?.lastAt||0)?lab.self[w.id].last===false:db.words[w.id]?.streak===0);
- const selected=()=>source==='Current filters'?pool():source==='Essentials'?vocabEssentialWords(words()):source==='Favorites'?words().filter(w=>db.favorites.includes(w.id)):source==='Needs practice'?words().filter(needs):source==='Due for review'?words().filter(due):words();
+ const selected=()=>source==='Current filters'?pool():source==='Important vocabulary'?importantVocabulary(words()):source==='Essentials'?vocabEssentialWords(words()):source==='Favorites'?words().filter(w=>db.favorites.includes(w.id)):source==='Needs practice'?words().filter(needs):source==='Due for review'?words().filter(due):words();
  const safeRender=()=>{if(isActive())render()};
  function halt(){epoch++;playing=false;stopAudio?.();document.querySelector('.vl-task audio')?.pause?.()}
  function leave(){contextEpoch++;halt();recorder.abort();if(clip)URL.revokeObjectURL(clip);clip='';notice='';showModel=false;contextDraft='';contextFeedback='';contextBusy=false;listenReady=false}
  function setSession(items,title){leave();lab.session={date:vocabDay(),title,items};save()}
  function active(){const s=lab.session;if(!s||!Array.isArray(s.items))return null;return s.items.find(x=>!x.done&&lookup(x.id))||null}
  function plan(){setSession(vocabPlan({words:selected(),stats:db.words,self:lab.self,fresh,review,skill}),source)}
- function practiceGroup(ws,title){if(lab.session?.items.some(x=>!x.done)&&typeof confirm==='function'&&!confirm('Replace this unfinished batch? Completed results stay saved.'))return;setSession(vocabUnique(ws).map((w,i)=>({id:w.id,skill:['Listening','Speaking','Recognition','Spelling'][i%4],study:!known(w),done:false})),title);openDaily()}
+ function practiceGroup(ws,title){if(lab.session?.items.some(x=>!x.done)&&typeof confirm==='function'&&!confirm('Replace this unfinished batch? Completed results stay saved.'))return;setSession(vocabUnique(ws).map((w,i)=>({id:w.id,skill:curatedSkill(w,['Listening','Speaking','Recognition','Spelling'][i%4]),study:!known(w),done:false})),title);openDaily()}
  function feedback(t,w){return t.done===true?`${t.result==='skip'?'Skipped — no score.':t.result==='self-good'?'Self-rated recall: remembered.':t.result==='self-repeat'?'Self-rated recall: practise again.':t.result==='correct'?'Correct.':'Compare with the model.'} ${w.fr} — ${w.en}${t.skill==='Gender'?' · '+gender(w):''}`:''}
  function task(t,w){
   const ex=example(w),study=t.study&&!t.ready,pron=t.skill==='Pronunciation'||t.skill==='Speaking';
@@ -83,7 +86,7 @@ export function installVocabularyLab({all,db,save,esc,say,stopAudio,record,weak,
  }
  function daily(){
   const s=lab.session,t=active(),w=t&&lookup(t.id),last=s?.items?.filter(x=>x.done).at(-1),previous=last&&lookup(last.id),done=s?.items?.filter(x=>x.done).length||0;
-  return `<section class="card vl-setup"><h2>Daily vocabulary practice</h2><p class="mut">Learn new words, then recall them without the answer. Review previously studied words when due. Choose any level through library filters.</p><div class="vl-config"><label>Collection${opt('source',['All words','Current filters','Essentials','Favorites','Due for review','Needs practice'],source)}</label><label>New words${opt('fresh',[0,5,10,15,20],fresh)}</label><label>Review words${opt('review',[0,5,10,15,20],review)}</label><label>Skill${opt('skill',['Mixed','Listening','Speaking','Pronunciation','Spelling','Recognition','Gender','Context'],skill)}</label></div><div class="row">${buttons('start',s?'Replace batch':'Start batch','class="pri"')}${buttons('essentials','Everyday essentials')}<button data-master="vm:Practice">Free practice (existing modes)</button></div></section>
+  return `<section class="card vl-setup"><h2>Daily vocabulary practice</h2><p class="mut">Learn new words, then recall them without the answer. Review previously studied words when due. Choose any level through library filters.</p><div class="vl-config"><label>Collection${opt('source',['All words','Current filters','Important vocabulary','Essentials','Favorites','Due for review','Needs practice'],source)}</label><label>New words${opt('fresh',[0,5,10,15,20],fresh)}</label><label>Review words${opt('review',[0,5,10,15,20],review)}</label><label>Skill${opt('skill',['Mixed','Listening','Speaking','Pronunciation','Spelling','Recognition','Gender','Context'],skill)}</label></div><div class="row">${buttons('start',s?'Replace batch':'Start batch','class="pri"')}${buttons('essentials','Everyday essentials')}<button data-master="vm:Practice">Free practice (existing modes)</button></div></section>
   ${s?`<div class="vl-progress" aria-live="polite"><strong>${e(s.title)} · ${done}/${s.items.length}</strong><progress max="${Math.max(1,s.items.length)}" value="${done}"></progress></div>${previous?`<p class="vl-feedback" role="status">${e(feedback(last,previous))} ${modelAudio('last','Listen to previous answer')}</p>`:''}${w?task(t,w):`<section class="card"><h2>${s.items.length?'Batch complete':'No matching words for this batch'}</h2><p>${s.items.length?`${s.items.filter(x=>x.result==='correct').length} checked correct · ${s.items.filter(x=>x.result==='incorrect').length} checked incorrect · ${s.items.filter(x=>x.result?.startsWith('self-')).length} self-rated · ${s.items.filter(x=>x.result==='skip').length} skipped`:'Try another collection or add review words.'}</p><button data-master="vm:Revision">Review weak and due words</button></section>`}`:''}`
  }
  function revision(){const d=words().filter(due),n=words().filter(needs),checked=words().filter(w=>db.words[w.id]),self=words().filter(w=>lab.self[w.id]);const skills={};for(const w of checked)for(const [k,r] of Object.entries(db.words[w.id]?.skills||{})){const t=skills[k]??={ok:0,total:0};t.ok+=r.ok||0;t.total+=r.total||0}
@@ -111,10 +114,10 @@ export function installVocabularyLab({all,db,save,esc,say,stopAudio,record,weak,
  else if(a==='stop-audio')halt();
  else if(a==='practice-group'){const g=groupState();practiceGroup(g.visible.map(x=>x.w),g.g?.title||'Connections');return}
  else if(a==='prev'||a==='next'){halt();page=Math.max(0,Math.min(page+(a==='next'?1:-1),Math.ceil(groupState().items.length/12)-1))}
- else if(a==='last'){const p=lab.session?.items.filter(x=>x.done).at(-1),last=p&&lookup(p.id);if(last&&!recorder.active()){halt();say(last.fr,v==='slow'?.65:undefined)}return}
+ else if(a==='last'){const p=lab.session?.items.filter(x=>x.done).at(-1),last=p&&lookup(p.id);if(last&&!recorder.active()){halt();say(curatedAudio(last),v==='slow'?.65:undefined)}return}
  else if(!t||!w)return;
  else if(a==='ready'){halt();listenReady=false;t.ready=true;save()}
- else if(a==='reference'){if(!recorder.active()){halt();const token=epoch;const test=t.skill==='Listening'&&(!t.study||t.ready);say(w.fr,v==='slow'?.65:undefined,()=>{if(test&&epoch===token&&active()===t&&isActive()){listenReady=true;const input=document.querySelector('#vl-answer')?.value;safeRender();const field=document.querySelector('#vl-answer');if(field&&input)field.value=input}})}return}
+ else if(a==='reference'){if(!recorder.active()){halt();const token=epoch;const test=t.skill==='Listening'&&(!t.study||t.ready);say(curatedAudio(w),v==='slow'?.65:undefined,()=>{if(test&&epoch===token&&active()===t&&isActive()){listenReady=true;const input=document.querySelector('#vl-answer')?.value;safeRender();const field=document.querySelector('#vl-answer');if(field&&input)field.value=input}})}return}
  else if(a==='reveal'){if(t.skill==='Context')contextDraft=document.querySelector('#vl-context')?.value||'';showModel=true}
  else if(a==='context-check'&&t.skill==='Context'&&ai&&!contextBusy){contextDraft=document.querySelector('#vl-context')?.value||'';if(!contextDraft.trim())return;const token=contextEpoch,draft=contextDraft;contextBusy=true;contextFeedback='';safeRender();Promise.resolve().then(()=>ai('Assess this French sentence using the vocabulary entry '+JSON.stringify(w.fr)+' ('+w.en+'): '+JSON.stringify(draft)+'. Correct grammar and usage, accept valid alternatives, explain briefly in English. Do not grade pronunciation from text.')).then(reply=>{if(token===contextEpoch&&active()===t&&isActive()){contextFeedback=String(reply||'No feedback returned.');contextBusy=false;showModel=true;safeRender()}},()=>{if(token===contextEpoch&&active()===t&&isActive()){contextFeedback='Claude is unavailable. Use the model or self-check.';contextBusy=false;safeRender()}});return}
  else if(a==='record'){halt();if(clip)URL.revokeObjectURL(clip);clip='';const token=epoch;recorder.start({state:s=>{if(token===epoch){notice=s;safeRender()}},result:blob=>{if(token===epoch){clip=URL.createObjectURL(blob);notice='Recording ready — use the player to hear your voice.';safeRender()}},fail:s=>{if(token===epoch){notice=s;safeRender()}}});return}
@@ -123,8 +126,8 @@ export function installVocabularyLab({all,db,save,esc,say,stopAudio,record,weak,
  else if(a==='skip'){grade(t,w,'skip');return}
  else if(a==='self-good'||a==='self-repeat'){if(showModel)grade(t,w,a);return}
  else if(a==='gender'){grade(t,w,v===gender(w)?'correct':'incorrect');return}
- else if(a==='check'){if(t.skill==='Listening'&&!listenReady)return;const value=document.querySelector('#vl-answer')?.value;if(!value?.trim())return;const expected=t.skill==='Recognition'?[w.en,...w.en.split(/\s*[;/]\s*/)].map(vocabNorm):[vocabNorm(w.fr)];grade(t,w,expected.includes(vocabNorm(value))?'correct':'incorrect');return}
+ else if(a==='check'){if(t.skill==='Listening'&&!listenReady)return;const value=document.querySelector('#vl-answer')?.value;if(!value?.trim())return;const meanings=[w.en,...w.en.split(/\s*[;/]\s*/),...(w.important?[w.sourceMeaning,...String(w.sourceMeaning||'').split(/\s*[;/]\s*/)]:[])].filter(Boolean);const expected=t.skill==='Recognition'?meanings.map(vocabNorm):[w.fr,...(w.important?[w.sourceFrench]:[])].filter(Boolean).map(vocabNorm);grade(t,w,expected.includes(vocabNorm(value))?'correct':'incorrect');return}
  safeRender()});
  document.addEventListener('keydown',ev=>{if(isActive()&&ev.key==='Enter'&&ev.target?.id==='vl-answer'){ev.preventDefault();document.querySelector('[data-vlab="check"]')?.click()}});
- return {daily,revision,connections,leave,selectWord,essentials:()=>vocabEssentialWords(words()),self:()=>lab.self,restore:data=>{leave();lab.self=data?.self||{};lab.session=data?.session||null}};
+ return {daily,revision,connections,leave,selectWord,practiceImportant:(ws,type)=>{if(ws.length){source='Important vocabulary';practiceGroup(collectionBatch(ws),'Important vocabulary · '+type)}},essentials:()=>vocabEssentialWords(words()),self:()=>lab.self,restore:data=>{leave();lab.self=data?.self||{};lab.session=data?.session||null}};
 }

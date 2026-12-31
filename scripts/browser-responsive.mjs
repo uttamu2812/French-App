@@ -458,6 +458,21 @@ try {
         }
         if (route==='vocab') {
           assert.equal(await page.locator('#app [data-a^="pathlevel:"]').count(),0);
+          await page.locator('[data-master="vm:Important"]').click();
+          assert.match(await page.locator('#app').innerText(),/224 important entries/);
+          assert.equal(await page.locator('[data-important-id]').count(),24);
+          await inspect('vocab-important',[390,1440].includes(width));
+          await page.locator('[data-master="important-type:N"]').click();
+          assert.match(await page.locator('#app').innerText(),/50 important entries/);
+          assert.equal(await page.locator('[data-important-type="N"]').count(),24);
+          const importantSearch=page.locator('[data-mf="importantSearch"]');
+          await importantSearch.fill('computer');await importantSearch.dispatchEvent('change');
+          assert.match(await page.locator('#app').innerText(),/1 important entries/);
+          assert.match(await page.locator('#app').innerText(),/ordinateur/);
+          assert.equal(await page.locator('.important-actions .audio-play:visible').count(),1);
+          assert.equal(await page.locator('.important-actions .audio-slow:visible').count(),1);
+          await inspect('vocab-important-search');
+          await page.locator('[data-master="vm:Explore"]').click();
           await page.locator('[data-mf="level"]').selectOption('A0');
           for (const kind of ['True friends','False friends']) {
             await page.locator('#app [data-master="cognate:'+kind+'"]').click();

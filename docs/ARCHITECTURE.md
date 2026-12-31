@@ -89,6 +89,10 @@ The Academy catalogue renders all four stable curriculum sections independent of
 No separate textbook module was created. Lessons extend `academy-data.js`; Basics, Vocabulary and Reading flow through their existing data owners; Questions uses existing intent, conversation and formation modules; practice additions stay within Foundations, Sentence Lab and structured workbook JSON. `tests/test-curriculum-v177.mjs` uses a V17.6.9 inventory fixture to detect accidental changes to previously published data and progress identities.
 
 
+## V17.13.7 Important Vocabulary
+
+`modules/important-vocabulary.js` defines a curated typed display overlay keyed by existing canonical IDs. It does not replace source records, historical mastery, or CEFR assignment. Nine missing entries are appended to content, and 39 exact-form dictionary mappings are appended. The reference tab has independent type/search/page state; filtered practice creates a normal vocabulary batch with the curated display and shared existing IDs. No new progress schema.
+
 ## V17.8 vocabulary state
 
 The global study level is not a vocabulary filter. The optional library filter is local to Vocabulary; checked attempts are credited to the word's canonical/recommended level rather than the currently selected course. The legacy dictionary and vocabulary IDs remain unchanged. The existing `parlons-v142` database retains `words`, `favorites`, `collections`, `custom`, `questions` and `font`; optional `vocabLab: {version: 1, self, session}` stores only metadata and canonical IDs. `words[id].lastAt` identifies the latest checked attempt; revision scheduling uses the latest available checked or self assessment, without merging their scores. Full progress file exports now include `vocabulary`; old files without that property leave browser vocabulary state intact. Import validates the vocabulary object before applying it. Recordings are object URLs for the current attempt only, revoked on retry/leave; they are never included in backups or sent to AI. The curated connection groups label their links; topic associations are not synonyms.

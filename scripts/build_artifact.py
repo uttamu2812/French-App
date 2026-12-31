@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = [
     "modules/everyday-qa-data.js", "modules/question-audio.js",
     "modules/sentence-lab.js", "modules/weak.js", "modules/adaptive.js",
-    "modules/cognate-data.js", "modules/homophone-data.js", "modules/similar-sound-data.js", "modules/expression-data.js", "modules/vocabulary-lab.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
+    "modules/cognate-data.js", "modules/homophone-data.js", "modules/similar-sound-data.js", "modules/expression-data.js", "modules/important-vocabulary.js", "modules/vocabulary-lab.js", "modules/mastery.js", "studio.js", "modules/dictionary.js",
     "modules/foundations-data.js", "modules/foundations.js", "modules/quick-guide.js",
     "modules/partner-voice.js", "modules/partner.js", "modules/level-path.js", "modules/guided.js", "modules/reading.js", "modules/exam-speaking-data.js", "modules/exam-speaking.js", "modules/basics-expansion.js", "modules/basics-replies.js", "modules/basics-data.js", "modules/basics-question-styles.js", "modules/basics.js", "modules/question-data.js", "modules/question-conversation-data.js", "modules/ai-questions.js", "modules/question-formation-data.js", "modules/question-formation.js", "modules/questions.js", "modules/academy-data.js", "modules/academy.js",
 ]

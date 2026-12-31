@@ -2,6 +2,10 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.13.7 — Important Vocabulary
+
+- Add a compact bilingual reference tab with 224 curated entries, 10 word types, French English-style sound hints, normal/slow model audio, search, pagination, favorites, and filtered practice using stable vocabulary IDs. Expand Everyday Essentials and offer the curated list in Daily practice. Add nine missing vocabulary entries and 39 offline dictionary keys without changing existing records or progress schemas.
+
 ## V17.13.6 — Quick Guide contextual shortcuts
 
 - Replace generic module links with 38 direct lesson/practice shortcuts. Open exact lesson IDs, matching Foundations active recall, Question Formation practice and Sentence Mastery word order while preserving the global study level. Group related shortcuts above each guide topic. No curriculum or exercise progress schema changes.
