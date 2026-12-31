@@ -1,8 +1,12 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.7 — Important Vocabulary (Claude-only)**
+**Current learning release: V17.13.8 — Choose à, de and en (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.13.8
+
+- **Learn → Quick Guide → À, de, en & contractions:** eight reference tables explain choosing by meaning, the four article patterns, the two meanings of du/des/de la/de l’, de/d’ with quantities and negation, geographic destinations and origins (including Canada), en/dans/à/chez/sur, verb-required prepositions, and en/y pronouns. Bilingual examples, French audio, direct lesson/practice links and a mobile-scrollable comparison chart. See [validation](docs/validation/VALIDATION_V17_13_8.md).
 
 ## What's new in V17.13.7
 

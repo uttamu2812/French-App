@@ -7,7 +7,7 @@ const lessons=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.m
 const practiceTargets=new Set(['verbs','articles','pronouns','prepositions','questions','question-words','adjectives','sentences','connectors','adverbs']);
 let tokens=0,audio=0,linkCount=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-assert.equal(QUICK_GUIDE.length,8);
+assert.equal(QUICK_GUIDE.length,9);
 for(const topic of QUICK_GUIDE){
  const html=renderQuickGuide(topic.id,esc);
  assert.match(html,/<h1>Quick Guide<\/h1>/);
@@ -65,6 +65,24 @@ assert.match(matrixHTML,/All pronouns · all six tenses/);
 assert.match(matrixHTML,/data-qg-matrix="parler" data-ui-section="qg-matrix-parler" open/);
 assert.match(matrixHTML,/data-qg-matrix="finir" data-ui-section="qg-matrix-finir">/);
 assert.match(matrixHTML,/data-qg-matrix="attendre" data-ui-section="qg-matrix-attendre">/);
-assert.equal(linkCount,38);
+// Dedicated selection guide: all four definite-article combinations plus quantity;
+ // separate contracted forms from the uncontracted article and object-pronoun cases.
+const choice=QUICK_GUIDE.find(t=>t.id==='preposition-choice');
+assert.equal(choice.tables.length,8);
+const patterns=choice.tables[1].rows.map(r=>r.map(c=>c.fr));
+assert.deepEqual(patterns,[
+ ['le marché','au marché','du marché','du pain'],
+ ['la gare','à la gare','de la gare','de la soupe'],
+ ['l’école','à l’école','de l’école','de l’eau'],
+ ['les magasins','aux magasins','des magasins','des pommes']
+]);
+const contrast=choice.tables[2].rows;
+assert.deepEqual(contrast[0].map(c=>c.fr),['Je vais au café.','Je viens du café.','Je bois du café.']);
+assert.deepEqual(contrast[3].map(c=>c.fr),['Je parle aux enfants.','Je parle des enfants.','J’ai des enfants.']);
+const choiceFrench=new Set(choice.tables.flatMap(t=>t.rows.flatMap(r=>r.filter(c=>typeof c==='object').map(c=>c.fr))));
+for(const example of ['Un verre d’eau.','Je n’ai pas d’argent.','Je veux de l’eau.','Je rentre de l’école.','Ce n’est pas du café.','au Canada','en Inde','à Québec','au Québec','Je vais en train.','Je vais à pied.','Je termine en dix minutes.','Je pars dans dix minutes.','Je parle en français.','Je voyage au printemps.','J’ai besoin de le voir.','J’apprends à le faire.','J’en ai trois.','J’y vais.','Je lui parle.'])assert.ok(choiceFrench.has(example),example);
+assert.ok(choice.tables[4].rows.some(r=>r[1].fr==='chez le médecin'));
+assert.ok(choice.tables.every(t=>t.rows.every(r=>r.filter(c=>typeof c==='object').every(c=>c.en&&c.audio))));
+assert.equal(linkCount,44);
 console.log('Direct Quick Guide shortcuts:',linkCount);
 console.log('Quick Guide:',QUICK_GUIDE.length,'topics,',QUICK_GUIDE.reduce((n,t)=>n+t.tables.length,0),'tables,',tokens,'mapped French token instances,',audio,'playable cells.');

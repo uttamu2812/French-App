@@ -62,10 +62,22 @@ try {
         await inspect(route, [390,1440].includes(width));
         if(route==='quick-guide'){
           assert.equal(await page.locator('.qg-topics').evaluate(e=>getComputedStyle(e).position),'static');
-          for(const topic of ['articles','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
+          for(const topic of ['articles','preposition-choice','pronouns','prepositions','questions','adjectives','sentence','connectors','verbs']){
             await page.locator('[data-a="qgtopic:'+topic+'"]').click();
             assert.equal(await page.locator('.qg-topics button[aria-pressed="true"]').count(),1);
             await inspect('quick-guide-'+topic,[390,1440].includes(width));
+            if(topic==='preposition-choice'){
+              assert.equal(await page.locator('.qg-card .qg-table').count(),8);
+              assert.ok(await page.locator('.qg-card').getByText('Je bois du café.',{exact:true}).isVisible());
+              assert.ok(await page.locator('.qg-card').getByText('Je termine en dix minutes.',{exact:true}).isVisible());
+              assert.ok(await page.locator('.qg-card').getByText('J’y vais.',{exact:true}).isVisible());
+              const chart=page.locator('.qg-contraction-chart .qg-table-scroll');
+              assert.equal(await chart.locator('tbody tr').count(),4);
+              const metrics=await chart.evaluate(e=>{e.scrollLeft=e.scrollWidth;return {width:e.clientWidth,content:e.scrollWidth,left:e.scrollLeft,sticky:getComputedStyle(e.querySelector('tbody th')).position}});
+              assert.equal(metrics.sticky,'sticky');
+              if(metrics.width<560)assert.ok(metrics.content>metrics.width&&metrics.left>0);
+              await chart.evaluate(e=>{e.scrollLeft=0});
+            }
           }
           for(const verb of ['parler','finir','attendre']){
             const matrix=page.locator('[data-qg-matrix="'+verb+'"]');
@@ -83,7 +95,7 @@ try {
           }
           await page.locator('.qg-topics').scrollIntoViewIfNeeded();
           // Follow the rendered shortcuts in the same app instance, including after another module was visited.
-          const topics=['verbs','articles','pronouns','prepositions','questions','adjectives','sentence','connectors'];
+          const topics=['verbs','articles','preposition-choice','pronouns','prepositions','questions','adjectives','sentence','connectors'];
           for(const topic of topics){
             await page.locator('[data-a="qgtopic:'+topic+'"]').click();
             const allLinks=await page.locator('.qg-links button').evaluateAll(buttons=>buttons.map(b=>b.dataset.a));
