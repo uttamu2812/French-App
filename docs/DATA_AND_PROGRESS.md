@@ -145,3 +145,7 @@ The optional profile `glossary` has at most 60 lowercase normalized French keys,
 ### V17.14 navigation and workbench
 
 Exam Prep is a top-level workspace. The displayed progress bar reads the existing B1 self-rated question count out of 42 and never represents an exam grade. No progress IDs, schema, storage keys, level attribution or profile handling changed.
+
+### V17.14.2: Revised profile and practice priorities
+
+The Most frequent category is a view of 12 existing question IDs, not a new rating bucket. It counts self-ratings within that subset. Import/export continues using the same 42 IDs and six theme IDs; a locally imported personal profile still overrides the public model answers. For revised standard A1/A2/B1 introduction quizzes, comprehension is saved under the existing results map using keys `<passage-id>-quiz-v17142` and distinct weak-area prompt keys. The original result records, prior checked answers, practice flags and listening counts are retained; only current quiz statistics use the revised evidence keys. The A0 questions and private introduction evidence keys are unchanged. No backup schema migration is required.

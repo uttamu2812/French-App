@@ -1,8 +1,24 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.14.0 — Learning and Exam Workspaces (Claude-only)**
+**Current learning release: V17.14.3 — Aligned Introduction Builder (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.3
+
+- **Build your introduction:** six bilingual fill-in templates, cues and examples aligned to the approved Arjun script in speaking order: identity, family and home, languages, personality and hobbies, education and career, French goals and closing. Combined model playback matches the full B1 script, and draft preview follows the same sequence. Previously imported profiles retain their original section order.
+- No changes to the 42 follow-up questions, question themes, mocks or progress. See [validation](docs/validation/VALIDATION_V17_14_3.md).
+
+## What's new in V17.14.2
+
+- **Arjun's introduction** now uses the approved profile at A0–B1: Kolkata, Toronto, family, languages, hobbies, computer science degree, IT-management role, work experience and French goals. The full B1 script uses the approved wording (age written in words for speech). All 42 replies were reviewed; suggested details are labelled for personalization.
+- **Most frequent** opens as the initial follow-up category with 12 curated core prompts, using the same stable question IDs and self-ratings as the full bank. This is a study priority list, not verified exam-frequency data.
+- Updated comprehension questions, dictionary coverage and responsive checks; prior comprehension answers remain in backups, with separate evidence for the revised A1/A2/B1 quizzes. See [validation](docs/validation/VALIDATION_V17_14_2.md).
+
+## What's new in V17.14.1
+
+- Updated the fictional Arjun sample in Reading & Listening (A0–B1), the full bilingual B1 introduction, its six rehearsal sections and relevant follow-up answers. Age and experience are calculated as of January 2027.
+- Follow-up topics now have separate expandable question cards with normal/slow audio, hidden model answers, recording, self-ratings, review filtering and existing progress. All 42 stable prompt IDs and the local personal-profile option are preserved. See [validation](docs/validation/VALIDATION_V17_14_1.md).
 
 ## What's new in V17.14.0
 

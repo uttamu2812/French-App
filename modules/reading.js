@@ -28,7 +28,10 @@ export function installReading({data,esc,say,stopAudio=()=>{},render,toast,weak,
  const refresh=()=>{if(isActive())render()};
  function current(){const level=getLevel();if(levelSeen!==level){levelSeen=level;selected=entry(level).last;search='';topic='All';mode='Reading';english=false;quiz=[];listeningReady=false;personalOpen=false;personalDraft=null;browse=false}return pool().find(p=>p.id===selected)||pool()[0]}
  const resultKey=p=>intro?.passages.some(x=>x.id===p.id)?p.id+"-personal":p.id;
- function result(p){return entry(p.level).results[resultKey(p)]??={listens:0,practised:false,checked:{}}}
+ // The revised Arjun comprehension questions use separate evidence keys.
+ // Keep previous quiz results in backups and retain passage practice/listening counts.
+ const quizResultKey=p=>resultKey(p)===p.id&&['a1-my-intro','a2-my-intro','b1-my-intro'].includes(p.id)?p.id+'-quiz-v17142':resultKey(p);
+ function result(p,key=resultKey(p)){return entry(p.level).results[key]??={listens:0,practised:false,checked:{}}}
  function releaseClip(){doc.querySelector('#reading-own')?.pause?.();if(clip){env.URL.revokeObjectURL(clip);clip=''}}
  function playbackUI(){
   for(const [i,line] of [...(doc.querySelectorAll?.('.reading-line')||[])].entries())line.classList.toggle('reading-active',activeLine===i);
@@ -39,7 +42,7 @@ export function installReading({data,esc,say,stopAudio=()=>{},render,toast,weak,
  function leave(){stop();recEpoch++;recorder.abort();releaseClip();recNotice=''}
  function resetQuiz(){quiz=[];listeningReady=false}
  function select(p){if(!p)return;leave();selected=p.id;entry(p.level).last=p.id;mode='Reading';english=false;resetQuiz();personalOpen=false;save();refresh()}
- function stats(l){const rows=passages().filter(p=>p.level===l),r=entry(l).results;const done=rows.filter(p=>r[resultKey(p)]?.practised).length,heard=rows.filter(p=>r[resultKey(p)]?.listens>0).length;const checks=rows.flatMap(p=>['Reading','Listening'].flatMap(m=>r[resultKey(p)]?.checked?.[m]||[]));return {total:rows.length,done,heard,correct:checks.filter(Boolean).length,checked:checks.length}}
+ function stats(l){const rows=passages().filter(p=>p.level===l),r=entry(l).results;const done=rows.filter(p=>r[resultKey(p)]?.practised).length,heard=rows.filter(p=>r[resultKey(p)]?.listens>0).length;const checks=rows.flatMap(p=>['Reading','Listening'].flatMap(m=>r[quizResultKey(p)]?.checked?.[m]||[]));return {total:rows.length,done,heard,correct:checks.filter(Boolean).length,checked:checks.length}}
  function progress(l){const s=stats(l);return `<div class="card"><h2>Reading &amp; Listening · ${esc(l)}</h2><p>${s.done}/${s.total} practised · ${s.heard}/${s.total} fully listened to · ${s.checked?s.correct+'/'+s.checked+' latest comprehension answers correct':'No comprehension answers yet'}</p><progress max="${Math.max(1,s.total)}" value="${s.done}"></progress><button data-a="tab:reading">Open reading lab</button></div>`}
  const btn=(a,label,attrs='')=>`<button data-reading="${a}" ${attrs}>${label}</button>`;
  const audio=(a,label)=>btn(a,'',`class="audio-icon audio-play" title="${esc(label)}" aria-label="${esc(label)}"`);
@@ -58,8 +61,8 @@ export function installReading({data,esc,say,stopAudio=()=>{},render,toast,weak,
  function answer(p,qi,choice){
   if(!p||qi!==quiz.length||!p.questions[qi]||!Number.isInteger(choice)||choice<0||choice>=p.questions[qi].options.length||mode==='Listening'&&!listeningReady)return;
   const q=p.questions[qi],ok=choice===q.answer;quiz.push({choice,ok});
-  const r=result(p);r.checked[mode]??=[];r.checked[mode][qi]=ok;
-  weak.record({level:p.level,fr:p.sentences[q.evidence].fr,answer:q.options[choice],skill:mode,lesson:'Reading & Listening · '+p.title,prompt:'reading:'+p.id+':'+qi,ok,reason:'Passage comprehension',kind:'checked'});
+  const r=result(p,quizResultKey(p));r.checked[mode]??=[];r.checked[mode][qi]=ok;
+  weak.record({level:p.level,fr:p.sentences[q.evidence].fr,answer:q.options[choice],skill:mode,lesson:'Reading & Listening · '+p.title,prompt:'reading:'+(quizResultKey(p).endsWith('-quiz-v17142')?quizResultKey(p):p.id)+':'+qi,ok,reason:'Passage comprehension',kind:'checked'});
   act('learn');save();refresh()
  }
  function customLines(){return (entry(getLevel()).personal?.text||'').split(/(?<=[.!?])\s+|\n+/).map(t=>t.trim()).filter(Boolean)}

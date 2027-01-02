@@ -2,6 +2,23 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.14.3 — Aligned introduction builder
+
+- Match the six standard introduction fill-in templates, cues, model examples and draft assembly to the approved B1 script's order. Normal and slow audio, recording and personal draft remain intact.
+- Keep original theme IDs and order for the follow-up bank, mock interview and private profile imports. Add four exact offline dictionary entries. No backup schema changes.
+
+## V17.14.2 — Arjun profile and Most Frequent questions
+
+- Adopt the supplied Arjun profile, the approved full B1 script, level-appropriate A0–A2 models, six rehearsal sections and revised bilingual follow-up replies. Label illustrative details where information is unavailable.
+- Add a default Most frequent category with 12 curated existing questions, separate card list and per-category self-rating progress. No duplicated question IDs or ratings; full question bank and mocks remain unchanged.
+- Add six offline glosses. Keep previous reading comprehension evidence, but use versioned result keys for the revised A1/A2/B1 introduction quizzes. Practice and listening counts, private profiles and backup schema remain compatible.
+
+## V17.14.1 — Personal Introduction and Question Cards
+
+- Update the fictional Arjun introduction at all four levels and relevant bilingual B1 exam replies.
+- Replace follow-up dropdowns with topic navigation and independent expandable question cards. Preserve 42 question IDs, six themes, normal/slow audio, recording, self-ratings, timed practice, personal profile and backups.
+- Add missing language vocabulary and offline glosses. No schema migration.
+
 ## V17.14.0 — Independent Exam Prep workspace
 
 - Move Exam Prep out of Practice into its own desktop and mobile navigation entry. Introduce original teal/neutral workspace styling, improved shell hierarchy, a responsive contextual exam mode panel and actual question self-rating progress.
