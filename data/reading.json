@@ -2749,39 +2749,48 @@
       "sentences": [
         {
           "fr": "Bonjour, je m'appelle Arjun. Je suis né le 28 décembre 1989 et j'ai trente-sept ans. Je suis originaire de Kolkata, une ville située en Inde.",
-          "en": "Hello, my name is Arjun. I was born on December 28, 1989, and I am thirty-seven years old. I originally come from Kolkata, a city in India."
+          "en": "Hello, my name is Arjun. I was born on December 28, 1989, and I am thirty-seven years old. I originally come from Kolkata, a city in India.",
+          "pronunciation": "Bohn-zhoor, zhuh mah-pell Ar-jun. Zhuh swee nay luh van-tweet day-sahmbr meel nuhf sahn kat-ruh-van-nuhf ay zhay trahnt-set ahn. Zhuh swee oh-ree-zhee-nehr duh Kol-kah-tah, ewn veel see-tway ahn-nehnd."
         },
         {
           "fr": "J'ai deux frères qui vivent en Inde avec mes parents.",
-          "en": "I have two brothers who live in India with my parents."
+          "en": "I have two brothers who live in India with my parents.",
+          "pronunciation": "Zhay deu frehr kee veev ahn-nehnd ah-vek may pah-rahn."
         },
         {
           "fr": "Je suis marié depuis neuf ans et j'habite à Toronto, au Canada, avec ma femme. Nous avons un enfant de huit ans.",
-          "en": "I have been married for nine years and live in Toronto, Canada, with my wife. We have an eight-year-old child."
+          "en": "I have been married for nine years and live in Toronto, Canada, with my wife. We have an eight-year-old child.",
+          "pronunciation": "Zhuh swee mah-ryay duh-pwee nuhv-ahn ay zhah-beet ah Toh-rohn-toh, oh Kah-nah-dah, ah-vek mah fam. Noo zah-vohn uhn ahn-fahn duh weet-ahn."
         },
         {
           "fr": "Je parle quatre langues : l'anglais, le hindi, le bengali et le français.",
-          "en": "I speak four languages: English, Hindi, Bengali and French."
+          "en": "I speak four languages: English, Hindi, Bengali and French.",
+          "pronunciation": "Zhuh parl kat-ruh lahng: lahn-gleh, luh in-dee, luh behn-gah-lee ay luh frahn-seh."
         },
         {
           "fr": "Je suis une personne calme, organisée et passionnée par l'apprentissage. J'aime aussi beaucoup la nature. Pendant mon temps libre, j'adore cuisiner et voyager.",
-          "en": "I am a calm, organized person who is passionate about learning. I also love nature. In my free time, I love cooking and travelling."
+          "en": "I am a calm, organized person who is passionate about learning. I also love nature. In my free time, I love cooking and travelling.",
+          "pronunciation": "Zhuh swee ewn pehr-son kalm, or-gah-nee-zay ay pah-syo-nay par lah-prahn-tee-sahzh. Zhaym oh-see boh-koo lah nah-tewr. Pahn-dahn mohn tahn leebr, zhah-dor kwee-zee-nay ay vwah-yah-zhay."
         },
         {
           "fr": "J'ai obtenu un master en informatique en Inde. J'ai choisi ce métier parce que je suis passionné par la technologie.",
-          "en": "I earned a master's degree in computer science in India. I chose this profession because I am passionate about technology."
+          "en": "I earned a master's degree in computer science in India. I chose this profession because I am passionate about technology.",
+          "pronunciation": "Zhay ob-tuh-new uhn mas-tehr ahn-nehn-for-mah-teek ahn-nehnd. Zhay shwah-zee suh may-tyay pars kuh zhuh swee pah-syo-nay par lah tek-no-lo-zhee."
         },
         {
           "fr": "J'ai commencé à travailler en août 2012 et j'ai plus de quatorze ans d'expérience professionnelle. Je travaille actuellement comme responsable dans une entreprise informatique.",
-          "en": "I started working in August 2012 and have over fourteen years of professional experience. I currently work as a manager in an IT company."
+          "en": "I started working in August 2012 and have over fourteen years of professional experience. I currently work as a manager in an IT company.",
+          "pronunciation": "Zhay koh-mahn-say ah trah-vah-yay ahn-noot deu meel dooz ay zhay plew duh kah-torz-ahn deks-pay-ree-ahnss pro-feh-syo-nel. Zhuh trah-vahy ak-tew-el-mahn kom rehs-pohn-sahbl dahn-zewn ahn-truh-preez ehn-for-mah-teek."
         },
         {
           "fr": "J'apprends le français pour faciliter la communication au travail et mieux m'intégrer dans la société canadienne.",
-          "en": "I am learning French to make communication at work easier and integrate better into Canadian society."
+          "en": "I am learning French to make communication at work easier and integrate better into Canadian society.",
+          "pronunciation": "Zhah-prahn luh frahn-seh poor fah-see-lee-tay lah koh-mew-nee-kah-syohn oh trah-vahy ay myeuh mehn-tay-gray dahn lah so-syay-tay kah-nah-dyen."
         },
         {
           "fr": "Merci de m'avoir écouté.",
-          "en": "Thank you for listening."
+          "en": "Thank you for listening.",
+          "pronunciation": "Mehr-see duh mah-vwahr ay-koo-tay."
         }
       ],
       "questions": [

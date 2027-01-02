@@ -302,6 +302,42 @@ try {
           assert.equal(await page.locator('[data-exam-draft]').count(),6);
           assert.deepEqual(await page.locator('[data-exam-draft]').evaluateAll(els=>els.map(el=>el.dataset.examDraft)),['identity','family','french','leisure','work','plans']);
           assert.match(await page.locator('.exam-topics').innerText(),/date de naissance/);
+          assert.equal(await page.locator('.exam-pron-full').count(),9);
+          assert.equal(await page.locator('.exam-pron-template').count(),6);
+          assert.equal(await page.locator('.exam-pron-model').count(),6);
+          await page.locator('[data-exam="toggle-pron"]').click();
+          assert.equal(await page.locator('.exam-pronunciation').count(),0);
+          await page.locator('[data-exam="toggle-en"]').click();
+          await page.locator('[data-exam="toggle-pron"]').click();
+          assert.equal(await page.locator('.exam-pron-full').count(),9);
+          assert.equal(await page.locator('.exam-script-en').count(),0);
+          await page.locator('[data-exam="toggle-en"]').click();
+          if([390,1440].includes(width)){
+            await page.evaluate(()=>{
+              const ss=window.speechSynthesis;
+              window.__introAudio={original:{utterance:window.SpeechSynthesisUtterance,getVoices:ss.getVoices,speak:ss.speak,cancel:ss.cancel},calls:[]};
+              window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
+              ss.getVoices=()=>[{lang:'fr-CA',name:'Mock Canadian French'},{lang:'fr-CA',name:'Mock CA Natural'},{lang:'fr-FR',name:'Mock FR Enhanced'}];
+              ss.speak=u=>window.__introAudio.calls.push(u);
+              ss.cancel=()=>{};
+            });
+            try{
+              await page.locator('[data-exam="play-original"]').click();
+              const first=await page.evaluate(()=>({text:window.__introAudio.calls[0].text,rate:window.__introAudio.calls[0].rate,lang:window.__introAudio.calls[0].lang,voice:window.__introAudio.calls[0].voice.name}));
+              assert.match(first.text,/Bonjour, je m'appelle Arjun/);assert.equal(first.rate,.9);assert.equal(first.lang,'fr-CA');assert.equal(first.voice,'Mock CA Natural');
+              assert.equal(await page.locator('.exam-intro-current').getAttribute('data-exam-intro-row'),'0');
+              await page.evaluate(()=>window.__introAudio.calls[0].onend());
+              await page.waitForFunction(()=>window.__introAudio.calls.length===2);
+              await page.evaluate(()=>{window.__introAudio.calls[1].onend();document.querySelector('.exam-script-controls [data-exam="stop-audio"]').click()});
+              await page.waitForTimeout(350);
+              assert.equal(await page.evaluate(()=>window.__introAudio.calls.length),2);
+              await page.locator('[data-exam="slow-original"]').click();
+              assert.equal(await page.evaluate(()=>window.__introAudio.calls.at(-1).rate),.72);
+              await page.locator('.exam-script-controls [data-exam="stop-audio"]').click();
+            }finally{
+              await page.evaluate(()=>{const ss=window.speechSynthesis,o=window.__introAudio.original;window.SpeechSynthesisUtterance=o.utterance;ss.getVoices=o.getVoices;ss.speak=o.speak;ss.cancel=o.cancel;delete window.__introAudio});
+            }
+          }
           await page.locator('[data-exam-draft="identity"]').fill('Je m’appelle Alex.');
           await page.locator('[data-exam="draft"]').click();
           assert.match(await page.locator('.exam-draft-preview').innerText(),/Je m’appelle Alex/);
@@ -312,6 +348,8 @@ try {
           await page.locator('#exam-profile-import').setInputFiles({name:'synthetic-profile.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
           await page.locator('.exam-profile summary').getByText('Personal practice profile · My profile').waitFor();
           assert.match(await page.locator('.exam-topics').innerText(),/Camélia/);
+          assert.equal(await page.locator('.exam-pron-full,.exam-pron-model').count(),0);
+          assert.equal(await page.locator('.exam-pron-template').count(),6);
           await page.locator('[data-exam="mode:practice"]').click();
           assert.equal(await page.locator('.exam-question').getByText('My model answer').count(),0);
           await page.locator('[data-exam="reveal"]').click();
