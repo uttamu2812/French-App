@@ -2567,8 +2567,8 @@
           "en": "Hello! My name is Arjun."
         },
         {
-          "fr": "J'ai trente-huit ans.",
-          "en": "I am thirty-eight years old."
+          "fr": "J'ai trente-sept ans. Je suis né le 28 décembre 1989.",
+          "en": "I am thirty-seven years old. I was born on December 28, 1989."
         },
         {
           "fr": "Je viens de l'Inde.",
@@ -2579,16 +2579,16 @@
           "en": "I live in Canada."
         },
         {
-          "fr": "J'ai une famille.",
-          "en": "I have a family."
+          "fr": "Je suis marié. J'ai un enfant de huit ans.",
+          "en": "I am married. I have an eight-year-old child."
         },
         {
           "fr": "J'aime cuisiner.",
           "en": "I like cooking."
         },
         {
-          "fr": "J'apprends le français.",
-          "en": "I am learning French."
+          "fr": "Je parle anglais, hindi, bengali et français. J'apprends le français.",
+          "en": "I speak English, Hindi, Bengali and French. I am learning French."
         }
       ],
       "questions": [
@@ -2622,24 +2622,24 @@
       "enTitle": "My introduction · A1",
       "sentences": [
         {
-          "fr": "Bonjour, je m'appelle Arjun et j'ai trente-huit ans.",
-          "en": "Hello, my name is Arjun and I am thirty-eight years old."
+          "fr": "Bonjour, je m'appelle Arjun et j'ai trente-sept ans. Je suis né le 28 décembre 1989.",
+          "en": "Hello, my name is Arjun and I am thirty-seven. I was born on December 28, 1989."
         },
         {
           "fr": "Je viens du Bengale-Occidental, en Inde.",
           "en": "I come from West Bengal, India."
         },
         {
-          "fr": "J'habite au Canada depuis quatre ans.",
-          "en": "I have lived in Canada for four years."
+          "fr": "J'habite au Canada depuis quatre ans environ.",
+          "en": "I have lived in Canada for about four years."
         },
         {
-          "fr": "Je travaille dans l'informatique.",
-          "en": "I work in IT."
+          "fr": "Je travaille dans l'informatique. J'ai un master en informatique. J'ai commencé à travailler en août 2012.",
+          "en": "I work in IT. I have a master's degree in computer science. I started working in August 2012."
         },
         {
-          "fr": "Je suis marié et j'ai un enfant de huit ans.",
-          "en": "I am married and have an eight-year-old child."
+          "fr": "Je suis marié depuis neuf ans et j'ai un enfant de huit ans.",
+          "en": "I have been married for nine years and have an eight-year-old child."
         },
         {
           "fr": "J'ai un frère et une sœur.",
@@ -2650,8 +2650,8 @@
           "en": "I like cooking Indian dishes, gardening and taking photos."
         },
         {
-          "fr": "J'apprends le français pour parler avec mes collègues.",
-          "en": "I am learning French to speak with my colleagues."
+          "fr": "Je parle anglais, hindi, bengali et un peu français. J'apprends le français pour parler avec mes collègues.",
+          "en": "I speak English, Hindi, Bengali and a little French. I am learning French to speak with my colleagues."
         }
       ],
       "questions": [
@@ -2685,8 +2685,8 @@
       "enTitle": "My introduction · A2",
       "sentences": [
         {
-          "fr": "Je m'appelle Arjun, j'ai trente-huit ans et je vis au Canada depuis quatre ans.",
-          "en": "My name is Arjun, I am thirty-eight, and I have lived in Canada for four years."
+          "fr": "Je m'appelle Arjun, j'ai trente-sept ans et je suis né le 28 décembre 1989. Je vis au Canada depuis environ quatre ans.",
+          "en": "My name is Arjun, I am thirty-seven and I was born on December 28, 1989. I have lived in Canada for about four years."
         },
         {
           "fr": "Je viens du Bengale-Occidental, dans l'est de l'Inde. C'est une région verte avec des rivières et des rizières.",
@@ -2697,24 +2697,24 @@
           "en": "My parents are farmers. When I was a child, I helped them in the fields during holidays."
         },
         {
-          "fr": "J'ai obtenu un master en informatique. Mon entreprise m'a proposé de travailler au Canada.",
-          "en": "I earned a master's degree in computer science. My company offered me work in Canada."
+          "fr": "J'ai obtenu un master en informatique et j'ai commencé à travailler en août 2012. J'aime mon travail parce qu'il correspond à mes études. Mon entreprise m'a proposé de travailler au Canada.",
+          "en": "I earned a master's degree in computer science and started working in August 2012. I like my work because it matches my studies. My company offered me work in Canada."
         },
         {
           "fr": "Au début, l'hiver canadien m'a surpris, car le climat de ma région est chaud et humide.",
           "en": "At first, the Canadian winter surprised me because my region has a warm and humid climate."
         },
         {
-          "fr": "Je suis marié et j'ai un enfant de huit ans. Le week-end, nous aimons faire de petites excursions.",
-          "en": "I am married and have an eight-year-old child. On weekends, we like taking short trips."
+          "fr": "Je suis marié depuis neuf ans et j'ai un enfant de huit ans. Le week-end, nous aimons faire de petites excursions.",
+          "en": "I have been married for nine years and have an eight-year-old child. On weekends, we like taking short trips."
         },
         {
           "fr": "J'adore la cuisine indienne, le jardinage et la photographie. J'ai aussi un aquarium.",
           "en": "I love Indian cooking, gardening and photography. I also have an aquarium."
         },
         {
-          "fr": "J'apprends le français pour mieux communiquer au travail et m'intégrer au Canada.",
-          "en": "I am learning French to communicate better at work and integrate into Canada."
+          "fr": "Je parle anglais, hindi, bengali et français. J'apprends encore le français pour mieux communiquer au travail et m'intégrer au Canada.",
+          "en": "I speak English, Hindi, Bengali and French. I am still learning French to communicate better at work and integrate into Canada."
         }
       ],
       "questions": [
@@ -2748,44 +2748,44 @@
       "enTitle": "My introduction · B1",
       "sentences": [
         {
-          "fr": "Je m'appelle Arjun et j'ai trente-huit ans. Je suis d'origine indienne et j'habite au Canada depuis quatre ans.",
-          "en": "My name is Arjun and I am thirty-eight. I am of Indian origin and have lived in Canada for four years."
+          "fr": "Bonjour ! Je m'appelle Arjun. Je suis né le 28 décembre 1989 et j'ai trente-sept ans. Je suis d'origine indienne et je vis au Canada depuis environ quatre ans.",
+          "en": "Hello! My name is Arjun. I was born on December 28, 1989, and I am thirty-seven years old. I am of Indian origin and have lived in Canada for about four years."
         },
         {
-          "fr": "Je viens du Bengale-Occidental, un État situé à l'est de l'Inde. C'est une région verdoyante, caractérisée par ses nombreuses rivières et ses rizières.",
-          "en": "I come from West Bengal, a state in eastern India. It is a green region known for its many rivers and rice paddies."
+          "fr": "Je viens du Bengale-Occidental, un État situé à l'est de l'Inde, connu pour ses rivières et ses rizières.",
+          "en": "I come from West Bengal, a state in eastern India known for its rivers and rice paddies."
         },
         {
-          "fr": "Comme le climat y est chaud et humide, l'hiver canadien a été une grande surprise pour moi à mon arrivée.",
-          "en": "Because the climate there is warm and humid, the Canadian winter was a big surprise when I arrived."
+          "fr": "Le climat y est chaud et humide, alors l'hiver canadien m'a beaucoup surpris à mon arrivée.",
+          "en": "The climate there is warm and humid, so the Canadian winter surprised me a lot when I arrived."
         },
         {
-          "fr": "Je suis issu d'une famille d'agriculteurs. Enfant, j'aidais mes parents dans les champs pendant les vacances. Cette expérience m'a appris la patience et le sens du travail.",
-          "en": "I come from a farming family. As a child, I helped my parents in the fields during holidays. This experience taught me patience and the value of hard work."
+          "fr": "Mes parents sont agriculteurs. Enfant, je les aidais dans les champs pendant les vacances. Cela m'a appris la patience et le sens du travail.",
+          "en": "My parents are farmers. As a child, I helped them in the fields during holidays. That taught me patience and the value of hard work."
         },
         {
-          "fr": "J'ai un frère et une sœur. Par la suite, j'ai choisi de m'orienter vers l'informatique, domaine dans lequel j'ai obtenu un master.",
-          "en": "I have a brother and a sister. Later, I chose computer science, in which I earned a master's degree."
+          "fr": "J'ai un frère et une sœur. Je suis marié depuis neuf ans et j'ai un enfant de huit ans.",
+          "en": "I have a brother and a sister. I have been married for nine years and have an eight-year-old child."
         },
         {
-          "fr": "Il y a quatre ans, mon entreprise m'a offert une occasion de travailler au Canada, que j'ai saisie. Même si la décision a été difficile, je ne regrette pas ce choix.",
-          "en": "Four years ago, my company offered me an opportunity to work in Canada, which I accepted. Even though the decision was difficult, I do not regret that choice."
+          "fr": "Je parle quatre langues : l'anglais, le hindi, le bengali et le français, que j'apprends encore.",
+          "en": "I speak four languages: English, Hindi, Bengali and French, which I am still learning."
         },
         {
-          "fr": "Sur le plan personnel, je suis marié et père d'un enfant de huit ans. Le week-end, nous aimons nous évader en famille et faire de petites escapades.",
-          "en": "In my personal life, I am married and the father of an eight-year-old child. On weekends, we enjoy getting away as a family and taking short trips."
+          "fr": "Je suis curieux, rigoureux et travailleur. Pendant mon temps libre, j'aime cuisiner des plats indiens, jardiner, prendre des photos et faire des excursions en famille. J'ai aussi un aquarium.",
+          "en": "I am curious, meticulous and hardworking. In my free time, I enjoy cooking Indian dishes, gardening, taking photos and going on family outings. I also have an aquarium."
         },
         {
-          "fr": "J'adore cuisiner des plats traditionnels indiens riches en épices et je pratique le jardinage, sans doute en lien avec mes racines agricoles.",
-          "en": "I love cooking traditional Indian dishes rich in spices, and I garden, probably because of my agricultural roots."
+          "fr": "J'ai obtenu un master en informatique. J'aime mon métier parce qu'il correspond à mon domaine d'études et me permet de continuer à apprendre.",
+          "en": "I earned a master's degree in computer science. I enjoy my profession because it matches my field of study and allows me to keep learning."
         },
         {
-          "fr": "Je m'intéresse aussi beaucoup à la photographie, qui me permet d'immortaliser nos voyages. Enfin, je possède un aquarium : observer les poissons le soir est une excellente façon de me détendre.",
-          "en": "I am also very interested in photography, which helps me capture our travels. Finally, I have an aquarium: watching the fish in the evening is a great way to relax."
+          "fr": "J'ai commencé à travailler en août 2012 et j'ai plus de quatorze ans d'expérience. Mon entreprise m'a offert l'occasion de travailler au Canada et j'ai accepté.",
+          "en": "I started working in August 2012 and have over fourteen years of experience. My company offered me the opportunity to work in Canada and I accepted."
         },
         {
-          "fr": "En résumé, je me définis comme quelqu'un de curieux, de rigoureux et de travailleur. J'apprends le français afin de faciliter ma communication au travail et de m'intégrer pleinement dans la société canadienne.",
-          "en": "In short, I describe myself as curious, meticulous and hardworking. I am learning French to make communication at work easier and to integrate fully into Canadian society."
+          "fr": "Actuellement, j'apprends le français pour mieux communiquer au travail et m'intégrer dans la société canadienne. Merci de m'avoir écouté.",
+          "en": "Currently, I am learning French to communicate better at work and integrate into Canadian society. Thank you for listening."
         }
       ],
       "questions": [

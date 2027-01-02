@@ -18,10 +18,10 @@ const original=(value,hash,label)=>assert.equal(digest(value),hash,label+' regre
 original(content.lessons,baseline.lessons,'78 lesson records');
 assert.equal(content.lessons.length,78);
 original(Object.fromEntries(Object.entries(dictionary).slice(0,baseline.dictCount)),baseline.dict,'Existing dictionary');
-assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616+17+13+31+1+39);
+assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616+17+13+31+1+39+5);
 const vocab=content.vocabulary.filter(x=>x.id.startsWith('curriculum-v177-'));assert.equal(vocab.length,65);
 enrichCognateVocabulary(content);
-original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')&&!x.id.startsWith('exam-v1713-')&&!x.id.startsWith('exam-v17131-')&&!x.id.startsWith('exam-v17132-')&&!x.id.startsWith('important-v17137-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
+original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')&&!x.id.startsWith('exam-v1713-')&&!x.id.startsWith('exam-v17131-')&&!x.id.startsWith('exam-v17132-')&&!x.id.startsWith('important-v17137-')&&!x.id.startsWith('exam-v17141-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
 original(BASIC_ITEMS.slice(0,baseline.basicCount),baseline.basic,'All prior Basics items');
 const basics=BASIC_ITEMS.filter(x=>x.id.startsWith('basic-v177-'));assert.equal(basics.length,70);
 assert.equal(BASIC_ITEMS.filter(x=>basicTopic(x)==='Ordinal numbers').length,20);
@@ -34,7 +34,10 @@ assert.equal(fd.length,23);assert.ok(fd.every(x=>x.level==='A1'));
 original(QUESTION_INTENTS.slice(0,baseline.questionCount).map(({extraForms,...q})=>q),baseline.questions,'Prior question bank');
 original(Object.fromEntries(Object.entries(QUESTION_ANSWERS).filter(([id])=>QUESTION_INTENTS.slice(0,baseline.questionCount).some(q=>q.id===id)).map(([id,{alternatives,...a}])=>[id,a])),baseline.replies,'Prior answer sets');
 assert.equal(QUESTION_INTENTS.length,500);
-original(reading.passages.slice(0,baseline.readingCount),baseline.reading,'Prior reading passages');
+// V17.14.1 deliberately revises only the four sample introduction passages.
+const priorReading=reading.passages.slice(0,baseline.readingCount);
+original(priorReading.filter(p=>!p.id.endsWith('-my-intro')),'14276c0f70e702cb19ecf0db0a7da83a59ee9592aebca06fe6e0201a549cbefb','Prior non-introduction reading passages');
+original(priorReading.map(p=>p.id),'ec92027738daa52a6464fbf479928d084d21dbe6a7f41735ffdc6f2ff367e9c8','All prior reading IDs');
 const newPassages=reading.passages.slice(baseline.readingCount);assert.equal(newPassages.length,8);assert.equal(newPassages.reduce((n,p)=>n+p.questions.length,0),24);
 original(QF_ACTIONS.slice(0,baseline.qfCount),baseline.qf,'Prior question generator actions');
 assert.equal(QF_ACTIONS.length,33);

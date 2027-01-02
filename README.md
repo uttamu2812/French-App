@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.14.0 — Learning and Exam Workspaces (Claude-only)**
+**Current learning release: V17.14.1 — Personal Introduction and Question Cards (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.1
+
+- Updated the fictional Arjun sample in Reading & Listening (A0–B1), the full bilingual B1 introduction, its six rehearsal sections and relevant follow-up answers. Age and experience are calculated as of January 2027.
+- Follow-up topics now have separate expandable question cards with normal/slow audio, hidden model answers, recording, self-ratings, review filtering and existing progress. All 42 stable prompt IDs and the local personal-profile option are preserved. See [validation](docs/validation/VALIDATION_V17_14_1.md).
 
 ## What's new in V17.14.0
 

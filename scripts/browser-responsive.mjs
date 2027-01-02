@@ -320,10 +320,19 @@ try {
           await page.locator('[data-exam="mode:intro"]').click();
 
           await page.locator('[data-exam="mode:practice"]').click();
-          assert.equal(await page.locator('#exam-question option').count(),42);
+          assert.equal(await page.locator('.exam-followup-card').count(),42);
+          assert.equal(await page.locator('.exam-topic-choice').count(),7);
+          assert.equal(await page.locator('#exam-topic,#exam-question').count(),0);
+          assert.equal(await page.locator('.exam-card-toggle[aria-expanded="true"]').count(),1);
           assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),0);
-          await page.locator('#exam-topic').selectOption('family');
-          assert.equal(await page.locator('#exam-question option').count(),7);
+          await page.locator('[data-exam="topic:family"]').click();
+          assert.equal(await page.locator('.exam-followup-card').count(),7);
+          const familyQuestion=page.locator('[data-exam="card:tcf1-family-02"]');
+          await familyQuestion.click();
+          assert.equal(await familyQuestion.getAttribute('aria-expanded'),'true');
+          await familyQuestion.click();
+          assert.equal(await page.locator('.exam-card-toggle[aria-expanded="true"]').count(),0);
+          await familyQuestion.click();
           await page.locator('[data-exam="reveal"]').click();
           assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),1);
           await page.locator('[data-exam="rate:review"]').click();

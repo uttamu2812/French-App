@@ -11,6 +11,11 @@ for(const t of topics){assert.equal(qs.filter(q=>q.topic===t.id).length,7);asser
 const readingData=JSON.parse(fs.readFileSync(new URL('../data/reading.json',import.meta.url)));
 const original=readingData.passages.find(p=>p.id==='b1-my-intro');
 assert.equal(original.level,'B1');
+const fullScript=original.sentences.map(s=>s.fr).join(' ');
+for(const fact of [/28 décembre 1989/,/trente-sept ans/,/neuf ans/,/huit ans/,/hindi/,/bengali/,/master en informatique/,/août 2012/,/quatorze ans/,/domaine d’études|domaine d'études/])assert.match(fullScript,fact);
+const models=qs.map(q=>q.reply).join(' ');
+for(const fact of [/28 décembre 1989/,/trente-sept ans/,/neuf ans/,/huit ans/,/hindi/,/bengali/,/master en informatique/,/août 2012/,/quatorze ans/])assert.match(models,fact);
+
 assert.match(topics[0].example,/Arjun/);
 assert.doesNotMatch(topics.map(t=>t.example).join(' '),/Alex|Maroc|Ottawa/);
 const resolver=makeDictionaryResolver(dictionary);
@@ -32,13 +37,18 @@ assert.match(markup,/Listening <small>Later/);assert.match(markup,/Reading <smal
 input('','Je m’appelle Alex.',{examDraft:'identity'});input('','Je travaille.',{examDraft:'work'});await click('draft');assert.match(markup,/Je m’appelle Alex. Je travaille./);await click('play-draft');assert.equal(calls.at(-1).fr,'Je m’appelle Alex. Je travaille.');calls.at(-1).end();
 await click('play-examples');assert.equal(calls.at(-1).fr,topics.map(t=>t.example).join(' '));await click('stop-audio');
 await click('intro-done');assert.equal(lab.stats().intros,1);assert.ok(!JSON.stringify(lab.exportData()).includes('Alex'));
-await click('mode:practice');assert.match(markup,/42 possible interview prompts/);assert.doesNotMatch(markup,/Sample answer · adapt/);assert.equal((markup.match(/<option value="\d+"/g)||[]).length,42);
-await click('audio:question');assert.equal(calls.at(-1).fr,qs[0].fr);await click('slow:question');assert.equal(calls.at(-1).speed,.55);
+await click('mode:practice');assert.match(markup,/42 possible interview prompts/);assert.doesNotMatch(markup,/Sample answer · adapt/);assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,42);
+await click('audio:bank-'+qs[0].id);assert.equal(calls.at(-1).fr,qs[0].fr);await click('slow:bank-'+qs[0].id);assert.equal(calls.at(-1).speed,.55);
+assert.doesNotMatch(markup,/id="exam-(topic|question)"/);
+assert.equal((markup.match(/class="exam-card-toggle" aria-expanded="true"/g)||[]).length,1);
+await click('card:'+qs[0].id);assert.equal((markup.match(/class="exam-card-toggle" aria-expanded="true"/g)||[]).length,0);
+await click('audio:bank-'+qs[1].id);assert.equal(calls.at(-1).fr,qs[1].fr);assert.match(markup,/data-exam="card:tcf1-identity-02" class="exam-card-toggle" aria-expanded="true"/);
+await click('card:'+qs[0].id);
 await click('reveal');assert.match(markup,/Sample answer · adapt it to your life/);await click('audio:reply');assert.equal(calls.at(-1).fr,qs[0].reply);await click('reveal');
 await click('capture');assert.equal(recording,true);assert.equal(captureCb.locale,'fr-CA');assert.match(markup,/Stop speaking/);await click('capture');assert.match(markup,/blob:exam-test/);assert.match(markup,/Je m’appelle Alex/);await click('feedback');assert.match(markup,/Bien dit/);await click('rate:review');assert.equal(lab.stats().review,1);await click('delete');assert.ok(deleted.length);assert.doesNotMatch(markup,/blob:exam-test/);
-await click('review');assert.equal((markup.match(/<option value="\d+"/g)||[]).length,1);await click('rate:confident');assert.equal(lab.stats().confident,1);assert.match(markup,/No questions to review/);await click('review');change('exam-topic','family');assert.equal((markup.match(/<option value="\d+"/g)||[]).length,7);
+await click('review');assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,1);await click('rate:confident');assert.equal(lab.stats().confident,1);assert.match(markup,/No questions to review/);await click('review');await click('topic:family');assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,7);
 await click('capture');recording=false;captureCb.result({text:'नमस्ते',blob:new Blob(['voice'])});assert.doesNotMatch(markup,/नमस्ते/);assert.match(markup,/non-French script/);assert.match(markup,/blob:exam-test/);change('exam-capture-mode','record');await click('capture');assert.equal(localRecord,true);await click('capture');assert.match(markup,/No transcript/);change('exam-capture-mode','auto');
-await click('capture');const stale=captureCb;change('exam-question','2'); // ignore changes while recording
+await click('capture');const stale=captureCb;await click('card:'+qs.filter(q=>q.topic==='family')[2].id);assert.match(markup,/data-exam="card:tcf1-family-01" class="exam-card-toggle" aria-expanded="true"/); // ignore changes while recording
 await click('mode:mock');assert.equal(recording,false);stale.result({text:'STALE',blob:new Blob(['x'])});assert.doesNotMatch(markup,/STALE/);
 await click('mock-start');assert.match(markup,/02:00/);assert.doesNotMatch(markup,/Sample answer|Claude feedback|What is your name/);assert.equal(calls.at(-1).fr,qs[0].fr);
 input('exam-answer','Je m’appelle Alex.');await click('mock-next');assert.match(markup,/Question 2 \/ 6/);assert.equal(calls.at(-1).fr,qs[7].fr);
@@ -63,9 +73,9 @@ const profileFile=async (value)=>{const json=JSON.stringify(value);for(const f o
 await click('mode:intro');await profileFile(fixture);assert.match(markup,/Your B1 profile is active/);assert.match(markup,/Camélia/);assert.equal(JSON.parse(storage['parlons-exam-profile-v1']).profile.fullIntroduction.fr,fixture.fullIntroduction.fr);
 assert.equal(lab.privateGloss('exemplex').en,'Fictional company name');active=false;assert.equal(lab.privateGloss('exemplex'),null);active=true;
 await click('audio:intro-identity');assert.equal(calls.at(-1).fr,fixture.introduction.identity.fr);await click('play-original');assert.equal(calls.at(-1).fr,fixture.fullIntroduction.fr);
-await click('mode:practice');change('exam-topic','all');assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/My model answer/);assert.match(markup,/Ma réponse personnelle 1\./);assert.match(markup,/1 \/ 42/);await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[0].id].fr);
-change('exam-question','5');assert.match(markup,/6 \/ 42/);assert.match(markup,/<option value="5" selected>/);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/Ma réponse personnelle 6\./);await click('slow:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[5].id].fr);
-for(let i=0;i<qs.length;i++){change('exam-question',String(i));assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.ok(markup.includes(fixture.answers[qs[i].id].fr));await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[i].id].fr)}
+await click('mode:practice');await click('topic:all');assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/My model answer/);assert.match(markup,/Ma réponse personnelle 1\./);assert.match(markup,/1 \/ 42/);await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[0].id].fr);
+await click('card:'+qs[5].id);assert.match(markup,/6 \/ 42/);assert.match(markup,/data-exam="card:tcf1-identity-06" class="exam-card-toggle" aria-expanded="true"/);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/Ma réponse personnelle 6\./);await click('slow:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[5].id].fr);
+for(let i=0;i<qs.length;i++){await click('card:'+qs[i].id);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.ok(markup.includes(fixture.answers[qs[i].id].fr));await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[i].id].fr)}
 await click('mode:mock');await click('mock-start');assert.doesNotMatch(markup,/Ma réponse personnelle|Personal practice profile/);await click('mock-end');assert.match(markup,/Ma réponse personnelle/);
 assert.doesNotMatch(JSON.stringify(lab.exportData()),/Camélia|Ma réponse personnelle|exemplex/);
 await click('mode:intro');await profileFile({...fixture,answers:{}});assert.match(markup,/Invalid profile/);assert.match(markup,/Camélia/);
