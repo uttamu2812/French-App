@@ -100,3 +100,7 @@ The global study level is not a vocabulary filter. The optional library filter i
 ## V17.14 — Exam workspace
 
 The shell navigation in app.js and index.html exposes Exam Prep as its own top-level route on desktop and mobile (no duplicate in Practice). The exam mode and self-rating progress panel is rendered in modules/exam-speaking.js; styles.css defines the adaptive workbench and scoped theme. No change to the exam engine or storage interfaces.
+
+### V17.14.2: Most frequent follow-up questions
+
+The B1 Exam Prep question bank declares EXAM_FREQUENT_IDS as a curated ordered subset of the 42 stable IDs. The default follow-up category filters by those IDs, preserving the same audio, card and rating actions as All questions. The list denotes practice priority, not measured examiner frequency. The Reading & Listening introduction quizzes at A1/A2/B1 have revised evidence keys, separate from past comprehension scores.

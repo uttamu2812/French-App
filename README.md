@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.14.1 — Personal Introduction and Question Cards (Claude-only)**
+**Current learning release: V17.14.2 — Personal Introduction and Most Frequent Questions (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.2
+
+- **Arjun's introduction** now uses the approved profile at A0–B1: Kolkata, Toronto, family, languages, hobbies, computer science degree, IT-management role, work experience and French goals. The full B1 script uses the approved wording (age written in words for speech). All 42 replies were reviewed; suggested details are labelled for personalization.
+- **Most frequent** opens as the initial follow-up category with 12 curated core prompts, using the same stable question IDs and self-ratings as the full bank. This is a study priority list, not verified exam-frequency data.
+- Updated comprehension questions, dictionary coverage and responsive checks; prior comprehension answers remain in backups, with separate evidence for the revised A1/A2/B1 quizzes. See [validation](docs/validation/VALIDATION_V17_14_2.md).
 
 ## What's new in V17.14.1
 

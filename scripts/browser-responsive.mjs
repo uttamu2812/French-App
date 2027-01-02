@@ -320,8 +320,12 @@ try {
           await page.locator('[data-exam="mode:intro"]').click();
 
           await page.locator('[data-exam="mode:practice"]').click();
+          assert.equal(await page.locator('.exam-followup-card').count(),12);
+          assert.equal(await page.locator('.exam-topic-choice').count(),8);
+          assert.equal(await page.locator('[data-exam="topic:frequent"]').getAttribute('aria-pressed'),'true');
+          await inspect('exam-most-frequent',[390,1440].includes(width));
+          await page.locator('[data-exam="topic:all"]').click();
           assert.equal(await page.locator('.exam-followup-card').count(),42);
-          assert.equal(await page.locator('.exam-topic-choice').count(),7);
           assert.equal(await page.locator('#exam-topic,#exam-question').count(),0);
           assert.equal(await page.locator('.exam-card-toggle[aria-expanded="true"]').count(),1);
           assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),0);
@@ -337,6 +341,9 @@ try {
           assert.equal(await page.locator('.exam-question').getByText('Sample answer · adapt it to your life').count(),1);
           await page.locator('[data-exam="rate:review"]').click();
           await inspect('exam-followups',[390,1440].includes(width));
+          await page.locator('[data-exam="topic:frequent"]').click();
+          assert.equal(await page.locator('[data-question-id="tcf1-family-02"] [data-rating="review"]').count(),1);
+          assert.equal(await page.locator('.exam-topic-progress progress').getAttribute('value'),'1');
           await page.locator('[data-exam="mode:mock"]').click();
           await page.locator('[data-exam="mock-start"]').click();
           assert.match(await page.locator('#exam-clock').innerText(),/0[12]:[0-5][0-9]/);

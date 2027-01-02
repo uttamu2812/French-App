@@ -212,7 +212,8 @@ console.log('PASS: vocabulary progress-file export, valid schema, invalid backup
 
 // V17.13: additive backup schema and real shell route, without storing personal drafts.
 action('pathlevel:A0');action('tab:exam');assert.match(el('#app').innerHTML,/<b>B1<\/b> · TCF Canada exam preparation/);assert.doesNotMatch(el('#app').innerHTML,/data-a="pathlevel:/);assert.match(el('#app').innerHTML,/Full B1 introduction/);moduleAction('[data-exam]','exam','mode:practice');
-assert.match(el('#app').innerHTML,/42 possible interview prompts/);
+assert.match(el('#app').innerHTML,/<h2>Most frequent<\/h2>/);assert.equal((el('#app').innerHTML.match(/data-question-id="tcf1-/g)||[]).length,12);
+moduleAction('[data-exam]','exam','topic:all');assert.match(el('#app').innerHTML,/42 possible interview prompts/);
 assert.equal((el('#app').innerHTML.match(/data-question-id="tcf1-/g)||[]).length,42);
 assert.match(el('#app').innerHTML,/exam-topic-nav/);assert.doesNotMatch(el('#app').innerHTML,/id="exam-(topic|question)"/);
 assert.doesNotMatch(el('#app').innerHTML,/Sample answer · adapt/);

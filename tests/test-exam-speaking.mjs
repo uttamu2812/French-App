@@ -1,23 +1,25 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {EXAM_SPEAKING_TOPICS as topics,EXAM_SPEAKING_QUESTIONS as qs,EXAM_TASK1_SECONDS} from '../modules/exam-speaking-data.js';
+import {EXAM_SPEAKING_TOPICS as topics,EXAM_SPEAKING_QUESTIONS as qs,EXAM_TASK1_SECONDS,EXAM_FREQUENT_IDS as frequentIds} from '../modules/exam-speaking-data.js';
 import {installExamSpeaking,validExamSpeakingBackup,validExamSpeakingProfile} from '../modules/exam-speaking.js';
 import {makeDictionaryResolver} from '../modules/dictionary.js';
 const dictionary=JSON.parse(fs.readFileSync(new URL('../data/dictionary.json',import.meta.url)));
 const content=JSON.parse(fs.readFileSync(new URL('../data/content.json',import.meta.url)));
 assert.equal(topics.length,6);assert.equal(qs.length,42);assert.equal(new Set(qs.map(x=>x.id)).size,42);
-assert.equal(EXAM_TASK1_SECONDS,120);
+assert.equal(EXAM_TASK1_SECONDS,120);assert.equal(frequentIds.length,12);assert.equal(new Set(frequentIds).size,12);assert.ok(frequentIds.every(id=>qs.some(q=>q.id===id)));
 for(const t of topics){assert.equal(qs.filter(q=>q.topic===t.id).length,7);assert.ok(t.template&&t.en&&t.example&&t.exampleEn)}
 const readingData=JSON.parse(fs.readFileSync(new URL('../data/reading.json',import.meta.url)));
 const original=readingData.passages.find(p=>p.id==='b1-my-intro');
 assert.equal(original.level,'B1');
 const fullScript=original.sentences.map(s=>s.fr).join(' ');
-for(const fact of [/28 décembre 1989/,/trente-sept ans/,/neuf ans/,/huit ans/,/hindi/,/bengali/,/master en informatique/,/août 2012/,/quatorze ans/,/domaine d’études|domaine d'études/])assert.match(fullScript,fact);
+for(const fact of [/28 décembre 1989/,/trente-sept ans/,/neuf ans/,/huit ans/,/hindi/,/bengali/,/master en informatique/,/août 2012/,/quatorze ans/,/Kolkata/,/Toronto/,/deux frères/,/responsable/,/technologie/,/cuisiner et voyager/,/calme, organisée/])assert.match(fullScript,fact);
 const models=qs.map(q=>q.reply).join(' ');
 for(const fact of [/28 décembre 1989/,/trente-sept ans/,/neuf ans/,/huit ans/,/hindi/,/bengali/,/master en informatique/,/août 2012/,/quatorze ans/])assert.match(models,fact);
 
 assert.match(topics[0].example,/Arjun/);
 assert.doesNotMatch(topics.map(t=>t.example).join(' '),/Alex|Maroc|Ottawa/);
+assert.doesNotMatch([fullScript,models,topics.map(t=>t.example).join(' ')].join(' '),/agriculteur|aquarium|jardinage|photograph|poissons|rizières|un frère et une sœur|Bengale-Occidental/i);
+assert.ok(qs.find(q=>q.id==='tcf1-identity-04').sampleNote);
 const resolver=makeDictionaryResolver(dictionary);
 const words=new Set([...topics.flatMap(t=>[t.fr,t.template,t.example]),...qs.flatMap(x=>[x.fr,x.reply]),...original.sentences.map(s=>s.fr)].flatMap(s=>s.match(/[\p{L}\p{M}]+(?:[’'\-][\p{L}\p{M}]+)*/gu)||[]));
 for(const w of words){const d=resolver(w);assert.ok(d?.item&&d.kind!=='english',w)}
@@ -37,7 +39,10 @@ assert.match(markup,/Listening <small>Later/);assert.match(markup,/Reading <smal
 input('','Je m’appelle Alex.',{examDraft:'identity'});input('','Je travaille.',{examDraft:'work'});await click('draft');assert.match(markup,/Je m’appelle Alex. Je travaille./);await click('play-draft');assert.equal(calls.at(-1).fr,'Je m’appelle Alex. Je travaille.');calls.at(-1).end();
 await click('play-examples');assert.equal(calls.at(-1).fr,topics.map(t=>t.example).join(' '));await click('stop-audio');
 await click('intro-done');assert.equal(lab.stats().intros,1);assert.ok(!JSON.stringify(lab.exportData()).includes('Alex'));
-await click('mode:practice');assert.match(markup,/42 possible interview prompts/);assert.doesNotMatch(markup,/Sample answer · adapt/);assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,42);
+await click('mode:practice');assert.match(markup,/<h2>Most frequent<\/h2>/);assert.match(markup,/not verified exam frequency/);
+assert.deepEqual([...markup.matchAll(/data-question-id="([^"]+)"/g)].map(m=>m[1]),frequentIds);
+assert.match(markup,/aria-label="Most frequent questions self-rated" value="0" max="12"/);
+await click('topic:all');assert.match(markup,/42 possible interview prompts/);assert.doesNotMatch(markup,/Sample answer · adapt/);assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,42);
 await click('audio:bank-'+qs[0].id);assert.equal(calls.at(-1).fr,qs[0].fr);await click('slow:bank-'+qs[0].id);assert.equal(calls.at(-1).speed,.55);
 assert.doesNotMatch(markup,/id="exam-(topic|question)"/);
 assert.equal((markup.match(/class="exam-card-toggle" aria-expanded="true"/g)||[]).length,1);
@@ -46,6 +51,8 @@ await click('audio:bank-'+qs[1].id);assert.equal(calls.at(-1).fr,qs[1].fr);asser
 await click('card:'+qs[0].id);
 await click('reveal');assert.match(markup,/Sample answer · adapt it to your life/);await click('audio:reply');assert.equal(calls.at(-1).fr,qs[0].reply);await click('reveal');
 await click('capture');assert.equal(recording,true);assert.equal(captureCb.locale,'fr-CA');assert.match(markup,/Stop speaking/);await click('capture');assert.match(markup,/blob:exam-test/);assert.match(markup,/Je m’appelle Alex/);await click('feedback');assert.match(markup,/Bien dit/);await click('rate:review');assert.equal(lab.stats().review,1);await click('delete');assert.ok(deleted.length);assert.doesNotMatch(markup,/blob:exam-test/);
+await click('topic:frequent');assert.match(markup,/aria-label="Most frequent questions self-rated" value="1" max="12"/);assert.equal(lab.stats().practised,1);
+assert.match(markup,/data-rating="review"/);
 await click('review');assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,1);await click('rate:confident');assert.equal(lab.stats().confident,1);assert.match(markup,/No questions to review/);await click('review');await click('topic:family');assert.equal((markup.match(/data-question-id="tcf1-/g)||[]).length,7);
 await click('capture');recording=false;captureCb.result({text:'नमस्ते',blob:new Blob(['voice'])});assert.doesNotMatch(markup,/नमस्ते/);assert.match(markup,/non-French script/);assert.match(markup,/blob:exam-test/);change('exam-capture-mode','record');await click('capture');assert.equal(localRecord,true);await click('capture');assert.match(markup,/No transcript/);change('exam-capture-mode','auto');
 await click('capture');const stale=captureCb;await click('card:'+qs.filter(q=>q.topic==='family')[2].id);assert.match(markup,/data-exam="card:tcf1-family-01" class="exam-card-toggle" aria-expanded="true"/); // ignore changes while recording
@@ -73,7 +80,7 @@ const profileFile=async (value)=>{const json=JSON.stringify(value);for(const f o
 await click('mode:intro');await profileFile(fixture);assert.match(markup,/Your B1 profile is active/);assert.match(markup,/Camélia/);assert.equal(JSON.parse(storage['parlons-exam-profile-v1']).profile.fullIntroduction.fr,fixture.fullIntroduction.fr);
 assert.equal(lab.privateGloss('exemplex').en,'Fictional company name');active=false;assert.equal(lab.privateGloss('exemplex'),null);active=true;
 await click('audio:intro-identity');assert.equal(calls.at(-1).fr,fixture.introduction.identity.fr);await click('play-original');assert.equal(calls.at(-1).fr,fixture.fullIntroduction.fr);
-await click('mode:practice');await click('topic:all');assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/My model answer/);assert.match(markup,/Ma réponse personnelle 1\./);assert.match(markup,/1 \/ 42/);await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[0].id].fr);
+await click('mode:practice');await click('topic:frequent');await click('reveal');assert.match(markup,/Ma réponse personnelle 1\./);await click('topic:all');assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/My model answer/);assert.match(markup,/Ma réponse personnelle 1\./);assert.match(markup,/1 \/ 42/);await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[0].id].fr);
 await click('card:'+qs[5].id);assert.match(markup,/6 \/ 42/);assert.match(markup,/data-exam="card:tcf1-identity-06" class="exam-card-toggle" aria-expanded="true"/);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.match(markup,/Ma réponse personnelle 6\./);await click('slow:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[5].id].fr);
 for(let i=0;i<qs.length;i++){await click('card:'+qs[i].id);assert.doesNotMatch(markup,/Ma réponse personnelle/);await click('reveal');assert.ok(markup.includes(fixture.answers[qs[i].id].fr));await click('audio:reply');assert.equal(calls.at(-1).fr,fixture.answers[qs[i].id].fr)}
 await click('mode:mock');await click('mock-start');assert.doesNotMatch(markup,/Ma réponse personnelle|Personal practice profile/);await click('mock-end');assert.match(markup,/Ma réponse personnelle/);

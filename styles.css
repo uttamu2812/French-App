@@ -1635,3 +1635,8 @@ body.unified-workspace .exam-lab {gap:14px}
 @media(max-width:1199px){.exam-topic-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.exam-topic-nav>strong{grid-column:1/-1}}
 @media(max-width:640px){.exam-topic-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-followup-head{flex-wrap:wrap;gap:5px;padding:7px}.exam-card-toggle{flex-basis:100%;font-size:.95rem;padding:4px}.exam-card-rating{margin-right:auto}.exam-followup-card .exam-question{padding:12px}.exam-card-rating{max-width:none}.exam-script-text p{font-size:.98rem}}
 @media(min-width:1200px){.exam-workbench-nav{max-height:calc(100dvh - var(--shell-top-height) - 28px);overflow-y:auto}}
+
+/* V17.14.2: curated priority question subset, sharing all existing ratings. */
+.exam-topic-progress{display:flex;align-items:center;gap:10px;margin-top:10px}
+.exam-topic-progress progress{min-width:0;flex:1;height:7px;accent-color:var(--blue)}
+.exam-topic-progress small{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}

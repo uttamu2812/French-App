@@ -37,6 +37,18 @@ click('practised');assert.equal(lab.stats('A0').done,1);click('record');assert.m
 els['#reading-personal-title']={value:'My introduction'};els['#reading-personal-text']={value:'Je suis prêt. Je parle français.'};click('personal-save');assert.equal(lab.exportData().levels.A0.personal.text,'Je suis prêt. Je parle français.');click('personal-play');assert.equal(spoken.at(-1).fr,'Je suis prêt.');click('stop');
 click('next');assert.match(markup,/Ma famille/);assert.equal(lab.exportData().levels.A0.last,'a0-family');
 lab.leave();lv='B1';render();assert.match(markup,/Mon parcours et mes passions/);assert.equal(lab.stats('B1').done,0);assert.equal(lab.stats('A0').done,1);
-click('intro');assert.match(markup,/Arjun/);click('english');assert.match(markup,/Indian origin/);click('continuous');assert.match(markup,/reading-continuous/);click('browse');assert.match(markup,/reading-search/);assert.ok(readingValidProgress(lab.exportData()));assert.equal(readingValidProgress({version:1,levels:{B2:{}}}),false);
+click('intro');assert.match(markup,/Arjun/);click('english');assert.match(markup,/Kolkata/);click('continuous');assert.match(markup,/reading-continuous/);click('browse');assert.match(markup,/reading-search/);assert.ok(readingValidProgress(lab.exportData()));assert.equal(readingValidProgress({version:1,levels:{B2:{}}}),false);
 const restored=installReading(opts);lv='A0';assert.match(restored.view(),/Voici ma famille/);assert.equal(restored.stats('A0').done,1);
 console.log('PASS: 52 passages, 117 questions, '+tokens+' mapped title/passage token occurrences, all four levels, sequential normal/slow audio, stop & late callback protection, answer concealment, listening gate, distinct evidence, local recording/delete, personal text, progress/resume and restore.');
+
+// Revised A1/A2/B1 questions must not inherit old quiz evidence. Passage practice remains.
+const oldRecord={listens:2,practised:true,checked:{Reading:[true,true]}};
+const compatStore={'parlons-reading-v1':JSON.stringify({version:1,levels:{B1:{last:'b1-my-intro',results:{'b1-my-intro':oldRecord}}}})};
+lv='B1';const compatEvents={};const compat=installReading({...opts,render(){},storage:{getItem:k=>compatStore[k]||null,setItem:(k,v)=>compatStore[k]=v},doc:{...doc,addEventListener(n,f){(compatEvents[n]??=[]).push(f)}}});
+assert.equal(compat.stats('B1').done,1);assert.equal(compat.stats('B1').heard,1);assert.equal(compat.stats('B1').checked,0);assert.deepEqual(compat.exportData().levels.B1.results['b1-my-intro'],oldRecord);
+compat.view();
+for(const f of compatEvents.click)f({target:{closest:sel=>sel==='[data-reading]'?{dataset:{reading:'answer:0:1'}}:null}});
+assert.equal(compat.stats('B1').checked,1);assert.equal(compat.stats('B1').correct,1);
+assert.deepEqual(compat.exportData().levels.B1.results['b1-my-intro'],oldRecord);
+assert.deepEqual(compat.exportData().levels.B1.results['b1-my-intro-quiz-v17142'].checked.Reading,[true]);assert.equal(weak.at(-1).prompt,'reading:b1-my-intro-quiz-v17142:0');
+console.log('PASS: revised introduction comprehension evidence is separate from retained historical practice and quiz evidence.');

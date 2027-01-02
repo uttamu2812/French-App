@@ -18,7 +18,7 @@ const original=(value,hash,label)=>assert.equal(digest(value),hash,label+' regre
 original(content.lessons,baseline.lessons,'78 lesson records');
 assert.equal(content.lessons.length,78);
 original(Object.fromEntries(Object.entries(dictionary).slice(0,baseline.dictCount)),baseline.dict,'Existing dictionary');
-assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616+17+13+31+1+39+5);
+assert.equal(Object.keys(dictionary).length,baseline.dictCount+365+1616+17+13+31+1+39+5+6);
 const vocab=content.vocabulary.filter(x=>x.id.startsWith('curriculum-v177-'));assert.equal(vocab.length,65);
 enrichCognateVocabulary(content);
 original(content.vocabulary.filter(x=>!x.id.startsWith('curriculum-v177-')&&!x.id.startsWith('qa-v1711-')&&!x.id.startsWith('exam-v1713-')&&!x.id.startsWith('exam-v17131-')&&!x.id.startsWith('exam-v17132-')&&!x.id.startsWith('important-v17137-')&&!x.id.startsWith('exam-v17141-')).map(x=>x.id),baseline.vocabIds,'All prior vocabulary IDs including runtime cognates');
