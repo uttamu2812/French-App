@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.14.0 — Independent Exam Prep workspace
+
+- Move Exam Prep out of Practice into its own desktop and mobile navigation entry. Introduce original teal/neutral workspace styling, improved shell hierarchy, a responsive contextual exam mode panel and actual question self-rating progress.
+- Preserve all existing lesson/exam content, level scope, audio, microphone capture, profile import, answer concealment, progress and backups. No storage migration or new exam capability.
+
 ## V17.13.8 — Choose à, de and en
 
 - Added a dedicated Quick Guide topic with eight decision and comparison tables, bilingual examples, existing French audio and six direct lesson/practice shortcuts.

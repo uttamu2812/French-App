@@ -141,3 +141,7 @@ The optional profile `glossary` has at most 60 lowercase normalized French keys,
 ### V17.13.3 Questions language playback
 
 `parlons-question-english-audio-v1` is a device-local boolean string (`true` opts in; missing or anything else is French-only). It is separate from text visibility, level mastery and progress backups. Question Bank and continuous Q&A keep their existing logical question/answer cursors. In bilingual mode, English precedes French; only successful French completion advances a line. An interruption between languages resumes from the start of that logical line. Changing the option pauses playback and existing Resume uses the new setting. Comprehension/dictation prompts remain French-only; no transcript, recording or external API is added.
+
+### V17.14 navigation and workbench
+
+Exam Prep is a top-level workspace. The displayed progress bar reads the existing B1 self-rated question count out of 42 and never represents an exam grade. No progress IDs, schema, storage keys, level attribution or profile handling changed.
