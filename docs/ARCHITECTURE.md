@@ -104,3 +104,7 @@ The shell navigation in app.js and index.html exposes Exam Prep as its own top-l
 ### V17.14.2: Most frequent follow-up questions
 
 The B1 Exam Prep question bank declares EXAM_FREQUENT_IDS as a curated ordered subset of the 42 stable IDs. The default follow-up category filters by those IDs, preserving the same audio, card and rating actions as All questions. The list denotes practice priority, not measured examiner frequency. The Reading & Listening introduction quizzes at A1/A2/B1 have revised evidence keys, separate from past comprehension scores.
+
+### V17.14.3: Introduction builder order
+
+The standard builder uses EXAM_INTRO_ORDER to organize its six stable theme IDs in the approved B1 script sequence. Its model examples, draft preview and audio follow this order. EXAM_SPEAKING_TOPICS remains in its existing order for follow-up questions, timed interviews and imported private introductions. No new storage interfaces.

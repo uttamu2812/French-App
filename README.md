@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.14.2 — Personal Introduction and Most Frequent Questions (Claude-only)**
+**Current learning release: V17.14.3 — Aligned Introduction Builder (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.3
+
+- **Build your introduction:** six bilingual fill-in templates, cues and examples aligned to the approved Arjun script in speaking order: identity, family and home, languages, personality and hobbies, education and career, French goals and closing. Combined model playback matches the full B1 script, and draft preview follows the same sequence. Previously imported profiles retain their original section order.
+- No changes to the 42 follow-up questions, question themes, mocks or progress. See [validation](docs/validation/VALIDATION_V17_14_3.md).
 
 ## What's new in V17.14.2
 

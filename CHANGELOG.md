@@ -2,6 +2,11 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.14.3 — Aligned introduction builder
+
+- Match the six standard introduction fill-in templates, cues, model examples and draft assembly to the approved B1 script's order. Normal and slow audio, recording and personal draft remain intact.
+- Keep original theme IDs and order for the follow-up bank, mock interview and private profile imports. Add four exact offline dictionary entries. No backup schema changes.
+
 ## V17.14.2 — Arjun profile and Most Frequent questions
 
 - Adopt the supplied Arjun profile, the approved full B1 script, level-appropriate A0–A2 models, six rehearsal sections and revised bilingual follow-up replies. Label illustrative details where information is unavailable.

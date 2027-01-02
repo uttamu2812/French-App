@@ -300,6 +300,8 @@ try {
           assert.equal(await page.locator('.path-topbar [data-a^="pathlevel:"]').count(),0);
           assert.equal(await page.locator('[data-ui-section="exam-b1-source"]').count(),1);
           assert.equal(await page.locator('[data-exam-draft]').count(),6);
+          assert.deepEqual(await page.locator('[data-exam-draft]').evaluateAll(els=>els.map(el=>el.dataset.examDraft)),['identity','family','french','leisure','work','plans']);
+          assert.match(await page.locator('.exam-topics').innerText(),/date de naissance/);
           await page.locator('[data-exam-draft="identity"]').fill('Je m’appelle Alex.');
           await page.locator('[data-exam="draft"]').click();
           assert.match(await page.locator('.exam-draft-preview').innerText(),/Je m’appelle Alex/);
