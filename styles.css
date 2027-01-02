@@ -1640,3 +1640,19 @@ body.unified-workspace .exam-lab {gap:14px}
 .exam-topic-progress{display:flex;align-items:center;gap:10px;margin-top:10px}
 .exam-topic-progress progress{min-width:0;flex:1;height:7px;accent-color:var(--blue)}
 .exam-topic-progress small{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* V17.14.4 · readable sound hints and natural introduction playback */
+.exam-pronunciation{font-size:.88rem;line-height:1.55;background:var(--soft);padding:7px 10px;border-radius:7px;overflow-wrap:anywhere;margin:5px 0 9px;color:var(--ink)}
+.exam-pronunciation small{display:block;font-weight:700;color:var(--mut);font-size:.72rem;margin-bottom:2px}
+.exam-pron-model{background:var(--card)}
+.exam-pron-note,.exam-audio-caption{font-size:.8rem;line-height:1.45;margin:8px 0 12px}
+.exam-intro-toggles{flex-wrap:wrap}
+.exam-script-paragraph{border:1px solid transparent;border-radius:9px;padding:9px 10px;margin:0 0 7px;min-width:0}
+.exam-script-paragraph.exam-intro-current{border-color:var(--blue);background:var(--soft)}
+.exam-script-fr{display:flex;align-items:flex-start;gap:8px}
+.exam-script-fr p{flex:1;min-width:0;margin:0 0 5px;overflow-wrap:anywhere}
+.exam-script-fr .qf-audio{flex-shrink:0}
+.exam-script-paragraph .exam-script-en{margin:5px 0 0}
+.exam-intro-audio-status{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.exam-intro-audio-status:empty{display:none}
+@media(max-width:640px){.exam-script-paragraph{padding:7px 5px}.exam-script-fr{flex-wrap:wrap}.exam-script-fr p{flex-basis:100%}.exam-pronunciation{padding:6px 8px}}

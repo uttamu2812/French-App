@@ -2,6 +2,12 @@
 
 Learning releases are recorded here. Each new release should describe user-facing features, fixes, data/schema implications and validation gaps. Older detailed notes are retained in the [archived README](docs/archive/README-through-v15.4.md) and [validation reports](docs/validation/).
 
+## V17.14.4 — Introduction pronunciation and natural audio
+
+- Add curated English sound hints to nine model paragraphs, six templates and their six model sections; independent pronunciation toggle and pronunciation legend.
+- Introduce sentence-aware playback with distinct sentence/paragraph gaps and natural/slow target rates respecting global settings; preferable Canadian French enhanced voices when available, per-paragraph replay, playback status and safe cancellation on stop, mode changes, microphone or external speech.
+- Retain all French and English approved text, existing IDs, profile format, 42 follow-up answers and progress. No new services or schema migrations.
+
 ## V17.14.3 — Aligned introduction builder
 
 - Match the six standard introduction fill-in templates, cues, model examples and draft assembly to the approved B1 script's order. Normal and slow audio, recording and personal draft remain intact.

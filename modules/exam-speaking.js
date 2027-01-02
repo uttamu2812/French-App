@@ -7,6 +7,27 @@ const EXAM_TASK1_KEY='parlons-exam-speaking-v1';
 const EXAM_PROFILE_KEY='parlons-exam-profile-v1';
 const examProfileMax=120000;
 const EXAM_TASK1_LEVELS=['A0','A1','A2','B1'];
+// Phrase groups keep commas and liaisons together. A speech engine handles internal
+// punctuation; explicit gaps between complete sentences/paragraphs support shadowing.
+export const EXAM_INTRO_PLAYBACK = Object.freeze({natural:{rate:.9,sentenceGap:280,paragraphGap:500},slow:{rate:.72,sentenceGap:430,paragraphGap:720}});
+// Prefer an advertised natural/enhanced Canadian French voice, never assume
+// voice quality from a name alone. Fall back to another available French voice.
+export function selectIntroFrenchVoice(voices=[]){
+ const french=Array.from(voices||[]).filter(v=>/^fr(?:[-_]|$)/i.test(v.lang||''));
+ const canadian=french.filter(v=>v.lang.toLowerCase().replace('_','-')==='fr-ca');
+ const pool=canadian.length?canadian:french;
+ const enhanced=v=>/\b(?:natural|neural|premium|enhanced|studio|hd)\b/i.test([v.name,v.voiceURI].join(' ').replace(/([a-z])([A-Z])/g,'$1 $2'));
+ return pool.find(enhanced)||pool[0]||null;
+}
+export function examIntroSegments(paragraphs){
+ return paragraphs.flatMap((value,paragraph)=>{
+  const text=String(value||'').trim();if(!text)return [];
+  let sentences;
+  try{sentences=[...new Intl.Segmenter('fr-CA',{granularity:'sentence'}).segment(text)].map(x=>x.segment.trim()).filter(Boolean)}catch{sentences=text.split(/(?<=[.!?…])\s+/u).map(x=>x.trim()).filter(Boolean)}
+  return sentences.map((fr,i)=>({fr,paragraph,paragraphEnd:i===sentences.length-1}));
+ });
+}
+
 const examTask1Ids=new Set(EXAM_SPEAKING_QUESTIONS.map(q=>q.id));
 const examTask1Count=x=>Number.isSafeInteger(x)&&x>=0;
 const examTask1Empty=()=>({version:1,levels:{}});
@@ -37,6 +58,11 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
  const activeQuestions=()=>EXAM_SPEAKING_QUESTIONS.map(q=>personalized()?{...q,reply:privateProfile.answers[q.id].fr,replyEn:privateProfile.answers[q.id].en,profileNote:privateProfile.answers[q.id].note}:q);
  const fullText=()=>personalized()?privateProfile.fullIntroduction.fr:originalText;
  const fullEnglish=()=>personalized()?privateProfile.fullIntroduction.en:originalIntroduction?.sentences?.map(s=>s.en).join(' ')||'';
+ const fullParts=()=>personalized()?[{fr:fullText(),en:fullEnglish()}]:originalIntroduction?.sentences||[];
+ const paragraphsOf=text=>String(text||'').split(/\n+/u).map(p=>p.trim()).filter(Boolean);
+ const topicParts=t=>personalized()?paragraphsOf(t.example):t.introLines.map(i=>fullParts()[i]?.fr).filter(Boolean);
+ const topicPron=t=>!personalized()?t.introLines.map(i=>fullParts()[i]?.pronunciation||'').filter(Boolean).join(' '):'';
+
  function persistProfile(){try{if(!storage)throw Error();if(privateProfile)storage.setItem(EXAM_PROFILE_KEY,JSON.stringify({profile:privateProfile,enabled:profileEnabled}));else storage.removeItem(EXAM_PROFILE_KEY);return true}catch{return false}}
  function applyProfile(p){if(!validExamSpeakingProfile(p))return false;profileEpoch++;resetReply();draft={};draftVisible=false;privateProfile=JSON.parse(JSON.stringify(p));profileEnabled=true;profileNotice=persistProfile()?'Personal profile loaded on this device.':'Personal profile loaded for this session only; device storage unavailable.';refresh();return true}
  function switchProfile(remove=false){profileEpoch++;resetReply();draft={};draftVisible=false;if(remove){privateProfile=null;profileEnabled=false}else profileEnabled=!profileEnabled;const ok=persistProfile();profileNotice=ok?(remove?'Personal profile removed from this device.':personalized()?'Personal profile active.':'Standard sample active.'):'Device storage could not be updated. This change applies to the current session; refresh may restore the previous setting.';refresh()}
@@ -46,7 +72,7 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
  const bucket=(lv=getLevel())=>db.levels[lv]??={mocks:0,intros:0,ratings:{}};
  const stats=(lv=getLevel())=>{const b=db.levels[lv]||{mocks:0,intros:0,ratings:{}};const vals=Object.values(b.ratings);return {practised:vals.length,confident:vals.filter(v=>v==='confident').length,review:vals.filter(v=>v==='review').length,mocks:b.mocks,intros:b.intros}};
  function save(){try{storage?.setItem(EXAM_TASK1_KEY,JSON.stringify(db))}catch{toast('Exam progress could not be saved. Export your backup.')}onSave()}
- let mode='intro',topic='frequent',index=0,questionOpen=true,reviewOnly=false,showEnglish=true,modelVisible=false,answer='',notice='',feedback='',busy=false,playing=false,clip='',backend=null,captureChoice='auto',fallback=false,draft={},draftVisible=false,epoch=0,voiceEpoch=0,audioEpoch=0,mock=null,timer=null;
+ let mode='intro',topic='frequent',index=0,questionOpen=true,reviewOnly=false,showEnglish=true,showPronunciation=true,modelVisible=false,answer='',notice='',feedback='',busy=false,playing=false,clip='',backend=null,captureChoice='auto',fallback=false,draft={},draftVisible=false,epoch=0,voiceEpoch=0,audioEpoch=0,mock=null,timer=null,introTimer=null,introPlayback=null;
  const refresh=()=>{if(isActive())render()};
  const b=(action,label,attrs='')=>'<button type="button" data-exam="'+esc(action)+'" '+attrs+'>'+label+'</button>';
  const audio=(action,text,slow=false)=>b(action,'','class="audio-icon audio-'+(slow?'slow':'play')+'" aria-label="'+esc((slow?'Listen slowly: ':'Listen: ')+text)+'" title="'+(slow?'Listen slowly':'Listen')+'" '+(captureActive()?'disabled':''));
@@ -61,7 +87,37 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
  const selected=()=>options().find(x=>x[0]===captureChoice)||options()[0];
  function stopSpeaking(){voiceEpoch++;backend?.abort();backend=null}
  function releaseClip(){if(clip){env.URL.revokeObjectURL(clip);clip=''}}
- function stopPlay(){audioEpoch++;playing=false;stopAudio()}
+ function stopPlay(){audioEpoch++;playing=false;introPlayback=null;if(introTimer!==null){unschedule(introTimer);introTimer=null}stopAudio()}
+ function pauseForExternalAudio(){if(introPlayback){stopPlay();refresh()}}
+ const introStatus=()=>introPlayback?(introPlayback.slow?'Slow':'Natural')+' · sentence '+(introPlayback.index+1)+' / '+introPlayback.total:'';
+ const introStatusMarkup=(live=false)=>'<span class="exam-intro-audio-status" data-exam-intro-status'+(live?' aria-live="polite"':'')+'>'+esc(introStatus())+'</span>';
+ const pronHint=(value,kind)=>showPronunciation&&value?'<div class="exam-pronunciation exam-pron-'+kind+'"><small>English pronunciation</small><span lang="en">'+esc(value)+'</span></div>':'';
+ function updateIntroUI(){
+  for(const el of doc.querySelectorAll?.('[data-exam-intro-status]')||[])el.textContent=introStatus();
+  for(const el of doc.querySelectorAll?.('[data-exam-intro-row]')||[])el.classList.toggle('exam-intro-current',introPlayback?.source==='full'&&+el.dataset.examIntroRow===introPlayback.paragraph);
+ }
+ function listenIntro(paragraphs,slow=false,source='model',offset=0){
+  const list=examIntroSegments(paragraphs);if(!list.length)return;
+  if(captureActive()||micIsOn())return toast('Stop the microphone first.');
+  doc.querySelector('#exam-recording')?.pause?.();stopPlay();
+  const token=++audioEpoch,config=EXAM_INTRO_PLAYBACK[slow?'slow':'natural'];let i=0;
+  playing=true;introPlayback={source,slow,index:0,total:list.length,paragraph:list[0].paragraph+offset};refresh();
+  const valid=()=>token===audioEpoch&&isActive()&&mode==='intro';
+  const next=()=>{
+   if(!valid())return;introTimer=null;
+   if(captureActive()||micIsOn()){stopPlay();refresh();return}
+   const part=list[i];introPlayback={source,slow,index:i,total:list.length,paragraph:part.paragraph+offset};updateIntroUI();
+   let ended=false;
+   const end=()=>{if(ended||!valid())return;ended=true;i++;
+    if(i===list.length){playing=false;introPlayback=null;act('lis');refresh();return}
+    introTimer=schedule(next,part.paragraphEnd?config.paragraphGap:config.sentenceGap);
+   };
+   const error=()=>{if(ended||!valid())return;ended=true;playing=false;introPlayback=null;notice='French audio is unavailable on this device.';toast(notice);refresh()};
+   say(part.fr,config.rate,end,error,{examIntroPlayback:true});
+  };
+  next();
+ }
+
  function resetReply(){epoch++;stopSpeaking();stopPlay();releaseClip();answer=notice=feedback='';busy=modelVisible=false}
  function clearTimer(){if(timer!==null)unschedule(timer);timer=null}
  function leave(){profileEpoch++;clearTimer();mock=null;resetReply();draft={};draftVisible=false}
@@ -101,14 +157,15 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
  }
  function fullIntroView(){
   if(!fullText())return '';
-  const parts=personalized()?[{fr:fullText(),en:fullEnglish()}]:originalIntroduction.sentences;
-  return '<details class="exam-model exam-introduction-script" data-ui-section="exam-b1-source" open><summary>Full B1 introduction · '+(personalized()?'My profile':'from Reading &amp; Listening')+'</summary><div class="row exam-script-controls">'+b('play-original','▶ Listen to full introduction',captureActive()?'disabled':'')+b('slow-original','▶ Listen slowly',captureActive()?'disabled':'')+b('stop-audio','■ Stop audio',playing?'':'disabled')+'</div><div class="exam-script-text">'+parts.map(p=>'<p lang="fr-CA">'+esc(p.fr)+'</p>'+(showEnglish?'<p class="exam-script-en mut">'+esc(p.en)+'</p>':'')).join('')+'</div></details>'
+  const parts=fullParts();
+  return '<details class="exam-model exam-introduction-script" data-ui-section="exam-b1-source" open><summary>Full B1 introduction · '+(personalized()?'My profile':'from Reading &amp; Listening')+'</summary><div class="row exam-script-controls">'+b('play-original','▶ Natural playback',captureActive()?'disabled':'')+b('slow-original','▶ Slow playback',captureActive()?'disabled':'')+b('stop-audio','■ Stop audio',playing?'':'disabled')+introStatusMarkup(true)+'</div><p class="mut exam-audio-caption">Natural rhythm · sentence and paragraph pauses. Canadian French voice preferred; other French voices may be used if unavailable. Speed respects voice settings.</p><div class="exam-script-text">'+parts.map((p,i)=>'<div class="exam-script-paragraph '+(introPlayback?.source==='full'&&introPlayback.paragraph===i?'exam-intro-current':'')+'" data-exam-intro-row="'+i+'"><div class="exam-script-fr"><p lang="fr-CA">'+esc(p.fr)+'</p>'+audioPair('full-'+i,p.fr)+'</div>'+pronHint(p.pronunciation,'full')+(showEnglish?'<p class="exam-script-en mut">'+esc(p.en)+'</p>':'')+'</div>').join('')+'</div></details>'
  }
  function introView(){
-  return '<section class="card"><div class="exam-heading"><div><h2>Build your introduction</h2><p class="mut">'+(personalized()?'Your B1 profile is active. Practise with your own details; check any notes on suggested answers.':'B1 model based on the Arjun introduction in Reading &amp; Listening. Adapt the sample to your real details; some follow-up answers are illustrative. Ages and experience reflect January 2027.')+' Aim for a concise, natural reply with a detail or reason. Listen to the full script, then practise the six sections in order. Adapt the bracketed details and grammar to your own situation.</p></div>'+b('toggle-en',showEnglish?'Hide English':'Show English')+'</div>'+fullIntroView()+'<div class="exam-topics">'+activeTopics().map(t=>'<article class="exam-topic"><h3>'+esc(personalized()?t.title:t.introTitle)+'</h3><small lang="fr-CA">'+esc(personalized()?t.fr:t.introFr)+'</small><p class="mut">'+esc(t.cue)+'</p><p lang="fr-CA">'+esc(t.template)+'</p>'+(showEnglish?'<small>'+esc(t.en)+'</small>':'')+'<div class="exam-model"><b>'+(personalized()?'My model':'Example')+'</b>'+line(t.example,t.exampleEn||'','intro-'+t.id)+'</div><label>Your version<textarea data-exam-draft="'+t.id+'" rows="3" placeholder="Votre réponse…">'+esc(draft[t.id]||'')+'</textarea></label></article>').join('')+'</div><div class="row">'+b('draft','Preview my introduction','class="pri"')+b('play-examples','▶ Listen to model sections',captureActive()?'disabled':'')+b('stop-audio','■ Stop audio',playing?'':'disabled')+'</div>'+
-  (draftVisible?'<div class="exam-model"><h3>Your introduction</h3><p lang="fr-CA" class="exam-draft-preview">'+esc(joinDraft()||'Write your own details above first.')+'</p><div class="row">'+b('play-draft','▶ Listen to my introduction',!joinDraft()||captureActive()?'disabled':'')+'</div></div>':'')+'<h3>Rehearse aloud</h3><p class="mut">Record one section or a short rehearsal, then listen back. You can also practise the entire introduction aloud without a recording.</p>'+captureView()+'<div class="row">'+b('intro-done','I rehearsed my introduction','class="pri" '+(captureActive()?'disabled':''))+aiButton()+'</div>'+feedbackView()+'</section>'
+  return '<section class="card"><div class="exam-heading"><div><h2>Build your introduction</h2><p class="mut">'+(personalized()?'Your B1 profile is active. Practise with your own details; check any notes on suggested answers.':'B1 model based on the Arjun introduction in Reading &amp; Listening. Adapt the sample to your real details; some follow-up answers are illustrative. Ages and experience reflect January 2027.')+' Aim for a concise, natural reply with a detail or reason. Listen to the full script, then practise the six sections in order. Adapt the bracketed details and grammar to your own situation.</p></div>'+'<div class="row exam-intro-toggles">'+b('toggle-en',showEnglish?'Hide English':'Show English')+b('toggle-pron',showPronunciation?'Hide pronunciation':'Show pronunciation','aria-pressed="'+showPronunciation+'"')+'</div></div>'+(showPronunciation?'<p class="mut exam-pron-note">Approximate English sound guide: zh as in vision; ew is a rounded ee; eu is a rounded uh; ahn, ehn and ohn are nasal sounds (do not pronounce a full n). Listen to the French audio for the real sounds.'+(personalized()?' Standard model hints are not reused for private text.':'')+'</p>':'')+fullIntroView()+'<div class="exam-topics">'+activeTopics().map(t=>'<article class="exam-topic"><h3>'+esc(personalized()?t.title:t.introTitle)+'</h3><small lang="fr-CA">'+esc(personalized()?t.fr:t.introFr)+'</small><p class="mut">'+esc(t.cue)+'</p><p lang="fr-CA">'+esc(t.template)+'</p>'+pronHint(t.templatePronunciation,'template')+(showEnglish?'<small>'+esc(t.en)+'</small>':'')+'<div class="exam-model"><b>'+(personalized()?'My model':'Example')+'</b>'+line(t.example,t.exampleEn||'','intro-'+t.id)+pronHint(topicPron(t),'model')+'</div><label>Your version<textarea data-exam-draft="'+t.id+'" rows="3" placeholder="Votre réponse…">'+esc(draft[t.id]||'')+'</textarea></label></article>').join('')+'</div><div class="row">'+b('draft','Preview my introduction','class="pri"')+b('play-examples','▶ Listen to model sections',captureActive()?'disabled':'')+b('slow-examples','▶ Slow model sections',captureActive()?'disabled':'')+b('stop-audio','■ Stop audio',playing?'':'disabled')+introStatusMarkup()+'</div>'+
+  (draftVisible?'<div class="exam-model"><h3>Your introduction</h3><p lang="fr-CA" class="exam-draft-preview">'+esc(joinDraft()||'Write your own details above first.')+'</p><div class="row">'+b('play-draft','▶ Listen to my introduction',!joinDraft()||captureActive()?'disabled':'')+b('slow-draft','▶ Slow playback',!joinDraft()||captureActive()?'disabled':'')+'</div></div>':'')+'<h3>Rehearse aloud</h3><p class="mut">Record one section or a short rehearsal, then listen back. You can also practise the entire introduction aloud without a recording.</p>'+captureView()+'<div class="row">'+b('intro-done','I rehearsed my introduction','class="pri" '+(captureActive()?'disabled':''))+aiButton()+'</div>'+feedbackView()+'</section>'
  }
- const joinDraft=()=>activeTopics().map(t=>(draft[t.id]||'').trim()).filter(Boolean).join(' ');
+ const draftParts=()=>activeTopics().map(t=>(draft[t.id]||'').trim()).filter(Boolean);
+ const joinDraft=()=>draftParts().join(' ');
  function feedbackView(){return feedback?'<div class="exam-model" role="status"><h3>Camille feedback</h3><p class="exam-feedback">'+esc(feedback)+'</p></div>':''}
  function ratingLabel(q){return bucket().ratings[q.id]==='confident'?'Can answer':bucket().ratings[q.id]==='review'?'Review later':'Not yet rated'}
  function topicNav(){
@@ -176,13 +233,17 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
   if(captureActive()&&action!=='mock-end')return;
   if(mode!=='mock'&&privateProfile&&(action==='profile-toggle'||action==='profile-remove')){switchProfile(action==='profile-remove');return}
   if(action==='delete'){releaseClip();notice='Recording deleted.';refresh();return}
-  if(action==='audio'||action==='slow'){let text='';if(mode==='practice'&&arg?.startsWith('bank-')){const id=arg.slice(5);if(!selectCard(id))return;text=question()?.fr;listen(text,action==='slow');doc.querySelector('[data-exam="'+action+':bank-'+id+'"]')?.focus?.();return}if(arg==='question')text=question()?.fr;else if(arg==='reply'&&mode==='practice'&&modelVisible)text=question()?.reply;else if(mode==='intro')text=activeTopics().find(t=>'intro-'+t.id===arg)?.example;if(text)listen(text,action==='slow');return}
+  if(action==='audio'||action==='slow'){let text='';if(mode==='practice'&&arg?.startsWith('bank-')){const id=arg.slice(5);if(!selectCard(id))return;text=question()?.fr;listen(text,action==='slow');doc.querySelector('[data-exam="'+action+':bank-'+id+'"]')?.focus?.();return}if(arg==='question')text=question()?.fr;else if(arg==='reply'&&mode==='practice'&&modelVisible)text=question()?.reply;else if(mode==='intro'){
+   const part=/^full-(\d+)$/.exec(arg||'');if(part){const i=+part[1];if(fullParts()[i])listenIntro([fullParts()[i].fr],action==='slow','full',i);return}
+   const topic=activeTopics().find(t=>'intro-'+t.id===arg);if(topic)listenIntro(topicParts(topic),action==='slow','model');return
+  }if(text)listen(text,action==='slow');return}
   if(action==='toggle-en'&&mode!=='mock'){showEnglish=!showEnglish;refresh();return}
+  if(action==='toggle-pron'&&mode==='intro'){showPronunciation=!showPronunciation;refresh();return}
   if(mode==='intro'){
    if(action==='draft'){draftVisible=true;refresh();return}
-   if(action==='play-draft'){if(hasUnexpectedSpeechScript(joinDraft())){notice=FRENCH_SCRIPT_NOTICE;refresh()}else listen(joinDraft());return}
-   if(action==='play-original'||action==='slow-original'){listen(fullText(),action==='slow-original');return}
-   if(action==='play-examples'){listen(activeTopics().map(t=>t.example).join(' '));return}
+   if(action==='play-draft'||action==='slow-draft'){if(hasUnexpectedSpeechScript(joinDraft())){notice=FRENCH_SCRIPT_NOTICE;refresh()}else listenIntro(draftParts().flatMap(paragraphsOf),action==='slow-draft','draft');return}
+   if(action==='play-original'||action==='slow-original'){listenIntro(fullParts().map(p=>p.fr),action==='slow-original','full');return}
+   if(action==='play-examples'||action==='slow-examples'){listenIntro(activeTopics().flatMap(topicParts),action==='slow-examples','model');return}
    if(action==='intro-done'){bucket().intros++;save();notice='Introduction rehearsal recorded as self-reported practice.';refresh();return}
   }
   if(mode==='practice'){
@@ -208,5 +269,5 @@ export function installExamSpeaking({esc,say,stopAudio=()=>{},render,toast=()=>{
   }
  });
  doc.addEventListener('visibilitychange',()=>{if(doc.visibilityState==='hidden'&&isActive()){stopSpeaking();stopPlay();if(mock&&!mock.done){clearTimer();if(now()>=mock.deadline)finishMock('Time is up.')}refresh()}else if(isActive()&&mock&&!mock.done)tick()});
- return {view,progress,stats,leave,setLevel,privateGloss,exportData:()=>JSON.parse(JSON.stringify(db)),validBackup:validExamSpeakingBackup,importData:d=>{if(!validExamSpeakingBackup(d))return false;db=JSON.parse(JSON.stringify(d));save();return true},hasProgress:()=>Object.values(db.levels).some(v=>v.mocks||v.intros||Object.keys(v.ratings).length)};
+ return {view,progress,stats,leave,setLevel,privateGloss,pauseForExternalAudio,exportData:()=>JSON.parse(JSON.stringify(db)),validBackup:validExamSpeakingBackup,importData:d=>{if(!validExamSpeakingBackup(d))return false;db=JSON.parse(JSON.stringify(d));save();return true},hasProgress:()=>Object.values(db.levels).some(v=>v.mocks||v.intros||Object.keys(v.ratings).length)};
 }

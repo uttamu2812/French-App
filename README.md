@@ -1,8 +1,13 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.14.3 — Aligned Introduction Builder (Claude-only)**
+**Current learning release: V17.14.4 — Introduction Pronunciation and Natural Audio (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.4
+
+- **English-style pronunciation** for all nine full B1 introduction paragraphs, six fill-in templates and their six completed model sections. Independent show/hide control, approximate sound legend, and no misleading static hints for private model text.
+- **Introduction playback:** natural (up to 0.9×, 280/500 ms sentence/paragraph gaps) or slower practice (up to 0.72×, 430/720 ms gaps), retaining commas within sentences and respecting the app voice-speed setting. Prefer an advertised natural/enhanced Canadian French device voice, falling back to another French voice when necessary. Paragraph replay, current paragraph highlight, playback status and cancellation-safe queue. Existing follow-up questions and interview playback remain unchanged. See [validation](docs/validation/VALIDATION_V17_14_4.md).
 
 ## What's new in V17.14.3
 

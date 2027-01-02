@@ -108,3 +108,7 @@ The B1 Exam Prep question bank declares EXAM_FREQUENT_IDS as a curated ordered s
 ### V17.14.3: Introduction builder order
 
 The standard builder uses EXAM_INTRO_ORDER to organize its six stable theme IDs in the approved B1 script sequence. Its model examples, draft preview and audio follow this order. EXAM_SPEAKING_TOPICS remains in its existing order for follow-up questions, timed interviews and imported private introductions. No new storage interfaces.
+
+### V17.14.4: Introduction pronunciation and speech queue
+
+The nine standard B1 introduction paragraphs in data/reading.json now carry optional pronunciation hints. Template hints and the mapping of six model sections to those paragraphs live in modules/exam-speaking-data.js. The introduction-only playback queue in modules/exam-speaking.js uses complete sentences and timed inter-sentence/paragraph gaps, with a separate timer from timed interviews. The shared app say callback prefers Canadian French enhanced voices when advertised for these utterances; competing audio/microphone use cancels pending introduction playback. Standard model hints are not applied to private imported content. No new progress or profile serialization fields.
