@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const url = 'http://127.0.0.1:' + server.address().port;
 const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1440,900]];
-const routes = { today:null, basic:'learn', learn:'learn', 'quick-guide':'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:'practice', workbook:'practice', chat:null, prog:null };
+const routes = { today:null, basic:'learn', learn:'learn', 'quick-guide':'learn', vocab:'learn', pronunciation:'learn', foundations:'practice', sentences:'practice', questions:'practice', reading:'practice', exam:null, workbook:'practice', chat:null, prog:null };
 const failures = [], results = [];
 let browser;
 try {
@@ -291,6 +291,11 @@ try {
           await inspect('pronunciation-contrast',[390,1440].includes(width));
         }
         if (route==='exam') {
+          const examNav=page.locator(width<=900?'#mobile-nav [data-a="tab:exam"]':'#desktop-nav [data-a="tab:exam"]');
+          assert.equal(await examNav.getAttribute('aria-current'),'page');
+          assert.equal(await page.locator('.exam-workbench-nav [data-exam^="mode:"]').count(),3);
+          assert.equal(await page.locator('.exam-progress-panel progress').getAttribute('max'),'42');
+          assert.equal(await page.locator('#desktop-nav [data-shell-group="practice"] [data-a="tab:exam"]').count(),0);
           assert.match(await page.locator('.path-topbar').innerText(),/B1 · TCF Canada exam preparation/);
           assert.equal(await page.locator('.path-topbar [data-a^="pathlevel:"]').count(),0);
           assert.equal(await page.locator('[data-ui-section="exam-b1-source"]').count(),1);

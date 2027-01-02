@@ -315,13 +315,16 @@ let quickGuideTopic="verbs";
 const shellGroups=[
  ['today','Today',[['today','Today']]],
  ['learn','Learn',[['basic','Basics'],['learn','Lessons'],['quick-guide','Quick Guide'],['vocab','Vocabulary'],['pronunciation','Pronunciation']]],
- ['practice','Practice',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['exam','Exam Prep'],['workbook','Workbook']]],
+ ['practice','Practice',[['foundations','Foundations Mastery'],['sentences','Sentences'],['questions','Questions'],['reading','Reading & Listening'],['workbook','Workbook']]],
+ ['exam','Exam Prep',[['exam','Exam Prep']]],
  ['ai','Camille AI',[['chat','Camille AI']]],
  ['progress','My Progress',[['prog','My Progress']]]
 ];
 const shellAlias=t=>({studio:'today',wordbook:'vocab',partner:'chat',weak:'prog',adaptive:'prog',readiness:'prog','foundations-verbs':'foundations'}[t]||t);
 const shellCategory=t=>shellGroups.find(g=>g[2].some(([id])=>id===shellAlias(t)))?.[0]||'today';
-const shellButton=(id,label)=>`<button type="button" data-a="tab:${id}" ${shellAlias(S.tab)===id?'aria-current="page" class="active"':''}>${esc(label)}</button>`;
+const shellSymbols={today:'⌂',learn:'▤',practice:'◎',exam:'◆',ai:'◉',progress:'▥'};
+const shellIcon=id=>'<span class="shell-nav-icon" aria-hidden="true">'+shellSymbols[id]+'</span>';
+const shellButton=(id,label,icon='')=>`<button type="button" data-a="tab:${id}" ${shellAlias(S.tab)===id?'aria-current="page" class="active"':''}>${icon}${esc(label)}</button>`;
 let lastLesson=-1;try{const savedLesson=localStorage.getItem('parlons-resume-v143');lastLesson=savedLesson===null?-1:Number(savedLesson)}catch{};if(!U[lastLesson])lastLesson=-1;
 let resumeByLevel={};try{resumeByLevel=JSON.parse(localStorage.getItem('parlons-resume-by-level-v154')||'{}')}catch{}
 function resumeIndex(){const i=resumeByLevel[studyLevel];return U[i]?.lv===studyLevel?i:U[lastLesson]?.lv===studyLevel?lastLesson:(academyCourse(U,studyLevel)[0]?.lessons[0]?.i??U.findIndex(u=>u.lv===studyLevel))}
@@ -384,13 +387,13 @@ function shellRender(){
  document.body.classList.toggle('lesson-workspace',lessonActive);
  document.body.classList.remove('foundations-active','coach-mobile-open');
  document.body.classList.add('unified-workspace');
- $('#desktop-nav').innerHTML=shellGroups.map(([id,label,items])=>['today','ai','progress'].includes(id)?'<div class="nav-top-link">'+shellButton(items[0][0],items[0][1])+'</div>':`<details class="nav-group" data-shell-group="${id}" ${!shellCollapsed.has(id)||category===id?'open':''}><summary>${esc(label)}</summary><div class="nav-group-items">${items.map(([key,t])=>shellButton(key,t)).join('')}</div></details>`).join('');
+ $('#desktop-nav').innerHTML=shellGroups.map(([id,label,items])=>['today','exam','ai','progress'].includes(id)?'<div class="nav-top-link">'+shellButton(items[0][0],items[0][1],shellIcon(id))+'</div>':`<details class="nav-group" data-shell-group="${id}" ${!shellCollapsed.has(id)||category===id?'open':''}><summary><span class="shell-group-label">${shellIcon(id)}${esc(label)}</span></summary><div class="nav-group-items">${items.map(([key,t])=>shellButton(key,t)).join('')}</div></details>`).join('');
  const u=lessonActive&&S.u!==null?U[S.u]:null,c=$('#coach');
  c.innerHTML=`<div class="shell-panel-title"><h2>Camille AI</h2><button id="coach-close" aria-label="Close Camille panel">×</button></div><p class="mut">${u?.lv||studyLevel} · ${u?esc(u.n):'Your French tutor'}</p>${u?['Explain simply','More examples','Common mistakes','Quiz me'].map(t=>`<button data-a="coach143:${t}">${t}</button>`).join(''):''}<button data-a="tab:chat">Open Camille AI</button><button data-a="camille:questions">Practise topic questions</button><hr><button data-a="tab:weak">Review weak areas</button>`;
  $('#coach-close').onclick=()=>{shellCoachOpen=false;shellPanels();$('#shell-coach').focus()};
  $('#shell-settings-content').innerHTML=speedBar()+'<div class="vm-settings">'+mastery.settings()+'</div>';
  shellPanels();
- document.querySelectorAll('#mobile-nav button').forEach(b=>{const current=b.dataset.category===category||(category==='today'&&b.dataset.a==='tab:today')||(category==='ai'&&b.dataset.a==='tab:chat')||(category==='progress'&&b.dataset.a==='tab:prog');b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ document.querySelectorAll('#mobile-nav button').forEach(b=>{const current=b.dataset.category===category||(category==='today'&&b.dataset.a==='tab:today')||(category==='exam'&&b.dataset.a==='tab:exam')||(category==='ai'&&b.dataset.a==='tab:chat')||(category==='progress'&&b.dataset.a==='tab:prog');b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
 }
 $('#shell-coach').onclick=()=>{shellCoachOpen=!shellCoachOpen;shellSettingsOpen=false;shellCloseMobile();shellPanels()};
 $('#shell-settings-toggle').onclick=()=>{shellSettingsOpen=!shellSettingsOpen;shellCoachOpen=false;shellCloseMobile();shellPanels()};

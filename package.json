@@ -1,6 +1,6 @@
 {
   "name": "parlons-french-app",
-  "version": "17.13.8",
+  "version": "17.14.0",
   "private": true,
   "type": "module",
   "scripts": {

@@ -164,8 +164,13 @@ assert.match(el('#desktop-nav').innerHTML,/data-a="tab:prog" aria-current="page"
 assert.match(el('#app').innerHTML,/Progress workspace/);
 el('mobile-practice').onclick();
 assert.equal(el('#mobile-more').hidden,false);
-assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,6);
-assert.match(el('#mobile-more').innerHTML,/tab:exam/);
+assert.equal((el('#mobile-more').innerHTML.match(/data-a="tab:[^"]+"/g)||[]).length,5);
+assert.doesNotMatch(el('#mobile-more').innerHTML,/tab:exam/);
+assert.match(nav,/<div class="nav-top-link"><button[^>]+data-a="tab:exam"/);
+action('tab:exam');assert.match(el('#desktop-nav').innerHTML,/data-a="tab:exam" aria-current="page"/);
+assert.match(el('#app').innerHTML,/exam-workbench-nav/);
+assert.match(el('#app').innerHTML,/<progress aria-label="Questions self-rated" value="\d+" max="42"/);
+el('mobile-practice').onclick();
 assert.doesNotMatch(el('#mobile-more').innerHTML,/tab:chat|tab:prog|tab:learn/);
 el('mobile-practice').onclick();
 assert.equal(el('#mobile-more').hidden,true);

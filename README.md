@@ -1,8 +1,14 @@
 # Parlons — French from A0 to B1
 
-**Current learning release: V17.13.8 — Choose à, de and en (Claude-only)**
+**Current learning release: V17.14.0 — Learning and Exam Workspaces (Claude-only)**
 
 A personal interactive French-learning application with Canadian French audio and English guidance, designed for everyday and workplace conversation. The local learning tools need no AI account or build service. Dynamic Camille coaching requires a compatible Claude AI-enabled Artifact and its available usage allowance.
+
+## What's new in V17.14.0
+
+- **Exam Prep is now a top-level workspace**, outside Practice, accessible directly from the desktop sidebar and mobile bottom navigation. General study continues to use the existing A0–B1 routes; TCF speaking stays fixed at B1.
+- **Redesigned UI:** teal and neutral light/dark colors, icon-led desktop navigation, more focused page headers, and a dedicated exam workbench with introduction, follow-up questions, timed interview, and actual self-rating progress. On smaller displays, its sidebar becomes a compact mode-and-progress panel above the content.
+- Existing 78 lessons, 42 exam prompts, all audio/recording controls, private profile, workbook, progress IDs and backup schema are preserved. No new exam skills, external services, or official scoring. See [validation](docs/validation/VALIDATION_V17_14_0.md).
 
 ## What's new in V17.13.8
 
